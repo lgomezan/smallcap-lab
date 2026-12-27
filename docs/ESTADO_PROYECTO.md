@@ -37,6 +37,7 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 
 ## Limitaciones y riesgos abiertos
 
+- **Pendiente de publicar en GitHub:** al cerrar la entrega, la sesión tenía acceso de lectura pero no de escritura (falta la Claude GitHub App). La rama y la Pull Request se crean en cuanto se conceda; hasta entonces la CI y la prueba en Windows están BLOCKED.
 - **Recuperación de contraseña por correo:** no existe; necesita elegir un servicio de correo. Mientras tanto, `reset-password` por consola.
 - **Límite de intentos por IP:** confía en la cabecera `X-Forwarded-For` que llega por la web. Al publicar, el proxy de entrada debe sobrescribirla. El límite por correo no depende de ella.
 - **Bloqueo temporal:** alguien que conozca un correo puede provocar esperas de hasta 15 minutos en ese acceso.

@@ -17,7 +17,7 @@ Entorno cloud: Linux, Python 3.13, Node 22, Docker 29, PostgreSQL 17, Chromium d
 | `npm audit` | PASS | 0 vulnerabilidades conocidas |
 | `check.ps1`, `user.ps1` y `dev.ps1` con PowerShell 7 en Linux | PASS | En la primera ejecución de `check.ps1`, un FAIL de tipos E2E, ya corregido |
 | `check` con la base de datos parada | PASS | Informa NOT RUN y termina con error, como debe |
-| Windows real con PowerShell 5.1 (GitHub Actions) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| Windows real con PowerShell 5.1 (GitHub Actions) | BLOCKED | Se ejecutará al abrir la Pull Request; falta permiso de escritura en GitHub |
 | Auditoría manual con lector de pantalla | NOT RUN | Prevista en E1.5 |
 | Publicación en Internet | NOT RUN | Fuera de alcance |
 
