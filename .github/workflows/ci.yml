@@ -1,0 +1,53 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  # Follows the README literally: Docker Compose database, dev script, full verification.
+  linux:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v6
+        with: { node-version: 22, cache: npm }
+      - run: ./scripts/dev.sh --smoke
+      - run: npx playwright install --with-deps chromium
+      - run: ./scripts/check.sh
+      - run: npm audit --audit-level=high
+
+  # Windows PowerShell 5.1 with the runner's own PostgreSQL (no Linux containers there).
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    env:
+      SCL_DATABASE_URL: postgresql+psycopg://postgres:root@127.0.0.1:5432/smallcaplab
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with: { python-version: "3.13" }
+      - uses: actions/setup-node@v6
+        with: { node-version: 22, cache: npm }
+      - name: Start the preinstalled PostgreSQL
+        shell: pwsh
+        env: { PGPASSWORD: root }
+        run: |
+          Get-Service postgresql* | Set-Service -StartupType Manual -PassThru | Start-Service
+          & "$env:PGBIN\psql.exe" -h 127.0.0.1 -U postgres -c "CREATE DATABASE smallcaplab"
+      - run: .\scripts\dev.ps1 --smoke
+        shell: powershell
+      - run: npx playwright install chromium
+      - run: .\scripts\check.ps1
+        shell: powershell

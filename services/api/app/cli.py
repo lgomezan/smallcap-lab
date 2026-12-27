@@ -1,0 +1,94 @@
+"""Protected local administration. Passwords are never accepted as command arguments.
+
+python -m app.cli create-user --email ana@example.com --role admin
+python -m app.cli reset-password --email ana@example.com
+python -m app.cli export-openapi --output ../../packages/contracts/openapi.json
+"""
+
+import argparse
+import getpass
+import json
+import sys
+from pathlib import Path
+
+from pydantic import ValidationError
+from sqlalchemy.orm import Session
+
+from app.core.config import get_settings
+from app.core.errors import ApiError
+from app.core.logging import configure_logging
+from app.db.session import get_engine
+from app.db.throwaway import recreate
+from app.modules.identity import service
+from app.modules.identity.models import Role
+from app.modules.identity.schemas import PASSWORD_MIN, RegisterRequest
+
+
+def _read_password(from_stdin: bool) -> str:
+    if from_stdin:
+        return sys.stdin.readline().rstrip("\r\n")
+    password = getpass.getpass(f"Contraseña (mínimo {PASSWORD_MIN} caracteres, no se mostrará): ")
+    if password != getpass.getpass("Repite la contraseña: "):
+        raise SystemExit("ERROR: las contraseñas no coinciden.")
+    return password
+
+
+def _validated(email: str, password: str) -> tuple[str, str]:
+    try:
+        data = RegisterRequest.model_validate({"email": email, "password": password})
+    except ValidationError as exc:
+        fields = ", ".join(str(e["loc"][0]) for e in exc.errors())
+        raise SystemExit(
+            f"ERROR: datos no válidos ({fields}). La contraseña necesita al menos "
+            f"{PASSWORD_MIN} caracteres."
+        ) from None
+    return data.email, data.password.get_secret_value()
+
+
+def main(argv: list[str] | None = None) -> None:
+    parser = argparse.ArgumentParser(prog="python -m app.cli")
+    commands = parser.add_subparsers(dest="command", required=True)
+
+    create = commands.add_parser("create-user", help="Crear una cuenta (también el primer admin)")
+    create.add_argument("--role", choices=[r.value for r in Role], default=Role.LEARNER.value)
+    reset = commands.add_parser("reset-password", help="Cambiar contraseña y cerrar sesiones")
+    for sub in (create, reset):
+        sub.add_argument("--email", required=True)
+        sub.add_argument("--password-stdin", action="store_true", help="Leer de la entrada")
+    export = commands.add_parser("export-openapi", help="Escribir el contrato OpenAPI")
+    export.add_argument("--output", type=Path, required=True)
+
+    commands.add_parser("recreate-e2e-db", help="Vaciar la base de datos *_e2e de las pruebas")
+
+    args = parser.parse_args(argv)
+    configure_logging()
+
+    if args.command == "export-openapi":
+        from app.main import app
+
+        content = json.dumps(app.openapi(), indent=2, ensure_ascii=False) + "\n"
+        args.output.write_text(content, encoding="utf-8", newline="\n")
+        return
+
+    if args.command == "recreate-e2e-db":
+        recreate(get_settings().database_url)
+        return
+
+    email, password = _validated(args.email, _read_password(args.password_stdin))
+    with Session(get_engine()) as db:
+        try:
+            if args.command == "create-user":
+                service.create_user(db, email=email, password=password, role=Role(args.role))
+                print(f"Cuenta creada con rol {args.role}.")
+            else:
+                user = service.get_user_by_email(db, email)
+                if user is None:
+                    raise SystemExit("ERROR: no existe ninguna cuenta con ese correo.")
+                service.reset_password(db, user, password)
+                print("Contraseña actualizada y sesiones cerradas.")
+        except ApiError as exc:
+            raise SystemExit(f"ERROR: {exc.message}") from None
+
+
+if __name__ == "__main__":
+    main()

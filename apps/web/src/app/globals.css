@@ -1,0 +1,82 @@
+@import "tailwindcss";
+@import "@fontsource-variable/hanken-grotesk";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+
+/* Design tokens. Green and red are reserved for future market data, never for decoration. */
+:root,
+[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #0c1416;
+  --surface: #131e21;
+  --surface-raised: #1b292d;
+  --line: #2a3b40;
+  --line-strong: #6b8289;
+  --ink: #e9efee;
+  --ink-muted: #a3b5b8;
+  --accent: #e2b35f;
+  --accent-ink: #1b1405;
+  --accent-soft: #2b2617;
+  --danger: #f2a093;
+  --danger-soft: #331d1a;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f3f5f4;
+  --surface: #ffffff;
+  --surface-raised: #e9eeed;
+  --line: #d2dbda;
+  --line-strong: #6f8286;
+  --ink: #132023;
+  --ink-muted: #4b5e63;
+  --accent: #7a5206;
+  --accent-ink: #ffffff;
+  --accent-soft: #f7ecd6;
+  --danger: #9c2b1b;
+  --danger-soft: #fbe6e2;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--surface-raised);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--ink-muted);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  body {
+    @apply bg-bg text-ink font-sans antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-semibold tracking-tight text-balance;
+  }
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

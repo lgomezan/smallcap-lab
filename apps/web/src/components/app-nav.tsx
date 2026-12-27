@@ -1,0 +1,43 @@
+"use client";
+
+import { GraduationCap, House, Settings, Users } from "lucide-react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+
+const ITEMS = [
+  { href: "/app", label: "Inicio", icon: House, adminOnly: false },
+  { href: "/academy", label: "Academy", icon: GraduationCap, adminOnly: false },
+  { href: "/settings/profile", label: "Ajustes", icon: Settings, adminOnly: false },
+  { href: "/admin/users", label: "Cuentas", icon: Users, adminOnly: true },
+];
+
+/** Side rail on desktop, bottom bar on mobile. Lists only sections that already exist. */
+export function AppNav({ isAdmin }: { isAdmin: boolean }) {
+  const pathname = usePathname();
+  return (
+    <nav
+      aria-label="Principal"
+      className="fixed inset-x-0 bottom-0 z-10 border-t border-line bg-surface lg:static lg:border-0 lg:bg-transparent"
+    >
+      <ul className="flex lg:flex-col lg:gap-1">
+        {ITEMS.filter((item) => isAdmin || !item.adminOnly).map(({ href, label, icon: Icon }) => {
+          const active = pathname === href;
+          return (
+            <li key={href} className="flex-1">
+              <Link
+                href={href}
+                aria-current={active ? "page" : undefined}
+                className={`flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-lg lg:px-3 lg:text-sm ${
+                  active ? "text-ink lg:bg-raised" : "text-muted hover:text-ink"
+                }`}
+              >
+                <Icon aria-hidden className={`size-5 ${active ? "text-accent" : ""}`} />
+                {label}
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </nav>
+  );
+}

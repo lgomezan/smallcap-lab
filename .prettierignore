@@ -1,0 +1,6 @@
+**/.next/
+**/next-env.d.ts
+packages/contracts/openapi.json
+packages/contracts/src/schema.d.ts
+**/playwright-report/
+**/test-results/
