@@ -2,12 +2,12 @@
 
 import {
   BookOpenText,
-  FilePen,
+  ChartCandlestick,
   GraduationCap,
   House,
   MessageCircleQuestionMark,
   Settings,
-  Users,
+  ShieldCheck,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -16,10 +16,10 @@ const ITEMS = [
   { href: "/app", label: "Inicio", icon: House, adminOnly: false },
   { href: "/academy", label: "Academy", icon: GraduationCap, adminOnly: false },
   { href: "/glossary", label: "Glosario", icon: BookOpenText, adminOnly: false },
+  { href: "/market", label: "Mercado", icon: ChartCandlestick, adminOnly: false },
   { href: "/mentor", label: "Mentor", icon: MessageCircleQuestionMark, adminOnly: false },
   { href: "/settings/profile", label: "Ajustes", icon: Settings, adminOnly: false },
-  { href: "/admin/content", label: "Contenido", icon: FilePen, adminOnly: true },
-  { href: "/admin/users", label: "Cuentas", icon: Users, adminOnly: true },
+  { href: "/admin/content", label: "Gestión", icon: ShieldCheck, adminOnly: true },
 ];
 
 /** Side rail on desktop, bottom bar on mobile. Lists only sections that already exist. */
@@ -32,7 +32,7 @@ export function AppNav({ isAdmin }: { isAdmin: boolean }) {
     >
       <ul className="flex lg:flex-col lg:gap-1">
         {ITEMS.filter((item) => isAdmin || !item.adminOnly).map(({ href, label, icon: Icon }) => {
-          const active = pathname === href || pathname.startsWith(`${href}/`);
+          const active = pathname.startsWith(`/${href.split("/")[1]}`);
           return (
             <li key={href} className="min-w-0 flex-1">
               <Link

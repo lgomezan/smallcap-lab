@@ -18,7 +18,13 @@ test("solo se ejecutan los scripts de la propia web", async ({ page }) => {
   expect(scripts).not.toContain("unsafe");
 
   await register(page, newAccount("csp"));
-  for (const path of ["/app", "/academy/lesson/tipos-de-orden", "/glossary/float", "/mentor"]) {
+  for (const path of [
+    "/app",
+    "/academy/lesson/tipos-de-orden",
+    "/glossary/float",
+    "/mentor",
+    "/market",
+  ]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
   }
@@ -92,6 +98,8 @@ test("todo cabe en una pantalla de 320 px", async ({ page, isMobile }) => {
     "/glossary",
     "/glossary/float",
     "/mentor?about=float",
+    "/market?fecha=2022-03-15",
+    "/market/symbol/d9a6576b-9f07-5378-8fdb-357869e711ad?fecha=2022-05-02",
     "/settings/profile",
     "/admin/users",
     "/admin/content",

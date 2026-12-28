@@ -1,8 +1,8 @@
 # SmallCap Lab - estado del proyecto
 
 Fecha: 2026-12-28
-Entrega actual: **E2.2 Evaluación de proveedores e ingesta — COMPLETA sin datos reales, pendiente de validación del propietario**
-Siguiente entrega propuesta: **E2.3** Explorador de instrumentos (no iniciada; requiere autorización expresa)
+Entrega actual: **E2.3 Explorador de mercado histórico — COMPLETA con datos sintéticos, pendiente de validación del propietario**
+Siguiente entrega propuesta: **E2.4** Screener histórico (no iniciada; requiere autorización expresa)
 
 ## Qué existe y funciona
 
@@ -27,6 +27,7 @@ Siguiente entrega propuesta: **E2.3** Explorador de instrumentos (no iniciada; r
 - [x] API de consulta que solo responde con lo que se sabía en el momento indicado.
 - [x] Ingesta con ritmo limitado, reanudable y repetible sin conexión, que conserva las respuestas originales. Probada con un proveedor simulado.
 - [x] Adaptador de documentos de la SEC, probado con respuestas inventadas. Necesita un contacto para funcionar.
+- [x] Mercado histórico: buscar una empresa en una fecha y ver su ficha, gráfico diario, precios con y sin ajuste por splits, eventos, tickers anteriores y datos conocidos entonces. **Solo con datos sintéticos.**
 - [x] Comparación puntuada de proveedores (`docs/PROVEEDORES_DE_DATOS.md`).
 
 ## Qué NO existe todavía
@@ -35,8 +36,23 @@ Siguiente entrega propuesta: **E2.3** Explorador de instrumentos (no iniciada; r
 - [ ] Recuperar la contraseña por correo.
 - [ ] Precios reales: no hay ningún proveedor contratado ni su adaptador escrito.
 - [ ] Una descarga real de la SEC: falta el contacto del propietario.
-- [ ] Pantallas para ver los datos históricos (E2.3 a E2.5). Hoy se ven por consola y API.
+- [ ] Screener (E2.4), replay, cuaderno y panel de calidad (E2.5).
+- [ ] Documentos de la SEC en la ficha: solo se consultan por API (E2.5).
 - [ ] Estrategias y backtests (E3).
+
+## Criterios de aceptación de E2.3
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | Buscar por ticker o nombre, también los antiguos, en una fecha explícita | PASS |
+| 2 | Gráfico diario con volumen, huecos visibles y tabla de datos | PASS |
+| 3 | Precios sin ajustar y ajustados, con el split señalado | PASS |
+| 4 | Ticker histórico separado del identificador permanente | PASS |
+| 5 | Ningún nombre, evento, etiqueta o exclusión futuros, tampoco en el código de la página | PASS |
+| 6 | Aviso de cobertura y etiqueta `SINTÉTICO/DEMO` siempre visibles | PASS |
+| 7 | Tests temporales y de uso en navegador | PASS |
+| 8 | Accesible con lector automático, teclado y a 320 px | PASS |
+| 9 | Precios reales | **NOT RUN**: no hay proveedor contratado |
 
 ## Criterios de aceptación de E2.2
 
@@ -182,7 +198,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E2.2. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Autorizar E2.3, que puede hacerse con datos sintéticos. Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
+1. Validar E2.3 y autorizar E2.4, que puede hacerse con datos sintéticos. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
@@ -198,4 +214,5 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E1.4 Mentor con fuentes | COMPLETA sin IA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.5 |
 | 2026-12-28 | E1.5 Revisión final de E1 | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.1 |
 | 2026-12-28 | E2.1 Dominio histórico y datos sintéticos | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.2 |
-| 2026-12-28 | E2.2 Evaluación de proveedores e ingesta | COMPLETA sin datos reales, por validar | `docs/TEST_EVIDENCE.md` | E2.3 con autorización |
+| 2026-12-28 | E2.2 Evaluación de proveedores e ingesta | COMPLETA sin datos reales, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.3 |
+| 2026-12-28 | E2.3 Explorador de mercado histórico | COMPLETA con datos sintéticos, por validar | `docs/TEST_EVIDENCE.md` | E2.4 con autorización |

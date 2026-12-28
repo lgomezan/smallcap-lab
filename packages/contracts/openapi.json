@@ -2606,6 +2606,59 @@
         }
       }
     },
+    "/api/v1/market/moments/{day}": {
+      "get": {
+        "tags": [
+          "market"
+        ],
+        "summary": "Market Moment",
+        "operationId": "market_moment",
+        "parameters": [
+          {
+            "name": "day",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "Day"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MomentOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/datasets": {
       "get": {
         "tags": [
@@ -2996,6 +3049,20 @@
                 }
               ],
               "title": "To"
+            }
+          },
+          {
+            "name": "price_basis",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "raw",
+                "split_adjusted"
+              ],
+              "type": "string",
+              "default": "raw",
+              "title": "Price Basis"
             }
           }
         ],
@@ -3859,9 +3926,18 @@
           },
           "price_basis": {
             "type": "string",
-            "const": "raw",
-            "title": "Price Basis",
-            "default": "raw"
+            "enum": [
+              "raw",
+              "split_adjusted"
+            ],
+            "title": "Price Basis"
+          },
+          "adjusted_for": {
+            "items": {
+              "$ref": "#/components/schemas/SplitOut"
+            },
+            "type": "array",
+            "title": "Adjusted For"
           },
           "visible_through": {
             "anyOf": [
@@ -3895,6 +3971,8 @@
           "dataset",
           "as_of",
           "instrument_id",
+          "price_basis",
+          "adjusted_for",
           "visible_through",
           "bars",
           "absences"
@@ -4262,6 +4340,10 @@
             "format": "date-time",
             "title": "Ingested At"
           },
+          "universe_complete": {
+            "type": "boolean",
+            "title": "Universe Complete"
+          },
           "verdict": {
             "type": "string",
             "enum": [
@@ -4287,6 +4369,7 @@
           "first_session",
           "last_session",
           "ingested_at",
+          "universe_complete",
           "verdict"
         ],
         "title": "DatasetSummary"
@@ -4988,6 +5071,16 @@
             "format": "date-time",
             "title": "As Of"
           },
+          "universe": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/ListingStatus"
+            },
+            "type": "object",
+            "title": "Universe"
+          },
           "total": {
             "type": "integer",
             "title": "Total"
@@ -5004,6 +5097,7 @@
         "required": [
           "dataset",
           "as_of",
+          "universe",
           "total",
           "items"
         ],
@@ -5032,6 +5126,13 @@
           },
           "status": {
             "$ref": "#/components/schemas/ListingStatus"
+          },
+          "former_symbols": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Former Symbols"
           }
         },
         "type": "object",
@@ -5041,7 +5142,8 @@
           "symbol",
           "name",
           "exchange",
-          "status"
+          "status",
+          "former_symbols"
         ],
         "title": "InstrumentSummary"
       },
@@ -5895,6 +5997,71 @@
         ],
         "title": "ModuleProgress",
         "description": "Only counts what is published now."
+      },
+      "MomentOut": {
+        "properties": {
+          "day": {
+            "type": "string",
+            "format": "date",
+            "title": "Day"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "is_session": {
+            "type": "boolean",
+            "title": "Is Session"
+          },
+          "last_session": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Session"
+          },
+          "previous_session": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Previous Session"
+          },
+          "next_session": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Session"
+          }
+        },
+        "type": "object",
+        "required": [
+          "day",
+          "as_of",
+          "is_session",
+          "last_session",
+          "previous_session",
+          "next_session"
+        ],
+        "title": "MomentOut",
+        "description": "A day turned into the moment at which its prices were known: the close in New York."
       },
       "NextAction": {
         "type": "string",
@@ -7051,6 +7218,30 @@
           "id"
         ],
         "title": "SourceOut"
+      },
+      "SplitOut": {
+        "properties": {
+          "effective_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Effective On"
+          },
+          "shares_before": {
+            "type": "integer",
+            "title": "Shares Before"
+          },
+          "shares_after": {
+            "type": "integer",
+            "title": "Shares After"
+          }
+        },
+        "type": "object",
+        "required": [
+          "effective_on",
+          "shares_before",
+          "shares_after"
+        ],
+        "title": "SplitOut"
       },
       "SymbolPeriod": {
         "properties": {

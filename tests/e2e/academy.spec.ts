@@ -150,5 +150,5 @@ test("una cuenta normal no puede entrar en la edición", async ({ page }) => {
     await page.goto(path);
     await expect(page.getByText("No tienes acceso a esta página")).toBeVisible();
   }
-  await expect(page.getByRole("link", { name: "Contenido", exact: true })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Gestión", exact: true })).toHaveCount(0);
 });

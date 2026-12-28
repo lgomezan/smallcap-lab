@@ -4,12 +4,12 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1 completa; datos históricos e ingesta de E2 (E2.2), sin pantallas todavía.** Se pueden leer los cuatro primeros módulos de Academy
+**Estado: E1 completa; de E2, el explorador de mercado histórico (E2.3) con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
 (12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
 guardado. Un mentor busca en ese contenido y enseña los fragmentos que responden a tu pregunta; no usa
 IA mientras no la configures. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
-administración. El servidor ya guarda y vigila datos históricos, pero **solo
-inventados** (`SINTÉTICO/DEMO`) y sin pantallas para verlos. Todavía **no** hay datos de mercado reales ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
+administración. En *Mercado* puedes volver a un día del pasado y ver una
+empresa como se conocía entonces, pero **solo con datos inventados** (`SINTÉTICO/DEMO`). Todavía **no** hay datos de mercado reales ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
 
 ## Probarla en el navegador, sin instalar nada (GitHub Codespaces)
 
@@ -124,7 +124,7 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
    acciones: el precio medio debe coincidir con la solución del ejercicio (4,079).
 5. **Recursos:** en *Academy → Recursos y referentes*, compara las herramientas y abre la ficha de
    Nicolas Darvas: sus ganancias aparecen como no verificadas.
-6. **Edición:** con una cuenta `admin`, entra en *Contenido*, cambia el resumen de una lección y pulsa
+6. **Edición:** con una cuenta `admin`, entra en *Gestión*, cambia el resumen de una lección y pulsa
    *Guardar borrador*. La lección no cambia hasta que pulses *Publicar*. En *Historial* puedes cargar
    el texto anterior.
 
@@ -137,6 +137,11 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
    capitalización?`. Después pregunta `¿A cuánto cotiza Tesla hoy?`: debe decir que no tiene evidencia.
 
 10. **Tus datos:** en *Ajustes*, descarga tus datos, cambia la contraseña o borra la cuenta.
+
+11. **Mercado histórico:** en *Mercado*, elige el 28 de febrero de 2022, busca `DM01` y abre su ficha.
+    Pulsa *Sesión siguiente*: la empresa cambia de nombre y de ticker, y antes nada lo anunciaba.
+12. **Splits:** busca `DM08` el 20 de mayo de 2022. El precio salta por el reverse split; pulsa *Ajustado
+    por splits* y el salto desaparece.
 
 Para enseñársela a otra persona, sigue [docs/DEMO_E1.md](docs/DEMO_E1.md). Copias de seguridad, privacidad y
 qué falta para publicarla: [docs/PRIVACIDAD_Y_OPERACION.md](docs/PRIVACIDAD_Y_OPERACION.md).

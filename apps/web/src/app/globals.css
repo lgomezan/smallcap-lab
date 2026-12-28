@@ -3,7 +3,7 @@
 @import "@fontsource/ibm-plex-mono/400.css";
 @import "@fontsource/ibm-plex-mono/500.css";
 
-/* Design tokens. Green and red are reserved for future market data, never for decoration. */
+/* Design tokens. Green and red are only for market data, never for decoration. */
 :root,
 [data-theme="dark"] {
   color-scheme: dark;
@@ -19,6 +19,8 @@
   --accent-soft: #2b2617;
   --danger: #f2a093;
   --danger-soft: #331d1a;
+  --up: #2fa37b;
+  --down: #e06a54;
 }
 
 [data-theme="light"] {
@@ -35,6 +37,8 @@
   --accent-soft: #f7ecd6;
   --danger: #9c2b1b;
   --danger-soft: #fbe6e2;
+  --up: #0b7a55;
+  --down: #b93a26;
 }
 
 @theme inline {
@@ -50,6 +54,8 @@
   --color-accent-soft: var(--accent-soft);
   --color-danger: var(--danger);
   --color-danger-soft: var(--danger-soft);
+  --color-up: var(--up);
+  --color-down: var(--down);
   --font-sans: "Hanken Grotesk Variable", system-ui, sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }

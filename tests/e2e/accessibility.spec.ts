@@ -58,6 +58,19 @@ test("Academy accesible", async ({ page }) => {
     await audit(page, path);
 });
 
+test("mercado accesible", async ({ page }) => {
+  test.slow();
+  await register(page, newAccount("a11y"));
+  const company = "/market/symbol/d9a6576b-9f07-5378-8fdb-357869e711ad";
+  for (const path of [
+    "/market?fecha=2022-03-15",
+    "/market?fecha=2022-03-13&q=nada",
+    `${company}?fecha=2022-05-02&periodo=3m`,
+    `${company}?fecha=2022-05-02&periodo=2a&precio=ajustado`,
+  ])
+    await audit(page, path);
+});
+
 test("mentor accesible", async ({ page }) => {
   await register(page, newAccount("a11y"));
   await audit(page, "/mentor?about=float");

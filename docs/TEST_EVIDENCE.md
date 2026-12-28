@@ -2,6 +2,23 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E2.3 — 2026-12-28
+
+Mismo entorno cloud. **Todos los datos son sintéticos.**
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS | 12 de 12 comprobaciones |
+| · API con PostgreSQL real (pytest) | PASS | 207 tests |
+| · Web (vitest) | PASS | 51 tests; nuevos: fechas, huecos, marcas del eje y lectura del gráfico |
+| · Navegador (Playwright), escritorio y móvil | PASS | 92 casos definidos; los que solo aplican a un tamaño se omiten en el otro |
+| Fugas de futuro en el código de la página | PASS | Cambio de nombre y exclusión de bolsa: no aparecen en lo que envía el servidor el día anterior |
+| Fugas introducidas a propósito, en una copia | PASS | 4 detectadas: split futuro, split aún no en vigor, ticker futuro y evento no publicado. Una quinta, quitar solo el filtro de la consulta de eventos, no cambia nada porque hay un segundo filtro detrás |
+| Revisión visual | PASS | Lista y ficha, en escritorio y móvil; la ficha, también en tema claro. **Corregido:** se avisa si las acciones se contaron antes de un split, y la búsqueda se conserva al cambiar de sesión |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
+| Datos de mercado reales | NOT RUN | No hay proveedor contratado |
+| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+
 ## E2.2 — 2026-12-28
 
 Mismo entorno cloud. **Ningún test usa la red ni datos reales.** Las respuestas de la SEC de los tests están escritas a mano para una empresa que no existe.
@@ -19,7 +36,7 @@ Mismo entorno cloud. **Ningún test usa la red ni datos reales.** Las respuestas
 | Paquetes de Python para Windows, macOS y Linux | PASS | Se resuelven ya compilados de Python 3.12 a 3.15 |
 | Descarga real de la SEC | NOT RUN | Falta el contacto del propietario |
 | Proveedor real de precios | NOT RUN | No hay ninguno contratado ni programado |
-| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Commit `c477983`, a la primera |
 
 ## E2.1 — 2026-12-28
 

@@ -204,6 +204,7 @@ def test_no_endpoint_breaks_with_hostile_input(
         "slug": "que-es-una-accion",
         "source_id": "sec-risk",
         "cik": "9999999901",
+        "day": "2022-03-15",
     }
     spec = app.openapi()
     checked = 0

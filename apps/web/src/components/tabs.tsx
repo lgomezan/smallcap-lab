@@ -3,17 +3,12 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-const TABS = [
-  { href: "/academy", label: "Módulos" },
-  { href: "/academy/resources", label: "Recursos y referentes" },
-];
-
-export function AcademyTabs() {
+function Tabs({ label, tabs }: { label: string; tabs: { href: string; label: string }[] }) {
   const pathname = usePathname();
   return (
-    <nav aria-label="Secciones de Academy" className="mb-8 border-b border-line">
+    <nav aria-label={label} className="mb-8 border-b border-line">
       <ul className="flex gap-6">
-        {TABS.map(({ href, label }) => {
+        {tabs.map(({ href, label }) => {
           const active = pathname === href;
           return (
             <li key={href}>
@@ -33,3 +28,23 @@ export function AcademyTabs() {
     </nav>
   );
 }
+
+export const AcademyTabs = () => (
+  <Tabs
+    label="Secciones de Academy"
+    tabs={[
+      { href: "/academy", label: "Módulos" },
+      { href: "/academy/resources", label: "Recursos y referentes" },
+    ]}
+  />
+);
+
+export const AdminTabs = () => (
+  <Tabs
+    label="Secciones de Gestión"
+    tabs={[
+      { href: "/admin/content", label: "Contenido" },
+      { href: "/admin/users", label: "Cuentas" },
+    ]}
+  />
+);

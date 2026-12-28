@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { SourceList } from "@/components/academy/source-list";
-import { AcademyTabs } from "@/components/academy/tabs";
+import { AcademyTabs } from "@/components/tabs";
 import { Notice, PageHeader } from "@/components/ui";
 import type { PersonContent, PlatformContent, Source } from "@/lib/api/types";
 import { serverApi, unwrap } from "@/lib/api/server";

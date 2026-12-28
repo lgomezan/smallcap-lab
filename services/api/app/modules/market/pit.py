@@ -7,10 +7,19 @@ replay or a backtest built on them cannot see the future.
 from collections.abc import Iterable, Sequence
 from dataclasses import dataclass, replace
 from datetime import date, datetime
+from decimal import Decimal
 from enum import StrEnum
+from fractions import Fraction
 
 from app.modules.market.calendar import NEW_YORK, last_complete_session, sessions_between
-from app.modules.market.dataset import ActionRow, ActionType, FactRow, FloatRow, SymbolRow
+from app.modules.market.dataset import (
+    ActionRow,
+    ActionType,
+    BarRow,
+    FactRow,
+    FloatRow,
+    SymbolRow,
+)
 
 
 class ListingStatus(StrEnum):
@@ -44,6 +53,41 @@ def market_date(as_of: datetime) -> date:
 def known_actions(actions: Iterable[ActionRow], as_of: datetime) -> list[ActionRow]:
     known = [a for a in actions if a.available_at <= as_of]
     return sorted(known, key=lambda a: (a.effective_on, a.available_at, a.action_type))
+
+
+def splits_in_force(actions: Iterable[ActionRow], as_of: datetime, day: date) -> list[ActionRow]:
+    """Splits known at `as_of` that already apply to the prices of `day`."""
+    known = known_actions(actions, as_of)
+    return [a for a in known if a.action_type is ActionType.SPLIT and a.effective_on <= day]
+
+
+def adjust(bars: Sequence[BarRow], splits: Sequence[ActionRow]) -> list[BarRow]:
+    """Expresses every bar in the shares of the last one. Dividends are left out.
+
+    `splits` decides what is known: with a later split the same past day has other figures.
+    """
+    adjusted = []
+    for bar in bars:
+        factor = Fraction(1)  # old shares per new share
+        for split in splits:
+            if bar.session_date < split.effective_on and split.shares_before and split.shares_after:
+                factor *= Fraction(split.shares_before, split.shares_after)
+        adjusted.append(
+            replace(
+                bar,
+                open=_decimal(bar.open, factor),
+                high=_decimal(bar.high, factor),
+                low=_decimal(bar.low, factor),
+                close=_decimal(bar.close, factor),
+                volume=round(bar.volume / factor),
+            )
+        )
+    return adjusted
+
+
+def _decimal(price: Decimal, factor: Fraction) -> Decimal:
+    exact = price * factor.numerator / factor.denominator
+    return exact.quantize(Decimal("0.000001"))
 
 
 def known_symbols(

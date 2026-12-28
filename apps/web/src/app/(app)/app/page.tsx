@@ -154,6 +154,10 @@ export default async function DashboardPage() {
             <Link href="/glossary" className="underline underline-offset-4">
               glosario
             </Link>
+            , buscar empresas inventadas en el{" "}
+            <Link href="/market" className="underline underline-offset-4">
+              mercado histórico
+            </Link>
             , preguntar al{" "}
             <Link href="/mentor" className="underline underline-offset-4">
               mentor
@@ -165,8 +169,8 @@ export default async function DashboardPage() {
             .
           </p>
           <p className="mt-3 text-sm text-muted">
-            Todavía no están construidos: datos históricos ni backtests. Aparecerán en el menú
-            cuando funcionen de verdad.
+            Todavía no hay precios reales ni backtests. Aparecerán en el menú cuando funcionen de
+            verdad.
           </p>
         </Card>
       </div>

@@ -211,6 +211,12 @@ class Known:
     def current(self) -> SymbolRow:
         return self.symbols[-1]
 
+    @property
+    def former_symbols(self) -> list[str]:
+        """Without repeating, and without the one it has: it may have kept or recovered it."""
+        former = dict.fromkeys(s.symbol for s in self.symbols)
+        return [symbol for symbol in former if symbol != self.current.symbol]
+
 
 def snapshots(db: Session) -> Sequence[tuple[DatasetSnapshot, DataSource, QualityReport]]:
     rows = db.execute(
@@ -237,8 +243,8 @@ def usable_snapshot(db: Session, key: uuid.UUID) -> tuple[DatasetSnapshot, DataS
     return snapshot, source
 
 
-def search(db: Session, snapshot: DatasetSnapshot, as_of: datetime, query: str) -> list[Known]:
-    """Instruments listed by then, delisted ones included, by any ticker they had had."""
+def universe(db: Session, snapshot: DatasetSnapshot, as_of: datetime) -> list[Known]:
+    """Everything that had been listed by then, what was already delisted included."""
     types = {i.id: i.instrument_type for i in _instruments(db, snapshot)}
     today = pit.market_date(as_of)
     symbols: dict[uuid.UUID, list[SymbolRow]] = {}
@@ -247,14 +253,21 @@ def search(db: Session, snapshot: DatasetSnapshot, as_of: datetime, query: str) 
     actions: dict[uuid.UUID, list[ActionRow]] = {}
     for row in _load(db, snapshot, "actions", CorporateAction.available_at <= as_of):
         actions.setdefault(row.instrument_id, []).append(row)
-    wanted = query.strip().casefold()
     found = [
-        _known(key, types[key], rows, actions.get(key, []), as_of)
-        for key, rows in symbols.items()
-        if not wanted
-        or any(wanted in s.symbol.casefold() or wanted in s.name.casefold() for s in rows)
+        _known(key, types[key], rows, actions.get(key, []), as_of) for key, rows in symbols.items()
     ]
     return sorted(found, key=lambda k: (k.current.symbol, k.id))
+
+
+def matching(found: Iterable[Known], query: str) -> list[Known]:
+    """By any ticker or name they had had. An exact ticker in use comes first."""
+    wanted = query.strip().casefold()
+    matches = [
+        known
+        for known in found
+        if any(wanted in s.symbol.casefold() or wanted in s.name.casefold() for s in known.symbols)
+    ]
+    return sorted(matches, key=lambda k: k.current.symbol.casefold() != wanted)
 
 
 def _known(
@@ -302,6 +315,7 @@ class History:
     bars: list[BarRow]
     absences: list[pit.Absence]
     visible_through: date | None
+    splits: list[ActionRow]  # those that `bars` are adjusted for
 
 
 def history(
@@ -312,6 +326,8 @@ def history(
     as_of: datetime,
     start: date | None,
     end: date | None,
+    *,
+    adjusted: bool = False,
 ) -> History:
     known = profile(db, snapshot, key, as_of)
     start = max(start or snapshot.first_session, snapshot.first_session)
@@ -320,7 +336,7 @@ def history(
         raise ApiError(422, "RANGE_TOO_LONG", f"Pide como máximo {MAX_DAYS} días de una vez.")
     last = last_complete_session(as_of)
     if last is None or last < snapshot.first_session:
-        return History([], [], None)
+        return History([], [], None, [])
     tables = snapshot.manifest["tables"]
     try:
         bars = store.read(snapshot.checksum, tables["bars"]["sha256"], key, start, end, as_of)
@@ -339,7 +355,9 @@ def history(
         end,
         as_of,
     )
-    return History(bars, absences, min(last, snapshot.last_session))
+    visible_through = min(last, snapshot.last_session)
+    splits = pit.splits_in_force(known.actions, as_of, visible_through) if adjusted else []
+    return History(pit.adjust(bars, splits), absences, visible_through, splits)
 
 
 def verdict(report: QualityReport) -> str:
