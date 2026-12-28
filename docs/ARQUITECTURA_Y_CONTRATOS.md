@@ -255,3 +255,14 @@ Sections 1-7 remain the reference. This is what exists today and where it differ
 | Incremental updates | PRD 10.2 | SEC: only new or changed filings are saved. Prices: each update is a complete new snapshot; partial downloads depend on the vendor |
 | Tables | - | `ingestion_runs`, `raw_captures`, `sec_filings` (the last two reject updates) |
 | Routes | - | `GET /sec/issuers/{cik}/filings` (requires `as_of`), `/admin/data-sources`, `/admin/ingestions` |
+
+## 11. As built in E2.3
+
+| Topic | Reference | As built |
+|---|---|---|
+| Pages | `/market`, `/market/symbol/:instrumentId` | The same. State lives in the address: `fecha`, `datos`, `q`, `pagina`, `periodo`, `precio` |
+| `GET /market/moments/{day}` | - | Day → moment of its close, with the sessions before and after |
+| `GET /market/instruments` | - | Adds `universe` (counts as of the moment) and `former_symbols` |
+| `GET /market/instruments/{id}/bars` | Raw and adjusted | `price_basis=raw` (default) or `split_adjusted`; `adjusted_for` lists the splits applied |
+| `GET /datasets` | - | Adds `universe_complete` |
+| Default dataset | - | The newest version of each source that is not blocked; those with a complete universe first |

@@ -158,6 +158,27 @@ Traer datos puede costar dinero o comprometer una licencia, así que solo se lan
 ### ADR-036 · Dependencias de Python ya compiladas
 El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 no tenía versión publicada y la instalación se quedaba compilando. Se pasó a DuckDB 2, que sirve de Python 3.12 en adelante.
 
+## ADRs de E2.3 (2026-12-28)
+
+### ADR-037 · Siempre hay una fecha
+- No existe una vista «actual». Sin fecha en la dirección se usa el último día de los datos. Todos los enlaces del mercado conservan la fecha.
+- Un día se convierte en el momento de su cierre en Nueva York, y lo calcula el servidor (`/market/moments/{day}`). Lo publicado después del cierre aparece en la sesión siguiente.
+- Antes de cotizar, una empresa «no existe»: la página no confirma que existirá.
+- El título de la pestaña es siempre el mismo, sin ticker ni nombre.
+
+### ADR-038 · Precios ajustados
+- Por defecto se muestran sin ajustar. El ajuste es solo por splits, no por dividendos, y se calcula al consultar.
+- Solo cuentan los splits conocidos **y en vigor** en la última sesión visible. Por eso el mismo día pasado puede dar cifras distintas según la fecha elegida; los precios sin ajustar no cambian nunca.
+- Si hubo un split después de contar las acciones o el float, la ficha avisa de que no se deben multiplicar por el precio.
+
+### ADR-039 · Gráfico
+- Escalas, eje y marcas salen solo de las barras visibles. Las sesiones sin precio ocupan su sitio en gris: ni se unen ni se rellenan.
+- Verde y rojo se reservan para el mercado y nunca van solos: la vela hueca sube y la rellena baja. Si no caben velas, se dibuja la línea de cierres y se dice.
+- Sin librería de gráficos: se reutilizan las piezas de las lecciones.
+
+### ADR-040 · Menú de administración
+«Contenido» y «Cuentas» pasan a ser pestañas de «Gestión»: con «Mercado» ya no cabían en un móvil de 320 px.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |
