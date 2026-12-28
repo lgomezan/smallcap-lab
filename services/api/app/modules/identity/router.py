@@ -10,9 +10,11 @@ from app.modules.identity import service
 from app.modules.identity.deps import AppSettings, CurrentIdentity, require_role
 from app.modules.identity.models import Role, User
 from app.modules.identity.schemas import (
+    AccountDeletion,
     AdminUserOut,
     AdminUserPage,
     LoginRequest,
+    PasswordChange,
     RegisterRequest,
     SessionOut,
     UserOut,
@@ -76,6 +78,10 @@ def logout(request: Request, response: Response, db: Db, settings: AppSettings) 
     """Idempotent: an expired session can still be cleared from the browser."""
     if token := request.cookies.get(settings.session_cookie_name):
         service.close_session_by_token(db, token)
+    _forget_cookie(response, settings)
+
+
+def _forget_cookie(response: Response, settings: Settings) -> None:
     response.delete_cookie(
         settings.session_cookie_name,
         path="/",
@@ -90,19 +96,52 @@ def me(identity: CurrentIdentity) -> UserOut:
     return UserOut.model_validate(identity.user)
 
 
+@router.put("/me/password", tags=["me"], responses=error_responses(401, 403, 422, 429))
+def change_password(
+    body: PasswordChange,
+    identity: CurrentIdentity,
+    request: Request,
+    response: Response,
+    db: Db,
+    settings: AppSettings,
+) -> UserOut:
+    """Closes every session, on every device, and opens a new one here."""
+    service.confirm_password(
+        db,
+        settings,
+        identity.user,
+        ip=_client_ip(request),
+        password=body.current_password.get_secret_value(),
+    )
+    service.reset_password(db, identity.user, body.new_password.get_secret_value())
+    return _start_session(request, response, db, settings, identity.user)
+
+
+@router.post(
+    "/me/deletion", status_code=204, tags=["me"], responses=error_responses(401, 403, 409, 422, 429)
+)
+def delete_my_account(
+    body: AccountDeletion,
+    identity: CurrentIdentity,
+    request: Request,
+    response: Response,
+    db: Db,
+    settings: AppSettings,
+) -> None:
+    service.confirm_password(
+        db,
+        settings,
+        identity.user,
+        ip=_client_ip(request),
+        password=body.password.get_secret_value(),
+    )
+    service.delete_account(db, identity.user)
+    _forget_cookie(response, settings)
+
+
 @router.get("/me/sessions", tags=["me"], responses=error_responses(401))
 def my_sessions(identity: CurrentIdentity, db: Db, settings: AppSettings) -> list[SessionOut]:
-    return [
-        SessionOut(
-            id=s.id,
-            user_agent=s.user_agent,
-            created_at=s.created_at,
-            last_seen_at=s.last_seen_at,
-            expires_at=s.expires_at,
-            current=s.id == identity.session.id,
-        )
-        for s in service.list_sessions(db, settings, identity.user.id)
-    ]
+    return service.my_sessions(db, settings, identity.session)
 
 
 @router.delete(

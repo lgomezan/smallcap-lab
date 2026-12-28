@@ -120,16 +120,18 @@ export function SourceForm({ sources }: { sources: Source[] }) {
           ))}
         </select>
       </div>
-      {FIELDS.map((field) => (
-        <FieldInput
-          key={field.name}
-          field={field}
-          value={values[field.name as keyof typeof values] as Value}
-          sources={[]}
-          items={[]}
-          onChange={(value) => setValues({ ...values, [field.name]: value })}
-        />
-      ))}
+      <fieldset disabled={!hydrated} className="min-w-0 space-y-5">
+        {FIELDS.map((field) => (
+          <FieldInput
+            key={field.name}
+            field={field}
+            value={values[field.name as keyof typeof values] as Value}
+            sources={[]}
+            items={[]}
+            onChange={(value) => setValues({ ...values, [field.name]: value })}
+          />
+        ))}
+      </fieldset>
       <FormError message={error} />
       <Button type="submit" disabled={busy || !hydrated}>
         Guardar fuente

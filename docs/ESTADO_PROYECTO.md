@@ -1,8 +1,8 @@
 # SmallCap Lab - estado del proyecto
 
 Fecha: 2026-12-28
-Entrega actual: **E1.4 Mentor con fuentes — COMPLETA en modo sin IA; conexión con IA real sin probar, pendiente de validación del propietario**
-Siguiente entrega propuesta: **E1.5** Revisión final de E1 (no iniciada; requiere autorización expresa)
+Entrega actual: **E1.5 Revisión final de E1 — COMPLETA, pendiente de validación del propietario**
+Siguiente entrega propuesta: **E2.1** Dominio histórico y datos sintéticos (no iniciada; requiere autorización expresa)
 
 ## Qué existe y funciona
 
@@ -20,13 +20,50 @@ Siguiente entrega propuesta: **E1.5** Revisión final de E1 (no iniciada; requie
 - [x] Edición para administración (también de términos y tests): borradores, vista previa, publicación, retirada, historial y registro de fuentes.
 - [x] Interfaz en español, tema oscuro y claro, móvil y escritorio, con estados de carga, vacío, error y servicio caído.
 
-## Qué NO existe todavía
-
 - [x] Mentor con citas a la versión exacta, historial privado que se puede borrar y respuesta honesta cuando no hay evidencia.
 - [x] Adaptador de IA con presupuesto mensual y límites, apagado por defecto.
+- [x] Descargar los datos propios, cambiar la contraseña y borrar la cuenta.
+
+## Qué NO existe todavía
+
 - [ ] Probar el mentor con un servicio de IA real: requiere aprobar un gasto.
-- [ ] Auditoría final de E1 (E1.5).
+- [ ] Recuperar la contraseña por correo.
 - [ ] Datos de mercado (E2), estrategias y backtests (E3). No hay ningún dato de mercado real; lo único sintético son los ejemplos y figuras de las lecciones.
+
+## Criterios de aceptación de E1 completa (PRD §10.1)
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | Crear cuenta, entrar, onboarding y recuperar la sesión | PASS |
+| 2 | 12 lecciones, 40 términos, 4 tests y 4 ejercicios publicados | PASS (12, 46, 4 y 12) |
+| 3 | Progreso guardado y separado entre dos personas | PASS |
+| 4 | Mentor con fuentes; sin credenciales, degradación honesta | PASS sin IA; **NOT RUN** con una IA real |
+| 5 | Publicar una versión no altera los intentos anteriores | PASS |
+| 6 | Instalación reproducible desde el README | PASS en Linux, Windows y Codespaces con E1.4; E1.5 se comprueba al abrir la Pull Request |
+| 7 | Autenticación y permisos probados; secretos fuera del repositorio | PASS |
+| 8 | Tests del recorrido onboarding → lección → test → retomar | PASS |
+| 9 | Ningún rendimiento ficticio presentado como real | PASS |
+| 10 | Demostración con dos cuentas | PASS (`docs/DEMO_E1.md`, automatizada) |
+
+**Pantallas del PRD con diferencias:** falta recuperar la contraseña por correo (E1-P01, necesita un servicio) y la exportación de notas (E1-P09, el cuaderno es de E2).
+
+## Auditoría de E1.5
+
+| Área | Estado | Qué se encontró o comprobó |
+|---|---|---|
+| Accesibilidad WCAG 2.2 AA automática | PASS | axe en 28 páginas, temas claro y oscuro. No detecta todos los problemas |
+| Teclado | PASS | Lección, figura, test y mentor sin ratón. **Corregido:** «Saltar al contenido» no movía el foco |
+| Lector de pantalla con una persona usuaria | **NOT RUN** | Necesita una persona |
+| Móvil | PASS | 18 páginas a 320 px. **Corregido:** «Contenido» se cortaba en el menú de administración |
+| Sesión y acceso | PASS | **Añadido:** cambiar la contraseña cierra los demás dispositivos |
+| Scripts del navegador | PASS | **Corregido:** la política no limitaba los scripts |
+| Validación de la API | PASS | Todas las rutas con entradas hostiles. **Corregido:** un carácter nulo causaba un error 500 |
+| Formularios en conexiones lentas | PASS | **Corregido:** lo elegido antes de terminar de cargar la página se ignoraba; al crear contenido podía salir otro tipo |
+| Límites | PASS | Acceso, tests y mentor ya limitados. **Añadido:** tamaño máximo de petición |
+| Errores y recuperación | PASS | Corte de red, fallo del servidor y sesión caducada sin perder lo escrito en tests y mentor |
+| Rastro de administración | PASS | **Añadido:** no quedaba constancia de quién publicaba o retiraba |
+| Migraciones | PASS | Ida y vuelta; copia de seguridad restaurada |
+| Revisión de seguridad externa | **NOT RUN** | Recomendada antes de publicar |
 
 ## Criterios de aceptación de E1.1
 
@@ -84,12 +121,11 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 - **Tapar datos personales en las preguntas** es una ayuda, no una garantía: solo reconoce formatos habituales.
 - **Completar una lección es una declaración propia:** no se puede comprobar que se haya hecho el ejercicio.
 - **Términos sin incluir:** *warrant* y *libro de órdenes* se explican en las lecciones, pero no están en el glosario porque ninguna fuente consultada los definía bien.
-- **Exportar el progreso y pedir el borrado de la cuenta** (PRD E1-P09): no existen todavía; se proponen para E1.5.
 - **Las fuentes caducan:** los enlaces se revisaron el 28-12-2026 y no hay aviso automático si cambian. Casi todas están en inglés.
 - **Recuperación de contraseña por correo:** no existe; necesita elegir un servicio de correo. Mientras tanto, `reset-password` por consola.
 - **Límite de intentos por IP:** confía en la cabecera `X-Forwarded-For` que llega por la web. Al publicar, el proxy de entrada debe sobrescribirla. El límite por correo no depende de ella.
 - **Bloqueo temporal:** alguien que conozca un correo puede provocar esperas de hasta 15 minutos en ese acceso.
-- **CSP:** solo protege marcos, formularios y objetos; la política de scripts queda para E1.5.
+- **Copias de seguridad:** manuales (`docs/PRIVACIDAD_Y_OPERACION.md`).
 - **Dependencias de desarrollo:** ESLint 9 está sin soporte (el plugin de Next aún no admite 10 completo) y el cliente de pruebas avisa de que `httpx` quedará obsoleto.
 - **Sin publicar en Internet.** El repositorio de GitHub es público: el código y estos documentos son visibles para cualquiera.
 
@@ -103,7 +139,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E1.4 y autorizar E1.5. Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
+1. Validar E1 y autorizar E2.1. Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
@@ -116,4 +152,5 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-27 | E1.1 Foundation | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.2 |
 | 2026-12-28 | E1.2 Cursos y contenido | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.3 |
 | 2026-12-28 | E1.3 Glosario, tests y progreso | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.4 |
-| 2026-12-28 | E1.4 Mentor con fuentes | COMPLETA sin IA, por validar | `docs/TEST_EVIDENCE.md` | E1.5 con autorización |
+| 2026-12-28 | E1.4 Mentor con fuentes | COMPLETA sin IA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.5 |
+| 2026-12-28 | E1.5 Revisión final de E1 | COMPLETA, por validar | `docs/TEST_EVIDENCE.md` | E2.1 con autorización |

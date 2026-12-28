@@ -84,6 +84,13 @@ class LessonProgressOut(BaseModel):
     status: LessonStatus
 
 
+class LessonRecord(LessonProgressOut):
+    module_code: str
+    version: int
+    updated_at: datetime
+    completed_at: datetime | None
+
+
 class QuizStanding(BaseModel):
     title: str
     questions: int

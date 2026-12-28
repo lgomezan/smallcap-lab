@@ -1,3 +1,4 @@
+import logging
 from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Annotated
@@ -9,6 +10,8 @@ from app.core.errors import ApiError
 from app.db.session import Db
 from app.modules.identity import service
 from app.modules.identity.models import Role, User, UserSession
+
+logger = logging.getLogger("scl.audit")
 
 AppSettings = Annotated[Settings, Depends(get_settings)]
 
@@ -30,10 +33,22 @@ def current_identity(request: Request, db: Db, settings: AppSettings) -> Identit
 CurrentIdentity = Annotated[Identity, Depends(current_identity)]
 
 
-def require_role(*roles: Role) -> Callable[[Identity], Identity]:
-    def dependency(identity: CurrentIdentity) -> Identity:
+def require_role(*roles: Role) -> Callable[[Request, Identity], Identity]:
+    """Changes made through a restricted route are logged with who asked for them."""
+
+    def dependency(request: Request, identity: CurrentIdentity) -> Identity:
         if identity.user.role not in roles:
             raise ApiError(403, "FORBIDDEN", "No tienes permiso para acceder a este recurso.")
+        if request.method != "GET":
+            logger.info(
+                "restricted_change",
+                extra={
+                    "request_id": request.state.request_id,
+                    "user_id": identity.user.id,
+                    "method": request.method,
+                    "path": request.url.path,
+                },
+            )
         return identity
 
     return dependency

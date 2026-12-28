@@ -17,6 +17,7 @@ from app.core.security import (
     verify_password,
 )
 from app.modules.identity.models import AuthAttempt, Role, User, UserSession, UserStatus
+from app.modules.identity.schemas import SessionOut
 
 logger = logging.getLogger("scl.identity")
 
@@ -73,9 +74,13 @@ def _clear_email_attempts(db: Session, email: str) -> None:
 # --- Users -------------------------------------------------------------------------------
 
 
-def create_user(db: Session, *, email: str, password: str, role: Role = Role.LEARNER) -> User:
+def _check_strength(email: str, password: str) -> None:
     if password.strip().lower() == email or len(set(password)) < 4:
         raise ApiError(422, "WEAK_PASSWORD", "Elige una contraseña menos previsible.")
+
+
+def create_user(db: Session, *, email: str, password: str, role: Role = Role.LEARNER) -> User:
+    _check_strength(email, password)
     user = User(email=email, password_hash=hash_password(password), role=role.value)
     db.add(user)
     try:
@@ -117,11 +122,44 @@ def list_users(db: Session, *, limit: int, offset: int) -> tuple[Sequence[User],
 
 def reset_password(db: Session, user: User, password: str) -> None:
     """Changes the password and closes every open session."""
+    _check_strength(user.email, password)
     user.password_hash = hash_password(password)
     db.execute(delete(UserSession).where(UserSession.user_id == user.id))
     _clear_email_attempts(db, user.email)
     db.commit()
     logger.info("password_reset", extra={"target_user_id": user.id})
+
+
+def confirm_password(
+    db: Session, settings: Settings, user: User, *, ip: str, password: str
+) -> None:
+    """Asked again before a sensitive change: an unattended browser is not enough."""
+    register_attempt(db, settings, action="confirm", ip=ip, email=user.email)
+    if not verify_password(user.password_hash, password):
+        logger.warning("confirmation_failed", extra={"user_id": user.id})
+        raise ApiError(403, "WRONG_PASSWORD", "La contraseña actual no es correcta.")
+
+
+def delete_account(db: Session, user: User) -> None:
+    """Everything private goes with the row. Editorial content stays, without its author."""
+    if user.role == Role.ADMIN:
+        admins = db.scalars(
+            select(User.id)
+            .where(User.role == Role.ADMIN.value, User.status == UserStatus.ACTIVE.value)
+            .order_by(User.id)
+            .with_for_update()  # two admins leaving at once cannot both be "not the last one"
+        ).all()
+        if len(admins) == 1:
+            db.rollback()
+            raise ApiError(
+                409,
+                "LAST_ADMIN",
+                "Eres la única cuenta de administración. Crea otra antes de borrar esta.",
+            )
+    user_id = user.id
+    db.execute(delete(User).where(User.id == user_id))
+    db.commit()
+    logger.info("account_deleted", extra={"target_user_id": user_id})
 
 
 # --- Sessions ----------------------------------------------------------------------------
@@ -180,13 +218,24 @@ def close_session_by_token(db: Session, token: str) -> None:
     db.commit()
 
 
-def list_sessions(db: Session, settings: Settings, user_id: uuid.UUID) -> Sequence[UserSession]:
-    return db.scalars(
+def my_sessions(db: Session, settings: Settings, current: UserSession) -> list[SessionOut]:
+    rows = db.scalars(
         select(UserSession)
-        .where(UserSession.user_id == user_id, *_live(settings, utcnow()))
+        .where(UserSession.user_id == current.user_id, *_live(settings, utcnow()))
         .order_by(UserSession.last_seen_at.desc())
         .limit(100)
-    ).all()
+    )
+    return [
+        SessionOut(
+            id=s.id,
+            user_agent=s.user_agent,
+            created_at=s.created_at,
+            last_seen_at=s.last_seen_at,
+            expires_at=s.expires_at,
+            current=s.id == current.id,
+        )
+        for s in rows
+    ]
 
 
 def close_own_session(db: Session, *, user_id: uuid.UUID, session_id: uuid.UUID) -> None:

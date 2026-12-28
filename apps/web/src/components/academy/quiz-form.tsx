@@ -49,7 +49,7 @@ export function QuizForm({ quiz }: { quiz: Quiz }) {
   return (
     <form method="post" noValidate onSubmit={submit} className="max-w-prose space-y-10">
       {quiz.questions.map((question, index) => (
-        <fieldset key={index}>
+        <fieldset key={index} disabled={!hydrated}>
           <legend className="font-medium">
             {index + 1}. {question.prompt}
           </legend>

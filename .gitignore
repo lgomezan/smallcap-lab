@@ -38,3 +38,6 @@ private/
 Thumbs.db
 .vscode/
 .idea/
+
+# Copias de seguridad: contienen datos personales
+*.dump

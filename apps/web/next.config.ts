@@ -2,10 +2,8 @@ import path from "node:path";
 import type { NextConfig } from "next";
 
 const securityHeaders = [
-  {
-    key: "Content-Security-Policy",
-    value: "frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'",
-  },
+  // The Content-Security-Policy needs a new nonce per page: see src/proxy.ts
+  { key: "Strict-Transport-Security", value: "max-age=31536000" }, // ignored without HTTPS
   { key: "X-Frame-Options", value: "DENY" },
   { key: "X-Content-Type-Options", value: "nosniff" },
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },

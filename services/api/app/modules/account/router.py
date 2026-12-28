@@ -1,0 +1,50 @@
+"""Everything the platform keeps about one person, in a file they can take away."""
+
+from datetime import UTC, datetime
+
+from fastapi import APIRouter
+from pydantic import BaseModel
+
+from app.core.errors import error_responses
+from app.db.session import Db
+from app.modules.identity import service as identity_service
+from app.modules.identity.deps import AppSettings, CurrentIdentity
+from app.modules.identity.schemas import SessionOut, UserOut
+from app.modules.learning import progress
+from app.modules.learning.router import read_onboarding
+from app.modules.learning.schemas import AttemptOut, LessonRecord, OnboardingOut
+from app.modules.mentor import service as mentor_service
+from app.modules.mentor.schemas import ExchangeOut
+
+router = APIRouter(tags=["me"])
+
+NOTICE = (
+    "SINTÉTICO/DEMO: las empresas, los precios y los resultados que aparecen en los ejemplos de "
+    "los tests y del mentor son inventados. Este archivo no contiene datos de mercado."
+)
+
+
+class AccountExport(BaseModel):
+    notice: str
+    exported_at: datetime
+    account: UserOut
+    onboarding: OnboardingOut
+    lessons: list[LessonRecord]
+    quiz_attempts: list[AttemptOut]
+    mentor_exchanges: list[ExchangeOut]
+    sessions: list[SessionOut]
+
+
+@router.get("/me/export", responses=error_responses(401))
+def export_my_data(identity: CurrentIdentity, db: Db, settings: AppSettings) -> AccountExport:
+    user_id = identity.user.id
+    return AccountExport(
+        notice=NOTICE,
+        exported_at=datetime.now(UTC),
+        account=UserOut.model_validate(identity.user),
+        onboarding=read_onboarding(db, user_id),
+        lessons=progress.export_lessons(db, user_id),
+        quiz_attempts=progress.export_attempts(db, user_id),
+        mentor_exchanges=mentor_service.history(db, user_id, limit=None),
+        sessions=identity_service.my_sessions(db, settings, identity.session),
+    )

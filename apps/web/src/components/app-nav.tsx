@@ -38,7 +38,7 @@ export function AppNav({ isAdmin }: { isAdmin: boolean }) {
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-lg lg:px-3 lg:text-sm ${
+                className={`flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium max-[22.5rem]:text-[0.625rem] max-[22.5rem]:tracking-tighter lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-lg lg:px-3 lg:text-sm ${
                   active ? "text-ink lg:bg-raised" : "text-muted hover:text-ink"
                 }`}
               >

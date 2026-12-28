@@ -34,7 +34,7 @@ router = APIRouter()
 SlugPath = Annotated[str, Path(pattern=SLUG, max_length=80)]
 
 
-def _read_onboarding(db: Session, user_id: uuid.UUID) -> OnboardingOut:
+def read_onboarding(db: Session, user_id: uuid.UUID) -> OnboardingOut:
     profile = db.get(LearnerProfile, user_id)
     if profile is None:
         return OnboardingOut(completed=False)
@@ -52,7 +52,7 @@ def _read_onboarding(db: Session, user_id: uuid.UUID) -> OnboardingOut:
 
 @router.get("/me/onboarding", tags=["me"], responses=error_responses(401))
 def get_onboarding(identity: CurrentIdentity, db: Db) -> OnboardingOut:
-    return _read_onboarding(db, identity.user.id)
+    return read_onboarding(db, identity.user.id)
 
 
 @router.put("/me/onboarding", tags=["me"], responses=error_responses(401, 403, 422))
@@ -73,13 +73,13 @@ def save_onboarding(body: OnboardingUpdate, identity: CurrentIdentity, db: Db) -
         )
     )
     db.commit()
-    return _read_onboarding(db, identity.user.id)
+    return read_onboarding(db, identity.user.id)
 
 
 @router.get("/me/learning-dashboard", tags=["me"], responses=error_responses(401))
 def learning_dashboard(identity: CurrentIdentity, db: Db) -> LearningDashboard:
     user_id = identity.user.id
-    onboarding = _read_onboarding(db, user_id)
+    onboarding = read_onboarding(db, user_id)
     mine = progress.learning_progress(db, user_id)
     action, lesson, quiz = progress.next_step(db, user_id, mine)
     if not onboarding.completed:

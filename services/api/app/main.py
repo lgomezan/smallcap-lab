@@ -6,6 +6,7 @@ from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
+from app.modules.account.router import router as account_router
 from app.modules.content.router import admin_router as content_admin_router
 from app.modules.content.router import router as content_router
 from app.modules.identity.router import router as identity_router
@@ -41,6 +42,7 @@ def create_app() -> FastAPI:
         content_router,
         content_admin_router,
         mentor_router,
+        account_router,
     ):
         app.include_router(router, prefix="/api/v1")
     return app

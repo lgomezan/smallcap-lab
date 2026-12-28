@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { OnboardingForm } from "@/components/onboarding-form";
+import { DataSection } from "@/components/data-section";
+import { PasswordForm } from "@/components/password-form";
 import { SessionList } from "@/components/session-list";
 import { buttonClass, Card, PageHeader } from "@/components/ui";
 import { serverApi, unwrap } from "@/lib/api/server";
@@ -43,6 +45,21 @@ export default async function SettingsPage() {
             Cierra las que no reconozcas o ya no uses. Solo tú ves esta lista.
           </p>
           <SessionList sessions={sessions} />
+        </section>
+        <section aria-labelledby="password-title" className="max-w-md">
+          <h2 id="password-title" className="text-xl">
+            Cambiar la contraseña
+          </h2>
+          <p className="mt-2 mb-5 text-sm text-muted">
+            Se cerrarán las sesiones de tus otros dispositivos.
+          </p>
+          <PasswordForm />
+        </section>
+        <section aria-labelledby="data" className="max-w-2xl">
+          <h2 id="data" className="text-xl">
+            Tus datos
+          </h2>
+          <DataSection />
         </section>
       </div>
     </>

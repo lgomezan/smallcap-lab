@@ -98,6 +98,7 @@ export function MentorChat({
           <textarea
             id="question"
             rows={3}
+            disabled={!hydrated}
             maxLength={500}
             className={`${BOX} py-2`}
             value={question}
@@ -111,6 +112,7 @@ export function MentorChat({
             </label>
             <select
               id="level"
+              disabled={!hydrated}
               className={`${BOX} min-h-11`}
               value={level}
               onChange={(event) => setLevel(event.target.value as Level)}

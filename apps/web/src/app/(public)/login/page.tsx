@@ -6,16 +6,22 @@ import { serverApi, unwrap } from "@/lib/api/server";
 
 export const metadata: Metadata = { title: "Iniciar sesión" };
 
+const NOTICES: Record<string, string> = {
+  sesion: "Necesitas iniciar sesión para ver esa página.",
+  borrada: "Tu cuenta y tus datos se han borrado.",
+};
+
 export default async function LoginPage({ searchParams }: PageProps<"/login">) {
   const meta = unwrap(await (await serverApi()).GET("/api/v1/meta"));
-  const expired = (await searchParams).motivo === "sesion";
+  const { motivo } = await searchParams;
+  const notice = typeof motivo === "string" ? NOTICES[motivo] : undefined;
 
   return (
     <>
       <h1 className="mb-8 text-3xl">Inicia sesión</h1>
-      {expired && (
+      {notice && (
         <div className="mb-6">
-          <Notice>Necesitas iniciar sesión para ver esa página.</Notice>
+          <Notice>{notice}</Notice>
         </div>
       )}
       <AuthForm mode="login" />
