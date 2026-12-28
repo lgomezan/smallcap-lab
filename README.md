@@ -4,12 +4,12 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1 y E2 completas y E3 programada hasta E3.3, solo con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
+**Estado: E1, E2 y E3 completas, solo con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
 (12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
 guardado. Un mentor busca en ese contenido y enseña los fragmentos que responden a tu pregunta; no usa
 IA mientras no la configures. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
 administración. En *Mercado* puedes volver a un día del pasado y ver una
-empresa como se conocía entonces, o buscar cuáles cumplían unos límites, pero **solo con datos inventados** (`SINTÉTICO/DEMO`). En *Estrategias* puedes convertir una idea en reglas exactas y guardar sus versiones. Después puedes hacer un backtest y ver su resultado, sus costes y cada operación. **No** hay datos de mercado reales. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
+empresa como se conocía entonces, o buscar cuáles cumplían unos límites, pero **solo con datos inventados** (`SINTÉTICO/DEMO`). En *Estrategias* puedes convertir una idea en reglas exactas y guardar sus versiones. Después puedes hacer un backtest y ver su resultado, sus costes y cada operación, y ponerlo a prueba: otros costes, números parecidos y unas fechas reservadas para el final. **No** hay datos de mercado reales. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
 
 ## Probarla en el navegador, sin instalar nada (GitHub Codespaces)
 
@@ -157,7 +157,10 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
 17. **Backtest en la web:** abre una estrategia guardada. En *Backtests* elige los costes y pulsa *Hacer backtest*. Verás si
     está en cola, en marcha, terminado o sin resultado. Al terminar, pulsa una operación para seguir su cuenta completa.
     Los datos son inventados: **la rentabilidad que salga no dice nada del mercado real**.
-18. **Backtest por consola:** abre una estrategia guardada y copia el identificador del final de su dirección
+18. **Poner a prueba:** en la estrategia, pulsa *Poner a prueba el resultado*. Prueba los tres costes, los valores cercanos y,
+    al final, la prueba final. Compara backtests, escribe en el diario y descarga el informe. Paso a paso en
+    [docs/DEMO_E3.md](docs/DEMO_E3.md).
+19. **Backtest por consola:** abre una estrategia guardada y copia el identificador del final de su dirección
     (`/strategies/IDENTIFICADOR`). Sustitúyelo aquí:
 
     ```powershell
@@ -173,7 +176,7 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
     Repítelo: la huella del resultado debe ser la misma. Con `--costs stress` cambia. `detalle.json` guarda cada orden con su
     motivo. Las cuentas se explican en [docs/MOTOR_DE_BACKTEST.md](docs/MOTOR_DE_BACKTEST.md).
 
-Para enseñársela a otra persona, sigue [docs/DEMO_E1.md](docs/DEMO_E1.md). Copias de seguridad, privacidad y
+Para enseñársela a otra persona, sigue [docs/DEMO_E1.md](docs/DEMO_E1.md) y [docs/DEMO_E3.md](docs/DEMO_E3.md). Copias de seguridad, privacidad y
 qué falta para publicarla: [docs/PRIVACIDAD_Y_OPERACION.md](docs/PRIVACIDAD_Y_OPERACION.md).
 
 ## Mentor con IA (opcional y de pago)

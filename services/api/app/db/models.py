@@ -1,7 +1,7 @@
 """Imports every model module so Alembic sees the full metadata."""
 
 from app.db.base import Base
-from app.modules.backtest.models import BacktestResult, BacktestRun
+from app.modules.backtest.models import BacktestResult, BacktestRun, JournalEntry, Look
 from app.modules.content.models import ContentItem, ContentVersion, KnowledgeSource
 from app.modules.identity.models import AuthAttempt, User, UserSession
 from app.modules.ingest.models import IngestionRun, RawCapture, SecFiling
@@ -38,9 +38,11 @@ __all__ = [
     "FundamentalFact",
     "IngestionRun",
     "Instrument",
+    "JournalEntry",
     "KnowledgeSource",
     "LearnerProfile",
     "LessonProgress",
+    "Look",
     "MentorCitation",
     "MentorExchange",
     "MentorUsage",

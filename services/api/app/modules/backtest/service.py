@@ -12,6 +12,7 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
 from app.modules.backtest import engine
+from app.modules.backtest.models import Part
 from app.modules.backtest.rules import RulesPolicy
 from app.modules.backtest.tape import Listing, Tape, Unsupported
 from app.modules.market import service as market
@@ -46,18 +47,27 @@ class Run:
     result_sha256: str
 
 
+def period(definition: StrategyDefinition, part: Part) -> tuple[date, date]:
+    dates = definition.validation
+    if part is Part.IN_SAMPLE:
+        return dates.start, dates.in_sample_end
+    return dates.out_of_sample_start, dates.end
+
+
 def simulate(
     db: Session,
     store: BarStore,
     definition: StrategyDefinition,
     scenario: Scenario,
     progress: engine.Progress | None = None,
+    part: Part = Part.IN_SAMPLE,
+    change: dict[str, Any] | None = None,
 ) -> Run:
-    """Only the part for adjusting the rules. The final test is kept for once they are decided."""
+    """One of the two parts. While adjusting, the final test is not even read."""
     if reasons := strategies.blockers(db, definition):
         raise ApiError(409, "CANNOT_SIMULATE", " ".join(reasons))
     snapshot, source = market.usable_snapshot(db, definition.validation.snapshot_id)
-    start, end = definition.validation.start, definition.validation.in_sample_end
+    start, end = period(definition, part)
     tape = load(db, store, snapshot, end)
     inside = [i for i, day in enumerate(tape.days) if start <= day <= end]
     if len(inside) < 2:
@@ -66,7 +76,9 @@ def simulate(
         commission=definition.costs.commission_per_order,
         slippage=getattr(definition.costs, f"slippage_bps_{scenario}") / 10_000,
     )
-    manifest = _manifest(db, snapshot, source, definition, scenario, start, end)
+    manifest = _manifest(db, snapshot, source, definition, scenario, part, start, end)
+    if change:
+        manifest["change"] = change
     try:
         outcome = engine.run(
             tape,
@@ -112,6 +124,7 @@ def _manifest(
     source: DataSource,
     definition: StrategyDefinition,
     scenario: Scenario,
+    part: Part,
     start: date,
     end: date,
 ) -> dict[str, Any]:
@@ -132,7 +145,7 @@ def _manifest(
         "exploratory_only": not complete,
         "calendar": snapshot.calendar_version,
         "time_zone": "America/New_York",
-        "part": "in_sample",
+        "part": part.value,
         "start": start.isoformat(),
         "end": end.isoformat(),
         "sessions_needed": sessions_needed(definition),

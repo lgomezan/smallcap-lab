@@ -436,9 +436,13 @@ def lift_block(db: Session, key: uuid.UUID, user_id: uuid.UUID) -> None:
     db.commit()
 
 
-def universe_complete(db: Session, snapshot: DatasetSnapshot) -> bool:
+def coverage(db: Session, snapshot: DatasetSnapshot) -> dict[str, Any]:
     report = db.get(QualityReport, (snapshot.id, RULES_VERSION))
-    return bool(report and report.coverage["universe_complete"])
+    return report.coverage if report else {}
+
+
+def universe_complete(db: Session, snapshot: DatasetSnapshot) -> bool:
+    return bool(coverage(db, snapshot).get("universe_complete"))
 
 
 def issuer(db: Session, snapshot: DatasetSnapshot, key: uuid.UUID) -> str | None:

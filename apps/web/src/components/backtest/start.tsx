@@ -31,7 +31,13 @@ export function StartBacktest({
   async function start() {
     setBusy(true);
     setError(null);
-    const body = { strategy_id: strategy, version, scenario };
+    const body = {
+      strategy_id: strategy,
+      version,
+      scenario,
+      part: "in_sample",
+      confirmed: false,
+    } as const;
     const result = await attempt(api.POST("/api/v1/backtests", { body }));
     if (result.ok && result.data) return router.push(`/strategies/backtests/${result.data.id}`);
     setBusy(false);

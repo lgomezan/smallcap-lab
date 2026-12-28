@@ -16,6 +16,7 @@ import {
   isActive,
   MAIN,
   others,
+  PARTS,
   pick,
   readPage,
   SCENARIOS,
@@ -54,9 +55,11 @@ export default async function BacktestPage({
         <p className="mt-3 flex flex-wrap gap-2">
           {report?.label && <Tag>{DEMO}</Tag>}
           <Tag>{STATUSES[run.status]}</Tag>
+          <Tag>{PARTS[run.part]}</Tag>
           <Tag>Versión {run.version}</Tag>
           <Tag>Costes: {SCENARIOS[run.scenario].label.toLowerCase()}</Tag>
         </p>
+        {run.change && <p className="mt-3 text-sm">Variante. {run.change.text}</p>}
         <p className="mt-3 text-sm text-muted">
           Del {formatShortDate(run.start)} al {formatShortDate(run.end)}, con{" "}
           {formatUsd(run.initial_cash)}. Slippage del {formatRatio(run.slippage)} y{" "}
@@ -75,7 +78,23 @@ export default async function BacktestPage({
           </Card>
         )}
         {report && <Report run={run} report={report} page={page} />}
-        {!isActive(run.status) && <DeleteRun run={run} />}
+        {!isActive(run.status) && (
+          <div className="flex flex-wrap items-start gap-3">
+            <Link
+              href={`/strategies/${run.strategy_id}/robustness?version=${run.version}`}
+              className={buttonClass("secondary")}
+            >
+              Poner a prueba el resultado
+            </Link>
+            <Link
+              href={`/strategies/${run.strategy_id}/journal?backtest=${run.id}`}
+              className={buttonClass("secondary")}
+            >
+              Anotar en el diario
+            </Link>
+            <DeleteRun run={run} />
+          </div>
+        )}
       </div>
     </>
   );
@@ -90,7 +109,16 @@ function NoResult({ run }: { run: Backtest }) {
       <p className="mt-2 mb-5 text-sm">
         {run.failure?.message ?? "Se paró antes de terminar, y no se guardó ninguna cifra."}
       </p>
-      <RunAgain run={run} />
+      {run.change ? (
+        <Link
+          href={`/strategies/${run.strategy_id}/robustness?version=${run.version}`}
+          className={buttonClass()}
+        >
+          Volver a probar los valores
+        </Link>
+      ) : (
+        <RunAgain run={run} />
+      )}
     </Card>
   );
 }

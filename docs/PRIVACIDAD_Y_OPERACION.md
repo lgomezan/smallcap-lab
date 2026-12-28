@@ -12,6 +12,8 @@
 | Búsquedas guardadas; casos y todas las versiones de sus notas | Tu investigación | Hasta que los borres tú o la cuenta |
 | Estrategias y todas sus versiones | Tu investigación | Hasta que las borres tú o la cuenta |
 | Backtests y sus resultados | Tu investigación | Hasta que los borres tú, su estrategia o la cuenta |
+| Diario de experimentos | Tu investigación | Hasta que borres su estrategia o la cuenta. No se borran entradas sueltas |
+| Fechas que has visto en backtests, sin sus cifras | Avisar de que una prueba final ya no es nueva | Hasta borrar la cuenta, aunque borres el backtest o la estrategia |
 | Quién bloqueó o desbloqueó un conjunto de datos | Trazabilidad | Se conserva; al borrar la cuenta deja de estar unido a la persona |
 | Uso del mentor: fecha, coste y modelo, sin la pregunta | Límite de gasto | Se conserva; al borrar la cuenta deja de estar unido a la persona |
 | Registro técnico: ruta, resultado, duración e identificador interno | Diagnóstico y rastro de cambios de administración | Donde se ejecute la aplicación; no hay borrado automático |
@@ -20,7 +22,7 @@ El registro técnico no contiene correos, contraseñas, cookies ni preguntas. Tr
 
 Cada persona puede **descargar sus datos, cambiar su contraseña y borrar su cuenta** desde *Ajustes*. La única cuenta de administración no se puede borrar hasta que exista otra. Lo que alguien publicó como editor se conserva sin su nombre.
 
-Las notas, las búsquedas y las estrategias no llegan nunca al mentor, y la administración no tiene ninguna pantalla para leerlas.
+Las notas, las búsquedas, las estrategias y el diario no llegan nunca al mentor, y la administración no tiene ninguna pantalla para leerlas.
 
 Con el mentor sin IA, ninguna pregunta sale de la aplicación. Con IA, se envía lo descrito en ADR-021.
 

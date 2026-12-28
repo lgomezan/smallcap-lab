@@ -76,3 +76,6 @@ export type BacktestReport = Schemas["BacktestReport"];
 export type BacktestMetric = Schemas["ResultMetric"];
 export type BacktestOrder = Schemas["OrderOut"];
 export type BacktestTrade = Schemas["TradeOut"];
+export type Robustness = Schemas["Robustness"];
+export type ComparedRun = Schemas["ComparedRun"];
+export type JournalEntry = Schemas["EntryOut"];

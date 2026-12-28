@@ -192,6 +192,12 @@ def _version(db: Session, key: uuid.UUID, number: int) -> StrategyVersion:
     return found
 
 
+def read_definition(
+    db: Session, user_id: uuid.UUID, key: uuid.UUID, number: int
+) -> StrategyDefinition:
+    return _definition(_version(db, _mine(db, user_id, key).id, number))
+
+
 def _versions(db: Session, key: uuid.UUID) -> Sequence[StrategyVersion]:
     query = select(StrategyVersion).where(StrategyVersion.strategy_id == key)
     return db.scalars(query.order_by(StrategyVersion.number.desc())).all()

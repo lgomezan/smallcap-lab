@@ -43,7 +43,11 @@ export default async function StrategyPage({
   ]);
   const { origin } = strategy;
   const { validation } = version.definition;
-  const tested = runs.some((run) => run.version === number && run.status === "succeeded");
+  const tested = runs.some(
+    (run) => run.version === number && run.status === "succeeded" && !run.change,
+  );
+
+  const listed = runs.filter((run) => !run.change); // the others are in their own page
 
   return (
     <>
@@ -109,7 +113,7 @@ export default async function StrategyPage({
           <p className="mb-5 max-w-prose text-sm text-muted">
             Prueba la versión {number} con la parte de ajuste de tus fechas, del{" "}
             {formatShortDate(validation.start)} al {formatShortDate(validation.in_sample_end)}. La
-            prueba final no se toca.
+            prueba final se guarda para cuando las reglas estén decididas.
           </p>
           <StartBacktest
             strategy={id}
@@ -117,10 +121,21 @@ export default async function StrategyPage({
             costs={version.definition.costs}
             blocked={version.checks.some((c) => c.level === "blocks")}
           />
-          {runs.length > 0 && (
+          <div className="mt-6 flex flex-wrap gap-3">
+            <Link
+              href={`/strategies/${id}/robustness?version=${number}`}
+              className={buttonClass("secondary")}
+            >
+              Poner a prueba el resultado
+            </Link>
+            <Link href={`/strategies/${id}/journal`} className={buttonClass("secondary")}>
+              Diario de experimentos
+            </Link>
+          </div>
+          {listed.length > 0 && (
             <div className="mt-6">
               <h3 className="mb-2 font-medium">Hechos con esta estrategia</h3>
-              <RunList runs={runs} />
+              <RunList runs={listed} />
             </div>
           )}
         </Card>
