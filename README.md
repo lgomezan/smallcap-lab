@@ -4,11 +4,12 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1 completa y auditada (E1.5).** Se pueden leer los cuatro primeros módulos de Academy
+**Estado: E1 completa y base de datos históricos de E2 (E2.1).** Se pueden leer los cuatro primeros módulos de Academy
 (12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
 guardado. Un mentor busca en ese contenido y enseña los fragmentos que responden a tu pregunta; no usa
 IA mientras no la configures. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
-administración. Todavía **no** hay datos de mercado ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
+administración. El servidor ya guarda y vigila datos históricos, pero **solo
+inventados** (`SINTÉTICO/DEMO`) y sin pantallas para verlos. Todavía **no** hay datos de mercado reales ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
 
 ## Probarla en el navegador, sin instalar nada (GitHub Codespaces)
 
@@ -58,7 +59,7 @@ powershell -ExecutionPolicy Bypass -File scripts\dev.ps1
 ```
 
 El script crea `.env` con una contraseña aleatoria, instala dependencias, arranca PostgreSQL, aplica
-las migraciones, carga el contenido de Academy, arranca la API y la web, y **solo anuncia que está listo tras comprobarlo**.
+las migraciones, carga el contenido de Academy y los datos históricos sintéticos, arranca la API y la web, y **solo anuncia que está listo tras comprobarlo**.
 
 | Servicio | Dirección |
 |---|---|
@@ -160,6 +161,22 @@ los tests, en `quizzes/`.
 Las lecciones, los tests y el glosario están redactados con ayuda de IA a partir de las fuentes que citan y **ninguna persona
 experta los ha revisado todavía**.
 
+## Datos históricos sintéticos
+
+Se cargan solos al arrancar. Este comando enseña qué contienen, qué errores detecta el control de calidad y qué
+se sabía de una empresa en fechas distintas:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\user.ps1 market-report
+```
+
+```bash
+./scripts/user.sh market-report
+```
+
+Los casos incluidos están en [fixtures/market_synthetic/README.md](fixtures/market_synthetic/README.md). Los precios se
+guardan en la carpeta `data/`, que no se sube a GitHub; si la borras, se regenera al arrancar.
+
 ## Problemas frecuentes
 
 | Mensaje | Solución |
@@ -176,6 +193,7 @@ experta los ha revisado todavía**.
 apps/web/             Next.js, TypeScript, Tailwind
 services/api/         FastAPI, SQLAlchemy, Alembic
 fixtures/academy/     Lecciones, tests, glosario, fichas y fuentes (TOML)
+fixtures/market_synthetic/  Huellas y casos del mercado sintético
 packages/contracts/   OpenAPI y tipos TypeScript generados (no editar a mano)
 infra/compose.yaml    PostgreSQL local
 scripts/              dev, check y user (.ps1 y .sh) sobre tasks.py

@@ -1,0 +1,54 @@
+{
+  "notice": "SINTÉTICO/DEMO: datos inventados, sin valor de mercado",
+  "checksum": "80333af0d74a839785acf316084af11328ea4aec6414b666d7d6d7b94d24ee30",
+  "manifest": {
+    "manifest_version": 1,
+    "source": {
+      "id": "synthetic-market",
+      "name": "Mercado sintético",
+      "synthetic": true,
+      "rights": "Datos inventados por SmallCap Lab para pruebas. No describen ninguna empresa ni mercado.",
+      "redistribution_allowed": true,
+      "url": null
+    },
+    "version": "1",
+    "calendar_version": "us-equities-2015-2026.1",
+    "first_session": "2021-01-04",
+    "last_session": "2022-12-30",
+    "universe_complete": true,
+    "source_gaps": [
+      "2021-06-16"
+    ],
+    "generator": {
+      "name": "app.modules.market.synthetic",
+      "version": 1,
+      "seed": 20211
+    },
+    "tables": {
+      "instruments": {
+        "rows": 60,
+        "sha256": "7848da04c3f783a5c896bde400bc48c0f078e9fbd913eac6c7bb3afe3227fa8b"
+      },
+      "symbols": {
+        "rows": 64,
+        "sha256": "7b196ea16c9f322b0aae6dfe7d1aa5a552f00034d90df63f460ba39576e155de"
+      },
+      "bars": {
+        "rows": 28418,
+        "sha256": "99256388b1252f1235de9762c317fb7f8dc445c5e0e556d9a37020d75005da9a"
+      },
+      "actions": {
+        "rows": 19,
+        "sha256": "33b0cfc7d151b318298cfac1d17288986ae496d1bed239e3ac242676c1dd0aa6"
+      },
+      "facts": {
+        "rows": 1235,
+        "sha256": "4062c4eef77910bbb28ed929694a1d25fed40564c4cd354eefddc2a7a71df405"
+      },
+      "floats": {
+        "rows": 55,
+        "sha256": "7325c43139865a38ff5434aa22dc242a05d8869408436427d1b9a40127a25c29"
+      }
+    }
+  }
+}

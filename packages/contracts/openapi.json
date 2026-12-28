@@ -2543,6 +2543,526 @@
         }
       }
     },
+    "/api/v1/market/calendar": {
+      "get": {
+        "tags": [
+          "market"
+        ],
+        "summary": "Market Calendar",
+        "operationId": "market_calendar",
+        "parameters": [
+          {
+            "name": "from",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date",
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets": {
+      "get": {
+        "tags": [
+          "market"
+        ],
+        "summary": "List Datasets",
+        "operationId": "list_datasets",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/DatasetSummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Datasets"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/datasets/{snapshot_id}/quality": {
+      "get": {
+        "tags": [
+          "market"
+        ],
+        "summary": "Dataset Quality",
+        "description": "Also for blocked datasets: it is where the reason is explained.",
+        "operationId": "dataset_quality",
+        "parameters": [
+          {
+            "name": "snapshot_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Snapshot Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QualityOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/market/instruments": {
+      "get": {
+        "tags": [
+          "market"
+        ],
+        "summary": "List Instruments",
+        "operationId": "list_instruments",
+        "parameters": [
+          {
+            "name": "snapshot_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Snapshot Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "query",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "default": "",
+              "title": "Query"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstrumentPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/market/instruments/{instrument_id}": {
+      "get": {
+        "tags": [
+          "market"
+        ],
+        "summary": "Read Instrument",
+        "operationId": "read_instrument",
+        "parameters": [
+          {
+            "name": "instrument_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Instrument Id"
+            }
+          },
+          {
+            "name": "snapshot_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Snapshot Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "title": "As Of"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/InstrumentOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/market/instruments/{instrument_id}/bars": {
+      "get": {
+        "tags": [
+          "market"
+        ],
+        "summary": "Read Bars",
+        "operationId": "read_bars",
+        "parameters": [
+          {
+            "name": "instrument_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Instrument Id"
+            }
+          },
+          {
+            "name": "snapshot_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Snapshot Id"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "From"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "date"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "To"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BarsOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/export": {
       "get": {
         "tags": [
@@ -2577,6 +3097,47 @@
   },
   "components": {
     "schemas": {
+      "AbsenceOut": {
+        "properties": {
+          "first_session": {
+            "type": "string",
+            "format": "date",
+            "title": "First Session"
+          },
+          "last_session": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Session"
+          },
+          "sessions": {
+            "type": "integer",
+            "title": "Sessions"
+          },
+          "reason": {
+            "$ref": "#/components/schemas/AbsenceReason"
+          }
+        },
+        "type": "object",
+        "required": [
+          "first_session",
+          "last_session",
+          "sessions",
+          "reason"
+        ],
+        "title": "AbsenceOut"
+      },
+      "AbsenceReason": {
+        "type": "string",
+        "enum": [
+          "not_listed",
+          "suspended",
+          "delisted",
+          "no_coverage",
+          "unknown"
+        ],
+        "title": "AbsenceReason",
+        "description": "Why a session has no bar. An absent bar is never filled in."
+      },
       "AcademyMap": {
         "properties": {
           "modules": {
@@ -2710,6 +3271,100 @@
           "sessions"
         ],
         "title": "AccountExport"
+      },
+      "ActionOut": {
+        "properties": {
+          "action_type": {
+            "$ref": "#/components/schemas/ActionType"
+          },
+          "effective_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Effective On"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "available_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Available At"
+          },
+          "shares_before": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shares Before"
+          },
+          "shares_after": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Shares After"
+          },
+          "amount": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Amount"
+          },
+          "note": {
+            "type": "string",
+            "title": "Note"
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "action_type",
+          "effective_on",
+          "published_at",
+          "available_at",
+          "shares_before",
+          "shares_after",
+          "amount",
+          "note",
+          "source_id"
+        ],
+        "title": "ActionOut"
+      },
+      "ActionType": {
+        "type": "string",
+        "enum": [
+          "split",
+          "cash_dividend",
+          "delisting",
+          "suspension",
+          "resumption"
+        ],
+        "title": "ActionType"
       },
       "AdminUserOut": {
         "properties": {
@@ -2920,6 +3575,130 @@
         ],
         "title": "AttemptSummary"
       },
+      "BarOut": {
+        "properties": {
+          "session_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Session Date"
+          },
+          "open": {
+            "type": "string",
+            "title": "Open"
+          },
+          "high": {
+            "type": "string",
+            "title": "High"
+          },
+          "low": {
+            "type": "string",
+            "title": "Low"
+          },
+          "close": {
+            "type": "string",
+            "title": "Close"
+          },
+          "volume": {
+            "type": "integer",
+            "title": "Volume"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_date",
+          "open",
+          "high",
+          "low",
+          "close",
+          "volume"
+        ],
+        "title": "BarOut"
+      },
+      "BarsOut": {
+        "properties": {
+          "dataset": {
+            "$ref": "#/components/schemas/DatasetRef"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "instrument_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Instrument Id"
+          },
+          "price_basis": {
+            "type": "string",
+            "const": "raw",
+            "title": "Price Basis",
+            "default": "raw"
+          },
+          "visible_through": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Visible Through"
+          },
+          "bars": {
+            "items": {
+              "$ref": "#/components/schemas/BarOut"
+            },
+            "type": "array",
+            "title": "Bars"
+          },
+          "absences": {
+            "items": {
+              "$ref": "#/components/schemas/AbsenceOut"
+            },
+            "type": "array",
+            "title": "Absences"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "as_of",
+          "instrument_id",
+          "visible_through",
+          "bars",
+          "absences"
+        ],
+        "title": "BarsOut"
+      },
+      "CalendarOut": {
+        "properties": {
+          "calendar_version": {
+            "type": "string",
+            "title": "Calendar Version"
+          },
+          "timezone": {
+            "type": "string",
+            "title": "Timezone"
+          },
+          "sessions": {
+            "items": {
+              "$ref": "#/components/schemas/MarketSessionOut"
+            },
+            "type": "array",
+            "title": "Sessions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "calendar_version",
+          "timezone",
+          "sessions"
+        ],
+        "title": "CalendarOut"
+      },
       "ChatRequest": {
         "properties": {
           "question": {
@@ -3013,6 +3792,15 @@
         ],
         "title": "CitationOut"
       },
+      "Confidence": {
+        "type": "string",
+        "enum": [
+          "high",
+          "medium",
+          "low"
+        ],
+        "title": "Confidence"
+      },
       "CourseOut": {
         "properties": {
           "code": {
@@ -3055,6 +3843,216 @@
           "lessons"
         ],
         "title": "CourseOut"
+      },
+      "Coverage": {
+        "properties": {
+          "instruments": {
+            "type": "integer",
+            "title": "Instruments"
+          },
+          "delisted": {
+            "type": "integer",
+            "title": "Delisted"
+          },
+          "sessions": {
+            "type": "integer",
+            "title": "Sessions"
+          },
+          "bars": {
+            "type": "integer",
+            "title": "Bars"
+          },
+          "bars_expected": {
+            "type": "integer",
+            "title": "Bars Expected"
+          },
+          "bars_absent": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/AbsenceReason"
+            },
+            "type": "object",
+            "title": "Bars Absent"
+          },
+          "with_fundamentals": {
+            "type": "integer",
+            "title": "With Fundamentals"
+          },
+          "with_market_cap": {
+            "type": "integer",
+            "title": "With Market Cap"
+          },
+          "with_float": {
+            "type": "integer",
+            "title": "With Float"
+          },
+          "corporate_actions": {
+            "type": "integer",
+            "title": "Corporate Actions"
+          },
+          "universe_complete": {
+            "type": "boolean",
+            "title": "Universe Complete"
+          }
+        },
+        "type": "object",
+        "required": [
+          "instruments",
+          "delisted",
+          "sessions",
+          "bars",
+          "bars_expected",
+          "bars_absent",
+          "with_fundamentals",
+          "with_market_cap",
+          "with_float",
+          "corporate_actions",
+          "universe_complete"
+        ],
+        "title": "Coverage"
+      },
+      "DatasetRef": {
+        "properties": {
+          "snapshot_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Snapshot Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "checksum": {
+            "type": "string",
+            "title": "Checksum"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          }
+        },
+        "type": "object",
+        "required": [
+          "snapshot_id",
+          "source",
+          "version",
+          "checksum",
+          "synthetic",
+          "label"
+        ],
+        "title": "DatasetRef",
+        "description": "Goes with every answer that carries market data."
+      },
+      "DatasetSummary": {
+        "properties": {
+          "snapshot_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Snapshot Id"
+          },
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "checksum": {
+            "type": "string",
+            "title": "Checksum"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic"
+          },
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          },
+          "rights": {
+            "type": "string",
+            "title": "Rights"
+          },
+          "redistribution_allowed": {
+            "type": "boolean",
+            "title": "Redistribution Allowed"
+          },
+          "calendar_version": {
+            "type": "string",
+            "title": "Calendar Version"
+          },
+          "first_session": {
+            "type": "string",
+            "format": "date",
+            "title": "First Session"
+          },
+          "last_session": {
+            "type": "string",
+            "format": "date",
+            "title": "Last Session"
+          },
+          "ingested_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Ingested At"
+          },
+          "verdict": {
+            "type": "string",
+            "enum": [
+              "passed",
+              "warnings",
+              "blocked"
+            ],
+            "title": "Verdict"
+          }
+        },
+        "type": "object",
+        "required": [
+          "snapshot_id",
+          "source",
+          "version",
+          "checksum",
+          "synthetic",
+          "label",
+          "source_id",
+          "rights",
+          "redistribution_allowed",
+          "calendar_version",
+          "first_session",
+          "last_session",
+          "ingested_at",
+          "verdict"
+        ],
+        "title": "DatasetSummary"
       },
       "DraftUpdate": {
         "properties": {
@@ -3137,6 +4135,14 @@
           "error"
         ],
         "title": "ErrorResponse"
+      },
+      "Exchange": {
+        "type": "string",
+        "enum": [
+          "NASDAQ",
+          "NYSE"
+        ],
+        "title": "Exchange"
       },
       "ExchangeOut": {
         "properties": {
@@ -3222,6 +4228,63 @@
         ],
         "title": "ExperienceLevel"
       },
+      "FactOut": {
+        "properties": {
+          "metric": {
+            "$ref": "#/components/schemas/Metric"
+          },
+          "period_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Period End"
+          },
+          "revision": {
+            "type": "integer",
+            "title": "Revision"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "unit": {
+            "type": "string",
+            "title": "Unit"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "available_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Available At"
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "metric",
+          "period_end",
+          "revision",
+          "value",
+          "unit",
+          "published_at",
+          "available_at",
+          "source_id"
+        ],
+        "title": "FactOut"
+      },
       "Fallback": {
         "type": "string",
         "enum": [
@@ -3264,6 +4327,53 @@
         ],
         "title": "Figure",
         "description": "Interactive figures built into the web; content can only pick one of these."
+      },
+      "FloatOut": {
+        "properties": {
+          "observed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Observed On"
+          },
+          "shares": {
+            "type": "integer",
+            "title": "Shares"
+          },
+          "confidence": {
+            "$ref": "#/components/schemas/Confidence"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "available_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Available At"
+          },
+          "source_id": {
+            "type": "string",
+            "title": "Source Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "observed_on",
+          "shares",
+          "confidence",
+          "published_at",
+          "available_at",
+          "source_id"
+        ],
+        "title": "FloatOut"
       },
       "GlossaryPage": {
         "properties": {
@@ -3322,6 +4432,139 @@
         },
         "type": "object",
         "title": "Health"
+      },
+      "InstrumentOut": {
+        "properties": {
+          "dataset": {
+            "$ref": "#/components/schemas/DatasetRef"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "instrument": {
+            "$ref": "#/components/schemas/InstrumentSummary"
+          },
+          "symbols": {
+            "items": {
+              "$ref": "#/components/schemas/SymbolPeriod"
+            },
+            "type": "array",
+            "title": "Symbols"
+          },
+          "actions": {
+            "items": {
+              "$ref": "#/components/schemas/ActionOut"
+            },
+            "type": "array",
+            "title": "Actions"
+          },
+          "facts": {
+            "items": {
+              "$ref": "#/components/schemas/FactOut"
+            },
+            "type": "array",
+            "title": "Facts"
+          },
+          "float_shares": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/FloatOut"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "as_of",
+          "instrument",
+          "symbols",
+          "actions",
+          "facts",
+          "float_shares"
+        ],
+        "title": "InstrumentOut"
+      },
+      "InstrumentPage": {
+        "properties": {
+          "dataset": {
+            "$ref": "#/components/schemas/DatasetRef"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/InstrumentSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "as_of",
+          "total",
+          "items"
+        ],
+        "title": "InstrumentPage"
+      },
+      "InstrumentSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "instrument_type": {
+            "$ref": "#/components/schemas/InstrumentType"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "exchange": {
+            "$ref": "#/components/schemas/Exchange"
+          },
+          "status": {
+            "$ref": "#/components/schemas/ListingStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "instrument_type",
+          "symbol",
+          "name",
+          "exchange",
+          "status"
+        ],
+        "title": "InstrumentSummary"
+      },
+      "InstrumentType": {
+        "type": "string",
+        "enum": [
+          "common_stock",
+          "adr",
+          "etf"
+        ],
+        "title": "InstrumentType"
       },
       "ItemCreate": {
         "properties": {
@@ -3969,6 +5212,15 @@
         ],
         "title": "Level"
       },
+      "ListingStatus": {
+        "type": "string",
+        "enum": [
+          "listed",
+          "suspended",
+          "delisted"
+        ],
+        "title": "ListingStatus"
+      },
       "LoginRequest": {
         "properties": {
           "email": {
@@ -3991,6 +5243,37 @@
           "password"
         ],
         "title": "LoginRequest"
+      },
+      "MarketSessionOut": {
+        "properties": {
+          "session_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Session Date"
+          },
+          "opens_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Opens At"
+          },
+          "closes_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Closes At"
+          },
+          "early_close": {
+            "type": "boolean",
+            "title": "Early Close"
+          }
+        },
+        "type": "object",
+        "required": [
+          "session_date",
+          "opens_at",
+          "closes_at",
+          "early_close"
+        ],
+        "title": "MarketSessionOut"
       },
       "MentorContext": {
         "properties": {
@@ -4069,6 +5352,15 @@
           "market_data"
         ],
         "title": "Meta"
+      },
+      "Metric": {
+        "type": "string",
+        "enum": [
+          "market_cap",
+          "shares_outstanding",
+          "revenue"
+        ],
+        "title": "Metric"
       },
       "ModuleProgress": {
         "properties": {
@@ -4520,6 +5812,65 @@
         "type": "object",
         "title": "PlatformContent"
       },
+      "QualityCheck": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "severity": {
+            "$ref": "#/components/schemas/Severity"
+          },
+          "count": {
+            "type": "integer",
+            "title": "Count"
+          },
+          "samples": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Samples"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "severity",
+          "count",
+          "samples"
+        ],
+        "title": "QualityCheck"
+      },
+      "QualityOut": {
+        "properties": {
+          "dataset": {
+            "$ref": "#/components/schemas/DatasetSummary"
+          },
+          "rules_version": {
+            "type": "string",
+            "title": "Rules Version"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/QualityCheck"
+            },
+            "type": "array",
+            "title": "Checks"
+          },
+          "coverage": {
+            "$ref": "#/components/schemas/Coverage"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "rules_version",
+          "checks",
+          "coverage"
+        ],
+        "title": "QualityOut"
+      },
       "QuizContent": {
         "properties": {
           "title": {
@@ -4941,6 +6292,15 @@
         ],
         "title": "SessionOut"
       },
+      "Severity": {
+        "type": "string",
+        "enum": [
+          "critical",
+          "warning",
+          "info"
+        ],
+        "title": "Severity"
+      },
       "SourceIn": {
         "properties": {
           "title": {
@@ -5112,6 +6472,47 @@
           "retired"
         ],
         "title": "State"
+      },
+      "SymbolPeriod": {
+        "properties": {
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "exchange": {
+            "$ref": "#/components/schemas/Exchange"
+          },
+          "valid_from": {
+            "type": "string",
+            "format": "date",
+            "title": "Valid From"
+          },
+          "valid_to": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Valid To"
+          }
+        },
+        "type": "object",
+        "required": [
+          "symbol",
+          "name",
+          "exchange",
+          "valid_from",
+          "valid_to"
+        ],
+        "title": "SymbolPeriod"
       },
       "TermContent": {
         "properties": {

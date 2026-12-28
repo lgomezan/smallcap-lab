@@ -4,6 +4,17 @@ from app.db.base import Base
 from app.modules.content.models import ContentItem, ContentVersion, KnowledgeSource
 from app.modules.identity.models import AuthAttempt, User, UserSession
 from app.modules.learning.models import LearnerProfile, LessonProgress, QuizAttempt
+from app.modules.market.models import (
+    CorporateAction,
+    DatasetSnapshot,
+    DataSource,
+    FloatObservation,
+    FundamentalFact,
+    Instrument,
+    QualityReport,
+    SnapshotInstrument,
+    SymbolHistory,
+)
 from app.modules.mentor.models import MentorCitation, MentorExchange, MentorUsage
 
 __all__ = [
@@ -11,13 +22,22 @@ __all__ = [
     "Base",
     "ContentItem",
     "ContentVersion",
+    "CorporateAction",
+    "DataSource",
+    "DatasetSnapshot",
+    "FloatObservation",
+    "FundamentalFact",
+    "Instrument",
     "KnowledgeSource",
     "LearnerProfile",
     "LessonProgress",
     "MentorCitation",
     "MentorExchange",
     "MentorUsage",
+    "QualityReport",
     "QuizAttempt",
+    "SnapshotInstrument",
+    "SymbolHistory",
     "User",
     "UserSession",
 ]

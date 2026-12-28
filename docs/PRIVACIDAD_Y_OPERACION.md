@@ -32,6 +32,8 @@ docker compose --env-file .env -f infra/compose.yaml cp db:/tmp/copia.dump small
 
 `smallcap.dump` contiene **datos personales**: guárdalo en un sitio privado. Git lo ignora. Guarda también `.env`, por separado. No hay copias automáticas.
 
+La carpeta `data/` guarda los precios históricos y no contiene datos personales. No hace falta copiarla mientras los datos sean sintéticos: se regenera al arrancar. Con datos reales, sí.
+
 ## Restaurar
 
 **Sustituye todos los datos actuales** por los de la copia. Para antes la web y la API con `Ctrl+C`.

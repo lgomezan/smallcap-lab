@@ -173,6 +173,7 @@ def compose(docker: str, *args: str) -> list[str]:
 def prepare_data(env: Env) -> None:
     run([PY, "-m", "alembic", "upgrade", "head"], cwd=API, env=env)
     run([PY, "-m", "app.cli", "seed-content"], cwd=API, env=env)
+    run([PY, "-m", "app.cli", "seed-market"], cwd=API, env=env)
 
 
 # --- Processes ---------------------------------------------------------------------------
@@ -496,7 +497,7 @@ def main() -> int:
     check = commands.add_parser("check", help="Ejecutar todas las comprobaciones")
     check.add_argument("--skip-e2e", action="store_true")
     check.set_defaults(run=cmd_check)
-    user = commands.add_parser("user", help="create-user / reset-password")
+    user = commands.add_parser("user", help="create-user / reset-password / market-report")
     user.add_argument("rest", nargs=argparse.REMAINDER)
     user.set_defaults(run=cmd_user)
     args = parser.parse_args()

@@ -1,0 +1,52 @@
+{
+  "notice": "SINTÉTICO/DEMO: datos inventados, sin valor de mercado",
+  "checksum": "c570de8644e8009246f2c8396c96439203abf1142baa4e66891907b03e975c5f",
+  "manifest": {
+    "manifest_version": 1,
+    "source": {
+      "id": "synthetic-defects",
+      "name": "Datos sintéticos defectuosos",
+      "synthetic": true,
+      "rights": "Datos inventados por SmallCap Lab para pruebas. No describen ninguna empresa ni mercado.",
+      "redistribution_allowed": true,
+      "url": null
+    },
+    "version": "1",
+    "calendar_version": "us-equities-2015-2026.1",
+    "first_session": "2022-01-03",
+    "last_session": "2022-03-31",
+    "universe_complete": false,
+    "source_gaps": [],
+    "generator": {
+      "name": "app.modules.market.synthetic",
+      "version": 1,
+      "seed": 20211
+    },
+    "tables": {
+      "instruments": {
+        "rows": 8,
+        "sha256": "b09b6821be626e6c1ecd00e22fa2e4eaf0039e7929717cdce0d5e57674b4c6ed"
+      },
+      "symbols": {
+        "rows": 8,
+        "sha256": "f42f166f6c8788564b43218f20c6176d5957a4e4abef754984d760aae7a76fb6"
+      },
+      "bars": {
+        "rows": 477,
+        "sha256": "0abf3afc3ee6f15c5bcdde53e23bd1ba35986860f47aaa5191611fc5cc7e992f"
+      },
+      "actions": {
+        "rows": 2,
+        "sha256": "6484b98d06371c20ee148932c05d5c276c90e54a8ec214b1a0f328be2c6aecd1"
+      },
+      "facts": {
+        "rows": 1,
+        "sha256": "e0f438219c5aa438bc69b7172e0bd26baff7db64dc8cc3544021181f80b54999"
+      },
+      "floats": {
+        "rows": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  }
+}

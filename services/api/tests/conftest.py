@@ -1,6 +1,7 @@
 """Integration tests run against a real, throwaway PostgreSQL database named *_test."""
 
 import os
+import tempfile
 from collections.abc import Callable, Iterator
 
 import pytest
@@ -24,6 +25,7 @@ def _prepare_environment() -> str:
         SCL_WEB_ORIGINS="http://testserver",
         SCL_REGISTRATION_ENABLED="false",
         SCL_COOKIE_SECURE="false",
+        SCL_DATA_DIR=tempfile.mkdtemp(prefix="scl-test-data-"),
         SCL_MENTOR_API_KEY="",  # tests never reach a paid service
     )
     get_settings.cache_clear()

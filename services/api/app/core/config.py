@@ -15,6 +15,7 @@ class Settings(BaseSettings):
         env_prefix="SCL_", env_file=REPO_ROOT / ".env", extra="ignore", hide_input_in_errors=True
     )
 
+    data_dir: Path = REPO_ROOT / "data"  # price files; they can be rebuilt or imported again
     env: Literal["local", "test", "production"] = "local"
     database_url: str = Field(description="postgresql+psycopg://user:password@host:port/db")
     web_origins: str = "http://localhost:3000,http://127.0.0.1:3000"

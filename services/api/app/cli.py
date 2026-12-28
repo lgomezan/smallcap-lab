@@ -3,6 +3,8 @@
 python -m app.cli create-user --email ana@example.com --role admin
 python -m app.cli reset-password --email ana@example.com
 python -m app.cli seed-content
+python -m app.cli seed-market
+python -m app.cli market-report
 python -m app.cli export-openapi --output ../../packages/contracts/openapi.json
 """
 
@@ -24,6 +26,8 @@ from app.modules.content.seed import seed
 from app.modules.identity import service
 from app.modules.identity.models import Role
 from app.modules.identity.schemas import PASSWORD_MIN, RegisterRequest
+from app.modules.market import seed as market
+from app.modules.market.bars import BarStore, DatasetCorrupted
 
 
 def _read_password(from_stdin: bool) -> str:
@@ -61,6 +65,8 @@ def main(argv: list[str] | None = None) -> None:
     export.add_argument("--output", type=Path, required=True)
 
     commands.add_parser("seed-content", help="Cargar o actualizar las lecciones y fichas incluidas")
+    commands.add_parser("seed-market", help="Cargar y verificar los datos históricos sintéticos")
+    commands.add_parser("market-report", help="Resumen y calidad de los datos históricos")
     commands.add_parser("recreate-e2e-db", help="Vaciar la base de datos *_e2e de las pruebas")
 
     args = parser.parse_args(argv)
@@ -86,6 +92,21 @@ def main(argv: list[str] | None = None) -> None:
         )
         if report.kept:
             print(f"  Se respeta tu versión editada de: {', '.join(report.kept)}.")
+        return
+
+    if args.command in ("seed-market", "market-report"):
+        store = BarStore(get_settings().data_dir)
+        try:
+            with Session(get_engine()) as db:
+                if args.command == "market-report":
+                    print("\n".join(market.report(db, store)))
+                else:
+                    created = market.seed(db, store)
+                    print(f"Datos históricos SINTÉTICO/DEMO: {created} nuevos, verificados.")
+        except DatasetCorrupted as exc:
+            raise SystemExit(
+                f"ERROR: los datos históricos no coinciden con su huella ({exc})."
+            ) from None
         return
 
     email, password = _validated(args.email, _read_password(args.password_stdin))

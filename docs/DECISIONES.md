@@ -105,6 +105,34 @@ Cada página lleva un código de un solo uso y el navegador solo ejecuta los scr
 - Lo que PostgreSQL no puede guardar (un carácter nulo, un número enorme) responde 422, no 500.
 - Cada cambio hecho desde una ruta de administración deja quién, qué y cuándo en el registro técnico. No hay pantalla para consultarlo.
 
+## ADRs de E2.1 (2026-12-28)
+
+### ADR-025 · Dónde vive cada dato histórico
+- **Precios diarios:** un archivo Parquet por versión del conjunto, leído con DuckDB (dependencia nueva, gratuita y sin servidor). Solo `market/bars.py` sabe que hay archivos.
+- **Todo lo demás** (identidad, tickers, eventos, fundamentales, float, calidad): PostgreSQL, unido a la versión del conjunto.
+- La identidad del instrumento es permanente y no contiene ticker, nombre ni bolsa. Lo que cada versión dice de él va en tablas aparte, para que una corrección no altere versiones anteriores.
+- Los precios se guardan como decimales exactos y **siempre sin ajustar**. El precio ajustado llega en E2.3.
+
+### ADR-026 · Versiones congeladas
+- Una huella SHA-256 cubre cada tabla, la fuente, el calendario y las limitaciones declaradas. Se calcula sobre el contenido, no sobre los archivos, así que coincide en cualquier sistema. El identificador del conjunto sale de esa huella.
+- La base de datos rechaza modificar filas guardadas. Corregir es crear otra versión.
+- Si los precios guardados no coinciden con su huella, la API no los sirve.
+
+### ADR-027 · Toda pregunta lleva su momento
+- `as_of` es **obligatorio**, con fecha, hora y zona horaria: a las 16:00 y a las 16:01 no se sabe lo mismo. Sin él no hay respuesta, en vez de suponer «ahora».
+- Manda `available_at`. La hora de publicación se muestra, pero no decide.
+- La barra de una sesión existe desde su cierre. Los precios solo se pueden leer indicando el momento.
+- Una empresa que aún no cotizaba responde igual que una inexistente. El final de un ticker se cuenta cuando era público.
+
+### ADR-028 · Sesiones sin barra
+Nunca se rellenan. Cada una lleva un motivo: aún no cotizaba, suspendida, excluida, fallo reconocido de la fuente o **desconocido**. Un festivo no es una ausencia.
+
+### ADR-029 · Calidad que bloquea
+Once tipos de error crítico bloquean el conjunto entero; la API explica el motivo y no sirve sus datos. Los avisos no bloquean, porque un salto extremo puede ser real en una Small Cap. Los umbrales (precio ×2 o ÷2 sin split; ×1,6 sobre un split) son una elección propia, pendiente de contrastar con datos reales en E2.2.
+
+### ADR-030 · Calendario bursátil
+Lista explícita de cierres de 2015 a 2026, no reglas, porque los cierres extraordinarios no siguen ninguna. Fuera de ese rango se da error. Se cotejó con dos librerías públicas; la web de la bolsa no era accesible desde el entorno de desarrollo.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

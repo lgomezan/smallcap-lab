@@ -1,8 +1,8 @@
 # SmallCap Lab - estado del proyecto
 
 Fecha: 2026-12-28
-Entrega actual: **E1.5 Revisión final de E1 — COMPLETA, pendiente de validación del propietario**
-Siguiente entrega propuesta: **E2.1** Dominio histórico y datos sintéticos (no iniciada; requiere autorización expresa)
+Entrega actual: **E2.1 Dominio histórico y datos sintéticos — COMPLETA, pendiente de validación del propietario**
+Siguiente entrega propuesta: **E2.2** Evaluación de proveedores e ingesta (no iniciada; requiere autorización expresa)
 
 ## Qué existe y funciona
 
@@ -19,16 +19,37 @@ Siguiente entrega propuesta: **E2.1** Dominio histórico y datos sintéticos (no
 - [x] Progreso por persona: estado de cada lección, porcentaje, siguiente paso y qué repasar.
 - [x] Edición para administración (también de términos y tests): borradores, vista previa, publicación, retirada, historial y registro de fuentes.
 - [x] Interfaz en español, tema oscuro y claro, móvil y escritorio, con estados de carga, vacío, error y servicio caído.
-
 - [x] Mentor con citas a la versión exacta, historial privado que se puede borrar y respuesta honesta cuando no hay evidencia.
 - [x] Adaptador de IA con presupuesto mensual y límites, apagado por defecto.
 - [x] Descargar los datos propios, cambiar la contraseña y borrar la cuenta.
+- [x] Datos históricos en el servidor, **solo sintéticos**: identidad permanente, historial de tickers, precios diarios, eventos, fundamentales y float con su fecha de disponibilidad.
+- [x] Conjuntos de datos congelados con huella y control de calidad que bloquea los defectuosos.
+- [x] API de consulta que solo responde con lo que se sabía en el momento indicado.
 
 ## Qué NO existe todavía
 
 - [ ] Probar el mentor con un servicio de IA real: requiere aprobar un gasto.
 - [ ] Recuperar la contraseña por correo.
-- [ ] Datos de mercado (E2), estrategias y backtests (E3). No hay ningún dato de mercado real; lo único sintético son los ejemplos y figuras de las lecciones.
+- [ ] Datos de mercado reales y conexión con proveedores o la SEC (E2.2).
+- [ ] Pantallas para ver los datos históricos (E2.3 a E2.5). Hoy se ven por consola y API.
+- [ ] Estrategias y backtests (E3).
+
+## Criterios de aceptación de E2.1
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | Identidad permanente, separada del ticker | PASS |
+| 2 | Historial de tickers, precios diarios sin ajustar y eventos corporativos | PASS |
+| 3 | Fundamentales y float con fecha de publicación y de disponibilidad | PASS |
+| 4 | Conjuntos congelados, con huella e informe de calidad | PASS |
+| 5 | Migración reversible y API tipada | PASS |
+| 6 | Datos sintéticos deterministas y etiquetados, con 50 instrumentos o más | PASS (60) |
+| 7 | Cambios de ticker, exclusiones, huecos, splits, festivos y publicaciones tardías | PASS |
+| 8 | Tests de filtrado temporal, identidad, integridad y datos ausentes | PASS |
+| 9 | Mismo resultado en Windows | Se comprueba al abrir la Pull Request |
+| 10 | Sin compras ni datos «reales» inventados | PASS |
+
+**Matriz del PRD:** QA-02, QA-03 y QA-14 se comprueban en la capa de datos; volverán a probarse en el screener (E2.4) y el motor (E3). El resto sigue fuera de alcance.
 
 ## Criterios de aceptación de E1 completa (PRD §10.1)
 
@@ -39,7 +60,7 @@ Siguiente entrega propuesta: **E2.1** Dominio histórico y datos sintéticos (no
 | 3 | Progreso guardado y separado entre dos personas | PASS |
 | 4 | Mentor con fuentes; sin credenciales, degradación honesta | PASS sin IA; **NOT RUN** con una IA real |
 | 5 | Publicar una versión no altera los intentos anteriores | PASS |
-| 6 | Instalación reproducible desde el README | PASS en Linux, Windows y Codespaces con E1.4; E1.5 se comprueba al abrir la Pull Request |
+| 6 | Instalación reproducible desde el README | PASS en Linux, Windows y Codespaces |
 | 7 | Autenticación y permisos probados; secretos fuera del repositorio | PASS |
 | 8 | Tests del recorrido onboarding → lección → test → retomar | PASS |
 | 9 | Ningún rendimiento ficticio presentado como real | PASS |
@@ -125,6 +146,9 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 - **Recuperación de contraseña por correo:** no existe; necesita elegir un servicio de correo. Mientras tanto, `reset-password` por consola.
 - **Límite de intentos por IP:** confía en la cabecera `X-Forwarded-For` que llega por la web. Al publicar, el proxy de entrada debe sobrescribirla. El límite por correo no depende de ella.
 - **Bloqueo temporal:** alguien que conozca un correo puede provocar esperas de hasta 15 minutos en ese acceso.
+- **Los datos sintéticos no validan nada del mercado:** prueban que el programa respeta las fechas. La cobertura de un proveedor real sigue sin evaluar.
+- **Umbrales de calidad propios:** pendientes de contrastar con datos reales.
+- **Calendario hasta 2026:** hay que ampliarlo cada año. Se cotejó con dos librerías públicas, no con la web de la bolsa.
 - **Copias de seguridad:** manuales (`docs/PRIVACIDAD_Y_OPERACION.md`).
 - **Dependencias de desarrollo:** ESLint 9 está sin soporte (el plugin de Next aún no admite 10 completo) y el cliente de pruebas avisa de que `httpx` quedará obsoleto.
 - **Sin publicar en Internet.** El repositorio de GitHub es público: el código y estos documentos son visibles para cualquiera.
@@ -139,7 +163,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E1 y autorizar E2.1. Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
+1. Validar E2.1 y autorizar E2.2, que empieza comparando proveedores de datos sin comprar nada. Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
@@ -153,4 +177,5 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E1.2 Cursos y contenido | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.3 |
 | 2026-12-28 | E1.3 Glosario, tests y progreso | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.4 |
 | 2026-12-28 | E1.4 Mentor con fuentes | COMPLETA sin IA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.5 |
-| 2026-12-28 | E1.5 Revisión final de E1 | COMPLETA, por validar | `docs/TEST_EVIDENCE.md` | E2.1 con autorización |
+| 2026-12-28 | E1.5 Revisión final de E1 | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.1 |
+| 2026-12-28 | E2.1 Dominio histórico y datos sintéticos | COMPLETA, por validar | `docs/TEST_EVIDENCE.md` | E2.2 con autorización |
