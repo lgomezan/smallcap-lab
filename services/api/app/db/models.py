@@ -8,6 +8,7 @@ from app.modules.ingest.models import IngestionRun, RawCapture, SecFiling
 from app.modules.learning.models import LearnerProfile, LessonProgress, QuizAttempt
 from app.modules.market.models import (
     CorporateAction,
+    DataLicence,
     DatasetBlock,
     DatasetSnapshot,
     DataSource,
@@ -31,6 +32,7 @@ __all__ = [
     "ContentItem",
     "ContentVersion",
     "CorporateAction",
+    "DataLicence",
     "DataSource",
     "DatasetBlock",
     "DatasetSnapshot",

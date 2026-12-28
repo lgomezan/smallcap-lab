@@ -151,10 +151,10 @@ def _result(
 
 
 def _execute(
-    db: Session, store: BarStore, request: ScreenerRequest
+    db: Session, store: BarStore, user_id: uuid.UUID, request: ScreenerRequest
 ) -> tuple[ScreenerRun, DatasetSnapshot, DataSource]:
     """A run that has not been stored."""
-    snapshot, source = market.usable_snapshot(db, request.snapshot_id)
+    snapshot, source = market.usable_snapshot(db, request.snapshot_id, user_id)
     outcome = _screen(db, store, snapshot, request.definition, request.as_of)
     definition = _plain(request.definition)
     run = ScreenerRun(
@@ -171,13 +171,14 @@ def _execute(
 def preview(
     db: Session,
     store: BarStore,
+    user_id: uuid.UUID,
     request: ScreenerRequest,
     *,
     matched: bool,
     limit: int,
     offset: int,
 ) -> ScreenerResult:
-    run, snapshot, source = _execute(db, store, request)
+    run, snapshot, source = _execute(db, store, user_id, request)
     return ScreenerResult.model_validate(
         _result(db, snapshot, source, run, matched=matched, limit=limit, offset=offset)
     )
@@ -191,7 +192,7 @@ def save(db: Session, store: BarStore, user_id: uuid.UUID, request: RunRequest) 
         raise ApiError(
             409, "TOO_MANY_RUNS", f"Puedes guardar {MAX_RUNS} búsquedas. Borra alguna antes."
         )
-    run, snapshot, source = _execute(db, store, request)
+    run, snapshot, source = _execute(db, store, user_id, request)
     run.user_id, run.name = user_id, request.name
     db.add(run)
     db.commit()
@@ -234,7 +235,7 @@ def _mine(
     if run is None or run.user_id != user_id:
         raise ApiError(404, "NOT_FOUND", "No existe esa búsqueda guardada.")
     # A dataset blocked later is not served, not even through an old search.
-    return run, *market.usable_snapshot(db, run.snapshot_id)
+    return run, *market.usable_snapshot(db, run.snapshot_id, user_id)
 
 
 def read(
@@ -257,6 +258,7 @@ def verify(db: Session, store: BarStore, user_id: uuid.UUID, key: uuid.UUID) -> 
     again, _, _ = _execute(
         db,
         store,
+        user_id,
         ScreenerRequest(
             snapshot_id=run.snapshot_id,
             as_of=run.as_of,

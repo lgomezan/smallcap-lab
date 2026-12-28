@@ -139,7 +139,7 @@ def _same(db: Session, run: BacktestRun, statuses: Sequence[str]) -> bool:
 def queue(
     db: Session, user_id: uuid.UUID, definition: StrategyDefinition, wanted: list[BacktestRun]
 ) -> None:
-    if reasons := strategies.blockers(db, definition):
+    if reasons := strategies.blockers(db, user_id, definition):
         raise ApiError(409, "CANNOT_SIMULATE", " ".join(reasons))
     if any(_same(db, run, ACTIVE) for run in wanted):
         raise ApiError(409, "ALREADY_RUNNING", "Ese mismo backtest ya está en marcha.")
@@ -201,10 +201,10 @@ def delete(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> None:
 # Reading
 
 
-def _blocked(db: Session, snapshot_id: str) -> str | None:
+def _blocked(db: Session, user_id: uuid.UUID, snapshot_id: str) -> str | None:
     """Blocking a dataset also closes the figures that came out of it."""
     try:
-        market.usable_snapshot(db, uuid.UUID(snapshot_id))
+        market.usable_snapshot(db, uuid.UUID(snapshot_id), user_id)
     except ApiError as error:
         return error.message
     return None
@@ -271,7 +271,7 @@ def my_runs(
         definition = versions[key]
         snapshot = str(definition.validation.snapshot_id)
         if snapshot not in blocked:
-            blocked[snapshot] = _blocked(db, snapshot) is not None
+            blocked[snapshot] = _blocked(db, user_id, snapshot) is not None
         headline = None
         if equity is not None and not blocked[snapshot]:
             headline = _headline(equity, definition.sizing.initial_cash, trades)
@@ -292,7 +292,7 @@ def _result(
     result = db.get(BacktestResult, key)
     if result is None:
         raise ApiError(409, "NO_RESULT", "Este backtest no tiene ningún resultado.")
-    if reason := _blocked(db, result.manifest["dataset"]["snapshot_id"]):
+    if reason := _blocked(db, user_id, result.manifest["dataset"]["snapshot_id"]):
         raise ApiError(409, "DATASET_BLOCKED", reason)
     return run, result, definition_of(db, run)
 
@@ -307,7 +307,9 @@ def read(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> RunDetail:
     definition = definition_of(db, run)
     result = db.get(BacktestResult, key)
     unavailable = (
-        _blocked(db, result.manifest["dataset"]["snapshot_id"]) if result is not None else None
+        _blocked(db, user_id, result.manifest["dataset"]["snapshot_id"])
+        if result is not None
+        else None
     )
     report, headline = None, None
     initial = definition.sizing.initial_cash
@@ -526,7 +528,7 @@ def trade(db: Session, user_id: uuid.UUID, key: uuid.UUID, number: int) -> Trade
 
 def export(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> RunExport:
     run, result, definition = _result(db, user_id, key)
-    _, source = market.usable_snapshot(db, definition.validation.snapshot_id)
+    _, source = market.usable_snapshot(db, definition.validation.snapshot_id, user_id)
     if not source.redistribution_allowed:  # it has the prices of every order
         raise ApiError(
             403, "EXPORT_NOT_ALLOWED", "Los derechos de estos datos no permiten descargarlos."

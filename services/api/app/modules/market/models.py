@@ -34,6 +34,16 @@ class DataSource(Base):
     url: Mapped[str | None] = mapped_column(String(500))
 
 
+class DataLicence(Base):
+    """The one person who may see a source with a personal licence. Without it, nobody does."""
+
+    __tablename__ = "data_licences"
+
+    source_id: Mapped[str] = mapped_column(ForeignKey("data_sources.id"), primary_key=True)
+    user_id: Mapped[uuid.UUID] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"))
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+
+
 class DatasetSnapshot(Base):
     """A frozen copy of a source. A correction is another snapshot; a trigger rejects updates."""
 

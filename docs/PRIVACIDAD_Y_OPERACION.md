@@ -14,6 +14,7 @@
 | Backtests y sus resultados | Tu investigación | Hasta que los borres tú, su estrategia o la cuenta |
 | Diario de experimentos | Tu investigación | Hasta que borres su estrategia o la cuenta. No se borran entradas sueltas |
 | Fechas que has visto en backtests, sin sus cifras | Avisar de que una prueba final ya no es nueva | Hasta borrar la cuenta, aunque borres el backtest o la estrategia |
+| De qué cuenta es cada licencia de datos | Que solo su titular vea esos datos | Hasta que se retire al titular o se borre la cuenta |
 | Quién bloqueó o desbloqueó un conjunto de datos | Trazabilidad | Se conserva; al borrar la cuenta deja de estar unido a la persona |
 | Uso del mentor: fecha, coste y modelo, sin la pregunta | Límite de gasto | Se conserva; al borrar la cuenta deja de estar unido a la persona |
 | Registro técnico: ruta, resultado, duración e identificador interno | Diagnóstico y rastro de cambios de administración | Donde se ejecute la aplicación; no hay borrado automático |

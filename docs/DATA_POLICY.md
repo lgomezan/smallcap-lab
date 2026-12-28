@@ -18,5 +18,6 @@ No real-market vendor or licensed historical dataset is present. The provider co
 9. (E2.2) Every ingestion keeps the original answers with their URL, time and SHA-256. Credentials travel in headers, never in stored URLs.
 10. (E2.2) A SEC filing is available at the latest reading of its acceptance time and never before 6:00 New York of its filing date.
 11. (E2.2) A provider under a personal licence may not feed screens that other people can see, nor may its tables be sent to a hosted AI service.
+12. (ADR-068) A source that is neither synthetic nor redistributable is closed to every account, administrators included, until its licence holder is named from the console. There is one holder per source.
 
 After E3.0, document all simulator price/fill policies.

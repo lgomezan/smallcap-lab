@@ -42,6 +42,7 @@ from app.modules.strategy.models import Strategy, StrategyVersion
 from app.modules.strategy.templates import TEMPLATES
 
 Json = dict[str, Any]
+ANYONE = uuid.UUID(int=1)  # synthetic data are for everybody
 Bars = Sequence[tuple[str, str, int] | None]  # open, close and volume
 SPIKE = Path(__file__).parents[3] / "spikes" / "e3_0_engines"
 FIRST, SOURCE = date(2022, 1, 3), "demo"
@@ -641,9 +642,11 @@ def test_the_same_run_gives_the_same_hash(
     db: Session, store: BarStore, snapshot: DatasetSnapshot
 ) -> None:
     wanted = stored(snapshot)
-    first = service.simulate(db, store, wanted, "base")
-    assert service.simulate(db, store, wanted, "base") == first
-    assert service.simulate(db, store, wanted, "stress").result_sha256 != first.result_sha256
+    first = service.simulate(db, store, ANYONE, wanted, "base")
+    assert service.simulate(db, store, ANYONE, wanted, "base") == first
+    assert (
+        service.simulate(db, store, ANYONE, wanted, "stress").result_sha256 != first.result_sha256
+    )
     manifest = first.manifest
     assert manifest["label"] == "SINTETICO/DEMO"
     assert manifest["strategy_sha256"] == digest(wanted)
@@ -666,12 +669,12 @@ def test_it_stops_without_a_result(db: Session, store: BarStore, snapshot: Datas
     base["sizing"]["position_fraction"] = "0.02"
     base["exit"]["delisting"] = "announced_amount_or_stop"
     with pytest.raises(ApiError) as stop:
-        service.simulate(db, store, StrategyDefinition.model_validate(base), "base")
+        service.simulate(db, store, ANYONE, StrategyDefinition.model_validate(base), "base")
     assert stop.value.code == "SIMULATION_STOPPED"
     assert "se ha detenido" in stop.value.message
     assert "01/09/2021" in stop.value.message
     with pytest.raises(ApiError) as blocked:
-        service.simulate(db, store, rules(), "base")
+        service.simulate(db, store, ANYONE, rules(), "base")
     assert blocked.value.code == "CANNOT_SIMULATE"
 
 

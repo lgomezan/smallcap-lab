@@ -156,14 +156,16 @@ def market_moment(day: date) -> MomentOut:
 
 
 @router.get("/datasets")
-def list_datasets(db: Db) -> list[DatasetSummary]:
-    return [_summary(db, *row) for row in service.snapshots(db)]
+def list_datasets(identity: CurrentIdentity, db: Db) -> list[DatasetSummary]:
+    return [_summary(db, *row) for row in service.visible_snapshots(db, identity.user.id)]
 
 
 @router.get("/datasets/{snapshot_id}/quality", responses=error_responses(404))
-def dataset_quality(snapshot_id: uuid.UUID, db: Db) -> QualityOut:
+def dataset_quality(snapshot_id: uuid.UUID, identity: CurrentIdentity, db: Db) -> QualityOut:
     """Also for blocked datasets: it is where the reason is explained."""
-    row = next((r for r in service.snapshots(db) if r[0].id == snapshot_id), None)
+    row = next(
+        (r for r in service.visible_snapshots(db, identity.user.id) if r[0].id == snapshot_id), None
+    )
     if row is None:
         raise ApiError(404, "NOT_FOUND", "No existe ese conjunto de datos.")
     return QualityOut(
@@ -178,12 +180,13 @@ def dataset_quality(snapshot_id: uuid.UUID, db: Db) -> QualityOut:
 def list_instruments(
     snapshot_id: uuid.UUID,
     as_of: AsOf,
+    identity: CurrentIdentity,
     db: Db,
     query: Annotated[str, Query(max_length=80)] = "",
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
     offset: Annotated[int, Query(ge=0, le=100_000)] = 0,
 ) -> InstrumentPage:
-    snapshot, source = service.usable_snapshot(db, snapshot_id)
+    snapshot, source = service.usable_snapshot(db, snapshot_id, identity.user.id)
     universe = service.universe(db, snapshot, as_of)
     found = service.matching(universe, query)
     return InstrumentPage(
@@ -197,9 +200,9 @@ def list_instruments(
 
 @router.get("/market/instruments/{instrument_id}", responses=error_responses(404, 409))
 def read_instrument(
-    instrument_id: uuid.UUID, snapshot_id: uuid.UUID, as_of: AsOf, db: Db
+    instrument_id: uuid.UUID, snapshot_id: uuid.UUID, as_of: AsOf, identity: CurrentIdentity, db: Db
 ) -> InstrumentOut:
-    snapshot, source = service.usable_snapshot(db, snapshot_id)
+    snapshot, source = service.usable_snapshot(db, snapshot_id, identity.user.id)
     found = service.profile(db, snapshot, instrument_id, as_of)
     return InstrumentOut(
         dataset=dataset_ref(snapshot, source),
@@ -219,6 +222,7 @@ def read_bars(
     instrument_id: uuid.UUID,
     snapshot_id: uuid.UUID,
     as_of: AsOf,
+    identity: CurrentIdentity,
     db: Db,
     store: Bars,
     start: Annotated[date | None, Query(alias="from")] = None,
@@ -226,7 +230,7 @@ def read_bars(
     price_basis: PriceBasis = "raw",
 ) -> BarsOut:
     _ordered(start, end)
-    snapshot, source = service.usable_snapshot(db, snapshot_id)
+    snapshot, source = service.usable_snapshot(db, snapshot_id, identity.user.id)
     adjusted = price_basis == "split_adjusted"
     found = service.history(
         db, store, snapshot, instrument_id, as_of, start, end, adjusted=adjusted

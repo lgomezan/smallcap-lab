@@ -16,7 +16,7 @@ from app.modules.backtest.words import REASONS
 from app.modules.market.bars import BarStore
 from app.modules.strategy.describe import number, usd
 from app.modules.strategy.dsl import StrategyDefinition
-from app.modules.strategy.models import StrategyVersion
+from app.modules.strategy.models import Strategy, StrategyVersion
 
 
 def simulate(
@@ -29,7 +29,8 @@ def simulate(
     if row is None:
         raise ApiError(404, "NOT_FOUND", "No existe esa estrategia o esa versión.")
     definition = StrategyDefinition.model_validate(row.definition)
-    run = service.simulate(db, store, definition, SCENARIOS[costs])
+    owner = db.get_one(Strategy, key).user_id
+    run = service.simulate(db, store, owner, definition, SCENARIOS[costs])
     manifest, outcome = run.manifest, run.outcome
     filled = sum(o["status"] == "filled" for o in outcome["orders"])
     reasons = Counter(o["reason"] for o in outcome["orders"] if o["status"] == "rejected")

@@ -50,7 +50,7 @@ def create(db: Session, user_id: uuid.UUID, request: CaseIn) -> CaseOut:
         raise ApiError(
             409, "TOO_MANY_CASES", f"Puedes tener {MAX_CASES} casos. Borra alguno antes."
         )
-    snapshot, _ = market.usable_snapshot(db, request.snapshot_id)
+    snapshot, _ = market.usable_snapshot(db, request.snapshot_id, user_id)
     as_of = _close(snapshot, request.as_of)
     found = market.profile(db, snapshot, request.instrument_id, as_of)
     if request.run_id is not None:
@@ -144,7 +144,7 @@ def read(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> CaseOut:
 
 def advance(db: Session, user_id: uuid.UUID, key: uuid.UUID, request: AdvanceIn) -> CaseOut:
     case = _mine(db, user_id, key, locked=True)
-    snapshot, _ = market.usable_snapshot(db, case.snapshot_id)
+    snapshot, _ = market.usable_snapshot(db, case.snapshot_id, user_id)
     if request.after != case.as_of:
         raise ApiError(
             409, "CASE_MOVED", "Este caso ya estaba en otra sesión. Se muestra dónde va ahora."

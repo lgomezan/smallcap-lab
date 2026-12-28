@@ -112,6 +112,7 @@ def work_once(engine: Engine, store: BarStore, stop: threading.Event | None = No
             result = service.simulate(
                 db,
                 store,
+                run.user_id,
                 definition_of(db, run),
                 SCENARIOS[run.scenario],
                 progress,

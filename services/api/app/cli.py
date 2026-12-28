@@ -8,6 +8,7 @@ python -m app.cli market-report
 python -m app.cli ingest --source synthetic-feed
 python -m app.cli ingest --source sec-edgar --cik 320193
 python -m app.cli ingestions
+python -m app.cli license-data --source IDENTIFICADOR --email ana@example.com
 python -m app.cli replay --run IDENTIFICADOR
 python -m app.cli backtest --strategy IDENTIFICADOR --costs base
 python -m app.cli export-openapi --output ../../packages/contracts/openapi.json
@@ -36,6 +37,7 @@ from app.modules.identity.models import Role
 from app.modules.identity.schemas import PASSWORD_MIN, RegisterRequest
 from app.modules.ingest import console as ingest
 from app.modules.market import seed as market
+from app.modules.market import service as market_service
 from app.modules.market.bars import BarStore, DatasetCorrupted
 
 
@@ -79,6 +81,11 @@ def main(argv: list[str] | None = None) -> None:
     bring = commands.add_parser("ingest", help="Traer datos de una fuente configurada")
     bring.add_argument("--source", choices=ingest.SOURCES, required=True)
     bring.add_argument("--cik", help="Empresa en la SEC (solo sec-edgar)")
+    grant = commands.add_parser("license-data", help="Decir quién puede ver una fuente personal")
+    grant.add_argument("--source", required=True)
+    who = grant.add_mutually_exclusive_group(required=True)
+    who.add_argument("--email", help="Cuenta del titular de la licencia")
+    who.add_argument("--end", action="store_true", help="Retirar al titular: no la verá nadie")
     commands.add_parser("ingestions", help="Fuentes disponibles y últimas ingestas")
     again = commands.add_parser("replay", help="Repetir una ingesta sin conexión y compararla")
     again.add_argument("--run", type=uuid.UUID, required=True)
@@ -138,6 +145,22 @@ def main(argv: list[str] | None = None) -> None:
             else:
                 lines = ingest.overview(db, get_settings())
         print("\n".join(lines))
+        return
+
+    if args.command == "license-data":
+        with Session(get_engine()) as db:
+            try:
+                if args.end:
+                    market_service.end_licence(db, args.source)
+                    print("Titular retirado. Nadie puede ver esa fuente en la web.")
+                    return
+                holder = service.get_user_by_email(db, args.email.strip().lower())
+                if holder is None:
+                    raise SystemExit("ERROR: no existe ninguna cuenta con ese correo.")
+                market_service.license_to(db, args.source, holder.id)
+                print("Titular guardado. Solo esa cuenta puede ver esa fuente.")
+            except ApiError as exc:
+                raise SystemExit(f"ERROR: {exc.message}") from None
         return
 
     if args.command == "backtest":

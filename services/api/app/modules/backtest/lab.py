@@ -121,8 +121,8 @@ def _robustness(
     original = next(row.done for row in costs if row.scenario == "base")
     sensitivity = _sensitivity(definition, done, original)
     final = _final_test(db, user_id, strategy_id, version, definition, done)
-    blockers = strategies.blockers(db, definition)
-    synthetic, complete, caps = _data(db, definition, usable=not blockers)
+    blockers = strategies.blockers(db, user_id, definition)
+    synthetic, complete, caps = _data(db, user_id, definition, usable=not blockers)
     return Robustness(
         label=LABEL if synthetic else None,
         strategy_id=strategy_id,
@@ -146,11 +146,11 @@ def _robustness(
 
 
 def _data(
-    db: Session, definition: StrategyDefinition, *, usable: bool
+    db: Session, user_id: uuid.UUID, definition: StrategyDefinition, *, usable: bool
 ) -> tuple[bool, bool, tuple[int, int] | None]:
     if not usable:
         return False, False, None
-    snapshot, source = market.usable_snapshot(db, definition.validation.snapshot_id)
+    snapshot, source = market.usable_snapshot(db, definition.validation.snapshot_id, user_id)
     coverage = market.coverage(db, snapshot)
     caps = None
     if definition.universe.market_cap:
@@ -198,7 +198,7 @@ def _final_test(
         notices = looks.notices_of(db, db.get_one(BacktestRun, opened[-1].run.id))
     else:
         try:
-            snapshot, _ = market.usable_snapshot(db, definition.validation.snapshot_id)
+            snapshot, _ = market.usable_snapshot(db, definition.validation.snapshot_id, user_id)
             own = (strategy_id, version)
             now = datetime.now(UTC)
             notices = looks.notices(db, user_id, own, snapshot.source_id, dates, now)
@@ -335,7 +335,7 @@ def audit(db: Session, user_id: uuid.UUID, strategy_id: uuid.UUID, version: int)
     lab = _robustness(db, user_id, strategy_id, version, definition, found.done)
     if lab.blockers:
         raise ApiError(409, "CANNOT_SIMULATE", " ".join(lab.blockers))
-    snapshot, source = market.usable_snapshot(db, definition.validation.snapshot_id)
+    snapshot, source = market.usable_snapshot(db, definition.validation.snapshot_id, user_id)
     audited = []
     for one in reversed(found.done):
         run = found.runs[one.run.id]
