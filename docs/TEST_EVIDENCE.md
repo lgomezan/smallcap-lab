@@ -9,7 +9,7 @@ Mismo entorno cloud. **Todos los datos son sintéticos.**
 | Comprobación | Resultado | Detalle |
 |---|---|---|
 | `./scripts/check.sh` | PASS | 12 de 12 comprobaciones |
-| · API con PostgreSQL real (pytest) | PASS | 0 tests |
+| · API con PostgreSQL real (pytest) | PASS | 207 tests |
 | · Web (vitest) | PASS | 51 tests; nuevos: fechas, huecos, marcas del eje y lectura del gráfico |
 | · Navegador (Playwright), escritorio y móvil | PASS | 92 casos definidos; los que solo aplican a un tamaño se omiten en el otro |
 | Fugas de futuro en el código de la página | PASS | Cambio de nombre y exclusión de bolsa: no aparecen en lo que envía el servidor el día anterior |
