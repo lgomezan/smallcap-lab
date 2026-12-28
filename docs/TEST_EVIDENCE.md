@@ -2,6 +2,23 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E2.1 — 2026-12-28
+
+Mismo entorno cloud. **Todos los datos son sintéticos**: estas pruebas no dicen nada sobre un mercado ni un proveedor reales.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS | 12 de 12 comprobaciones |
+| · API con PostgreSQL real (pytest) | PASS | 168 tests. Nuevos: calendario, huellas, cada tipo de error de calidad, datos manipulados o dañados, y consultas en fechas pasadas |
+| · Web (vitest) y navegador (Playwright) | PASS | 41 y 71 tests, sin cambios: esta entrega no añade pantallas |
+| Fugas de futuro introducidas a propósito | PASS | 7 de 7 detectadas: eventos, fundamentales, float, precios, tickers futuros, final de un ticker y barra antes del cierre |
+| Calendario frente a `exchange_calendars` 4.13.4 y `pandas_market_calendars` 5.7.3 | PASS | Idénticas las 3.017 sesiones de 2015 a 2026, con apertura y cierre. Las librerías no forman parte del proyecto |
+| Calendario frente a la web de la bolsa | BLOCKED | No accesible desde el entorno de desarrollo |
+| Migración `0005` revertida y reaplicada con datos | PASS | Volver a `0004` borra solo los datos históricos; cuentas y contenido se conservan |
+| Datos históricos perdidos y regenerados | PASS | Misma huella |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
+| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+
 ## E1.5 — 2026-12-28
 
 Mismo entorno cloud. Detalle de lo encontrado y corregido en `ESTADO_PROYECTO.md`.
@@ -19,7 +36,7 @@ Mismo entorno cloud. Detalle de lo encontrado y corregido en `ESTADO_PROYECTO.md
 | Lector de pantalla con una persona usuaria | NOT RUN | Necesita una persona |
 | Revisión de seguridad externa | NOT RUN | Recomendada antes de publicar |
 | Mentor con una IA real | NOT RUN | Requiere clave y presupuesto aprobado |
-| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Commit `2fc1a40`, a la primera |
 
 ## E1.4 — 2026-12-28
 

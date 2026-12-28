@@ -228,5 +228,19 @@ Sections 1-7 remain the reference. This is what exists today and where it differ
 | `MentorMessage`, `conversation_id` | Threads | Independent question and answer: `mentor_exchanges`, `mentor_citations`; spend in `mentor_usage` |
 | Browser to API | Not specified | Same origin through the web proxy, no CORS; nonce-based script policy |
 | Account | Not specified | `PUT /me/password`, `GET /me/export`, `POST /me/deletion` |
-| Parquet, DuckDB, job runner, market data | E2+ | Not started |
+| Job runner, real market data | E2+ | Not started |
 | Password recovery by email | PRD E1-P01 | Not built: needs an email service. Console command instead |
+
+## 9. As built in E2.1
+
+| Topic | Reference | As built |
+|---|---|---|
+| Module | `marketdata/providers/PIT/query` | `market`: `calendar`, `dataset`, `bars` (Parquet + DuckDB), `pit` (pure as-of functions), `quality`, `synthetic`, `service`, `router`. No provider interface until E2.2 |
+| `Instrument` | Type, issuer refs, exchange | Only the permanent identity. Type and CIK are in `snapshot_instruments`; exchange is in `symbol_history` |
+| `SymbolHistory` | - | Also carries the historical name. `valid_to` is the last day included |
+| `CorporateAction` | Type and ratio | `split` (`shares_before`, `shares_after`), `cash_dividend`, `delisting`, `suspension`, `resumption` |
+| `DailyBar` | `snapshot_id` column | One file per snapshot; known at the close of its session |
+| `FundamentalFact.revision_id` | - | `revision`, an integer |
+| `as_of` | Optional in the example | Mandatory, with time zone |
+| Blocked snapshot | Exploratory with disclaimer if safe | Not served at all (409); its quality report is |
+| Routes | §4 | `GET /market/calendar`, `/market/instruments`, `/market/instruments/{id}`, `/market/instruments/{id}/bars`, `/datasets`, `/datasets/{id}/quality` |

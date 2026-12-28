@@ -11,6 +11,8 @@ from app.modules.identity.models import Role, User
 
 SAMPLES = {
     "{session_id}": str(uuid.uuid4()),
+    "{snapshot_id}": str(uuid.uuid4()),
+    "{instrument_id}": str(uuid.uuid4()),
     "{item_id}": str(uuid.uuid4()),
     "{number}": "1",
     "{module_code}": "A01",

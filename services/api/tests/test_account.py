@@ -196,6 +196,8 @@ def test_no_endpoint_breaks_with_hostile_input(
     item = browser.get("/api/v1/admin/content").json()[0]["id"]
     samples = {
         "session_id": item,
+        "snapshot_id": item,
+        "instrument_id": item,
         "item_id": item,
         "attempt_id": item,
         "module_code": "A01",

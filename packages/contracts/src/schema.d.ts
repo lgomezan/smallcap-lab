@@ -667,6 +667,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/market/calendar": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Market Calendar */
+        get: operations["market_calendar"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/datasets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Datasets */
+        get: operations["list_datasets"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/datasets/{snapshot_id}/quality": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Dataset Quality
+         * @description Also for blocked datasets: it is where the reason is explained.
+         */
+        get: operations["dataset_quality"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/market/instruments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Instruments */
+        get: operations["list_instruments"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/market/instruments/{instrument_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Instrument */
+        get: operations["read_instrument"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/market/instruments/{instrument_id}/bars": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Bars */
+        get: operations["read_bars"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/export": {
         parameters: {
             query?: never;
@@ -688,6 +793,28 @@ export interface paths {
 export type webhooks = Record<string, never>;
 export interface components {
     schemas: {
+        /** AbsenceOut */
+        AbsenceOut: {
+            /**
+             * First Session
+             * Format: date
+             */
+            first_session: string;
+            /**
+             * Last Session
+             * Format: date
+             */
+            last_session: string;
+            /** Sessions */
+            sessions: number;
+            reason: components["schemas"]["AbsenceReason"];
+        };
+        /**
+         * AbsenceReason
+         * @description Why a session has no bar. An absent bar is never filled in.
+         * @enum {string}
+         */
+        AbsenceReason: "not_listed" | "suspended" | "delisted" | "no_coverage" | "unknown";
         /** AcademyMap */
         AcademyMap: {
             /** Modules */
@@ -737,6 +864,37 @@ export interface components {
             /** Sessions */
             sessions: components["schemas"]["SessionOut"][];
         };
+        /** ActionOut */
+        ActionOut: {
+            action_type: components["schemas"]["ActionType"];
+            /**
+             * Effective On
+             * Format: date
+             */
+            effective_on: string;
+            /** Published At */
+            published_at: string | null;
+            /**
+             * Available At
+             * Format: date-time
+             */
+            available_at: string;
+            /** Shares Before */
+            shares_before: number | null;
+            /** Shares After */
+            shares_after: number | null;
+            /** Amount */
+            amount: string | null;
+            /** Note */
+            note: string;
+            /** Source Id */
+            source_id: string;
+        };
+        /**
+         * ActionType
+         * @enum {string}
+         */
+        ActionType: "split" | "cash_dividend" | "delisting" | "suspension" | "resumption";
         /** AdminUserOut */
         AdminUserOut: {
             /**
@@ -827,6 +985,59 @@ export interface components {
              */
             created_at: string;
         };
+        /** BarOut */
+        BarOut: {
+            /**
+             * Session Date
+             * Format: date
+             */
+            session_date: string;
+            /** Open */
+            open: string;
+            /** High */
+            high: string;
+            /** Low */
+            low: string;
+            /** Close */
+            close: string;
+            /** Volume */
+            volume: number;
+        };
+        /** BarsOut */
+        BarsOut: {
+            dataset: components["schemas"]["DatasetRef"];
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            /**
+             * Instrument Id
+             * Format: uuid
+             */
+            instrument_id: string;
+            /**
+             * Price Basis
+             * @default raw
+             * @constant
+             */
+            price_basis: "raw";
+            /** Visible Through */
+            visible_through: string | null;
+            /** Bars */
+            bars: components["schemas"]["BarOut"][];
+            /** Absences */
+            absences: components["schemas"]["AbsenceOut"][];
+        };
+        /** CalendarOut */
+        CalendarOut: {
+            /** Calendar Version */
+            calendar_version: string;
+            /** Timezone */
+            timezone: string;
+            /** Sessions */
+            sessions: components["schemas"]["MarketSessionOut"][];
+        };
         /** ChatRequest */
         ChatRequest: {
             /** Question */
@@ -862,6 +1073,11 @@ export interface components {
              */
             current: boolean;
         };
+        /**
+         * Confidence
+         * @enum {string}
+         */
+        Confidence: "high" | "medium" | "low";
         /** CourseOut */
         CourseOut: {
             /** Code */
@@ -874,6 +1090,100 @@ export interface components {
             suggested_before: string | null;
             /** Lessons */
             lessons: components["schemas"]["LessonSummary"][];
+        };
+        /** Coverage */
+        Coverage: {
+            /** Instruments */
+            instruments: number;
+            /** Delisted */
+            delisted: number;
+            /** Sessions */
+            sessions: number;
+            /** Bars */
+            bars: number;
+            /** Bars Expected */
+            bars_expected: number;
+            /** Bars Absent */
+            bars_absent: {
+                [key: string]: number;
+            };
+            /** With Fundamentals */
+            with_fundamentals: number;
+            /** With Market Cap */
+            with_market_cap: number;
+            /** With Float */
+            with_float: number;
+            /** Corporate Actions */
+            corporate_actions: number;
+            /** Universe Complete */
+            universe_complete: boolean;
+        };
+        /**
+         * DatasetRef
+         * @description Goes with every answer that carries market data.
+         */
+        DatasetRef: {
+            /**
+             * Snapshot Id
+             * Format: uuid
+             */
+            snapshot_id: string;
+            /** Source */
+            source: string;
+            /** Version */
+            version: string;
+            /** Checksum */
+            checksum: string;
+            /** Synthetic */
+            synthetic: boolean;
+            /** Label */
+            label: string | null;
+        };
+        /** DatasetSummary */
+        DatasetSummary: {
+            /**
+             * Snapshot Id
+             * Format: uuid
+             */
+            snapshot_id: string;
+            /** Source */
+            source: string;
+            /** Version */
+            version: string;
+            /** Checksum */
+            checksum: string;
+            /** Synthetic */
+            synthetic: boolean;
+            /** Label */
+            label: string | null;
+            /** Source Id */
+            source_id: string;
+            /** Rights */
+            rights: string;
+            /** Redistribution Allowed */
+            redistribution_allowed: boolean;
+            /** Calendar Version */
+            calendar_version: string;
+            /**
+             * First Session
+             * Format: date
+             */
+            first_session: string;
+            /**
+             * Last Session
+             * Format: date
+             */
+            last_session: string;
+            /**
+             * Ingested At
+             * Format: date-time
+             */
+            ingested_at: string;
+            /**
+             * Verdict
+             * @enum {string}
+             */
+            verdict: "passed" | "warnings" | "blocked";
         };
         /** DraftUpdate */
         DraftUpdate: {
@@ -898,6 +1208,11 @@ export interface components {
         ErrorResponse: {
             error: components["schemas"]["ErrorBody"];
         };
+        /**
+         * Exchange
+         * @enum {string}
+         */
+        Exchange: "NASDAQ" | "NYSE";
         /** ExchangeOut */
         ExchangeOut: {
             /**
@@ -934,6 +1249,30 @@ export interface components {
          * @enum {string}
          */
         ExperienceLevel: "none" | "basic" | "intermediate" | "advanced";
+        /** FactOut */
+        FactOut: {
+            metric: components["schemas"]["Metric"];
+            /**
+             * Period End
+             * Format: date
+             */
+            period_end: string;
+            /** Revision */
+            revision: number;
+            /** Value */
+            value: string;
+            /** Unit */
+            unit: string;
+            /** Published At */
+            published_at: string | null;
+            /**
+             * Available At
+             * Format: date-time
+             */
+            available_at: string;
+            /** Source Id */
+            source_id: string;
+        };
         /**
          * Fallback
          * @description Why the reply shows passages instead of a written answer.
@@ -953,6 +1292,26 @@ export interface components {
          * @enum {string}
          */
         Figure: "order_book" | "dilution" | "candles" | "split" | "drawdown" | "position_size";
+        /** FloatOut */
+        FloatOut: {
+            /**
+             * Observed On
+             * Format: date
+             */
+            observed_on: string;
+            /** Shares */
+            shares: number;
+            confidence: components["schemas"]["Confidence"];
+            /** Published At */
+            published_at: string | null;
+            /**
+             * Available At
+             * Format: date-time
+             */
+            available_at: string;
+            /** Source Id */
+            source_id: string;
+        };
         /** GlossaryPage */
         GlossaryPage: {
             /** Items */
@@ -982,6 +1341,56 @@ export interface components {
              */
             status: "ok";
         };
+        /** InstrumentOut */
+        InstrumentOut: {
+            dataset: components["schemas"]["DatasetRef"];
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            instrument: components["schemas"]["InstrumentSummary"];
+            /** Symbols */
+            symbols: components["schemas"]["SymbolPeriod"][];
+            /** Actions */
+            actions: components["schemas"]["ActionOut"][];
+            /** Facts */
+            facts: components["schemas"]["FactOut"][];
+            float_shares: components["schemas"]["FloatOut"] | null;
+        };
+        /** InstrumentPage */
+        InstrumentPage: {
+            dataset: components["schemas"]["DatasetRef"];
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            /** Total */
+            total: number;
+            /** Items */
+            items: components["schemas"]["InstrumentSummary"][];
+        };
+        /** InstrumentSummary */
+        InstrumentSummary: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            instrument_type: components["schemas"]["InstrumentType"];
+            /** Symbol */
+            symbol: string;
+            /** Name */
+            name: string;
+            exchange: components["schemas"]["Exchange"];
+            status: components["schemas"]["ListingStatus"];
+        };
+        /**
+         * InstrumentType
+         * @enum {string}
+         */
+        InstrumentType: "common_stock" | "adr" | "etf";
         /** ItemCreate */
         ItemCreate: {
             /** Slug */
@@ -1230,6 +1639,11 @@ export interface components {
          * @enum {string}
          */
         Level: "beginner" | "intermediate" | "advanced";
+        /**
+         * ListingStatus
+         * @enum {string}
+         */
+        ListingStatus: "listed" | "suspended" | "delisted";
         /** LoginRequest */
         LoginRequest: {
             /**
@@ -1242,6 +1656,26 @@ export interface components {
              * Format: password
              */
             password: string;
+        };
+        /** MarketSessionOut */
+        MarketSessionOut: {
+            /**
+             * Session Date
+             * Format: date
+             */
+            session_date: string;
+            /**
+             * Opens At
+             * Format: date-time
+             */
+            opens_at: string;
+            /**
+             * Closes At
+             * Format: date-time
+             */
+            closes_at: string;
+            /** Early Close */
+            early_close: boolean;
         };
         /** MentorContext */
         MentorContext: {
@@ -1271,6 +1705,11 @@ export interface components {
              */
             market_data: "not_connected";
         };
+        /**
+         * Metric
+         * @enum {string}
+         */
+        Metric: "market_cap" | "shares_outstanding" | "revenue";
         /**
          * ModuleProgress
          * @description Only counts what is published now.
@@ -1499,6 +1938,25 @@ export interface components {
              */
             pricing: string;
         };
+        /** QualityCheck */
+        QualityCheck: {
+            /** Code */
+            code: string;
+            severity: components["schemas"]["Severity"];
+            /** Count */
+            count: number;
+            /** Samples */
+            samples: string[];
+        };
+        /** QualityOut */
+        QualityOut: {
+            dataset: components["schemas"]["DatasetSummary"];
+            /** Rules Version */
+            rules_version: string;
+            /** Checks */
+            checks: components["schemas"]["QualityCheck"][];
+            coverage: components["schemas"]["Coverage"];
+        };
         /**
          * QuizContent
          * @description Sources are optional: every question points to a lesson that cites its own.
@@ -1695,6 +2153,11 @@ export interface components {
             /** Current */
             current: boolean;
         };
+        /**
+         * Severity
+         * @enum {string}
+         */
+        Severity: "critical" | "warning" | "info";
         /** SourceIn */
         SourceIn: {
             /** Title */
@@ -1774,6 +2237,21 @@ export interface components {
          * @enum {string}
          */
         State: "draft" | "published" | "retired";
+        /** SymbolPeriod */
+        SymbolPeriod: {
+            /** Symbol */
+            symbol: string;
+            /** Name */
+            name: string;
+            exchange: components["schemas"]["Exchange"];
+            /**
+             * Valid From
+             * Format: date
+             */
+            valid_from: string;
+            /** Valid To */
+            valid_to: string | null;
+        };
         /**
          * TermContent
          * @description Glossary entry: `title` is the term and `summary` its short definition.
@@ -3979,6 +4457,329 @@ export interface operations {
             };
             /** @description Error */
             403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    market_calendar: {
+        parameters: {
+            query: {
+                from: string;
+                to: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CalendarOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_datasets: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatasetSummary"][];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    dataset_quality: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                snapshot_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QualityOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_instruments: {
+        parameters: {
+            query: {
+                snapshot_id: string;
+                as_of: string;
+                query?: string;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstrumentPage"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_instrument: {
+        parameters: {
+            query: {
+                snapshot_id: string;
+                as_of: string;
+            };
+            header?: never;
+            path: {
+                instrument_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstrumentOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_bars: {
+        parameters: {
+            query: {
+                snapshot_id: string;
+                as_of: string;
+                from?: string | null;
+                to?: string | null;
+            };
+            header?: never;
+            path: {
+                instrument_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BarsOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            503: {
                 headers: {
                     [name: string]: unknown;
                 };

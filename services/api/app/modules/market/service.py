@@ -1,0 +1,349 @@
+import uuid
+from collections.abc import Callable, Iterable, Sequence
+from dataclasses import dataclass, fields
+from datetime import date, datetime
+from enum import StrEnum
+from typing import Any
+
+from sqlalchemy import ColumnElement, insert, select
+from sqlalchemy.orm import Session
+
+from app.core.errors import ApiError
+from app.modules.market import pit
+from app.modules.market.bars import BarStore, DatasetCorrupted
+from app.modules.market.calendar import last_complete_session
+from app.modules.market.dataset import (
+    ActionRow,
+    ActionType,
+    BarRow,
+    Confidence,
+    Dataset,
+    Exchange,
+    FactRow,
+    FloatRow,
+    InstrumentRow,
+    InstrumentType,
+    Metric,
+    SymbolRow,
+    build_manifest,
+    checksum,
+    digest,
+    snapshot_id,
+)
+from app.modules.market.models import (
+    CorporateAction,
+    DatasetSnapshot,
+    DataSource,
+    FloatObservation,
+    FundamentalFact,
+    Instrument,
+    QualityReport,
+    SnapshotInstrument,
+    SymbolHistory,
+)
+from app.modules.market.quality import RULES_VERSION, Severity, assess
+
+MAX_DAYS = 1100
+
+_ROWS: dict[str, tuple[type[Any], type[Any]]] = {
+    "symbols": (SymbolHistory, SymbolRow),
+    "actions": (CorporateAction, ActionRow),
+    "facts": (FundamentalFact, FactRow),
+    "floats": (FloatObservation, FloatRow),
+}
+
+_ENUMS: dict[str, Callable[[Any], Any]] = {
+    "action_type": ActionType,
+    "confidence": Confidence,
+    "exchange": Exchange,
+    "metric": Metric,
+}
+
+
+# --- Registering ---------------------------------------------------------------------------
+
+
+def register(db: Session, store: BarStore, data: Dataset) -> tuple[DatasetSnapshot, bool]:
+    """Stores a dataset once. Repeating it verifies what is stored and changes nothing."""
+    manifest = build_manifest(data)
+    code = checksum(manifest)
+    existing = db.get(DatasetSnapshot, snapshot_id(code))
+    if existing is not None:
+        try:
+            verify(db, store, existing)
+        except DatasetCorrupted:
+            # Only prices can be recovered: the file is not in the database backup.
+            store.write(code, data.bars)
+            verify(db, store, existing)
+        return existing, False
+
+    if db.scalar(
+        select(DatasetSnapshot.id).where(
+            DatasetSnapshot.source_id == data.source.id, DatasetSnapshot.version == data.version
+        )
+    ):
+        raise ValueError(f"{data.source.id} {data.version} exists with other data: new version")
+
+    result = assess(data)
+    db.merge(DataSource(**{f.name: getattr(data.source, f.name) for f in fields(data.source)}))
+    snapshot = DatasetSnapshot(
+        id=snapshot_id(code),
+        source_id=data.source.id,
+        version=data.version,
+        checksum=code,
+        manifest=manifest,
+        calendar_version=data.calendar_version,
+        first_session=data.first_session,
+        last_session=data.last_session,
+        status="blocked" if result.blocked else "ready",
+    )
+    db.add(snapshot)
+    db.flush()
+    known = set(db.scalars(select(Instrument.id).where(Instrument.source_id == data.source.id)))
+    _insert(
+        db,
+        Instrument,
+        [
+            {"id": i.id, "source_id": i.source_id, "external_id": i.external_id}
+            for i in data.instruments
+            if i.id not in known
+        ],
+    )
+    _insert(
+        db,
+        SnapshotInstrument,
+        [
+            {
+                "snapshot_id": snapshot.id,
+                "instrument_id": i.id,
+                "instrument_type": i.instrument_type.value,
+                "cik": i.cik,
+            }
+            for i in data.instruments
+        ],
+    )
+    for name, (model, _) in _ROWS.items():
+        _insert(db, model, [{"snapshot_id": snapshot.id, **vars(r)} for r in getattr(data, name)])
+    db.add(
+        QualityReport(
+            snapshot_id=snapshot.id,
+            rules_version=RULES_VERSION,
+            blocked=result.blocked,
+            checks=result.checks,
+            coverage=result.coverage,
+        )
+    )
+    store.write(code, data.bars)
+    db.flush()
+    verify(db, store, snapshot)
+    db.commit()
+    db.refresh(snapshot)
+    return snapshot, True
+
+
+def _insert(db: Session, model: type[Any], rows: list[dict[str, Any]]) -> None:
+    if rows:
+        plain = [{k: v.value if isinstance(v, StrEnum) else v for k, v in r.items()} for r in rows]
+        db.execute(insert(model), plain)
+
+
+def verify(db: Session, store: BarStore, snapshot: DatasetSnapshot) -> None:
+    """Fails unless every stored row is exactly what the manifest says."""
+    tables = snapshot.manifest["tables"]
+    if checksum(snapshot.manifest) != snapshot.checksum:
+        raise DatasetCorrupted("manifest")
+    if digest(_instruments(db, snapshot)) != tables["instruments"]:
+        raise DatasetCorrupted("instruments")
+    for name in _ROWS:
+        if digest(_load(db, snapshot, name)) != tables[name]:
+            raise DatasetCorrupted(name)
+    store.verify(snapshot.checksum, tables["bars"]["sha256"])
+
+
+def _instruments(db: Session, snapshot: DatasetSnapshot) -> list[InstrumentRow]:
+    rows = db.execute(
+        select(
+            Instrument.id,
+            Instrument.source_id,
+            Instrument.external_id,
+            SnapshotInstrument.instrument_type,
+            SnapshotInstrument.cik,
+        )
+        .join(SnapshotInstrument, SnapshotInstrument.instrument_id == Instrument.id)
+        .where(SnapshotInstrument.snapshot_id == snapshot.id)
+    )
+    return [
+        InstrumentRow(key, source, external, InstrumentType(kind), cik)
+        for key, source, external, kind, cik in rows
+    ]
+
+
+def _load(
+    db: Session, snapshot: DatasetSnapshot, name: str, *conditions: ColumnElement[bool]
+) -> list[Any]:
+    model, row_type = _ROWS[name]
+    columns = [getattr(model, f.name) for f in fields(row_type)]
+    query = select(*columns).where(model.snapshot_id == snapshot.id, *conditions)
+    convert = [_ENUMS.get(f.name, _same) for f in fields(row_type)]
+    return [
+        row_type(*(f(value) for f, value in zip(convert, row, strict=True)))
+        for row in db.execute(query)
+    ]
+
+
+def _same(value: object) -> object:
+    return value
+
+
+# --- Asking --------------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class Known:
+    """An instrument as it could be known at a moment."""
+
+    id: uuid.UUID
+    instrument_type: str
+    symbols: list[SymbolRow]
+    status: pit.ListingStatus
+
+    @property
+    def current(self) -> SymbolRow:
+        return self.symbols[-1]
+
+
+def snapshots(db: Session) -> Sequence[tuple[DatasetSnapshot, DataSource, QualityReport]]:
+    rows = db.execute(
+        select(DatasetSnapshot, DataSource, QualityReport)
+        .join(DataSource, DataSource.id == DatasetSnapshot.source_id)
+        .join(QualityReport, QualityReport.snapshot_id == DatasetSnapshot.id)
+        .where(QualityReport.rules_version == RULES_VERSION)
+        .order_by(DatasetSnapshot.source_id, DatasetSnapshot.created_at, DatasetSnapshot.id)
+    )
+    return [(s, source, report) for s, source, report in rows]
+
+
+def usable_snapshot(db: Session, key: uuid.UUID) -> tuple[DatasetSnapshot, DataSource]:
+    snapshot = db.get(DatasetSnapshot, key)
+    if snapshot is None:
+        raise ApiError(404, "NOT_FOUND", "No existe ese conjunto de datos.")
+    if snapshot.status == "blocked":
+        raise ApiError(
+            409,
+            "DATASET_BLOCKED",
+            "Este conjunto de datos tiene errores críticos y no se puede consultar.",
+        )
+    source = db.get_one(DataSource, snapshot.source_id)
+    return snapshot, source
+
+
+def search(db: Session, snapshot: DatasetSnapshot, as_of: datetime, query: str) -> list[Known]:
+    """Instruments listed by then, delisted ones included, by any ticker they had had."""
+    types = {i.id: i.instrument_type for i in _instruments(db, snapshot)}
+    today = pit.market_date(as_of)
+    symbols: dict[uuid.UUID, list[SymbolRow]] = {}
+    for row in _load(db, snapshot, "symbols", SymbolHistory.valid_from <= today):
+        symbols.setdefault(row.instrument_id, []).append(row)
+    actions: dict[uuid.UUID, list[ActionRow]] = {}
+    for row in _load(db, snapshot, "actions", CorporateAction.available_at <= as_of):
+        actions.setdefault(row.instrument_id, []).append(row)
+    wanted = query.strip().casefold()
+    found = [
+        _known(key, types[key], rows, actions.get(key, []), as_of)
+        for key, rows in symbols.items()
+        if not wanted
+        or any(wanted in s.symbol.casefold() or wanted in s.name.casefold() for s in rows)
+    ]
+    return sorted(found, key=lambda k: (k.current.symbol, k.id))
+
+
+def _known(
+    key: uuid.UUID,
+    instrument_type: str,
+    symbols: Iterable[SymbolRow],
+    actions: Sequence[ActionRow],
+    as_of: datetime,
+) -> Known:
+    return Known(
+        key,
+        instrument_type,
+        pit.known_symbols(symbols, actions, as_of),
+        pit.listing_status(actions, as_of),
+    )
+
+
+@dataclass(frozen=True)
+class Profile:
+    known: Known
+    actions: list[ActionRow]
+    facts: list[FactRow]
+    float_shares: FloatRow | None
+
+
+def profile(db: Session, snapshot: DatasetSnapshot, key: uuid.UUID, as_of: datetime) -> Profile:
+    member = db.get(SnapshotInstrument, (snapshot.id, key))
+    symbols = _load(db, snapshot, "symbols", SymbolHistory.instrument_id == key)
+    actions = _load(db, snapshot, "actions", CorporateAction.instrument_id == key)
+    if member is None or not pit.known_symbols(symbols, actions, as_of):
+        # The same answer for "does not exist" and "not listed yet": the latter is the future.
+        raise ApiError(404, "NOT_FOUND", "No había ningún instrumento así en esa fecha.")
+    return Profile(
+        _known(key, member.instrument_type, symbols, actions, as_of),
+        pit.known_actions(actions, as_of),
+        pit.known_facts(_load(db, snapshot, "facts", FundamentalFact.instrument_id == key), as_of),
+        pit.known_float(
+            _load(db, snapshot, "floats", FloatObservation.instrument_id == key), as_of
+        ),
+    )
+
+
+@dataclass(frozen=True)
+class History:
+    bars: list[BarRow]
+    absences: list[pit.Absence]
+    visible_through: date | None
+
+
+def history(
+    db: Session,
+    store: BarStore,
+    snapshot: DatasetSnapshot,
+    key: uuid.UUID,
+    as_of: datetime,
+    start: date | None,
+    end: date | None,
+) -> History:
+    known = profile(db, snapshot, key, as_of)
+    start = max(start or snapshot.first_session, snapshot.first_session)
+    end = min(end or snapshot.last_session, snapshot.last_session)
+    if (end - start).days > MAX_DAYS:
+        raise ApiError(422, "RANGE_TOO_LONG", f"Pide como máximo {MAX_DAYS} días de una vez.")
+    last = last_complete_session(as_of)
+    if last is None or last < snapshot.first_session:
+        return History([], [], None)
+    tables = snapshot.manifest["tables"]
+    try:
+        bars = store.read(snapshot.checksum, tables["bars"]["sha256"], key, start, end, as_of)
+    except DatasetCorrupted:
+        raise ApiError(
+            503,
+            "DATASET_CORRUPTED",
+            "Los precios guardados no coinciden con los registrados, así que no se muestran.",
+        ) from None
+    absences = pit.explain_absences(
+        {b.session_date for b in bars},
+        known.known.symbols,
+        known.actions,
+        [date.fromisoformat(day) for day in snapshot.manifest["source_gaps"]],
+        start,
+        end,
+        as_of,
+    )
+    return History(bars, absences, min(last, snapshot.last_session))
+
+
+def verdict(report: QualityReport) -> str:
+    if report.blocked:
+        return "blocked"
+    warned = any(c["count"] and c["severity"] == Severity.WARNING for c in report.checks)
+    return "warnings" if warned else "passed"
