@@ -18,6 +18,7 @@ from app.modules.ingest.schemas import (
     FilingPage,
     Filings,
     IngestionOut,
+    IssuerOut,
     TimelineEntry,
     TimelineOut,
 )
@@ -39,7 +40,9 @@ admin_router = APIRouter(
 
 TIMING = (
     "La hora de aceptación de la SEC puede estar en hora de Nueva York o universal. "
-    "Se usa la más tardía, así que un documento puede aparecer unas horas después de publicarse."
+    "Se usa la más tardía, así que un documento puede aparecer unas horas después de publicarse. "
+    "No se incluyen los borradores de registro ni las cartas con la SEC: se publican semanas "
+    "después de su fecha, y no consta cuándo."
 )
 
 
@@ -48,6 +51,19 @@ def _filing(row: SecFiling) -> FilingOut:
     names = FilingOut.model_fields.keys() - {"index_url", "document_url"}
     values = {name: getattr(row, name) for name in names}
     return FilingOut(**values, index_url=index, document_url=document)
+
+
+@router.get("/sec/issuers")
+def list_issuers(db: Db) -> list[IssuerOut]:
+    return [
+        IssuerOut(
+            cik=run.params["cik"],
+            name_today=run.stats.get("name_today") or None,
+            former_names=run.stats.get("former_names") or None,
+            updated_at=run.finished_at or run.started_at,
+        )
+        for run in service.issuers(db)
+    ]
 
 
 @router.get("/sec/issuers/{cik}/filings", responses=error_responses(404))

@@ -311,6 +311,7 @@ def _edgar(*recent: tuple[str, str, str, str, str, str, str]) -> dict[str, Any]:
         MAIN: {
             "cik": CIK,
             "name": "Demo Nombre Actual",
+            "formerNames": [{"name": "Demo  Nombre Anterior"}, "raro"],
             "tickers": ["DM99"],
             "filings": {"recent": _columns(*recent), "files": [{"name": OLDER_NAME}]},
         },
@@ -348,6 +349,8 @@ def test_filings_are_saved_once_and_changes_are_revisions(db: Session, archive: 
         "revised": 0,
         "gone": 0,
         "without_time": 1,
+        "name_today": "Demo Nombre Actual",
+        "former_names": "Demo Nombre Anterior",
     }
     again = service.run(db, archive, Server(_edgar(NIGHT, ANNUAL)), job)
     assert (again.stats["new"], again.stats["revised"]) == (0, 0)
@@ -421,11 +424,30 @@ def test_filings_as_of_a_moment(
     assert "tardía" in known["timing"]
     # Names and tickers in EDGAR are today's: showing them would tell the future.
     assert "Demo Nombre Actual" not in str(known)
+    [company] = browser.get("/api/v1/sec/issuers").json()
+    assert company["cik"] == CIK
+    assert (company["name_today"], company["former_names"]) == (
+        "Demo Nombre Actual",
+        "Demo Nombre Anterior",
+    )
 
     assert ask(_utc(2022, 5, 2, 9, 59)).json()["total"] == 2
     night = ask(_utc(2022, 5, 2, 10), form="8-K").json()
     assert night["total"] == 1
     assert night["items"][0]["document_url"] is None  # the name was not a plain file
+
+
+@pytest.mark.parametrize("form", ["DRS", "DRS/A", "DRSLTR", "CORRESP", "UPLOAD"])
+def test_what_was_released_later_is_saved_but_never_served(
+    db: Session, archive: RawArchive, form: str
+) -> None:
+    """EDGAR dates a confidential draft on the day it was sent, not when it became public."""
+    secret = ("9999999901-22-000009", *ANNUAL[1:4], form, "", "draft.htm")
+    run = service.run(db, archive, Server(_edgar(ANNUAL, secret)), service.sec_job(CIK))
+    assert run.stats["filings"] == 3
+    total, rows = service.filings(db, CIK, _utc(2030, 1, 1), None, 50, 0)
+    assert (total, {r.form for r in rows}) == (2, {"10-K", "S-1"})
+    assert service.filings(db, CIK, _utc(2030, 1, 1), form, 50, 0) == (0, [])
 
 
 # --- Configuration and console -------------------------------------------------------------

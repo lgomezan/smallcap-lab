@@ -1,6 +1,6 @@
 """Filings from SEC EDGAR: which exist and from when they could be read.
 
-Two facts shape this module (docs/PROVEEDORES_DE_DATOS.md):
+Three facts shape this module (docs/PROVEEDORES_DE_DATOS.md):
 
 - `acceptanceDateTime` ends in "Z", but EDGAR has served New York times under that mark. Both
   readings are 4 or 5 hours apart and nothing in the answer tells which one it is, so the later
@@ -8,7 +8,11 @@ Two facts shape this module (docs/PROVEEDORES_DE_DATOS.md):
 - What is accepted after hours is not public until the next business day, which is the filing
   date it receives.
 
-The names and tickers in the answer are today's, so they are not stored.
+- Drafts and the letters between the SEC and the company become public weeks later, and keep the
+  date on which they were sent. EDGAR does not say when they came out: they are saved, not served.
+
+The names in the answer are seen from today. They are only kept to choose a company from a list,
+and no filing carries them. The tickers are not stored.
 """
 
 import json
@@ -29,6 +33,7 @@ _BASE = f"https://{HOST}/submissions"
 _ACCESSION = re.compile(r"\d{10}-\d{2}-\d{6}")
 _DOCUMENT = re.compile(r"[A-Za-z0-9_\-][A-Za-z0-9_.\-]*(/[A-Za-z0-9_\-][A-Za-z0-9_.\-]*)*")
 _OLDER_FILE = re.compile(r"CIK\d{10}-submissions-\d{3}\.json")
+RELEASED_LATER = ("DRS", "DRS/A", "DRSLTR", "CORRESP", "UPLOAD")
 _COLUMNS = (
     "accessionNumber",
     "filingDate",
@@ -52,6 +57,13 @@ class Filing:
     document: str | None
 
 
+@dataclass(frozen=True)
+class Company:
+    name_today: str
+    former_names: str
+    filings: list[Filing]
+
+
 def normalize_cik(value: str) -> str:
     digits = value.strip().upper().removeprefix("CIK")
     if not re.fullmatch(r"[0-9]{1,10}", digits) or int(digits) == 0:
@@ -64,7 +76,7 @@ def transport(contact: str) -> HttpTransport:
     return HttpTransport(HOST, {"User-Agent": f"SmallCap Lab {contact}"}, PER_SECOND)
 
 
-def collect(fetch: Fetch, cik: str) -> list[Filing]:
+def collect(fetch: Fetch, cik: str) -> Company:
     main = _object(fetch(Request(f"CIK{cik}.json", f"{_BASE}/CIK{cik}.json")), "submissions")
     try:
         if normalize_cik(str(main["cik"])) != cik:
@@ -81,7 +93,21 @@ def collect(fetch: Fetch, cik: str) -> list[Filing]:
         older = _object(fetch(Request(name, f"{_BASE}/{name}")), name)
         for filing in _filings(older):
             found.setdefault(filing.accession, filing)
-    return sorted(found.values(), key=lambda f: f.accession)
+    former = main.get("formerNames")
+    before = [
+        _name(one.get("name"))
+        for one in (former if isinstance(former, list) else [])
+        if isinstance(one, dict)
+    ]
+    return Company(
+        name_today=_name(main.get("name")),
+        former_names=" · ".join(filter(None, before[:5])),
+        filings=sorted(found.values(), key=lambda f: f.accession),
+    )
+
+
+def _name(value: object) -> str:
+    return " ".join(value.split())[:150] if isinstance(value, str) else ""
 
 
 def _object(body: bytes, what: str) -> dict[str, Any]:

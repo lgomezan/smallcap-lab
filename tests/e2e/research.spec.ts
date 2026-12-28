@@ -113,7 +113,7 @@ test("un caso es solo de su dueña y la calidad se enseña tal cual", async ({ p
   await expect(other.getByText("Todavía no tienes ningún caso.")).toBeVisible();
 
   await other.getByRole("link", { name: "Calidad" }).click();
-  await expect(other.getByText("Todavía no hay datos reales.")).toBeVisible();
+  await expect(other.getByText("Todavía no hay precios reales.")).toBeVisible();
   await expect(other.getByRole("heading", { name: "Fuentes" })).toHaveCount(0);
   await other.getByRole("link", { name: /Bloqueado/ }).click();
   await expect(other.getByText(/Bloqueado por fallos críticos/)).toBeVisible();

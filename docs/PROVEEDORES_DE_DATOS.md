@@ -96,11 +96,14 @@ Sus webs no son accesibles desde el entorno de desarrollo. Esto procede de resú
 - Al cancelar hay que borrar todos los datos; el plan gratuito no permite guardarlos ([condiciones](https://www.tiingo.com/tos)). El producto trabaja con copias guardadas, así que el plan gratuito no sirve.
 
 ### SEC EDGAR
-Gratis. No tiene precios ni *float*, pero sí el momento de cada documento. Tres cosas a tener en cuenta:
+Gratis. No tiene precios ni *float*, pero sí el momento de casi todos los documentos. Cuatro cosas a tener en cuenta:
 
 1. **Identificarse y no abusar.** Como máximo 10 peticiones por segundo y un contacto en cada una ([acceso](https://www.sec.gov/os/accessing-edgar-data)). El programa usa 4.
 2. **La hora de aceptación no es fiable al pie de la letra.** Varios desarrolladores documentaron en otoño de 2026 horas de Nueva York marcadas como universales, con 4 o 5 horas de diferencia ([ejemplo](https://github.com/dgunning/edgartools/issues/1501)). No se encontró una aclaración oficial. Se usa siempre la lectura más tardía.
 3. **Aceptado no es publicado.** Lo que llega después de las 17:30 suele difundirse el siguiente día hábil ([estado de un documento](https://www.sec.gov/submit-filings/filer-support-resources/how-do-i-guides/determine-status-my-filing)). Se espera a las 6:00 de la fecha de presentación.
+4. **Hay documentos con fecha engañosa.** Las cartas entre la SEC y la empresa se publican al menos 20 días hábiles después de acabar la revisión ([proceso](https://www.sec.gov/about/divisions-offices/division-corporation-finance/filing-review-process-corp-fin)), y los borradores, cuando la empresa presenta el registro público ([borradores](https://www.sec.gov/about/divisions-offices/division-corporation-finance/voluntary-submission-draft-registration-statements-faqs)). Conservan la fecha de envío, así que no se muestran.
+
+**Primera descarga real, 2026-12-28.** Cuatro empresas, dos de ellas tras una quiebra: 6.575 documentos desde 1994, los mismos que anuncia la SEC. Enlaces y horas correctos en la muestra revisada. Detalle en `TEST_EVIDENCE.md`.
 
 La información de sec.gov se considera pública y se puede copiar citando la fuente ([política](https://www.sec.gov/about/privacy-information)). Las páginas de la SEC se consultaron mediante un buscador: rechazan programas sin contacto.
 

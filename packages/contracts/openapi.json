@@ -6430,6 +6430,51 @@
         }
       }
     },
+    "/api/v1/sec/issuers": {
+      "get": {
+        "tags": [
+          "market"
+        ],
+        "summary": "List Issuers",
+        "operationId": "list_issuers",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/IssuerOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Issuers"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/sec/issuers/{cik}/filings": {
       "get": {
         "tags": [
@@ -10508,6 +10553,50 @@
           "etf"
         ],
         "title": "InstrumentType"
+      },
+      "IssuerOut": {
+        "properties": {
+          "cik": {
+            "type": "string",
+            "title": "Cik"
+          },
+          "name_today": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Name Today"
+          },
+          "former_names": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Former Names"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cik",
+          "name_today",
+          "former_names",
+          "updated_at"
+        ],
+        "title": "IssuerOut",
+        "description": "A company whose list of documents has been downloaded."
       },
       "ItemCreate": {
         "properties": {

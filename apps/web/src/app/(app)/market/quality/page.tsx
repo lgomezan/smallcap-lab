@@ -33,8 +33,9 @@ export default async function QualityPage({ searchParams }: PageProps<"/market/q
       <div className="space-y-8">
         {!datasets.some((d) => !d.synthetic) && (
           <Notice>
-            <strong>Todavía no hay datos reales.</strong> Todo lo que ves en Mercado es inventado.
-            Que un conjunto sintético pase estas reglas prueba que las reglas funcionan, no que un
+            <strong>Todavía no hay precios reales.</strong> Los precios y las empresas de Mercado
+            son inventados. Solo son reales los documentos de la SEC, en su propia sección. Que un
+            conjunto sintético pase estas reglas prueba que las reglas funcionan, no que un
             proveedor real vaya a cumplirlas.
           </Notice>
         )}

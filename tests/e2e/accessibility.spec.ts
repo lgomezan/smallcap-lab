@@ -79,6 +79,7 @@ test("mercado accesible", async ({ page }) => {
     "/market?fecha=2022-03-13&q=nada",
     `${company}?fecha=2022-05-02&periodo=3m`,
     `${company}?fecha=2022-05-02&periodo=2a&precio=ajustado`,
+    "/market/filings?fecha=2022-05-02",
   ])
     await audit(page, path);
 });

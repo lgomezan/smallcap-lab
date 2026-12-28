@@ -286,6 +286,7 @@ Sections 1-7 remain the reference. This is what exists today and where it differ
 | Notes | `POST /research/notes` | `GET` and `POST /research/cases/{id}/notes`, append-only, with `base_revision` against lost updates |
 | Tables | - | `research_cases`, `research_notes` (rejects updates), `dataset_blocks`. Migration `0008` |
 | Timeline | - | `GET /market/instruments/{id}/timeline`: actions, every revision of facts, and SEC filings when the source gives the CIK |
+| SEC filings | - | `GET /sec/issuers`: downloaded companies, with names as seen today. `GET /sec/issuers/{cik}/filings?as_of=`: what was public then |
 | Blocking | `QualityReport.blocker_flag` | Also `PUT` and `DELETE /admin/datasets/{id}/block` |
 | Pages | `/market/replay/:caseId`, `/research/*`, `/datasets*` | `/market/cases`, `/market/cases/:id`, `/market/quality`, `/market/quality/:id` |
 | Provider settings (E2-P09) | Activation, credentials, quotas | Read-only state for administrators. Credentials are only environment variables |
