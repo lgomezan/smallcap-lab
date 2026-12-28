@@ -61,12 +61,15 @@ Una copia antigua recupera cuentas borradas después de hacerla: vuelve a borrar
 
 ## Antes de publicarla en Internet
 
-- [ ] HTTPS, `SCL_ENV=production` y `SCL_COOKIE_SECURE=true` (la API no arranca en producción sin ellos).
-- [ ] `SCL_WEB_ORIGINS` con la dirección real; registro cerrado mientras dure el piloto.
-- [ ] El proxy de entrada sobrescribe `X-Forwarded-For`. Si no, se puede esquivar el límite de intentos por dirección.
-- [ ] La API y PostgreSQL no son accesibles desde fuera; solo la web.
+Con la guía [PUBLICAR.md](PUBLICAR.md), lo marcado ya lo exige o lo hace el programa. Lo demás sigue pendiente.
+
+- [x] HTTPS, `SCL_ENV=production` y `SCL_COOKIE_SECURE=true` (la API no arranca en producción sin ellos).
+- [x] `SCL_WEB_ORIGINS` con la dirección real; registro cerrado mientras dure el piloto.
+- [x] El proxy de entrada sobrescribe `X-Forwarded-For`. Si no, se puede esquivar el límite de intentos por dirección.
+- [x] La API solo responde a la web, con una clave compartida.
+- [ ] PostgreSQL no es accesible desde fuera. En Supabase sí lo es, con contraseña y cifrado: aceptado para el piloto.
 - [ ] Contraseñas y claves nuevas en el gestor de secretos del proveedor.
-- [ ] Copias automáticas con caducidad y una restauración ensayada.
+- [ ] Copias automáticas con caducidad. Hay una copia manual, con la restauración ensayada.
 - [ ] Caducidad para el registro técnico.
 - [ ] Servicio de correo para recuperar contraseñas.
 - [ ] Revisión legal del aviso de privacidad y revisión humana del contenido.

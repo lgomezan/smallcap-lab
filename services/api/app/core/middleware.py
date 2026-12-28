@@ -1,6 +1,7 @@
-"""Request id, access log, no-store caching, CSRF defence and size limit, as one pure ASGI
-middleware."""
+"""Request id, access log, no-store caching, CSRF defence, size limit and the key of the web server,
+as one pure ASGI middleware."""
 
+import hmac
 import logging
 import time
 import uuid
@@ -15,13 +16,29 @@ logger = logging.getLogger("scl.access")
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 CSRF_HEADER = "x-scl-request"
+PROXY_HEADER = "x-scl-proxy"
+CLIENT_HEADER = "x-scl-client-ip"
+OPEN_PATHS = frozenset({"/health"})  # the hosting service asks here whether it is alive
 MAX_BODY_BYTES = 1_000_000  # several times the longest lesson
 
 
 class RequestContextMiddleware:
-    def __init__(self, app: ASGIApp, allowed_origins: frozenset[str]) -> None:
+    def __init__(
+        self, app: ASGIApp, allowed_origins: frozenset[str], proxy_secret: str = ""
+    ) -> None:
         self.app = app
+        self.proxy_secret = proxy_secret.encode()
         self.allowed_origins = allowed_origins
+
+    def _from_our_web(self, scope: Scope, headers: Headers) -> bool:
+        """Only the web server knows the key. Only then is the address it reports believed."""
+        if not self.proxy_secret or scope["path"] in OPEN_PATHS:
+            return True
+        if not hmac.compare_digest(headers.get(PROXY_HEADER, "").encode(), self.proxy_secret):
+            return False
+        if address := headers.get(CLIENT_HEADER):
+            scope["client"] = (address[:45], 0)
+        return True
 
     def _csrf_ok(self, method: str, headers: Headers) -> bool:
         """Mutations need a custom header (which forces a CORS preflight that we never grant)
@@ -63,7 +80,13 @@ class RequestContextMiddleware:
             await send(message)
 
         try:
-            if self._csrf_ok(scope["method"], Headers(scope=scope)):
+            headers = Headers(scope=scope)
+            if not self._from_our_web(scope, headers):
+                response = error_response(
+                    request_id, 403, "PROXY_REQUIRED", "Esta dirección solo atiende a la web."
+                )
+                await response(scope, receive, send_wrapped)
+            elif self._csrf_ok(scope["method"], headers):
                 await self.app(scope, receive_limited, send_wrapped)
             else:
                 response = error_response(

@@ -32,6 +32,8 @@ mientras no lo borres ni reconstruyas el contenedor (*Rebuild*). GitHub elimina 
 encendido, y algo de almacenamiento mientras existe. Para no gastarla, en https://github.com/codespaces
 pulsa **⋯ → Stop codespace** al terminar. Tu consumo se ve en https://github.com/settings/billing.
 
+**Para que entren otras personas**, sigue [docs/PUBLICAR.md](docs/PUBLICAR.md): se publica gratis en tres servicios.
+
 El resto de esta guía es para ejecutarla en un ordenador propio.
 
 ## Qué necesitas
@@ -276,7 +278,8 @@ services/api/         FastAPI, SQLAlchemy, Alembic
 fixtures/academy/     Lecciones, tests, glosario, fichas y fuentes (TOML)
 fixtures/market_synthetic/  Huellas y casos del mercado sintético
 packages/contracts/   OpenAPI y tipos TypeScript generados (no editar a mano)
-infra/compose.yaml    PostgreSQL local
+infra/                PostgreSQL local e imagen de la API para publicarla
+render.yaml           Publicación de la API (docs/PUBLICAR.md)
 scripts/              dev, check y user (.ps1 y .sh) sobre tasks.py
 tests/e2e/            Playwright
 spikes/               Pruebas para decidir; la aplicación no las usa

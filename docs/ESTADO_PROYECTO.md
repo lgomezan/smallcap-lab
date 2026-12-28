@@ -317,7 +317,7 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 No hay ninguna dirección pública. Opciones:
 
 1. **GitHub Codespaces (preparado):** pasos en `README.md`. Dirección privada, con cuota gratuita limitada. Falta que el propietario lo abra por primera vez.
-2. **Entorno de pruebas alojado (sin contratar ni probar):** tres piezas (web Next.js, API Python y PostgreSQL gestionado), con HTTPS, `SCL_ENV=production`, `SCL_COOKIE_SECURE=true` y registro cerrado. Requiere elegir proveedor y aprobar el coste: comparación en `docs/ALOJAMIENTO.md`.
+2. **Publicada gratis en tres servicios (preparado, sin publicar):** pasos en `docs/PUBLICAR.md`. Falta que el propietario cree las cuentas.
 3. **En un ordenador propio**, con el README.
 
 ## Decisiones que necesita el propietario
@@ -349,4 +349,5 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E3.4 Prueba final, robustez e informes | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decisión del propietario |
 | 2026-12-28 | Comparación de proveedores y exclusiones sin importe (ADR-067) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decidir quién verá los datos |
 | 2026-12-28 | Datos con licencia personal (ADR-068) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Respuesta de Sharadar |
-| 2026-12-28 | Primera descarga real de la SEC y página de documentos (ADR-069) | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Decisión del propietario |
+| 2026-12-28 | Primera descarga real de la SEC y página de documentos (ADR-069) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decisión del propietario |
+| 2026-12-28 | Preparación para publicar gratis (ADR-070) | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Crear las cuentas |

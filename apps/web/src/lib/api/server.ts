@@ -5,7 +5,7 @@ import createClient from "openapi-fetch";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
-import { apiInternalUrl } from "./config";
+import { apiInternalUrl, proxyHeaders } from "./config";
 import type { User } from "./types";
 
 /** Per-request API client that forwards only this visitor's cookies. */
@@ -13,7 +13,7 @@ export async function serverApi() {
   const cookie = (await cookies()).toString();
   return createClient<paths>({
     baseUrl: apiInternalUrl(),
-    headers: { cookie },
+    headers: { cookie, ...proxyHeaders() },
     fetch: (request) => fetch(request, { cache: "no-store", signal: AbortSignal.timeout(10_000) }),
   });
 }

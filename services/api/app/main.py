@@ -60,7 +60,11 @@ def create_app() -> FastAPI:
         lifespan=_with_worker,
     )
     install_error_handlers(app)
-    app.add_middleware(RequestContextMiddleware, allowed_origins=settings.allowed_origins)
+    app.add_middleware(
+        RequestContextMiddleware,
+        allowed_origins=settings.allowed_origins,
+        proxy_secret=settings.proxy_secret.get_secret_value(),
+    )
     app.include_router(health_router)
     for router in (
         system_router,

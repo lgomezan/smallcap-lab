@@ -4,7 +4,7 @@ Comparación del 2026-12-28 para cuatro personas, sin cobrar. **No se ha contrat
 
 ## Qué necesita
 
-Tres piezas siempre encendidas (web, API y PostgreSQL) y un disco que no se borre para `data/`. Los backtests los hace la propia API, así que no puede dormirse.
+Tres piezas: web, API y PostgreSQL. La API puede dormirse cuando nadie la usa, porque un backtest de los actuales dura segundos. Con precios comprados hará falta, además, un disco que no se borre para `data/`; con datos sintéticos, no.
 
 Memoria máxima medida durante las pruebas del navegador: web 536 MB, API 295 MB y base de datos 122 MB, unos 950 MB en total. Con precios reales subirá; no se ha medido.
 
@@ -12,13 +12,13 @@ Memoria máxima medida durante las pruebas del navegador: web 536 MB, API 295 MB
 
 | Opción | Coste al mes | A favor | En contra |
 |---|---|---|---|
-| **Railway** (recomendada) | 8-12 $ estimados | Publica desde GitHub. No hay que mantener un servidor | El coste depende del uso. Discos de hasta 5 GB |
+| **Vercel, Supabase y Render** (elegida) | 0 $ | Cabe en los planes gratuitos | Tarda uno o dos minutos en despertar. No guarda precios comprados |
+| Railway | 8-12 $ estimados | Publica desde GitHub. No hay que mantener un servidor | El coste depende del uso. Discos de hasta 5 GB |
 | Servidor en Hetzner | 7-8 € con IVA, copias aparte | Precio fijo, con margen. En Alemania | Alguien debe actualizarlo y vigilarlo |
 | Render | 21 $; 39 $ si la web necesita más memoria | Muy sencillo | El más caro. La web superó en las pruebas los 512 MB del tamaño pequeño |
 | Ordenador propio con Tailscale | 0 $ más la luz | Sin dirección pública | Encendido siempre. Cada amigo instala un programa |
 | Oracle gratis | 0 $ | Memoria de sobra | Puede retirar servidores con poco uso, como sería este, y ha recortado el plan gratuito |
 | Codespaces | 0 $ con cuota | Ya está preparado | Se apaga sin uso. Para compartirlo hay que abrirlo a cualquiera con la dirección |
-| Vercel y Neon gratis | 0 $ | Buenos para la web y la base de datos | No resuelven la API, que necesita otro sitio |
 
 ## Cómo salen las cifras
 
@@ -30,14 +30,11 @@ Memoria máxima medida durante las pruebas del navegador: web 536 MB, API 295 MB
 - **Codespaces:** 120 horas de procesador gratis al mes, que son 60 en la máquina de dos ([cuotas](https://docs.github.com/en/billing/concepts/product-billing/github-codespaces)). Se apaga a los 30 minutos sin uso y un puerto público vuelve a privado al reiniciar ([puertos](https://docs.github.com/en/codespaces/developing-in-a-codespace/forwarding-ports-in-your-codespace)).
 - **Vercel** limita su plan gratuito a uso personal o no comercial ([condiciones](https://vercel.com/legal/terms)). **Neon** ofrece 1 GB gratis ([planes](https://neon.com/docs/introduction/plans)).
 
-## Antes de pagar Railway
+## Decisión
 
-1. Confirmar el precio, si se puede fijar un tope de gasto y si permite elegir Europa.
-2. Confirmar cómo hace las copias de seguridad de discos y base de datos.
-3. Preguntar a Sharadar si su licencia permite guardar los datos en un servidor alquilado. Con datos sintéticos y de la SEC no hace falta esperar.
+Empezar gratis con Vercel, Supabase y Render: guía en [PUBLICAR.md](PUBLICAR.md). La primera versión de esta comparación recomendaba Railway y descartaba lo gratuito demasiado pronto: la API cabe en el plan gratuito de Render.
 
-## Qué falta por programar
+Habrá que revisarlo **antes de cargar precios comprados**, que necesitan un disco. Entonces:
 
-- La forma de empaquetar la web y la API para un servidor: hoy solo arrancan en un ordenador o en Codespaces.
-- Copias automáticas y una restauración ensayada.
-- El resto de la lista «Antes de publicarla en Internet» de [PRIVACIDAD_Y_OPERACION.md](PRIVACIDAD_Y_OPERACION.md), que incluye una revisión de seguridad por otra persona.
+1. Preguntar a Sharadar si su licencia permite guardar los datos en un servidor alquilado.
+2. Comparar un plan de pago de Render con Railway: precio, tope de gasto, región y copias.
