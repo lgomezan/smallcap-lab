@@ -230,7 +230,20 @@ export function StrategyWizard({
             hint="Contando la de la compra. Es obligatorio."
             {...text("maxSessions")}
           />
+          <Choose
+            label="Si sale de bolsa y no se sabe cuánto se cobró"
+            options={[
+              ["announced_amount_or_nothing", "Suponer que no se cobró nada"],
+              ["announced_amount_or_last_price", "Suponer el último precio"],
+              ["announced_amount_or_stop", "Detener el backtest"],
+            ]}
+            {...text("delisting")}
+          />
         </Grid>
+        <p className="max-w-prose text-sm text-muted">
+          Si los datos dicen cuánto se cobró, se usa siempre esa cifra. Si no, es un supuesto tuyo:
+          no cobrar nada es lo más prudente, y el último precio suele ser optimista.
+        </p>
         <Conditions rules={form.exit} max={5} onChange={(exit) => set({ exit })} />
       </>
     ),

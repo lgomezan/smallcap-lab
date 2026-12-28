@@ -389,6 +389,7 @@ def _warnings(manifest: Json, outcome: Json, seen: list[str]) -> list[str]:
             "Es una variante con un número cambiado, para ver cuánto depende de él el resultado. "
             "No la elijas porque gane más."
         )
+    found += _assumed(outcome)
     closed = sum(t["closed_on"] is not None for t in outcome["trades"])
     if closed < metrics.SMALL_SAMPLE:
         found.append(
@@ -401,6 +402,20 @@ def _warnings(manifest: Json, outcome: Json, seen: list[str]) -> list[str]:
             "último conocido."
         )
     return found
+
+
+def _assumed(outcome: Json) -> list[str]:
+    ways = {
+        "delisting_nothing": "que no se cobró nada. Es prudente, y puede empeorar el resultado de "
+        "más.",
+        "delisting_last_price": "que se cobró el último precio conocido. Suele ser optimista.",
+    }
+    return [
+        f"{'En 1 operación' if n == 1 else f'En {n} operaciones'}, la empresa dejó de cotizar y "
+        f"los datos no dicen cuánto se cobró. El resultado supone {text}"
+        for how, text in ways.items()
+        if (n := sum(t["closed_by"] == how for t in outcome["trades"]))
+    ]
 
 
 def _holdings(outcome: Json) -> list[Holding]:

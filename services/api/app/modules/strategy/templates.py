@@ -51,7 +51,7 @@ def _template(
             "max_sessions": limit,
             "fill": "next_open",
             "without_price": "retry_next_session",
-            "delisting": "announced_amount_or_stop",
+            "delisting": "announced_amount_or_nothing",
         },
         "sizing": {
             "initial_cash": 10_000,

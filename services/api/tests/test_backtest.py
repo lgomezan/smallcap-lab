@@ -37,7 +37,7 @@ from app.modules.market.dataset import (
     SymbolRow,
 )
 from app.modules.market.models import DatasetSnapshot
-from app.modules.strategy.dsl import StrategyDefinition, digest, to_json
+from app.modules.strategy.dsl import Delisting, StrategyDefinition, digest, to_json
 from app.modules.strategy.models import Strategy, StrategyVersion
 from app.modules.strategy.templates import TEMPLATES
 
@@ -101,9 +101,14 @@ class Script:
 
 
 def play(
-    one: Tape, *decisions: tuple[int, str, int], cash: str = "1000", costs: Costs = FREE
+    one: Tape,
+    *decisions: tuple[int, str, int],
+    cash: str = "1000",
+    costs: Costs = FREE,
+    delisting: Delisting = Delisting.STOP,
 ) -> Json:
-    return engine.run(one, 0, len(one.days) - 1, Decimal(cash), costs, Script(*decisions))
+    script = Script(*decisions)
+    return engine.run(one, 0, len(one.days) - 1, Decimal(cash), costs, script, delisting=delisting)
 
 
 # Cases worked out by hand
@@ -303,6 +308,39 @@ def test_it_stops_when_nobody_knows_what_happened() -> None:
     ) == ("unknown_amount")
     # Nobody had it: it is not a problem.
     assert play(tape(listing("AAAX", flat(), split, gone)))["equity"] == "1000"
+
+
+@pytest.mark.parametrize(
+    ("how", "amount", "closed_by", "equity"),
+    [
+        (Delisting.NOTHING, None, "delisting_nothing", "900"),
+        # Bought at 10, closed at 8, and 4 after the split: 20 shares at 4.
+        (Delisting.LAST_PRICE, None, "delisting_last_price", "980"),
+        # What was announced always wins, and it is never called an assumption.
+        (Delisting.NOTHING, "2.5", "delisting", "950"),
+        (Delisting.LAST_PRICE, "2.5", "delisting", "950"),
+        (Delisting.LAST_PRICE, "0", "delisting", "900"),
+    ],
+)
+def test_a_delisting_without_an_amount_uses_the_assumption_of_the_strategy(
+    how: Delisting, amount: str | None, closed_by: str, equity: str
+) -> None:
+    split = action("AAAX", ActionType.SPLIT, DAYS[3], shares_before=1, shares_after=2)
+    paid = Decimal(amount) if amount is not None else None
+    gone = action("AAAX", ActionType.DELISTING, DAYS[4], amount=paid)
+    bars = [("10", "10", 1000), ("10", "10", 1000), ("9", "8", 1000), None, None, None]
+    one = tape(listing("AAAX", bars, split, gone), listing("B", flat()))
+    # The sale decided the day before cannot be filled any more.
+    found = play(one, (0, "AAAX", 10), (3, "AAAX", -20), delisting=how)
+    trade, move = found["trades"][0], found["ledger"][-1]
+    assert (trade["closed_by"], move["kind"], found["equity"]) == (closed_by, closed_by, equity)
+    assert (trade["closed_on"], trade["result"]) == (DAYS[4].isoformat(), plus(equity))
+    assert found["orders"][-1]["reason"] == "delisted"
+    assert {closed_by} <= words.CLOSED_BY.keys() & words.MOVES.keys()
+
+
+def plus(equity: str) -> str:
+    return str(int(equity) - 1000)
 
 
 def test_a_late_notice_of_delisting_is_applied_when_it_is_known() -> None:
@@ -626,6 +664,7 @@ def test_it_stops_without_a_result(db: Session, store: BarStore, snapshot: Datas
     }
     base["portfolio"]["max_positions"] = 50
     base["sizing"]["position_fraction"] = "0.02"
+    base["exit"]["delisting"] = "announced_amount_or_stop"
     with pytest.raises(ApiError) as stop:
         service.simulate(db, store, StrategyDefinition.model_validate(base), "base")
     assert stop.value.code == "SIMULATION_STOPPED"

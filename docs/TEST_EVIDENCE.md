@@ -2,6 +2,20 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## Exclusiones sin importe conocido (ADR-067) — 2026-12-28
+
+Con datos sintéticos.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS | 12 de 12 a la primera |
+| · API con PostgreSQL real (pytest) | PASS | 379 tests, 7 más |
+| · Web (vitest) | PASS | 78 tests, 1 más |
+| · Navegador (Playwright), escritorio y móvil | PASS | No hay recorrido propio para la opción nueva: se comprueba en el formulario y en la API |
+| Lo anunciado gana al supuesto; cero, último precio tras un split y detención | PASS | Resultados calculados a mano |
+| El supuesto aparece en los avisos y en las operaciones | PASS | |
+| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
+
 ## E3.4 — 2026-12-28
 
 Mismo entorno cloud. **Todos los datos son sintéticos: ningún resultado dice nada del mercado.**
@@ -17,7 +31,7 @@ Mismo entorno cloud. **Todos los datos son sintéticos: ningún resultado dice n
 | `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
 | Estrategia completa en LEAN; varias personas a la vez | NOT RUN | |
 | Datos reales | NOT RUN | No hay proveedor |
-| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Pull Request 12 |
 
 ### QA-01 a QA-15 del PRD
 

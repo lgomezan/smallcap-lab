@@ -16,6 +16,7 @@ from typing import Any, Protocol
 from app.modules.backtest.tape import TICKS, Tape, Track, Unsupported
 from app.modules.market.dataset import ActionRow, ActionType
 from app.modules.market.pit import ListingStatus
+from app.modules.strategy.dsl import Delisting
 
 ENGINE_VERSION = "backtest-1"  # raise it whenever the same run could get another result
 
@@ -103,10 +104,11 @@ def run(
     costs: Costs,
     policy: Policy,
     progress: Progress | None = None,
+    delisting: Delisting = Delisting.STOP,
 ) -> dict[str, Any]:
     """`progress` is told after each session, and may raise to stop. It changes nothing else."""
     with localcontext(prec=40):
-        return _Run(tape, cash, costs, policy).through(first, last, progress)
+        return _Run(tape, cash, costs, policy, delisting).through(first, last, progress)
 
 
 def plain(value: Decimal) -> str:
@@ -119,8 +121,10 @@ def _decimal(value: Fraction) -> Decimal:
 
 
 class _Run:
-    def __init__(self, tape: Tape, cash: Decimal, costs: Costs, policy: Policy) -> None:
-        self.tape, self.costs, self.policy = tape, costs, policy
+    def __init__(
+        self, tape: Tape, cash: Decimal, costs: Costs, policy: Policy, delisting: Delisting
+    ) -> None:
+        self.tape, self.costs, self.policy, self.delisting = tape, costs, policy, delisting
         self.book = Book(cash, cash)
         self.orders: list[dict[str, Any]] = []
         self.ledger: list[dict[str, Any]] = []
@@ -243,12 +247,19 @@ class _Run:
         )
 
     def _delist(self, position: Position, action: ActionRow, index: int) -> None:
-        if action.amount is None:
+        """With what was announced. An assumption always has a name of its own, never that one."""
+        if action.amount is not None:
+            how, price = "delisting", action.amount
+        elif self.delisting is Delisting.NOTHING:
+            how, price = "delisting_nothing", Decimal(0)
+        elif self.delisting is Delisting.LAST_PRICE:
+            how, price = "delisting_last_price", position.price
+        else:
             return self._stop("unknown_amount", position.track, index)
-        amount = position.shares * action.amount
+        amount = position.shares * price
         position.shares = 0
-        self._book(index, "delisting", position, amount, price=action.amount)
-        self._close(position, index, "delisting")
+        self._book(index, how, position, amount, price=price)
+        self._close(position, index, how)
 
     def _close(self, position: Position, index: int, how: str) -> None:
         position.trade |= {
@@ -259,9 +270,7 @@ class _Run:
         del self.book.positions[position.track.id]
         for order in [o for o in self.book.waiting if o.track is position.track]:
             self.book.waiting.remove(order)
-            self._reject(
-                order.record, Reason.DELISTED if how == "delisting" else Reason.NOTHING_LEFT
-            )
+            self._reject(order.record, Reason.NOTHING_LEFT if how == "split" else Reason.DELISTED)
 
     # The open
 

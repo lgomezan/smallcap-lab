@@ -11,6 +11,7 @@ from app.modules.strategy.dsl import (
     BarValue,
     Change,
     Condition,
+    Delisting,
     Number,
     Op,
     Priority,
@@ -46,6 +47,11 @@ OPS = {
     Op.LTE: "es menor o igual que",
 }
 TYPES = {"common_stock": "acciones ordinarias", "adr": "ADR", "etf": "ETF"}
+DELISTINGS = {
+    Delisting.STOP: "el backtest se detiene",
+    Delisting.NOTHING: "se supone que no se cobró nada",
+    Delisting.LAST_PRICE: "se supone el último precio conocido",
+}
 PRIORITIES = {
     Priority.DOLLAR_VOLUME: "Primero la que más dinero negoció de media; si empatan, por "
     "identificador",
@@ -183,7 +189,7 @@ def rules(definition: StrategyRules) -> list[Line]:
     add(
         "Salida",
         "Si la excluyen de bolsa",
-        "Se cobra lo anunciado. Si no se sabe, el backtest se detiene",
+        f"Se cobra lo anunciado. Si no se sabe, {DELISTINGS[d.exit.delisting]}",
     )
 
     s, p = d.sizing, d.portfolio

@@ -2340,6 +2340,12 @@ export interface components {
             /** Checksum */
             checksum: string;
         };
+        /**
+         * Delisting
+         * @description What a share is worth when it leaves the exchange and nobody says what was paid for it.
+         * @enum {string}
+         */
+        Delisting: "announced_amount_or_stop" | "announced_amount_or_nothing" | "announced_amount_or_last_price";
         /** Doubt */
         Doubt: {
             /** Quote */
@@ -2521,11 +2527,7 @@ export interface components {
              * @constant
              */
             without_price: "retry_next_session";
-            /**
-             * Delisting
-             * @constant
-             */
-            delisting: "announced_amount_or_stop";
+            delisting: components["schemas"]["Delisting"];
         };
         /**
          * Exit
@@ -2546,11 +2548,7 @@ export interface components {
              * @constant
              */
             without_price: "retry_next_session";
-            /**
-             * Delisting
-             * @constant
-             */
-            delisting: "announced_amount_or_stop";
+            delisting: components["schemas"]["Delisting"];
         };
         /**
          * ExperienceLevel

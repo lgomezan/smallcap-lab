@@ -252,6 +252,7 @@ def test_no_change_is_left_out_of_the_comparison() -> None:
         "portfolio.volume_fraction": "0.011",
         "portfolio.volume_sessions": 21,
         "portfolio.priority": "instrument_id",
+        "exit.delisting": "announced_amount_or_last_price",
         "costs.commission_per_order": 2,
         "costs.slippage_bps_optimistic": 11,
         "costs.slippage_bps_base": 31,
@@ -270,7 +271,7 @@ def test_no_change_is_left_out_of_the_comparison() -> None:
 
     fixed = {"schema_version", "bar", "decided"}
     fixed |= {"entry.fill", "entry.without_price", "exit.fill", "exit.without_price"}
-    fixed |= {"exit.delisting", "portfolio.short_selling", "portfolio.margin"}
+    fixed |= {"portfolio.short_selling", "portfolio.margin"}
 
     def paths(node: Any, prefix: str = "") -> set[str]:
         if not isinstance(node, dict):

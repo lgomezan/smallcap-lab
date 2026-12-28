@@ -30,6 +30,7 @@ export type StrategyForm = {
   entry: ConditionForm[];
   exit: ConditionForm[];
   maxSessions: string;
+  delisting: string;
   cash: string;
   position: string; // %
   usesRisk: boolean;
@@ -84,6 +85,7 @@ export const EMPTY: StrategyForm = {
   entry: [],
   exit: [],
   maxSessions: "",
+  delisting: "announced_amount_or_nothing", // the careful one
   cash: "",
   position: "",
   usesRisk: false,
@@ -195,6 +197,7 @@ export function readRules(rules: StrategyRules | StrategyDefinition): StrategyFo
     entry: entry.all.map(conditionForm),
     exit: exit.any.map(conditionForm),
     maxSessions: typed(exit.max_sessions),
+    delisting: exit.delisting,
     cash: typed(sizing.initial_cash),
     position: asPercent(sizing.position_fraction),
     usesRisk: sizing.risk !== null,
@@ -272,7 +275,7 @@ export function toDefinition(form: StrategyForm): Record<string, unknown> {
       max_sessions: whole(form.maxSessions),
       fill: "next_open",
       without_price: "retry_next_session",
-      delisting: "announced_amount_or_stop",
+      delisting: form.delisting,
     },
     sizing: {
       initial_cash: exact(form.cash),
@@ -331,6 +334,7 @@ const NAMES: Record<string, string> = {
   market_cap: "Capitalización",
   liquidity: "Dinero negociado",
   max_sessions: "Tiempo máximo",
+  delisting: "Si la excluyen de bolsa",
   initial_cash: "Capital inicial",
   position_fraction: "Máximo por posición",
   risk: "Ajuste por volatilidad",

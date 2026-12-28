@@ -182,6 +182,14 @@ class Entry(Strict):
     without_price: Literal["cancel"]
 
 
+class Delisting(StrEnum):
+    """What a share is worth when it leaves the exchange and nobody says what was paid for it."""
+
+    STOP = "announced_amount_or_stop"
+    NOTHING = "announced_amount_or_nothing"
+    LAST_PRICE = "announced_amount_or_last_price"
+
+
 class Exit(Strict):
     """Any of the conditions, or the time limit. Stops inside a day need more than daily bars."""
 
@@ -189,7 +197,7 @@ class Exit(Strict):
     max_sessions: Annotated[int, Field(ge=1, le=MAX_SESSIONS)]
     fill: Literal["next_open"]
     without_price: Literal["retry_next_session"]
-    delisting: Literal["announced_amount_or_stop"]
+    delisting: Delisting
 
 
 class Risk(Strict):
