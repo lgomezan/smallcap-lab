@@ -1,8 +1,9 @@
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { cache } from "react";
 import { Breadcrumbs } from "@/components/academy/breadcrumbs";
+import { LessonProgress } from "@/components/academy/lesson-progress";
 import { LessonView } from "@/components/academy/lesson-view";
 import { PageHeader } from "@/components/ui";
 import type { LessonSummary } from "@/lib/api/types";
@@ -40,8 +41,13 @@ function Neighbour({ lesson, next }: { lesson: LessonSummary; next?: boolean }) 
 }
 
 export default async function LessonPage({ params }: Props) {
-  const lesson = await getLesson((await params).slug);
+  const { slug } = await params;
+  const [lesson, progress] = await Promise.all([
+    getLesson(slug),
+    serverApi().then((api) => api.GET("/api/v1/me/progress")),
+  ]);
   const { content } = lesson;
+  const statuses = new Map(unwrap(progress).lessons.map((row) => [row.slug, row.status]));
 
   return (
     <>
@@ -62,6 +68,21 @@ export default async function LessonPage({ params }: Props) {
             minutos
           </p>
           <LessonView content={content} sources={lesson.sources} />
+          {lesson.terms.length > 0 && (
+            <section className="mt-12 max-w-prose">
+              <h2 className="text-xl">En el glosario</h2>
+              <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2">
+                {lesson.terms.map((term) => (
+                  <li key={term.slug}>
+                    <Link href={`/glossary/${term.slug}`} className="underline underline-offset-4">
+                      {term.title}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <LessonProgress key={slug} slug={slug} initial={statuses.get(slug) ?? "not_started"} />
           <p className="mt-10 max-w-prose border-t border-line pt-5 text-sm text-muted">
             Versión {lesson.version}, publicada el {formatDate(lesson.published_at)}. Texto
             redactado con ayuda de IA a partir de las fuentes citadas y pendiente de revisión por
@@ -88,6 +109,12 @@ export default async function LessonPage({ params }: Props) {
                     }`}
                   >
                     {title}
+                    {statuses.get(slug) === "completed" && (
+                      <>
+                        <Check aria-hidden className="ml-1.5 inline size-4 text-accent" />
+                        <span className="sr-only"> (completada)</span>
+                      </>
+                    )}
                   </Link>
                 </li>
               ))}

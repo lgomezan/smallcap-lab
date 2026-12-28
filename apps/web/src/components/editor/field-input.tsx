@@ -1,9 +1,10 @@
 "use client";
 
-import type { LessonSummary, Source } from "@/lib/api/types";
+import type { ItemSummary, QuizQuestion, Source } from "@/lib/api/types";
 import type { Field } from "./fields";
+import { QuestionsInput } from "./questions-input";
 
-export type Value = string | number | string[] | null | undefined;
+export type Value = string | number | string[] | QuizQuestion[] | null | undefined;
 type Choice = { id: string; label: string };
 
 const BOX = "w-full rounded-lg border border-line-strong bg-surface px-3";
@@ -53,20 +54,25 @@ export function FieldInput({
   field,
   value,
   sources,
-  lessons,
+  items,
   onChange,
 }: {
   field: Field;
   value: Value;
   sources: Source[];
-  lessons: Pick<LessonSummary, "slug" | "title">[];
+  /** Other content that can be linked. */
+  items: ItemSummary[];
   onChange: (value: Value) => void;
 }) {
-  if (field.type === "sources" || field.type === "lessons") {
+  const lessons = items.filter((item) => item.kind === "lesson");
+  if (field.type === "questions")
+    return <QuestionsInput value={value as QuizQuestion[]} lessons={lessons} onChange={onChange} />;
+  if (field.type === "sources" || field.type === "lessons" || field.type === "terms") {
+    const linkable = field.type === "terms" ? items.filter((i) => i.kind === "term") : lessons;
     const choices =
       field.type === "sources"
         ? sources.map((s) => ({ id: s.id, label: `${s.title} — ${s.publisher}` }))
-        : lessons.map((l) => ({ id: l.slug, label: l.title }));
+        : linkable.map((item) => ({ id: item.slug, label: item.title }));
     return (
       <CheckList
         legend={field.label}
@@ -92,7 +98,7 @@ export function FieldInput({
         rows={field.name === "body" ? 22 : 6}
         maxLength={20_000}
         className={`${BOX} py-2 text-sm leading-6`}
-        value={lines ? value.join("\n") : text}
+        value={lines ? value.join("\n") : (text as string)}
         onChange={(event) => onChange(lines ? event.target.value.split("\n") : event.target.value)}
       />
     );

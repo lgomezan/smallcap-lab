@@ -1,3 +1,4 @@
+import unicodedata
 import uuid
 from collections import defaultdict
 from collections.abc import Iterable
@@ -12,6 +13,7 @@ from sqlalchemy.orm import Session
 from app.core.errors import ApiError, FieldError
 from app.modules.content.models import ContentItem, ContentVersion, KnowledgeSource
 from app.modules.content.schemas import (
+    IN_MODULE,
     Content,
     ItemCreate,
     ItemDetail,
@@ -22,16 +24,20 @@ from app.modules.content.schemas import (
     LessonSummary,
     PersonContent,
     PlatformContent,
+    QuizContent,
     ResourceOut,
     SourceIn,
     SourceOut,
     State,
+    TermContent,
+    TermOut,
+    TermSummary,
     VersionInfo,
     VersionOut,
     missing_fields,
 )
 
-AnyContent = LessonContent | PlatformContent | PersonContent
+AnyContent = LessonContent | PlatformContent | PersonContent | TermContent | QuizContent
 _content: TypeAdapter[AnyContent] = TypeAdapter(Content)
 
 
@@ -42,7 +48,7 @@ def not_found() -> ApiError:
 # --- What learners see: published versions only ---------------------------------------------
 
 
-def _published(db: Session, *where: Any) -> list[tuple[ContentItem, ContentVersion]]:
+def published(db: Session, *where: Any) -> list[tuple[ContentItem, ContentVersion]]:
     rows = db.execute(
         select(ContentItem, ContentVersion)
         .join(ContentVersion, ContentVersion.item_id == ContentItem.id)
@@ -65,7 +71,7 @@ def _summary(item: ContentItem, version: ContentVersion) -> LessonSummary:
 
 def published_lessons(db: Session) -> list[LessonSummary]:
     """In reading order: module, then position."""
-    return [_summary(*row) for row in _published(db, ContentItem.kind == Kind.LESSON.value)]
+    return [_summary(*row) for row in published(db, ContentItem.kind == Kind.LESSON.value)]
 
 
 def _sources(db: Session, ids: Iterable[str]) -> list[SourceOut]:
@@ -78,7 +84,7 @@ def _sources(db: Session, ids: Iterable[str]) -> list[SourceOut]:
 
 
 def get_lesson(db: Session, slug: str, module_titles: dict[str, str]) -> LessonOut:
-    rows = _published(db, ContentItem.kind == Kind.LESSON.value, ContentItem.slug == slug)
+    rows = published(db, ContentItem.kind == Kind.LESSON.value, ContentItem.slug == slug)
     if not rows:
         raise not_found()
     item, version = rows[0]
@@ -100,18 +106,72 @@ def get_lesson(db: Session, slug: str, module_titles: dict[str, str]) -> LessonO
         module_lessons=siblings,
         previous=lessons[index - 1] if index else None,
         next=lessons[index + 1] if index + 1 < len(lessons) else None,
+        terms=[_term_summary(s, t) for s, t in _terms(db).items() if slug in t.lesson_slugs],
+    )
+
+
+def fold(text: str) -> str:
+    """Lower case without accents, to search and sort Spanish text."""
+    decomposed = unicodedata.normalize("NFD", text)
+    return "".join(c for c in decomposed if not unicodedata.combining(c)).casefold()
+
+
+def _terms(db: Session) -> dict[str, TermContent]:
+    """Published glossary entries in alphabetical order."""
+    rows = published(db, ContentItem.kind == Kind.TERM.value)
+    terms = [(item.slug, TermContent.model_validate(version.content)) for item, version in rows]
+    return dict(sorted(terms, key=lambda row: fold(row[1].title)))
+
+
+def _term_summary(slug: str, term: TermContent) -> TermSummary:
+    return TermSummary(slug=slug, title=term.title, summary=term.summary, aliases=term.aliases)
+
+
+def search_glossary(db: Session, query: str) -> list[TermSummary]:
+    """Every word must appear; matches in the name go before matches in the definition."""
+    words = fold(query).split()
+    by_name, by_text = [], []
+    for slug, term in _terms(db).items():
+        name = fold(" ".join([term.title, *term.aliases]))
+        if all(word in name for word in words):
+            by_name.append(_term_summary(slug, term))
+        elif all(word in f"{name} {fold(term.summary)}" for word in words):
+            by_text.append(_term_summary(slug, term))
+    return by_name + by_text
+
+
+def get_term(db: Session, slug: str) -> TermOut:
+    rows = published(db, ContentItem.kind == Kind.TERM.value, ContentItem.slug == slug)
+    if not rows or rows[0][1].published_at is None:
+        raise not_found()
+    version = rows[0][1]
+    content = TermContent.model_validate(version.content)
+    lessons = {lesson.slug: lesson for lesson in published_lessons(db)}
+    return TermOut(
+        slug=slug,
+        version=version.number,
+        published_at=version.published_at,
+        content=content,
+        sources=_sources(db, content.source_ids),
+        # Links work both ways, so no entry is left without a way back.
+        related=[
+            _term_summary(other, term)
+            for other, term in _terms(db).items()
+            if other != slug and (other in content.related_slugs or slug in term.related_slugs)
+        ],
+        lessons=[lessons[s] for s in content.lesson_slugs if s in lessons],
     )
 
 
 def published_resources(db: Session, slug: str | None = None) -> list[ResourceOut]:
-    where = [ContentItem.kind != Kind.LESSON.value]
+    where: list[Any] = [ContentItem.kind.in_([Kind.PLATFORM.value, Kind.PERSON.value])]
     if slug is not None:
         where.append(ContentItem.slug == slug)
     lessons = {lesson.slug: lesson for lesson in published_lessons(db)}
     result = []
-    for item, version in _published(db, *where):
+    for item, version in published(db, *where):
         content = _content.validate_python(version.content)
-        if isinstance(content, LessonContent) or version.published_at is None:
+        if not isinstance(content, PlatformContent | PersonContent) or not version.published_at:
             continue
         result.append(
             ResourceOut(
@@ -133,7 +193,7 @@ def list_sources(db: Session) -> list[SourceOut]:
 
 def cited_sources(db: Session) -> list[SourceOut]:
     """Sources behind something published; a source used only by a draft stays private."""
-    cited = {i for _, version in _published(db) for i in version.content["source_ids"]}
+    cited = {i for _, version in published(db) for i in version.content["source_ids"]}
     return [source for source in list_sources(db) if source.id in cited]
 
 
@@ -220,13 +280,22 @@ def _check_references(db: Session, content: AnyContent) -> None:
         raise ApiError(
             422, "UNKNOWN_SOURCE", f"Estas fuentes no existen: {', '.join(sorted(unknown))}."
         )
-    if not isinstance(content, LessonContent):
-        slugs = select(ContentItem.slug).where(ContentItem.kind == Kind.LESSON.value)
-        missing = set(content.lesson_slugs) - set(db.scalars(slugs))
-        if missing:
-            raise ApiError(
-                422, "UNKNOWN_LESSON", f"Estas lecciones no existen: {', '.join(sorted(missing))}."
-            )
+    if isinstance(content, LessonContent):
+        return
+    if isinstance(content, QuizContent):
+        lessons = {q.lesson_slug for q in content.questions if q.lesson_slug}
+    else:
+        lessons = set(content.lesson_slugs)
+    _check_slugs(db, lessons, Kind.LESSON, "UNKNOWN_LESSON", "Estas lecciones no existen")
+    if isinstance(content, TermContent):
+        related = set(content.related_slugs)
+        _check_slugs(db, related, Kind.TERM, "UNKNOWN_TERM", "Estos términos no existen")
+
+
+def _check_slugs(db: Session, slugs: set[str], kind: Kind, code: str, message: str) -> None:
+    known = db.scalars(select(ContentItem.slug).where(ContentItem.kind == kind.value))
+    if missing := slugs - set(known):
+        raise ApiError(422, code, f"{message}: {', '.join(sorted(missing))}.")
 
 
 def _dump(content: BaseModel) -> dict[str, Any]:
@@ -243,8 +312,10 @@ def next_position(db: Session, module_code: str | None) -> int:
 
 
 def create_item(db: Session, body: ItemCreate, author_id: uuid.UUID) -> ItemDetail:
-    if (body.content.kind == Kind.LESSON.value) != (body.module_code is not None):
-        raise ApiError(422, "MODULE_MISMATCH", "Solo las lecciones pertenecen a un módulo.")
+    if (body.content.kind in IN_MODULE) != (body.module_code is not None):
+        raise ApiError(
+            422, "MODULE_MISMATCH", "Solo las lecciones y los tests pertenecen a un módulo."
+        )
     _check_references(db, body.content)
     item = ContentItem(
         id=uuid.uuid4(),
@@ -256,8 +327,10 @@ def create_item(db: Session, body: ItemCreate, author_id: uuid.UUID) -> ItemDeta
     db.add(item)
     try:
         db.flush()
-    except IntegrityError:
+    except IntegrityError as exc:
         db.rollback()
+        if "one_quiz_per_module" in str(exc.orig):
+            raise ApiError(409, "QUIZ_EXISTS", "Ese módulo ya tiene un test.") from None
         raise ApiError(409, "SLUG_TAKEN", "Ya existe contenido con esa dirección.") from None
     db.add(
         ContentVersion(

@@ -1,0 +1,517 @@
+# Glosario. La clave de cada tabla es la dirección del término: /glossary/<clave>.
+# Los enlaces de `related_slugs` funcionan en los dos sentidos.
+
+[accion]
+title = "Acción"
+aliases = ["stock", "share", "acción ordinaria", "common stock"]
+summary = "Parte de la propiedad de una empresa."
+advanced = "Las acciones ordinarias suelen dar derecho a votar en la junta y a cobrar dividendos si la empresa los reparte. Quien las tiene puede ganar si suben de precio y perder todo lo que pagó si llegan a cero."
+example = "Una empresa ficticia está dividida en 1.000.000 de acciones. Con 500 tienes el 0,05 % de la empresa."
+risk_note = "En una quiebra, las acciones ordinarias cobran las últimas y a menudo no reciben nada."
+related_slugs = ["accion-preferente", "dividendo", "ticker", "acciones-en-circulacion"]
+lesson_slugs = ["que-es-una-accion"]
+source_ids = ["sec-stocks", "sec-risk"]
+
+[accion-preferente]
+title = "Acción preferente"
+aliases = ["preferred stock"]
+summary = "Acción que normalmente no da voto, pero cobra dividendos antes que las ordinarias."
+advanced = "También va por delante de las ordinarias si la empresa quiebra y se venden sus bienes, aunque siempre por detrás de quienes le prestaron dinero."
+example = "Una empresa ficticia solo puede repartir 100.000 dólares y debe esa cantidad a sus preferentes: las ordinarias no cobran dividendo ese año."
+risk_note = "Cobrar antes no es cobrar seguro: si no queda dinero tras pagar las deudas, tampoco reciben nada."
+related_slugs = ["accion", "dividendo"]
+lesson_slugs = ["que-es-una-accion"]
+source_ids = ["sec-stocks"]
+
+[dividendo]
+title = "Dividendo"
+aliases = ["dividend"]
+summary = "Parte de los beneficios que una empresa reparte entre sus accionistas."
+advanced = "Repartirlo es una decisión de la empresa. Las compañías en crecimiento rara vez lo pagan, porque prefieren reinvertir. El precio de la acción suele descontar el importe el día en que empieza a cotizar sin derecho a cobrarlo."
+example = "Una acción ficticia paga 0,10 dólares por acción. Con 300 acciones recibes 30 dólares antes de impuestos."
+risk_note = "No está garantizado: puede reducirse o desaparecer cuando el negocio empeora."
+related_slugs = ["accion", "accion-preferente", "precio-ajustado"]
+lesson_slugs = ["que-es-una-accion", "splits-y-precios-ajustados"]
+source_ids = ["sec-stocks"]
+
+[ticker]
+title = "Ticker"
+aliases = ["símbolo", "symbol"]
+summary = "Código corto con el que se negocia una acción."
+advanced = "Identifica a la acción en un momento dado, pero puede cambiar, por ejemplo tras una fusión o un cambio de nombre. Para estudiar el pasado hay que seguir a la empresa y no solo a sus letras."
+example = "La empresa ficticia Faro Norte cotiza como FNX. Cambia de nombre y pasa a cotizar como FARO: es la misma empresa."
+risk_note = "Los cambios frecuentes de nombre, de ticker o de negocio son una señal de alarma en acciones de precio bajo."
+related_slugs = ["accion", "pump-and-dump"]
+lesson_slugs = ["que-es-una-accion"]
+source_ids = ["qc-security-master", "finra-low-priced"]
+
+[bid]
+title = "Bid"
+aliases = ["precio de compra", "demanda"]
+summary = "Precio más alto que alguien ofrece en este momento por comprar."
+advanced = "Es, aproximadamente, lo que recibirás si vendes a mercado una cantidad pequeña. Solo vale para el número de acciones que ofrece comprar esa persona."
+example = "Con un bid ficticio de 3,95 y un ask de 4,05, vender 100 acciones a mercado te daría unos 395 dólares."
+risk_note = "En una acción poco negociada, el bid puede alejarse o desaparecer justo cuando quieres vender."
+related_slugs = ["ask", "spread", "orden-a-mercado"]
+lesson_slugs = ["bolsa-sesion-y-precio"]
+source_ids = ["sec-bid-ask"]
+
+[ask]
+title = "Ask"
+aliases = ["offer", "precio de venta", "oferta"]
+summary = "Precio más bajo al que alguien acepta vender en este momento."
+advanced = "Es, aproximadamente, lo que pagarás si compras a mercado una cantidad pequeña. Si pides más acciones de las disponibles a ese precio, el resto se compra más caro."
+example = "Con un ask ficticio de 4,05, comprar 100 acciones cuesta 405 dólares, aunque el último precio negociado fuera 4,00."
+risk_note = "Calcular tus compras con el último precio en vez del ask hace que cualquier idea parezca mejor de lo que es."
+related_slugs = ["bid", "spread", "deslizamiento"]
+lesson_slugs = ["bolsa-sesion-y-precio"]
+source_ids = ["sec-bid-ask"]
+
+[spread]
+title = "Spread"
+aliases = ["horquilla", "bid-ask spread"]
+summary = "Diferencia entre el ask y el bid."
+formula = "Spread = ask − bid"
+advanced = "Es un coste de entrar y salir que se paga aunque la comisión sea cero. Para comparar acciones de precios distintos conviene expresarlo en porcentaje. Suele ser más amplio en acciones poco negociadas y fuera de la sesión regular."
+example = "Con un bid ficticio de 1,90 y un ask de 2,00, el spread es de 0,10 dólares. Comprar 1.000 acciones y venderlas al instante cuesta 100 dólares."
+risk_note = "Una estrategia que opera a menudo puede perder dinero solo por el spread."
+related_slugs = ["bid", "ask", "liquidez", "deslizamiento"]
+lesson_slugs = ["bolsa-sesion-y-precio", "gaps-spreads-y-costes"]
+source_ids = ["sec-bid-ask", "finra-extended-hours"]
+
+[sesion-regular]
+title = "Sesión regular"
+aliases = ["regular trading hours", "RTH", "core session"]
+summary = "Horario principal de negociación: de 9:30 a 16:00, hora de Nueva York."
+advanced = "En la bolsa de Nueva York incluye una subasta de apertura y otra de cierre. SmallCap Lab trabajará con datos de cierre de esta sesión."
+example = "En la península española suele coincidir con el horario de 15:30 a 22:00, salvo unas semanas al año en las que los relojes no cambian a la vez."
+risk_note = "El precio de cierre solo se conoce cuando la sesión ha terminado: usarlo para decidir una compra de ese mismo día es hacer trampa."
+related_slugs = ["horario-ampliado", "ohlcv", "sesgo-de-anticipacion"]
+lesson_slugs = ["bolsa-sesion-y-precio"]
+source_ids = ["nyse-hours"]
+
+[horario-ampliado]
+title = "Horario ampliado"
+aliases = ["extended hours", "premarket", "after-hours"]
+summary = "Negociación antes de la apertura o después del cierre de la sesión regular."
+advanced = "Suele haber menos participantes, así que una orden puede ejecutarse solo en parte, no ejecutarse o hacerlo a un precio peor. Cada bróker decide qué horarios y qué tipos de orden admite."
+example = "Una noticia ficticia sale a las 18:00. El precio salta de 5,00 a 6,20 con muy pocas acciones negociadas y al abrir al día siguiente cotiza a 5,40."
+risk_note = "Un salto con poca negociación puede desaparecer en minutos."
+related_slugs = ["sesion-regular", "spread", "gap", "liquidez"]
+lesson_slugs = ["bolsa-sesion-y-precio"]
+source_ids = ["finra-extended-hours", "nyse-hours"]
+
+[orden-a-mercado]
+title = "Orden a mercado"
+aliases = ["market order"]
+summary = "Orden de comprar o vender de inmediato al precio que haya."
+advanced = "Asegura la ejecución, no el precio. Se ejecuta cerca del ask si compras y cerca del bid si vendes, y el último precio que ves puede no ser el que obtengas."
+example = "Quieres 1.000 acciones ficticias, pero solo hay 300 al mejor precio: las demás se compran más caras."
+risk_note = "En una acción con poca actividad, una orden a mercado grande empeora su propio precio."
+related_slugs = ["orden-limitada", "deslizamiento", "bid", "ask"]
+lesson_slugs = ["tipos-de-orden"]
+source_ids = ["sec-order-types", "finra-order-types"]
+
+[orden-limitada]
+title = "Orden limitada"
+aliases = ["limit order"]
+summary = "Orden que solo se ejecuta a tu precio límite o a uno mejor."
+advanced = "Al comprar fijas el máximo que pagas y al vender, el mínimo que aceptas. A cambio, puede no ejecutarse o hacerlo solo en parte."
+example = "Pones una compra limitada a 4,10 dólares en una acción ficticia que cotiza a 4,15. Si no baja hasta 4,10, no compras nada."
+risk_note = "Suponer que una limitada siempre se ejecuta infla el resultado de cualquier prueba histórica."
+related_slugs = ["orden-a-mercado", "orden-stop-limitada"]
+lesson_slugs = ["tipos-de-orden"]
+source_ids = ["sec-order-types", "finra-order-types"]
+
+[orden-stop]
+title = "Orden stop"
+aliases = ["stop-loss", "stop order"]
+summary = "Orden que se activa cuando el precio toca un nivel y entonces pasa a ser a mercado."
+advanced = "Un stop de venta se coloca por debajo del precio actual para intentar limitar una pérdida. El nivel solo decide cuándo se envía la orden, no a qué precio se vende."
+example = "Compras una acción ficticia a 5,00 y pones un stop en 4,50. Al día siguiente abre en 3,60: vendes cerca de 3,60."
+risk_note = "No garantiza el precio de salida, y una bajada momentánea puede activarlo aunque después el precio se recupere."
+related_slugs = ["orden-stop-limitada", "orden-a-mercado", "gap", "tamano-de-posicion"]
+lesson_slugs = ["tipos-de-orden", "gaps-spreads-y-costes"]
+source_ids = ["sec-stop-orders", "finra-stop-orders", "sec-order-types"]
+
+[orden-stop-limitada]
+title = "Orden stop limitada"
+aliases = ["stop-limit order"]
+summary = "Stop que, al activarse, se convierte en una orden limitada en vez de una a mercado."
+advanced = "Combina dos precios: el que la activa y el límite. Evita vender por debajo del límite, pero renuncia a la certeza de salir."
+example = "Stop en 4,50 y límite en 4,40 en una acción ficticia. Si abre en 3,60, la orden se activa, pero no se ejecuta mientras el precio siga por debajo de 4,40."
+risk_note = "Si el precio se desploma puedes quedarte dentro, sin haber vendido nada."
+related_slugs = ["orden-stop", "orden-limitada"]
+lesson_slugs = ["tipos-de-orden"]
+source_ids = ["sec-stop-orders", "finra-stop-orders"]
+
+[deslizamiento]
+title = "Deslizamiento"
+aliases = ["slippage"]
+summary = "Diferencia entre el precio que esperabas y el que obtienes al ejecutar la orden."
+formula = "Deslizamiento al comprar = precio medio pagado − precio esperado"
+advanced = "Aparece cuando el precio se mueve antes de la ejecución o cuando tu orden agota las acciones disponibles al mejor precio. Crece con el tamaño de la orden y con la falta de liquidez."
+example = "Esperabas pagar 4,05 por una acción ficticia y tu precio medio es 4,115. El deslizamiento es de 0,065 dólares por acción, un 1,6 %."
+risk_note = "Una prueba histórica sin deslizamiento resulta demasiado optimista, sobre todo en Small Caps."
+related_slugs = ["spread", "liquidez", "orden-a-mercado", "backtest"]
+lesson_slugs = ["tipos-de-orden", "gaps-spreads-y-costes"]
+source_ids = ["sec-order-types", "finra-low-priced"]
+
+[capitalizacion-bursatil]
+title = "Capitalización"
+aliases = ["market cap", "capitalización de mercado", "capitalización bursátil"]
+summary = "Valor en bolsa de todas las acciones de una empresa."
+formula = "Capitalización = precio × acciones en circulación"
+advanced = "Sirve para comparar tamaños, porque el precio de una sola acción no dice nada sobre lo grande que es la empresa. Refleja lo que el mercado espera, no el dinero que hay en caja ni las deudas. Cambia con el precio y con el número de acciones."
+example = "60 millones de acciones ficticias a 3,50 dólares suman 210 millones de capitalización."
+risk_note = "Usar la capitalización de hoy para elegir empresas del pasado introduce información del futuro."
+related_slugs = ["acciones-en-circulacion", "small-cap", "microcap", "float"]
+lesson_slugs = ["capitalizacion"]
+source_ids = ["sec-market-cap", "finra-market-cap"]
+
+[acciones-en-circulacion]
+title = "Acciones en circulación"
+aliases = ["shares outstanding"]
+summary = "Todas las acciones emitidas que están en manos de alguien."
+advanced = "Incluyen las que tienen directivos y fundadores, aunque no puedan venderlas. Aumentan cuando la empresa emite más y cambian con los splits."
+example = "Una empresa ficticia tiene 20 millones en circulación: 12 millones de sus fundadores y 8 millones de float."
+risk_note = "Un número que crece cada pocos meses indica que tu parte de la empresa se está encogiendo."
+related_slugs = ["float", "capitalizacion-bursatil", "dilucion"]
+lesson_slugs = ["capitalizacion", "float-y-dilucion"]
+source_ids = ["sec-market-cap", "finra-market-cap"]
+
+[small-cap]
+title = "Small cap"
+aliases = ["empresa de pequeña capitalización"]
+summary = "Empresa de tamaño pequeño según su capitalización. FINRA la sitúa entre 250 y 2.000 millones de dólares."
+advanced = "Los límites son una convención y cada fuente pone los suyos, así que conviene indicar cuáles se usan. Estas empresas pueden crecer deprisa, pero suelen ser más sensibles a los altibajos y tener menos reservas."
+example = "Una empresa ficticia con 400 millones de acciones a 2 dólares capitaliza 800 millones: es una small cap."
+risk_note = "Pequeña no significa barata ni con más futuro: también quiebran y se diluyen con más facilidad."
+related_slugs = ["microcap", "capitalizacion-bursatil", "penny-stock"]
+lesson_slugs = ["capitalizacion"]
+source_ids = ["finra-market-cap"]
+
+[microcap]
+title = "Microcap"
+aliases = ["micro-cap"]
+summary = "Empresa muy pequeña: menos de 250 o 300 millones de dólares de capitalización, según la fuente."
+advanced = "Por debajo de 50 millones se habla a veces de nanocap. Muchas ofrecen poca información pública y se negocian poco."
+example = "Una empresa ficticia con 3 millones de acciones a 50 dólares capitaliza 150 millones. Es una microcap aunque su acción parezca cara."
+risk_note = "La poca información y la baja liquidez las convierten en un objetivo habitual de fraudes."
+related_slugs = ["small-cap", "penny-stock", "pump-and-dump", "mercado-otc"]
+lesson_slugs = ["capitalizacion"]
+source_ids = ["sec-microcap", "finra-market-cap", "finra-low-priced"]
+
+[penny-stock]
+title = "Penny stock"
+aliases = ["acción de precio bajo"]
+summary = "Acción de una empresa muy pequeña que se negocia, por lo general, a menos de 5 dólares."
+advanced = "Se define por el precio, no por el tamaño. Muchas son también microcaps, pero una cosa no implica la otra. Pueden negociarse en una bolsa o en el mercado OTC."
+example = "Una acción ficticia a 0,80 dólares es una penny stock, aunque la empresa tenga 500 millones de acciones y capitalice 400 millones."
+risk_note = "Un precio bajo no limita la pérdida: de 0,80 a 0,08 pierdes el 90 %."
+related_slugs = ["microcap", "mercado-otc", "liquidez", "reverse-split"]
+lesson_slugs = ["capitalizacion", "liquidez-y-fraude"]
+source_ids = ["finra-low-priced"]
+
+[float]
+title = "Float"
+aliases = ["public float", "free float", "capital flotante"]
+summary = "Acciones disponibles para que el público las compre y venda."
+formula = "Float ≈ acciones en circulación − acciones que no se negocian"
+advanced = "Se obtiene quitando a las acciones en circulación las que no se negocian con normalidad, como las de fundadores, directivos o socios con restricciones para vender. Cambia con el tiempo y muchas veces es una estimación."
+example = "De 20 millones de acciones ficticias, 12 millones son de los fundadores. El float es de 8 millones, el 40 %."
+risk_note = "Con un float pequeño, pocas órdenes mueven mucho el precio, y a quien manipula le resulta más fácil controlarlo."
+related_slugs = ["acciones-en-circulacion", "liquidez", "pump-and-dump", "capitalizacion-bursatil"]
+lesson_slugs = ["float-y-dilucion"]
+source_ids = ["finra-pump-dump", "finra-market-cap"]
+
+[dilucion]
+title = "Dilución"
+aliases = ["dilution"]
+summary = "Reducción de tu porcentaje de la empresa cuando esta emite acciones nuevas."
+formula = "Reducción de tu parte = acciones nuevas ÷ (acciones previas + acciones nuevas)"
+advanced = "Conservas el mismo número de acciones, pero la empresa se reparte entre más. A cambio puede entrar dinero en la caja, así que no siempre es mala. Un split no diluye, porque todos reciben acciones en la misma proporción."
+example = "Tienes 4.000 de 40 millones de acciones ficticias, el 0,01 %. La empresa emite 24 millones más y pasas a tener el 0,00625 %."
+risk_note = "Una empresa que pierde dinero puede diluir a sus accionistas una y otra vez."
+related_slugs = ["acciones-en-circulacion", "valor-convertible", "split"]
+lesson_slugs = ["float-y-dilucion"]
+source_ids = ["sec-convertibles", "sec-stock-split"]
+
+[valor-convertible]
+title = "Valor convertible"
+aliases = ["convertible security", "deuda convertible"]
+summary = "Deuda o acción preferente que se puede cambiar por acciones ordinarias."
+advanced = "La relación de cambio puede ser fija o depender del precio de mercado. En el segundo caso, cuanto más baja la acción, más acciones hay que entregar, lo que puede hacerla caer aún más. A estas financiaciones se las llama a veces *death spiral*."
+example = "Una deuda ficticia de 1 millón de dólares se convierte al precio de mercado: son 500.000 acciones si cotiza a 2,00, pero 2 millones si cae a 0,50."
+risk_note = "Antes de dar por buena una financiación hay que leer cómo se calcula la conversión."
+related_slugs = ["dilucion", "accion-preferente"]
+lesson_slugs = ["float-y-dilucion"]
+source_ids = ["sec-convertibles"]
+
+[liquidez]
+title = "Liquidez"
+aliases = ["liquidity"]
+summary = "Facilidad para comprar o vender deprisa sin mover mucho el precio."
+advanced = "Se aprecia en el spread, en el volumen monetario y en cuántas acciones hay ofrecidas cerca del precio actual. No es constante: cambia según la hora y según las noticias."
+example = "Una orden ficticia de 12.000 dólares es el 10 % de lo que negocia al día una acción con 120.000 dólares de volumen, pero apenas se nota en otra que negocia 50 millones."
+risk_note = "Suele desaparecer cuando todos quieren vender a la vez."
+related_slugs = ["spread", "volumen-monetario", "deslizamiento", "float"]
+lesson_slugs = ["liquidez-y-fraude"]
+source_ids = ["finra-low-priced", "sc-ta101-3"]
+
+[volumen-monetario]
+title = "Volumen monetario"
+aliases = ["dollar volume"]
+summary = "Dinero negociado en una acción durante un periodo."
+formula = "Volumen monetario = acciones negociadas × precio"
+advanced = "Permite comparar la actividad de acciones con precios muy distintos, algo que el número de acciones no consigue. Con datos diarios se suele aproximar usando el precio de cierre."
+example = "Un millón de acciones ficticias a 0,20 dólares son 200.000 dólares. Cien mil a 40 dólares son 4 millones: veinte veces más."
+risk_note = "Un volumen alto un solo día no garantiza que mañana puedas vender."
+related_slugs = ["volumen", "liquidez"]
+lesson_slugs = ["liquidez-y-fraude"]
+source_ids = ["sc-ta101-3", "finra-low-priced"]
+
+[mercado-otc]
+title = "Mercado OTC"
+aliases = ["over the counter", "mercado extrabursátil"]
+summary = "Negociación de acciones fuera de las bolsas."
+advanced = "No se aplican los requisitos que imponen las bolsas, como un precio mínimo o un número de accionistas. Algunas de estas empresas no están registradas en la SEC y publican menos información."
+example = "Una empresa ficticia deja de cumplir el precio mínimo, la bolsa la excluye y sus acciones pasan a negociarse en el mercado OTC."
+risk_note = "Con poca información no se puede valorar bien el riesgo. Aun así, cotizar en una bolsa tampoco garantiza que una acción sea segura."
+related_slugs = ["penny-stock", "microcap", "pump-and-dump"]
+lesson_slugs = ["liquidez-y-fraude"]
+source_ids = ["finra-low-priced", "finra-pump-dump"]
+
+[pump-and-dump]
+title = "Pump and dump"
+aliases = ["inflar y vender"]
+summary = "Fraude que infla el precio con promesas falsas para vender a quienes llegan después."
+advanced = "Quien lo organiza compra antes buena parte del float, promociona la acción y vende cuando el precio sube. Se dirige sobre todo a acciones pequeñas y poco negociadas, también a algunas que cotizan en bolsas nacionales."
+example = "Un grupo ficticio recomienda «entrar antes de la noticia» en una acción a 0,80. Sube a 2,40 en dos días y en una hora vuelve a 0,50."
+risk_note = "Entrar «solo un rato» para aprovechar la subida te convierte en la persona a la que venden."
+related_slugs = ["float", "microcap", "penny-stock", "liquidez"]
+lesson_slugs = ["liquidez-y-fraude"]
+source_ids = ["sec-pump-dump", "finra-pump-dump"]
+
+[volatilidad]
+title = "Volatilidad"
+aliases = ["volatility"]
+summary = "Amplitud con la que sube y baja un precio."
+advanced = "Cuanto más bruscos son los movimientos, mayor es la volatilidad y mayor puede ser el riesgo. Mide el tamaño de los cambios, no su dirección."
+example = "Una acción ficticia que se mueve entre 4,90 y 5,10 en una semana es menos volátil que otra que lo hace entre 3,50 y 6,50."
+risk_note = "Una subida grande en una acción muy volátil puede ser puro ruido."
+related_slugs = ["riesgo", "drawdown", "liquidez"]
+lesson_slugs = ["liquidez-y-fraude", "drawdown-y-perdidas"]
+source_ids = ["finra-volatility"]
+
+[ohlcv]
+title = "OHLCV"
+aliases = ["OHLC", "open high low close volume"]
+summary = "Resumen de un periodo: apertura, máximo, mínimo, cierre y volumen."
+advanced = "Es el formato habitual de los datos históricos. Reduce miles de operaciones a cinco números, así que no dice en qué orden se alcanzaron el máximo y el mínimo."
+example = "Sesión ficticia: O 5,00, H 5,60, L 4,90, C 5,45 y V 940.000."
+risk_note = "Si en un mismo día se tocaron tu objetivo y tu stop, los datos diarios no permiten saber cuál fue antes."
+related_slugs = ["vela-japonesa", "volumen", "backtest"]
+lesson_slugs = ["ohlc-y-velas"]
+source_ids = ["sc-candlesticks", "sc-ta101-3"]
+
+[vela-japonesa]
+title = "Vela japonesa"
+aliases = ["candlestick", "vela"]
+summary = "Dibujo que resume la apertura, el máximo, el mínimo y el cierre de un periodo."
+advanced = "El cuerpo va de la apertura al cierre y las mechas llegan hasta el máximo y el mínimo. Es alcista si el cierre queda por encima de la apertura y bajista si queda por debajo."
+example = "Una vela ficticia abre en 5,20 y cierra en 5,70: es alcista, aunque el día anterior la acción cerrara en 6,00."
+risk_note = "Los patrones con nombre son hipótesis que habría que comprobar, no predicciones."
+related_slugs = ["ohlcv", "tendencia"]
+lesson_slugs = ["ohlc-y-velas"]
+source_ids = ["sc-candlesticks"]
+
+[volumen]
+title = "Volumen"
+aliases = ["volume"]
+summary = "Número de acciones negociadas en un periodo."
+advanced = "Indica cuánta actividad acompañó a un movimiento. Por sí solo no explica el motivo: puede haber detrás una noticia, una venta de acciones nuevas o una manipulación."
+example = "Una acción ficticia sube un 12 % con 700.000 acciones negociadas, cuando lo habitual son 200.000."
+risk_note = "Un número alto de acciones puede ser muy poco dinero si el precio es bajo."
+related_slugs = ["volumen-relativo", "volumen-monetario", "ohlcv"]
+lesson_slugs = ["tendencia-y-volumen"]
+source_ids = ["sc-ta101-3", "sc-rvol"]
+
+[volumen-relativo]
+title = "Volumen relativo"
+aliases = ["RVOL", "relative volume"]
+summary = "Volumen de un periodo comparado con su media anterior."
+formula = "RVOL = volumen de hoy ÷ volumen medio de las sesiones anteriores"
+advanced = "Un valor de 1 es lo normal y un valor de 3, el triple. Conviene calcular la media solo con sesiones anteriores, para que el dato de hoy no se mezcle consigo mismo."
+example = "Hoy se negocian 700.000 acciones ficticias y la media de las 20 sesiones anteriores es de 200.000: RVOL de 3,5."
+risk_note = "Confirma que hubo actividad, no que la subida vaya a continuar."
+related_slugs = ["volumen", "tendencia"]
+lesson_slugs = ["tendencia-y-volumen"]
+source_ids = ["sc-rvol"]
+
+[tendencia]
+title = "Tendencia"
+aliases = ["trend"]
+summary = "Dirección general del precio en un plazo concreto."
+advanced = "Es alcista si los máximos y los mínimos son cada vez más altos y bajista si son cada vez más bajos. Si se mantienen a una altura parecida, el precio está lateral. Hay que indicar siempre el plazo."
+example = "Una acción ficticia marca mínimos en 4,00, 4,30 y 4,70 y máximos en 4,60, 5,00 y 5,40: tendencia alcista."
+risk_note = "Describe lo que ha pasado; no promete que vaya a seguir."
+related_slugs = ["linea-de-tendencia", "vela-japonesa", "volumen-relativo"]
+lesson_slugs = ["tendencia-y-volumen"]
+source_ids = ["sc-ta101-9", "sc-trend-lines"]
+
+[linea-de-tendencia]
+title = "Línea de tendencia"
+aliases = ["trend line"]
+summary = "Recta que une mínimos crecientes o máximos decrecientes del gráfico."
+advanced = "Con dos puntos siempre se puede trazar una recta, por lo que es habitual exigir al menos tres para considerarla válida. Una rotura puede ser falsa y revertirse poco después."
+example = "Tres mínimos ficticios en 4,00, 4,20 y 4,40, separados por el mismo número de sesiones, forman una línea alcista."
+risk_note = "Trazarla cuando ya se conoce el final del gráfico hace que siempre parezca perfecta."
+related_slugs = ["tendencia", "hipotesis"]
+lesson_slugs = ["tendencia-y-volumen"]
+source_ids = ["sc-trend-lines"]
+
+[split]
+title = "Split"
+aliases = ["stock split", "desdoblamiento de acciones"]
+summary = "División de cada acción en varias, con una reducción proporcional del precio."
+advanced = "Cambia el número de acciones y el precio, pero no el valor de tu posición ni tu porcentaje de la empresa."
+example = "En un split ficticio de 2 por 1, 100 acciones a 100 dólares pasan a ser 200 a 50."
+risk_note = "Sin corregir los datos, el gráfico muestra un desplome del 50 % que nunca ocurrió."
+related_slugs = ["reverse-split", "precio-ajustado", "dilucion"]
+lesson_slugs = ["splits-y-precios-ajustados", "float-y-dilucion"]
+source_ids = ["sec-stock-split"]
+
+[reverse-split]
+title = "Reverse split"
+aliases = ["contrasplit", "agrupación de acciones"]
+summary = "Agrupación de varias acciones en una, con un aumento proporcional del precio."
+advanced = "No crea valor. Es habitual en empresas cuyo precio ha caído tanto que incumplen el mínimo que exige la bolsa."
+example = "Tienes 2.000 acciones ficticias a 0,50 dólares. Tras un reverse split de 1 por 10 tienes 200 a 5,00: los mismos 1.000 dólares."
+risk_note = "Que la acción cueste más después no significa que la empresa haya mejorado."
+related_slugs = ["split", "precio-ajustado", "penny-stock"]
+lesson_slugs = ["splits-y-precios-ajustados"]
+source_ids = ["sec-reverse-split"]
+
+[precio-ajustado]
+title = "Precio ajustado"
+aliases = ["adjusted price"]
+summary = "Precio histórico corregido para que splits y, a veces, dividendos no rompan la serie."
+advanced = "Se modifican los precios anteriores al cambio, y el volumen se corrige al revés. Sirve para medir cuánto subió o bajó una acción. Para saber a qué precio se negociaba aquel día hace falta el original."
+example = "Una acción ficticia costaba 0,80 dólares y después hizo un reverse split de 1 por 20. El gráfico ajustado muestra 16,00 en aquella fecha."
+risk_note = "Elegir acciones «baratas» del pasado con precios ajustados utiliza splits que todavía no habían ocurrido."
+related_slugs = ["split", "reverse-split", "dividendo", "sesgo-de-anticipacion"]
+lesson_slugs = ["splits-y-precios-ajustados"]
+source_ids = ["sc-ta101-9", "qc-research-guide"]
+
+[riesgo]
+title = "Riesgo"
+aliases = ["risk"]
+summary = "Incertidumbre sobre el resultado y posibilidad de perder dinero."
+advanced = "No se puede eliminar, pero sí limitar cuánto daño causa un error: decidiendo antes la pérdida aceptable, ajustando el tamaño y no concentrándolo todo en una idea."
+example = "Con una cuenta ficticia de 10.000 dólares, arriesgar el 1 % por operación deja el 90,4 % del capital tras diez pérdidas seguidas. Arriesgar el 10 % deja el 34,9 %."
+risk_note = "Una buena racha no demuestra que el riesgo fuera pequeño."
+related_slugs = ["drawdown", "volatilidad", "tamano-de-posicion"]
+lesson_slugs = ["drawdown-y-perdidas", "que-es-una-accion"]
+source_ids = ["sec-risk", "finra-volatility"]
+
+[drawdown]
+title = "Drawdown"
+aliases = ["caída desde máximos"]
+summary = "Caída desde el máximo que alcanzó una cuenta hasta el punto más bajo posterior."
+formula = "Drawdown = (máximo − mínimo posterior) ÷ máximo"
+advanced = "El drawdown máximo es la peor de esas caídas. Una subida intermedia no la interrumpe si no supera el máximo anterior. Cuanto mayor es la caída, mucho mayor es la ganancia necesaria para recuperarse."
+example = "Una cuenta ficticia pasa por 10.000 → 12.000 → 9.000 → 13.000 dólares. El drawdown máximo es de 3.000 sobre 12.000, el 25 %."
+risk_note = "Tras perder un 50 % hace falta ganar un 100 % solo para volver al principio."
+related_slugs = ["riesgo", "volatilidad", "backtest"]
+lesson_slugs = ["drawdown-y-perdidas"]
+source_ids = ["qc-glossary", "sec-risk"]
+
+[gap]
+title = "Gap"
+aliases = ["hueco"]
+summary = "Salto del precio de un nivel a otro sin negociación entre los dos."
+advanced = "Suele aparecer entre el cierre de una sesión y la apertura de la siguiente, por ejemplo tras una noticia. En acciones con poca negociación es casi diario."
+example = "Una acción ficticia cierra en 4,80 y abre al día siguiente en 3,60. Nadie pudo vender a 4,50."
+risk_note = "Se salta los stops: la pérdida real puede ser varias veces la prevista."
+related_slugs = ["orden-stop", "tamano-de-posicion", "horario-ampliado"]
+lesson_slugs = ["gaps-spreads-y-costes"]
+source_ids = ["sc-gaps", "finra-stop-orders"]
+
+[tamano-de-posicion]
+title = "Tamaño de posición"
+aliases = ["position sizing"]
+summary = "Número de acciones que compras en una operación."
+formula = "Acciones = dinero que aceptas perder ÷ (precio de entrada − precio de salida)"
+advanced = "Se puede calcular a partir de la pérdida que aceptas, en lugar de decidirlo por intuición. La cuenta supone que podrás salir al precio previsto, algo que un gap puede impedir."
+example = "Aceptas perder 100 dólares, compras a 5,00 y saldrías en 4,50. Son 100 ÷ 0,50 = 200 acciones ficticias."
+risk_note = "Acercar el stop para poder comprar más acciones multiplica la pérdida si hay un gap."
+related_slugs = ["riesgo", "gap", "orden-stop"]
+lesson_slugs = ["gaps-spreads-y-costes"]
+source_ids = ["qull-setups", "sc-gaps"]
+
+[backtest]
+title = "Backtest"
+aliases = ["prueba histórica", "simulación histórica"]
+summary = "Prueba que aplica unas reglas a datos del pasado para ver qué habría ocurrido."
+advanced = "Solo sirve si en cada fecha se usa lo que se sabía entonces, si incluye empresas que ya no cotizan y si descuenta costes. Un buen resultado es un motivo para seguir investigando, no una prueba de ganancias futuras."
+example = "Una regla ficticia gana un 12 % anual sin costes y pierde un 3 % cuando se añaden el spread y el deslizamiento."
+risk_note = "Es muy fácil obtener un resultado excelente por error o por casualidad."
+related_slugs = ["sesgo-de-supervivencia", "sesgo-de-anticipacion", "sobreajuste", "fuera-de-muestra"]
+lesson_slugs = ["sesgos-y-disciplina"]
+source_ids = ["qc-research-guide", "qc-home"]
+
+[sesgo-de-supervivencia]
+title = "Sesgo de supervivencia"
+aliases = ["survivorship bias"]
+summary = "Error de estudiar solo las empresas que han llegado hasta hoy."
+advanced = "Las que quebraron o fueron excluidas de la bolsa desaparecen de la muestra, y con ellas muchas de las peores pérdidas. Evitarlo exige conocer qué empresas existían en cada fecha."
+example = "Seis empresas ficticias que sobreviven suben un 20 % y cuatro excluidas caen un 80 %. La media real es −20 %, no +20 %."
+risk_note = "En Small Caps es especialmente grave, porque muchas no llegan al final."
+related_slugs = ["sesgo-de-anticipacion", "backtest"]
+lesson_slugs = ["sesgos-y-disciplina"]
+source_ids = ["qc-research-guide"]
+
+[sesgo-de-anticipacion]
+title = "Sesgo de anticipación"
+aliases = ["look-ahead bias"]
+summary = "Error de usar en una prueba histórica un dato que aún no se conocía."
+advanced = "Aparece, por ejemplo, al utilizar resultados trimestrales antes de su publicación o al comprar al cierre con una señal que necesita ese mismo cierre. Invalida el resultado."
+example = "Un trimestre ficticio termina el 31 de marzo y se publica el 12 de mayo. Una prueba que use ese dato el 1 de abril hace trampa."
+risk_note = "Es difícil de detectar, porque el resultado solo parece demasiado bueno."
+related_slugs = ["sesgo-de-supervivencia", "backtest", "precio-ajustado"]
+lesson_slugs = ["sesgos-y-disciplina"]
+source_ids = ["qc-research-guide", "qc-glossary"]
+
+[sobreajuste]
+title = "Sobreajuste"
+aliases = ["overfitting"]
+summary = "Adaptar tanto una regla a los datos del pasado que deja de servir con datos nuevos."
+advanced = "Ocurre al probar muchas combinaciones de parámetros y quedarse con la mejor. Ayuda usar pocas reglas, partir de una hipótesis y anotar cuántas variantes se probaron."
+example = "Tras probar 80 variantes ficticias, la mejor gana un 45 % anual. En los años que no se usaron para elegirla, pierde un 6 %."
+risk_note = "Cuantos más ajustes, más impresionante es el resultado y menos significa."
+related_slugs = ["fuera-de-muestra", "backtest", "hipotesis"]
+lesson_slugs = ["sesgos-y-disciplina"]
+source_ids = ["qc-research-guide"]
+
+[fuera-de-muestra]
+title = "Fuera de muestra"
+aliases = ["out-of-sample", "OOS"]
+summary = "Datos reservados que no se usan para diseñar la regla, solo para comprobarla al final."
+advanced = "Lo habitual es que el resultado empeore respecto a los datos usados para ajustar. Si se consultan una y otra vez y se cambia la regla después, dejan de estar reservados."
+example = "Diseñas una regla ficticia con datos de 2010 a 2018 y la compruebas una sola vez con los de 2019 a 2023."
+risk_note = "Mirar los datos reservados «solo un momento» ya los contamina."
+related_slugs = ["sobreajuste", "backtest"]
+lesson_slugs = ["sesgos-y-disciplina"]
+source_ids = ["qc-research-guide"]
+
+[hipotesis]
+title = "Hipótesis"
+aliases = ["hypothesis", "hipótesis falsable"]
+summary = "Explicación que se puede poner a prueba y que podría resultar falsa."
+advanced = "Conviene escribirla antes de mirar los resultados, con su causa, el efecto esperado y qué resultado haría abandonarla. Crear la explicación después de ver los datos lleva a engaño."
+example = "«Las acciones ficticias que cierran sobre su máximo de 20 sesiones con RVOL de 2 o más suben más que el resto en las 10 sesiones siguientes». Se puede contar si es cierto."
+risk_note = "Si no puedes decir qué te haría abandonarla, es un deseo y no una hipótesis."
+related_slugs = ["sobreajuste", "backtest"]
+lesson_slugs = ["sesgos-y-disciplina", "tendencia-y-volumen"]
+source_ids = ["qc-research-guide"]

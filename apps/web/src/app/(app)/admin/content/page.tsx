@@ -18,7 +18,8 @@ export default async function ContentPage() {
   return (
     <>
       <PageHeader title="Contenido">
-        Lecciones y fichas de Academy. Lo que está en borrador solo lo ve la administración.
+        Lecciones, tests, términos del glosario y fichas de Academy. Lo que está en borrador solo lo
+        ve la administración.
       </PageHeader>
       <div className="flex flex-wrap gap-3">
         <Link href="/admin/content/new" className={buttonClass()}>

@@ -29,6 +29,11 @@ class Kind(StrEnum):
     LESSON = "lesson"
     PLATFORM = "platform"
     PERSON = "person"
+    TERM = "term"
+    QUIZ = "quiz"
+
+
+IN_MODULE = {Kind.LESSON, Kind.QUIZ}
 
 
 class State(StrEnum):
@@ -103,18 +108,68 @@ class PersonContent(_ReferenceContent):
     unverified_claims: Lines = []
 
 
-Content = Annotated[LessonContent | PlatformContent | PersonContent, Field(discriminator="kind")]
+class TermContent(_Content):
+    """Glossary entry: `title` is the term and `summary` its short definition."""
 
-_MAY_BE_EMPTY = {"figure", "lesson_slugs"}
+    kind: Literal["term"] = "term"
+    aliases: Lines = []
+    advanced: Prose = ""
+    formula: Line = ""
+    example: Prose = ""
+    risk_note: Prose = ""
+    related_slugs: Slugs = []
+    lesson_slugs: Slugs = []
+
+
+class QuizQuestion(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    prompt: Line = ""
+    options: Annotated[list[Line], Field(max_length=5)] = []
+    correct: int = Field(default=0, ge=0, le=4, description="Index of the right option.")
+    rationale: Annotated[str, StringConstraints(strip_whitespace=True, max_length=1000)] = ""
+    lesson_slug: Slug | None = Field(default=None, description="Lesson to review after a miss.")
+
+    def is_complete(self) -> bool:
+        return (
+            all((self.prompt, self.rationale, self.lesson_slug, *self.options))
+            and len(self.options) >= 2
+            and len(set(self.options)) == len(self.options)
+            and self.correct < len(self.options)
+        )
+
+
+QUIZ_MIN, QUIZ_MAX = 4, 8
+
+
+class QuizContent(_Content):
+    """Sources are optional: every question points to a lesson that cites its own."""
+
+    kind: Literal["quiz"] = "quiz"
+    questions: Annotated[list[QuizQuestion], Field(max_length=QUIZ_MAX)] = []
+
+
+Content = Annotated[
+    LessonContent | PlatformContent | PersonContent | TermContent | QuizContent,
+    Field(discriminator="kind"),
+]
+
+_MAY_BE_EMPTY = {"figure", "lesson_slugs", "aliases", "formula"}
 
 
 def missing_fields(content: BaseModel) -> list[str]:
     """Everything a learner must be able to read, sources included, before publication."""
-    return [
+    optional = _MAY_BE_EMPTY | ({"source_ids"} if isinstance(content, QuizContent) else set())
+    missing = [
         name
         for name, value in content
-        if name not in _MAY_BE_EMPTY and (value is None or value == "" or value == [])
+        if name not in optional and (value is None or value == "" or value == [])
     ]
+    if isinstance(content, QuizContent) and content.questions:
+        enough = len(content.questions) >= QUIZ_MIN
+        if not enough or not all(q.is_complete() for q in content.questions):
+            missing.append("questions")
+    return missing
 
 
 class SourceIn(BaseModel):
@@ -160,6 +215,25 @@ class PublishedInfo(BaseModel):
     sources: list[SourceOut]
 
 
+class TermSummary(BaseModel):
+    slug: str
+    title: str
+    summary: str
+    aliases: list[str]
+
+
+class TermOut(PublishedInfo):
+    slug: str
+    content: TermContent
+    related: list[TermSummary]
+    lessons: list[LessonSummary] = Field(description="Lessons about it that are published now.")
+
+
+class GlossaryPage(BaseModel):
+    items: list[TermSummary]
+    total: int = Field(description="Matches for this search.")
+
+
 class LessonOut(PublishedInfo):
     slug: str
     module_code: str
@@ -169,6 +243,7 @@ class LessonOut(PublishedInfo):
     module_lessons: list[LessonSummary]
     previous: LessonSummary | None
     next: LessonSummary | None
+    terms: list[TermSummary] = Field(description="Glossary entries linked to this lesson.")
 
 
 class ResourceOut(PublishedInfo):

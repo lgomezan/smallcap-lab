@@ -58,7 +58,7 @@ def test_dashboard_reports_only_real_state(ana: TestClient) -> None:
     before = ana.get(url).json()
     assert before["next_action"] == "complete_onboarding"
     assert before["published_modules"] == 0
-    assert before["progress_percent"] is None
+    assert (before["progress"]["percent"], before["progress"]["total_lessons"]) == (0, 0)
     ana.put(ONBOARDING, json={"risk_acknowledged": True})
     assert ana.get(url).json()["next_action"] == "wait_for_content"
 

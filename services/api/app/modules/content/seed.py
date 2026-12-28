@@ -14,7 +14,7 @@ from sqlalchemy.orm import Session
 
 from app.core.config import REPO_ROOT
 from app.modules.content.models import ContentItem, ContentVersion, KnowledgeSource
-from app.modules.content.schemas import Content, SourceIn, State, missing_fields
+from app.modules.content.schemas import Content, SourceIn, State, TermContent, missing_fields
 from app.modules.content.service import AnyContent
 
 ACADEMY = REPO_ROOT / "fixtures" / "academy"
@@ -52,6 +52,12 @@ def read_items(folder: Path = ACADEMY) -> list[SeedItem]:
         if missing := missing_fields(content):
             raise ValueError(f"{path.name}: missing {missing}")
         items.append(SeedItem(slug, module_code, position, content))
+    glossary = tomllib.loads((folder / "glossary.toml").read_text(encoding="utf-8"))
+    for position, (slug, data) in enumerate(glossary.items(), start=1):
+        term = TermContent.model_validate(data)
+        if missing := missing_fields(term):
+            raise ValueError(f"glossary.toml, {slug}: missing {missing}")
+        items.append(SeedItem(slug, None, position, term))
     return items
 
 

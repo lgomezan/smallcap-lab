@@ -30,7 +30,7 @@ export default async function EditContentPage({ params }: PageProps<"/admin/cont
       <ContentEditor
         initial={detail}
         sources={unwrap(sources)}
-        lessons={unwrap(items).filter((other) => other.kind === "lesson")}
+        items={unwrap(items).filter((other) => other.id !== detail.id)}
       />
     </>
   );

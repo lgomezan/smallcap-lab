@@ -1,6 +1,6 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { admin, login, newAccount, register } from "./helpers";
+import { admin, answerQuiz, login, newAccount, register } from "./helpers";
 
 async function audit(page: Page, path: string) {
   for (const theme of ["dark", "light"]) {
@@ -58,6 +58,21 @@ test("Academy accesible", async ({ page }) => {
     await audit(page, path);
 });
 
+test("glosario y tests accesibles", async ({ page }) => {
+  test.slow();
+  await register(page, newAccount("a11y"));
+  for (const path of ["/glossary", "/glossary?q=orden", "/glossary/float"]) await audit(page, path);
+  await audit(page, "/academy/checkpoint/A02");
+  await answerQuiz(page, 0);
+  await audit(page, new URL(page.url()).pathname);
+  // With something to show: a missed question and a finished attempt.
+  await page.goto("/onboarding");
+  await page.getByRole("checkbox", { name: /He leído/ }).check();
+  await page.getByRole("button", { name: "Omitir preguntas" }).click();
+  await expect(page.getByText("Últimos tests")).toBeVisible();
+  for (const path of ["/app", "/academy/course/A02"]) await audit(page, path);
+});
+
 test("administración accesible", async ({ page }) => {
   test.slow();
   await login(page, admin);
@@ -65,9 +80,10 @@ test("administración accesible", async ({ page }) => {
   for (const path of ["/admin/users", "/admin/content", "/admin/content/new"])
     await audit(page, path);
   await audit(page, "/admin/content/sources");
-  await page.goto("/admin/content");
-  const lesson = page.getByRole("link", { name: "Float y dilución" });
-  await audit(page, (await lesson.getAttribute("href"))!);
+  for (const name of ["Float y dilución", "Test: Leer un gráfico"]) {
+    await page.goto("/admin/content");
+    await audit(page, (await page.getByRole("link", { name }).getAttribute("href"))!);
+  }
 });
 
 test("se puede iniciar sesión y navegar solo con teclado", async ({ page, isMobile }) => {

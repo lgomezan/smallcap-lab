@@ -1,0 +1,48 @@
+slug = "test-a03"
+module_code = "A03"
+position = 1
+kind = "quiz"
+title = "Test: Leer un gráfico"
+summary = "Seis preguntas sobre velas, volumen y precios ajustados. Los datos son inventados."
+
+[[questions]]
+prompt = "Sesión ficticia: apertura 2,00, máximo 2,60, mínimo 1,90 y cierre 2,40. ¿Qué describe bien la vela?"
+options = ["Bajista, con el cuerpo entre 1,90 y 2,60", "Alcista, con el cuerpo entre 1,90 y 2,60", "Alcista, con el cuerpo entre 2,00 y 2,40", "Bajista, con el cuerpo entre 2,00 y 2,40"]
+correct = 2
+rationale = "Es alcista porque cerró por encima de la apertura. El cuerpo va de la apertura al cierre; el máximo y el mínimo son los extremos de las mechas."
+lesson_slug = "ohlc-y-velas"
+
+[[questions]]
+prompt = "Con datos diarios, una acción ficticia tocó en la misma sesión tu objetivo (5,50) y tu stop (4,50). ¿Qué puedes concluir?"
+options = ["Que no se sabe cuál tocó primero", "Que tocó antes el objetivo si la vela es alcista", "Que tocó antes el stop, porque las caídas son más rápidas"]
+correct = 0
+rationale = "OHLC no guarda el orden dentro de la sesión. Suponer el orden favorable es inventar resultados."
+lesson_slug = "ohlc-y-velas"
+
+[[questions]]
+prompt = "Una acción ficticia negocia hoy 900.000 acciones. Su media de las 20 sesiones anteriores es de 300.000. ¿Qué sabes?"
+options = ["Que mañana subirá", "Que hay una buena noticia", "Que el volumen relativo es 0,33", "Que el volumen relativo es 3; el motivo, todavía no"]
+correct = 3
+rationale = "900.000 ÷ 300.000 = 3. El volumen confirma que hubo actividad, pero no explica el motivo ni predice la dirección."
+lesson_slug = "tendencia-y-volumen"
+
+[[questions]]
+prompt = "¿Cuál de estas frases puede comprobar otra persona y llegar a la misma respuesta?"
+options = ["«El gráfico tiene muy buena pinta»", "«Ha cerrado por encima del máximo de las 20 sesiones anteriores»", "«Está rompiendo con fuerza»", "«El volumen acompaña»"]
+correct = 1
+rationale = "Es la única que fija qué se mide y con qué límite. Las demás dependen de quién mire."
+lesson_slug = "tendencia-y-volumen"
+
+[[questions]]
+prompt = "Tienes 600 acciones ficticias a 0,40 dólares y hay un reverse split de 1 por 20. ¿Qué tienes después, antes de que el mercado se mueva?"
+options = ["30 acciones a 8 dólares: 240 dólares", "600 acciones a 8 dólares: 4.800 dólares", "30 acciones a 0,40 dólares: 12 dólares", "12.000 acciones a 0,02 dólares: 240 dólares"]
+correct = 0
+rationale = "600 ÷ 20 = 30 acciones y 0,40 × 20 = 8 dólares. El valor sigue siendo de 240 dólares."
+lesson_slug = "splits-y-precios-ajustados"
+
+[[questions]]
+prompt = "Quieres saber si una acción costaba menos de 5 dólares un día de 2018. ¿Qué precio miras?"
+options = ["El ajustado, porque corrige los splits", "El de hoy dividido entre los años transcurridos", "El original de aquel día"]
+correct = 2
+rationale = "El precio ajustado incorpora splits posteriores, que en 2018 nadie conocía. Para saber a cuánto se negociaba hace falta el original."
+lesson_slug = "splits-y-precios-ajustados"

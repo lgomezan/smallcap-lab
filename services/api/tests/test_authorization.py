@@ -15,6 +15,7 @@ SAMPLES = {
     "{number}": "1",
     "{module_code}": "A01",
     "{slug}": "que-es-una-accion",
+    "{attempt_id}": str(uuid.uuid4()),
     "{source_id}": "sec-risk",
 }
 

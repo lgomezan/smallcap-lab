@@ -126,7 +126,7 @@ export function SourceForm({ sources }: { sources: Source[] }) {
           field={field}
           value={values[field.name as keyof typeof values] as Value}
           sources={[]}
-          lessons={[]}
+          items={[]}
           onChange={(value) => setValues({ ...values, [field.name]: value })}
         />
       ))}

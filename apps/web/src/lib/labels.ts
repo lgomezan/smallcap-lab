@@ -1,4 +1,4 @@
-import type { ExperienceLevel, Goal, Kind, Level, Role } from "./api/types";
+import type { ExperienceLevel, Goal, Kind, LessonStatus, Level, Role } from "./api/types";
 
 export const ROLE_LABELS: Record<Role, string> = {
   learner: "Aprendiz",
@@ -86,4 +86,16 @@ export const KIND_LABELS: Record<Kind, string> = {
   lesson: "Lección",
   platform: "Herramienta",
   person: "Persona y metodología",
+  term: "Término del glosario",
+  quiz: "Test",
 };
+
+export const STATUS_LABELS: Record<LessonStatus, string> = {
+  not_started: "Sin empezar",
+  in_progress: "En curso",
+  completed: "Completada",
+};
+
+/** [2, 5, 6] -> "2, 5 y 6" */
+export const formatList = (values: (string | number)[]) =>
+  new Intl.ListFormat("es", { type: "conjunction" }).format(values.map(String));
