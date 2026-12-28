@@ -166,8 +166,11 @@ class CorporateAction(Base):
         ),
         CheckConstraint("shares_before > 0 AND shares_after > 0", name="ratio_positive"),
         CheckConstraint(
-            "(action_type = 'cash_dividend') = (amount IS NOT NULL)", name="dividend_has_amount"
+            "CASE action_type WHEN 'cash_dividend' THEN amount IS NOT NULL "
+            "WHEN 'delisting' THEN true ELSE amount IS NULL END",
+            name="amount_where_it_applies",
         ),
+        CheckConstraint("amount >= 0", name="amount_not_negative"),
         Index("ix_corporate_actions_snapshot_id_instrument_id", "snapshot_id", "instrument_id"),
     )
 

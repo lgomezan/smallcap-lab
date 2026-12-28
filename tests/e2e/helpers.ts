@@ -39,3 +39,27 @@ export async function answerQuiz(page: Page, position: number) {
   await submit.click();
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^\d de \d aciertos$/);
 }
+
+export const step = (page: Page, name: string) => page.getByRole("button", { name }).click();
+export const read = "He leído todas las reglas y son las que quiero";
+
+/** From an example, only the data and the dates are left to decide. */
+export async function saveExample(page: Page) {
+  await page.goto("/strategies/new?plantilla=daily_momentum_breakout_v1");
+  await step(page, "7. Periodo");
+  await page.getByLabel("Datos").selectOption({ index: 1 });
+  await step(page, "Repartir 70 % y 30 %");
+  await step(page, "8. Revisión");
+  await page.getByLabel(read).check();
+  await step(page, "Guardar versión 1");
+  await expect(page).toHaveURL(/\/strategies\/[0-9a-f-]{36}$/);
+}
+
+/** Asks for it and waits for the real worker to finish. */
+export async function runBacktest(page: Page) {
+  await page.getByRole("button", { name: "Hacer backtest" }).click();
+  await expect(page).toHaveURL(/\/strategies\/backtests\/[0-9a-f-]{36}$/);
+  await expect(page.getByRole("heading", { name: "Resultado", exact: true })).toBeVisible({
+    timeout: 15_000,
+  });
+}

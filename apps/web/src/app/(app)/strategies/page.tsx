@@ -20,8 +20,8 @@ export default async function StrategiesPage() {
       </PageHeader>
       <div className="space-y-8">
         <Notice>
-          Aquí se definen y se guardan reglas. Los backtests todavía no están disponibles, y ninguna
-          estrategia se ha demostrado rentable.
+          Un backtest dice qué habría pasado con unas reglas y unos datos. Por ahora los datos son
+          inventados, y ninguna estrategia se ha demostrado rentable.
         </Notice>
         <section aria-labelledby="mias">
           <div className="mb-4 flex flex-wrap items-center justify-between gap-4">

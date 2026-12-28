@@ -95,7 +95,7 @@ class ActionRow:
     source_id: str
     shares_before: int | None = None  # a 1-for-10 reverse split is 10 -> 1
     shares_after: int | None = None
-    amount: Decimal | None = None  # USD per share
+    amount: Decimal | None = None  # USD per share; in a delisting, what was paid if it was said
     note: str = ""
 
 

@@ -258,6 +258,46 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - Una estrategia completa se guarda aunque los datos elegidos no puedan responderla, por ejemplo sin capitalización histórica. La revisión dice que impide simularla, y E3.2 debe negarse a hacerlo.
 - Con un universo incompleto se avisa de que el resultado será solo exploratorio.
 
+## ADRs de E3.2 (2026-12-28)
+
+### ADR-054 · Un reloj entre los datos y las reglas
+- Las reglas no reciben los datos, sino un acceso que solo enseña lo ocurrido hasta ese momento. Mirar al futuro da error.
+- Única excepción: se pregunta si los precios ya incluyen un split que nadie había anunciado, y solo para detenerse.
+
+### ADR-055 · Detenerse antes que suponer
+- Sin importe de exclusión, con un split o dividendo conocido tarde, o con varios cambios el mismo día, no hay resultado, ni siquiera parcial.
+- Consecuencia: con los datos sintéticos actuales, que no dan importes de exclusión, algunas estrategias se detendrán. Es lo correcto.
+- La base de datos admite ahora ese importe. El conjunto sintético no se ha cambiado para conservar su huella.
+
+### ADR-056 · Compras prudentes
+- Una compra que no se puede pagar al abrir se rechaza entera, no se recorta: recortarla sería decidir con un precio que aún no se conocía.
+- El dinero y el sitio de una venta pendiente no se usan hasta que se ejecuta.
+- Las posiciones abiertas al final se valoran, pero no se venden: esa venta no ocurrió.
+
+### ADR-057 · Solo la parte de ajuste, y solo por consola
+- El motor no lee la prueba final. Se reserva hasta E3.4, para que nadie ajuste las reglas mirándola.
+- Nada se guarda en la base de datos ni aparece en la web hasta E3.3. La consola es para la administración del equipo y puede leer cualquier estrategia.
+
+## ADRs de E3.3 (2026-12-28)
+
+### ADR-058 · La cola vive en PostgreSQL
+- Un hilo junto a la API hace los backtests de uno en uno. No hace falta contratar ni instalar otro servicio.
+- Si el programa se cierra, el backtest vuelve a la cola. Si desaparece sin avisar, se retoma a los 2 minutos, como mucho una vez más.
+- `SCL_BACKTEST_WORKER=false` lo apaga en un proceso, para poder separarlo en el futuro.
+
+### ADR-059 · El resultado y el éxito se guardan juntos
+- Hasta que termina no hay ninguna cifra. Si falla o se cancela, tampoco. La base de datos rechaza cambiar un resultado.
+- Las medidas se calculan al leer, a partir del detalle guardado: corregir una fórmula no obliga a repetir nada.
+- Si la administración bloquea los datos, el resultado deja de enseñarse.
+
+### ADR-060 · Al hacer un backtest solo se eligen los costes
+- Capital, fechas y datos pertenecen a la versión. Para cambiarlos se crea otra, y así queda rastro de cada intento.
+- Límites por persona: 3 en curso y 200 guardados.
+
+### ADR-061 · N/A antes que una cifra dudosa
+- Sin pérdidas no hay profit factor; con menos de 252 sesiones no hay rentabilidad anual. Se dice el motivo.
+- Sharpe, índice y R aparecen como N/A porque faltan sus datos. Con menos de 30 operaciones cerradas se avisa de que la muestra es pequeña.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

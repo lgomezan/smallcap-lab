@@ -273,6 +273,29 @@ def matching(found: Iterable[Known], query: str) -> list[Known]:
     return sorted(matches, key=lambda k: k.current.symbol.casefold() != wanted)
 
 
+@dataclass(frozen=True)
+class Member:
+    """All that a snapshot has about an instrument but its prices, the future included."""
+
+    instrument: InstrumentRow
+    symbols: list[SymbolRow]
+    actions: list[ActionRow]
+    market_caps: list[FactRow]
+
+
+def members(db: Session, snapshot: DatasetSnapshot) -> list[Member]:
+    """For a simulator, which has its own clock. Nobody else should ask for this."""
+    found = {i.id: Member(i, [], [], []) for i in _instruments(db, snapshot)}
+    for row in _load(db, snapshot, "symbols"):
+        found[row.instrument_id].symbols.append(row)
+    for row in _load(db, snapshot, "actions"):
+        found[row.instrument_id].actions.append(row)
+    is_cap = FundamentalFact.metric == Metric.MARKET_CAP.value
+    for row in _load(db, snapshot, "facts", is_cap):
+        found[row.instrument_id].market_caps.append(row)
+    return list(found.values())
+
+
 def _known(
     key: uuid.UUID,
     instrument_type: str,

@@ -302,4 +302,31 @@ Sections 1-7 remain the reference. This is what exists today and where it differ
 | Routes | `POST /strategies`, versions | Also `GET /strategies/templates`, `POST /strategies/ideas`, `POST /strategies/review`, `GET .../changes`, `DELETE`. A version is identified by its number |
 | Tables | - | `strategies`, `strategy_versions` (rejects updates). Migration `0009` |
 | Pages | Library, idea, wizard, review | `/strategies`, `/strategies/new`, `/strategies/:id`, `/strategies/:id/edit`. The idea and the review are steps of the wizard |
-| Execution | `/backtests/*` | Nothing yet: E3.2 |
+| Execution | `/backtests/*` | See §15 |
+
+## 15. As built in E3.2
+
+| Topic | Reference (§5) | As built |
+|---|---|---|
+| Module | - | `modules/backtest`: `tape` (history with a clock), `engine` (cash, orders, positions), `rules` (reads the DSL), `service` (snapshot, checks, manifest), `console` |
+| Boundary | - | `engine` and `rules` are pure. They only see a `Tape`, which raises `LookAhead` for anything after its clock |
+| Arithmetic | - | Prices are whole ten-thousandths of a dollar, comparisons use exact fractions, cash is decimal with 40 digits. No floats |
+| Output | - | `orders` (also the rejected ones), `ledger`, `trades`, `sessions`, `open`. Plain JSON with a SHA-256 |
+| Manifest | List of fields | All of them, plus the label, `exploratory_only`, the part of the period and the cost scenario |
+| Period | - | In-sample only until E3.4 |
+| Routes and tables | `/backtests/*` | Added in E3.3 (§16). Console: `python -m app.cli backtest` |
+| Dataset | - | A `delisting` may carry the amount paid. Migration `0010` |
+
+Rules and a worked example: `docs/MOTOR_DE_BACKTEST.md`.
+
+## 16. As built in E3.3
+
+| Topic | Reference (§5) | As built |
+|---|---|---|
+| Module | - | `modules/backtest`: `runs` (use cases), `worker` (queue), `metrics` (pure), `words` (Spanish texts), `router` |
+| Tables | - | `backtest_runs`, `backtest_results` (immutable, by trigger). Migration `0011` |
+| Queue | Job queue only if needed | PostgreSQL with `SKIP LOCKED`, one thread in the API lifespan (`SCL_BACKTEST_WORKER`) |
+| States | - | `queued`, `running`, `succeeded`, `failed`, `cancelled`. A heartbeat finds lost workers; an attempt number keeps a late one from writing |
+| Routes | `/backtests/*` | `POST` and `GET /backtests`, `GET` and `DELETE /backtests/{id}`, `/cancel`, `/orders`, `/trades`, `/trades/{number}`, `/export` |
+| Run config | Dates, capital, costs | Version plus cost scenario. Everything else belongs to the version |
+| Period | - | In-sample only until E3.4 |

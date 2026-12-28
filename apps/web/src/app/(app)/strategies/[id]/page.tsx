@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Breadcrumbs } from "@/components/academy/breadcrumbs";
+import { RunList } from "@/components/backtest/run-list";
+import { StartBacktest } from "@/components/backtest/start";
 import { DeleteStrategy } from "@/components/strategy/delete";
 import { Checks, RuleChanges, RuleLines } from "@/components/strategy/rules";
-import { buttonClass, Card, Notice, Tag } from "@/components/ui";
+import { buttonClass, Card, Tag } from "@/components/ui";
 import { serverApi, unwrap } from "@/lib/api/server";
-import { formatDateTime } from "@/lib/labels";
+import { formatDateTime, formatShortDate } from "@/lib/labels";
 import { textParam } from "@/lib/market";
 
 export const metadata: Metadata = { title: "Estrategia" };
@@ -24,7 +26,7 @@ export default async function StrategyPage({
   const number = asked ? Number(asked) : strategy.versions;
   if (!strategy.history.some((v) => v.number === number)) notFound();
   const path = { strategy_id: id, number };
-  const [version, changes] = await Promise.all([
+  const [version, changes, runs] = await Promise.all([
     number === strategy.versions
       ? strategy.version
       : api
@@ -37,8 +39,11 @@ export default async function StrategyPage({
           })
           .then(unwrap)
       : null,
+    api.GET("/api/v1/backtests", { params: { query: { strategy_id: id } } }).then(unwrap),
   ]);
   const { origin } = strategy;
+  const { validation } = version.definition;
+  const tested = runs.some((run) => run.version === number && run.status === "succeeded");
 
   return (
     <>
@@ -49,7 +54,7 @@ export default async function StrategyPage({
           <Tag>
             Versión {number} de {strategy.versions}
           </Tag>
-          <Tag>Sin probar</Tag>
+          {!tested && <Tag>Sin probar</Tag>}
         </p>
         {origin.kind === "template" && (
           <p className="mt-3 text-sm text-muted">Empezó a partir de un ejemplo.</p>
@@ -78,10 +83,6 @@ export default async function StrategyPage({
         )}
       </header>
       <div className="space-y-5">
-        <Notice>
-          Las reglas están guardadas, pero los backtests todavía no están disponibles. No se sabe si
-          esta estrategia funciona.
-        </Notice>
         <Checks checks={version.checks} />
         <div className="flex flex-wrap gap-3">
           {number === strategy.versions && (
@@ -103,6 +104,26 @@ export default async function StrategyPage({
             Descargar
           </a>
         </div>
+        <Card>
+          <h2 className="mb-1 text-xl">Backtests</h2>
+          <p className="mb-5 max-w-prose text-sm text-muted">
+            Prueba la versión {number} con la parte de ajuste de tus fechas, del{" "}
+            {formatShortDate(validation.start)} al {formatShortDate(validation.in_sample_end)}. La
+            prueba final no se toca.
+          </p>
+          <StartBacktest
+            strategy={id}
+            version={number}
+            costs={version.definition.costs}
+            blocked={version.checks.some((c) => c.level === "blocks")}
+          />
+          {runs.length > 0 && (
+            <div className="mt-6">
+              <h3 className="mb-2 font-medium">Hechos con esta estrategia</h3>
+              <RunList runs={runs} />
+            </div>
+          )}
+        </Card>
         <Card>
           <h2 className="mb-4 text-xl">Reglas</h2>
           <RuleLines lines={version.lines} />

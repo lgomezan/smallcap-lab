@@ -42,7 +42,7 @@ export function Drawdown() {
           ["Debes ganar", percent(gain)],
         ]}
       />
-      <div ref={ref} className="contain-inline-size">
+      <div ref={ref} className="overflow-hidden contain-inline-size">
         <svg
           role="img"
           aria-label={`Curva creciente: con una pérdida del ${percent(loss)} hace falta ganar un ${percent(gain)}.`}

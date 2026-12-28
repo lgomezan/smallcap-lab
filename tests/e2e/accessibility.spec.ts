@@ -1,6 +1,14 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
-import { admin, answerQuiz, login, newAccount, register } from "./helpers";
+import {
+  admin,
+  answerQuiz,
+  login,
+  newAccount,
+  register,
+  runBacktest,
+  saveExample,
+} from "./helpers";
 
 async function auditHere(page: Page, label: string) {
   const { violations } = await new AxeBuilder({ page })
@@ -132,6 +140,18 @@ test("estrategias accesibles", async ({ page }) => {
   await page.getByRole("button", { name: "Guardar versión 1" }).click();
   await expect(page).toHaveURL(/\/strategies\/[0-9a-f-]{36}$/);
   await audit(page, new URL(page.url()).pathname);
+});
+
+test("backtest accesible", async ({ page }) => {
+  test.setTimeout(60_000);
+  await register(page, newAccount("a11y"));
+  await saveExample(page);
+  await runBacktest(page);
+  const path = new URL(page.url()).pathname;
+  for (const one of [path, `${path}/orders`, `${path}/trades/1`]) await audit(page, one);
+  await page.goto(path);
+  await page.getByText("Ver los datos en una tabla").click();
+  await auditHere(page, "tabla del patrimonio");
 });
 
 test("mentor accesible", async ({ page }) => {

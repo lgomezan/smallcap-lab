@@ -41,6 +41,11 @@ MAX_STRATEGIES = 100
 MAX_VERSIONS = 200
 
 
+def blockers(db: Session, definition: StrategyDefinition) -> list[str]:
+    """Why these rules cannot be simulated with their data."""
+    return [c.message for c in _data_checks(db, definition) if c.level == "blocks"]
+
+
 def _data_checks(db: Session, definition: StrategyDefinition) -> list[Check]:
     """Whether the data can answer these rules. Saving does not depend on it: the data change."""
     v = definition.validation
@@ -115,6 +120,11 @@ def _rule_checks(definition: StrategyDefinition) -> list[Check]:
             "Las posiciones a la vez suman más del 100 % del patrimonio. Cuando falte dinero, "
             "habrá compras que no se harán."
         )
+    elif d.sizing.position_fraction * d.portfolio.max_positions > Decimal("0.95"):
+        found.append(
+            "Casi todo el dinero puede estar invertido. Si el precio sube al abrir y no alcanza, "
+            "la compra se rechaza."
+        )
     if d.sizing.position_fraction > Decimal("0.25"):
         found.append("Una sola empresa puede pesar más de la cuarta parte del patrimonio.")
     if not d.costs.commission_per_order and not d.costs.slippage_bps_base:
@@ -168,6 +178,11 @@ def _mine(db: Session, user_id: uuid.UUID, key: uuid.UUID, *, locked: bool = Fal
     if found is None:
         raise ApiError(404, "NOT_FOUND", "No existe esa estrategia.")
     return found
+
+
+def owned(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> Strategy:
+    """The person's own strategy, locked until the end of the transaction."""
+    return _mine(db, user_id, key, locked=True)
 
 
 def _version(db: Session, key: uuid.UUID, number: int) -> StrategyVersion:

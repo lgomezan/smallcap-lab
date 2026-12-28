@@ -22,6 +22,8 @@ class Settings(BaseSettings):
     registration_enabled: bool = False
     cookie_secure: bool = False
 
+    backtest_worker: bool = True  # off if another process of this program does the backtests
+
     session_absolute_days: int = Field(default=14, ge=1, le=90)
     session_idle_hours: int = Field(default=72, ge=1)
 

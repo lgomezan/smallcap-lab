@@ -11,6 +11,7 @@
 | Intentos de acceso, sin correo ni dirección legibles | Frenar ataques | 15 minutos; se eliminan con el siguiente intento |
 | Búsquedas guardadas; casos y todas las versiones de sus notas | Tu investigación | Hasta que los borres tú o la cuenta |
 | Estrategias y todas sus versiones | Tu investigación | Hasta que las borres tú o la cuenta |
+| Backtests y sus resultados | Tu investigación | Hasta que los borres tú, su estrategia o la cuenta |
 | Quién bloqueó o desbloqueó un conjunto de datos | Trazabilidad | Se conserva; al borrar la cuenta deja de estar unido a la persona |
 | Uso del mentor: fecha, coste y modelo, sin la pregunta | Límite de gasto | Se conserva; al borrar la cuenta deja de estar unido a la persona |
 | Registro técnico: ruta, resultado, duración e identificador interno | Diagnóstico y rastro de cambios de administración | Donde se ejecute la aplicación; no hay borrado automático |

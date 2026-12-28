@@ -54,7 +54,7 @@ export function Split() {
           </label>
         ))}
       </fieldset>
-      <div ref={ref} className="contain-inline-size">
+      <div ref={ref} className="overflow-hidden contain-inline-size">
         <svg
           role="img"
           aria-label="Gráfico de cierres. Los valores están en la tabla de datos."

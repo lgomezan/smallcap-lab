@@ -1,6 +1,7 @@
 """Imports every model module so Alembic sees the full metadata."""
 
 from app.db.base import Base
+from app.modules.backtest.models import BacktestResult, BacktestRun
 from app.modules.content.models import ContentItem, ContentVersion, KnowledgeSource
 from app.modules.identity.models import AuthAttempt, User, UserSession
 from app.modules.ingest.models import IngestionRun, RawCapture, SecFiling
@@ -24,6 +25,8 @@ from app.modules.strategy.models import Strategy, StrategyVersion
 
 __all__ = [
     "AuthAttempt",
+    "BacktestResult",
+    "BacktestRun",
     "Base",
     "ContentItem",
     "ContentVersion",
