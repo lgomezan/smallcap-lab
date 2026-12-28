@@ -1,9 +1,7 @@
 import Link from "next/link";
-import { Tag } from "@/components/ui";
 import type { Fact, Instrument, MarketAction, Metric } from "@/lib/api/types";
 import {
   CONFIDENCE_LABELS,
-  describeAction,
   formatDate,
   formatNewYork,
   formatNumber,
@@ -17,11 +15,11 @@ const METRICS: { metric: Metric; term: string | null }[] = [
 ];
 
 const UNKNOWN = "Desconocido en esa fecha";
-const amount = (value: string | number, unit: string) =>
+export const amount = (value: string | number, unit: string) =>
   `${formatNumber(Number(value))} ${unit === "USD" ? "USD" : "acciones"}`;
 
 /** When it could be read, which is not always the day it was published. */
-function Known({ published_at, available_at }: Pick<Fact, "published_at" | "available_at">) {
+export function Known({ published_at, available_at }: Pick<Fact, "published_at" | "available_at">) {
   if (!published_at)
     return (
       <>Disponible desde el {formatNewYork(available_at)}. La fuente no dice cuándo se publicó.</>
@@ -129,31 +127,6 @@ export function KnownFacts({
           </dd>
         </div>
       </dl>
-    </>
-  );
-}
-
-export function KnownEvents({ actions, day }: { actions: MarketAction[]; day: string }) {
-  return (
-    <>
-      <h2 className="text-lg">Eventos conocidos</h2>
-      {actions.length === 0 ? (
-        <p className="mt-3 text-sm text-muted">Ninguno en esa fecha.</p>
-      ) : (
-        <ul className="mt-3 divide-y divide-line">
-          {actions.toReversed().map((action) => (
-            <li key={`${action.action_type} ${action.effective_on}`} className="py-3">
-              <p className="flex flex-wrap items-center gap-2 font-medium">
-                {describeAction(action)}
-                {action.effective_on > day && <Tag>Anunciado, aún no en vigor</Tag>}
-              </p>
-              <p className="mt-1 text-sm text-muted">
-                Efectivo el {formatDate(action.effective_on)}. <Known {...action} />
-              </p>
-            </li>
-          ))}
-        </ul>
-      )}
     </>
   );
 }

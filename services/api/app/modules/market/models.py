@@ -15,6 +15,7 @@ from sqlalchemy import (
     Text,
     UniqueConstraint,
     func,
+    text,
 )
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column
@@ -53,6 +54,32 @@ class DatasetSnapshot(Base):
     last_session: Mapped[date]
     status: Mapped[str] = mapped_column(String(10))
     created_at: Mapped[datetime] = mapped_column(server_default=func.now())  # when ingested
+
+
+class DatasetBlock(Base):
+    """An administrator found something the rules do not see. Lifting it keeps the record."""
+
+    __tablename__ = "dataset_blocks"
+    __table_args__ = (
+        Index(
+            "uq_dataset_blocks_active",
+            "snapshot_id",
+            unique=True,
+            postgresql_where=text("lifted_at IS NULL"),
+        ),
+    )
+
+    id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)
+    snapshot_id: Mapped[uuid.UUID] = mapped_column(
+        ForeignKey("dataset_snapshots.id", ondelete="CASCADE")
+    )
+    reason: Mapped[str] = mapped_column(String(300))
+    blocked_by: Mapped[uuid.UUID | None] = mapped_column(
+        ForeignKey("users.id", ondelete="SET NULL")
+    )
+    created_at: Mapped[datetime] = mapped_column(server_default=func.now())
+    lifted_by: Mapped[uuid.UUID | None] = mapped_column(ForeignKey("users.id", ondelete="SET NULL"))
+    lifted_at: Mapped[datetime | None]
 
 
 class QualityReport(Base):

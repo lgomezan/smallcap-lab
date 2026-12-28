@@ -1,5 +1,6 @@
 /** Addresses, dates and geometry of the historical market. Pure functions. */
-import type { Bars, PriceBasis } from "./api/types";
+import type { Bars, MarketAction, PriceBasis } from "./api/types";
+import { describeAction } from "./labels";
 
 export const PERIODS = { "3m": 3, "6m": 6, "1a": 12, "2a": 24 } as const;
 export type Period = keyof typeof PERIODS;
@@ -45,10 +46,13 @@ export function monthsBefore(day: string, months: number): string {
   return start.toISOString().slice(0, 10);
 }
 
+export type Query = Record<string, string | string[] | undefined>;
+
 /** Every link inside the market keeps the date: losing it would show another moment. */
-export function marketHref(path: string, params: Record<string, string | undefined>): string {
+export function marketHref(path: string, params: Query): string {
   const query = new URLSearchParams();
-  for (const [name, value] of Object.entries(params)) if (value) query.set(name, value);
+  for (const [name, value] of Object.entries(params))
+    for (const one of [value].flat()) if (one) query.append(name, one);
   return query.size ? `${path}?${query}` : path;
 }
 
@@ -113,3 +117,13 @@ export function dayChange(slots: Slot[], index: number, splitDays: string[]): nu
   if (splitDays.includes(now.candle.day)) return null;
   return now.candle.close / before.candle.close - 1;
 }
+
+/** The day in New York of a moment. */
+export const marketDay = (iso: string): string =>
+  new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" }).format(new Date(iso));
+
+/** Splits to point out: only those with prices before them on the chart. */
+export const splitMarks = (actions: MarketAction[], bars: Bars["bars"]) =>
+  actions
+    .filter((a) => a.action_type === "split" && bars.some((b) => b.session_date < a.effective_on))
+    .map((a) => ({ day: a.effective_on, label: describeAction(a) }));

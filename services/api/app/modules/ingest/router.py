@@ -1,5 +1,7 @@
 """Where data come from. Ingestions are started from the console, never from here."""
 
+import uuid
+from datetime import date, datetime
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, Path, Query
@@ -10,8 +12,18 @@ from app.modules.identity.deps import AppSettings, current_identity, require_rol
 from app.modules.identity.models import Role
 from app.modules.ingest import sec, service
 from app.modules.ingest.catalogue import SourceCard, cards
-from app.modules.ingest.schemas import FilingOut, FilingPage, IngestionOut
-from app.modules.market.schemas import AsOf
+from app.modules.ingest.models import SecFiling
+from app.modules.ingest.schemas import (
+    FilingOut,
+    FilingPage,
+    Filings,
+    IngestionOut,
+    TimelineEntry,
+    TimelineOut,
+)
+from app.modules.market import service as market
+from app.modules.market.router import dataset_ref
+from app.modules.market.schemas import ActionOut, AsOf, FactOut
 
 router = APIRouter(
     tags=["market"],
@@ -31,6 +43,13 @@ TIMING = (
 )
 
 
+def _filing(row: SecFiling) -> FilingOut:
+    index, document = sec.urls(row.cik, row.accession, row.document)
+    names = FilingOut.model_fields.keys() - {"index_url", "document_url"}
+    values = {name: getattr(row, name) for name in names}
+    return FilingOut(**values, index_url=index, document_url=document)
+
+
 @router.get("/sec/issuers/{cik}/filings", responses=error_responses(404))
 def list_filings(
     cik: Annotated[str, Path(pattern=r"^[0-9]{1,10}$")],
@@ -45,12 +64,6 @@ def list_filings(
     if last is None or last.finished_at is None:
         raise ApiError(404, "NOT_INGESTED", "No se han descargado los documentos de esa empresa.")
     total, rows = service.filings(db, code, as_of, form, limit, offset)
-    items = []
-    for row in rows:
-        index, document = sec.urls(code, row.accession, row.document)
-        names = FilingOut.model_fields.keys() - {"index_url", "document_url"}
-        values = {name: getattr(row, name) for name in names}
-        items.append(FilingOut(**values, index_url=index, document_url=document))
     return FilingPage(
         source="SEC EDGAR",
         rights="Información pública de la SEC.",
@@ -59,7 +72,70 @@ def list_filings(
         updated_at=last.finished_at,
         timing=TIMING,
         total=total,
-        items=items,
+        items=[_filing(row) for row in rows],
+    )
+
+
+@router.get("/market/instruments/{instrument_id}/timeline", responses=error_responses(404, 409))
+def read_timeline(
+    instrument_id: uuid.UUID,
+    snapshot_id: uuid.UUID,
+    as_of: AsOf,
+    db: Db,
+    limit: Annotated[int, Query(ge=1, le=100)] = 50,
+) -> TimelineOut:
+    """Events, results and documents in the order in which they could be known."""
+    snapshot, source = market.usable_snapshot(db, snapshot_id)
+    known = market.profile(db, snapshot, instrument_id, as_of).known
+    items = [
+        TimelineEntry(
+            kind="action",
+            published_at=action.published_at,
+            available_at=action.available_at,
+            source=source.name,
+            action=ActionOut.model_validate(vars(action)),
+        )
+        for action in known.actions
+    ]
+    together: dict[tuple[datetime, date], list[FactOut]] = {}
+    for fact in market.published_facts(db, snapshot, instrument_id, as_of):
+        group = together.setdefault((fact.available_at, fact.period_end), [])
+        group.append(FactOut.model_validate(vars(fact)))
+    items += [
+        TimelineEntry(
+            kind="facts",
+            published_at=facts[0].published_at,
+            available_at=available_at,
+            source=source.name,
+            facts=sorted(facts, key=lambda f: f.metric),
+        )
+        for (available_at, _), facts in together.items()
+    ]
+    cik = market.issuer(db, snapshot, instrument_id)
+    rest = 0
+    if cik and service.last_filings_run(db, cik):
+        documents, rows = service.filings(db, cik, as_of, None, limit, 0)
+        rest = documents - len(rows)
+        items += [
+            TimelineEntry(
+                kind="filing",
+                published_at=None,
+                available_at=row.available_at,
+                source="SEC EDGAR",
+                filing=_filing(row),
+            )
+            for row in rows
+        ]
+        filings: Filings = "included"
+    else:
+        filings = "not_ingested" if cik else "not_linked"
+    items.sort(key=lambda i: i.available_at, reverse=True)
+    return TimelineOut(
+        dataset=dataset_ref(snapshot, source),
+        as_of=as_of,
+        filings=filings,
+        total=len(items) + rest,
+        items=items[:limit],
     )
 
 

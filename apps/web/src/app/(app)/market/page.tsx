@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { AsOfControl, DatasetWarning, NoDatasets, SourceCard } from "@/components/market/as-of";
+import { MarketTabs } from "@/components/tabs";
 import { Card, PageHeader, Tag } from "@/components/ui";
 import { marketContext } from "@/lib/api/market";
 import { serverApi, unwrap } from "@/lib/api/server";
@@ -28,6 +29,7 @@ export default async function MarketPage({ searchParams }: PageProps<"/market">)
     );
 
   const { dataset, moment } = context;
+  const place = { datos: dataset.source_id, fecha: moment.day };
   const query = textParam(params, "q").slice(0, 80);
   const requested = Number(textParam(params, "pagina"));
   const page = Number.isInteger(requested) && requested >= 1 && requested <= 1000 ? requested : 1;
@@ -40,7 +42,6 @@ export default async function MarketPage({ searchParams }: PageProps<"/market">)
       },
     }),
   );
-  const place = { datos: dataset.source_id, fecha: moment.day };
   const pageHref = (number: number) =>
     marketHref("/market", { ...place, q: query, pagina: number > 1 ? String(number) : undefined });
   const link = "inline-flex min-h-11 items-center font-medium underline underline-offset-4";
@@ -48,9 +49,10 @@ export default async function MarketPage({ searchParams }: PageProps<"/market">)
   return (
     <>
       {header}
+      <MarketTabs place={place} />
       <div className="space-y-5">
         <DatasetWarning dataset={dataset} />
-        <AsOfControl context={context} path="/market" keep={{}} search={query}>
+        <AsOfControl context={context} path="/market" keep={{}} fields={{ q: query }}>
           <div className="min-w-0 flex-1 basis-56">
             <label htmlFor="q" className="mb-1.5 block text-sm font-medium">
               Ticker o nombre

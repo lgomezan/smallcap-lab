@@ -4,6 +4,10 @@ from typing import Literal
 
 from pydantic import BaseModel
 
+from app.modules.market.schemas import ActionOut, DatasetRef, FactOut
+
+Filings = Literal["included", "not_linked", "not_ingested"]
+
 
 class FilingOut(BaseModel):
     accession: str
@@ -26,6 +30,27 @@ class FilingPage(BaseModel):
     timing: str
     total: int
     items: list[FilingOut]
+
+
+class TimelineEntry(BaseModel):
+    """Something that became known, at the moment it could be read."""
+
+    kind: Literal["action", "facts", "filing"]
+    published_at: datetime | None  # None when the source does not say it, or not clearly
+    available_at: datetime
+    source: str
+    action: ActionOut | None = None
+    facts: list[FactOut] = []
+    filing: FilingOut | None = None
+
+
+class TimelineOut(BaseModel):
+    dataset: DatasetRef
+    as_of: datetime
+    # Whether the documents of the company at the SEC are part of it, and if not, why.
+    filings: Filings
+    total: int
+    items: list[TimelineEntry]  # newest first
 
 
 class IngestionOut(BaseModel):

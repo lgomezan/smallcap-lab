@@ -1,5 +1,6 @@
 """Password, export and deletion: only with the password, only one's own, and complete."""
 
+import uuid
 from collections.abc import Callable
 from typing import Any
 
@@ -205,6 +206,8 @@ def test_no_endpoint_breaks_with_hostile_input(
         "source_id": "sec-risk",
         "cik": "9999999901",
         "day": "2022-03-15",
+        "run_id": str(uuid.uuid4()),
+        "case_id": str(uuid.uuid4()),
     }
     spec = app.openapi()
     checked = 0

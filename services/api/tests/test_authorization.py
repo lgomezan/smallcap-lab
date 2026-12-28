@@ -17,6 +17,8 @@ SAMPLES = {
     "{number}": "1",
     "{cik}": "9999999901",
     "{day}": "2022-03-15",
+    "{run_id}": str(uuid.uuid4()),
+    "{case_id}": str(uuid.uuid4()),
     "{module_code}": "A01",
     "{slug}": "que-es-una-accion",
     "{attempt_id}": str(uuid.uuid4()),

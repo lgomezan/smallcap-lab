@@ -3,7 +3,7 @@ from datetime import date, datetime
 from decimal import Decimal
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator, AwareDatetime, BaseModel
+from pydantic import AfterValidator, AwareDatetime, BaseModel, ConfigDict, StringConstraints
 
 from app.modules.market.dataset import ActionType, Confidence, Exchange, InstrumentType, Metric
 from app.modules.market.pit import AbsenceReason, ListingStatus
@@ -45,6 +45,13 @@ class DatasetSummary(DatasetRef):
     # Without it, results may leave out the companies that disappeared.
     universe_complete: bool
     verdict: Literal["passed", "warnings", "blocked"]
+    block_reason: str | None  # only when a person blocked it
+
+
+class BlockIn(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=5, max_length=300)]
 
 
 class QualityCheck(BaseModel):

@@ -41,6 +41,28 @@ test("las preguntas se pueden omitir y completar después en Ajustes", async ({ 
   await expect(page.getByRole("radio", { name: /Conozco lo básico/ })).toBeChecked();
 });
 
+test("si se sigue navegando mientras se guarda, no se vuelve atrás", async ({ page }) => {
+  await register(page, newAccount("prisa"));
+  let release = () => {};
+  const held = new Promise<void>((resolve) => (release = resolve));
+  await page.route("**/api/v1/me/onboarding", async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.getByRole("checkbox", { name: /He leído/ }).check();
+  await page.getByRole("button", { name: "Omitir preguntas" }).click();
+  await page
+    .getByRole("navigation", { name: "Principal" })
+    .getByRole("link", { name: "Mercado" })
+    .click();
+  await expect(page.getByTestId("as-of")).toBeVisible();
+  const saved = page.waitForResponse("**/api/v1/me/onboarding");
+  release();
+  expect((await saved).status()).toBe(200);
+  await page.waitForTimeout(1000); // time for a late redirect to show up
+  await expect(page).toHaveURL(/\/market/);
+});
+
 test("dos personas no ven los datos de la otra", async ({ page, browser }) => {
   const [ana, bruno] = [newAccount("ana"), newAccount("bruno")];
   await register(page, ana);

@@ -46,7 +46,8 @@ test("la exclusión de bolsa solo se cuenta cuando ya se había anunciado", asyn
   await register(page, newAccount("mercado"));
   const before = await open(page, "2022-03-09", "DM04", "Demo Compañía 04");
   expect(before).not.toMatch(/Adquisición|2022-06-2|Excluida|delisted/);
-  await expect(page.getByText("Ninguno en esa fecha.")).toBeVisible();
+  await expect(page.getByText(/^Cifras a /).first()).toBeVisible();
+  await expect(page.locator("main")).not.toContainText(/Exclusión|Anunciado/);
 
   await page.getByRole("link", { name: "Sesión siguiente" }).click();
   await expect(page.getByText("Exclusión de bolsa: Adquisición")).toBeVisible();
@@ -107,6 +108,7 @@ test("la fecha se conserva y las fechas imposibles se explican", async ({ page }
   await register(page, newAccount("mercado"));
   await page.getByRole("checkbox", { name: /He leído/ }).check();
   await page.getByRole("button", { name: "Omitir preguntas" }).click();
+  await expect(page).toHaveURL(/\/app$/);
   await page
     .getByRole("navigation", { name: "Principal" })
     .getByRole("link", { name: "Mercado" })

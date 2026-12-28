@@ -1,7 +1,7 @@
 import uuid
 from collections.abc import Callable, Iterable, Sequence
 from dataclasses import dataclass, fields
-from datetime import date, datetime
+from datetime import UTC, date, datetime
 from enum import StrEnum
 from typing import Any
 
@@ -32,6 +32,7 @@ from app.modules.market.dataset import (
 )
 from app.modules.market.models import (
     CorporateAction,
+    DatasetBlock,
     DatasetSnapshot,
     DataSource,
     FloatObservation,
@@ -206,6 +207,7 @@ class Known:
     instrument_type: str
     symbols: list[SymbolRow]
     status: pit.ListingStatus
+    actions: list[ActionRow]  # announced by then, some perhaps not in force yet
 
     @property
     def current(self) -> SymbolRow:
@@ -233,11 +235,12 @@ def usable_snapshot(db: Session, key: uuid.UUID) -> tuple[DatasetSnapshot, DataS
     snapshot = db.get(DatasetSnapshot, key)
     if snapshot is None:
         raise ApiError(404, "NOT_FOUND", "No existe ese conjunto de datos.")
-    if snapshot.status == "blocked":
+    if snapshot.status == "blocked" or active_block(db, key):
         raise ApiError(
             409,
             "DATASET_BLOCKED",
-            "Este conjunto de datos tiene errores críticos y no se puede consultar.",
+            "Este conjunto de datos está bloqueado y no se puede consultar. "
+            "El motivo está en Mercado, en la sección Calidad.",
         )
     source = db.get_one(DataSource, snapshot.source_id)
     return snapshot, source
@@ -282,13 +285,13 @@ def _known(
         instrument_type,
         pit.known_symbols(symbols, actions, as_of),
         pit.listing_status(actions, as_of),
+        pit.known_actions(actions, as_of),
     )
 
 
 @dataclass(frozen=True)
 class Profile:
     known: Known
-    actions: list[ActionRow]
     facts: list[FactRow]
     float_shares: FloatRow | None
 
@@ -302,12 +305,47 @@ def profile(db: Session, snapshot: DatasetSnapshot, key: uuid.UUID, as_of: datet
         raise ApiError(404, "NOT_FOUND", "No había ningún instrumento así en esa fecha.")
     return Profile(
         _known(key, member.instrument_type, symbols, actions, as_of),
-        pit.known_actions(actions, as_of),
         pit.known_facts(_load(db, snapshot, "facts", FundamentalFact.instrument_id == key), as_of),
         pit.known_float(
             _load(db, snapshot, "floats", FloatObservation.instrument_id == key), as_of
         ),
     )
+
+
+def known_facts(
+    db: Session, snapshot: DatasetSnapshot, metric: Metric, as_of: datetime
+) -> dict[uuid.UUID, list[FactRow]]:
+    """What had been published by then about every instrument, oldest period first."""
+    rows = _load(
+        db,
+        snapshot,
+        "facts",
+        FundamentalFact.metric == metric.value,
+        FundamentalFact.available_at <= as_of,
+    )
+    by_instrument: dict[uuid.UUID, list[FactRow]] = {}
+    for row in rows:
+        by_instrument.setdefault(row.instrument_id, []).append(row)
+    return {key: pit.known_facts(facts, as_of) for key, facts in by_instrument.items()}
+
+
+def read_bars(
+    store: BarStore,
+    snapshot: DatasetSnapshot,
+    key: uuid.UUID | None,
+    start: date,
+    end: date,
+    as_of: datetime,
+) -> list[BarRow]:
+    expected = snapshot.manifest["tables"]["bars"]["sha256"]
+    try:
+        return store.read(snapshot.checksum, expected, key, start, end, as_of)
+    except DatasetCorrupted:
+        raise ApiError(
+            503,
+            "DATASET_CORRUPTED",
+            "Los precios guardados no coinciden con los registrados, así que no se muestran.",
+        ) from None
 
 
 @dataclass(frozen=True)
@@ -337,31 +375,70 @@ def history(
     last = last_complete_session(as_of)
     if last is None or last < snapshot.first_session:
         return History([], [], None, [])
-    tables = snapshot.manifest["tables"]
-    try:
-        bars = store.read(snapshot.checksum, tables["bars"]["sha256"], key, start, end, as_of)
-    except DatasetCorrupted:
-        raise ApiError(
-            503,
-            "DATASET_CORRUPTED",
-            "Los precios guardados no coinciden con los registrados, así que no se muestran.",
-        ) from None
+    bars = read_bars(store, snapshot, key, start, end, as_of)
     absences = pit.explain_absences(
         {b.session_date for b in bars},
         known.known.symbols,
-        known.actions,
+        known.known.actions,
         [date.fromisoformat(day) for day in snapshot.manifest["source_gaps"]],
         start,
         end,
         as_of,
     )
     visible_through = min(last, snapshot.last_session)
-    splits = pit.splits_in_force(known.actions, as_of, visible_through) if adjusted else []
+    splits = pit.splits_in_force(known.known.actions, as_of, visible_through) if adjusted else []
     return History(pit.adjust(bars, splits), absences, visible_through, splits)
 
 
-def verdict(report: QualityReport) -> str:
-    if report.blocked:
+def active_block(db: Session, key: uuid.UUID) -> DatasetBlock | None:
+    query = select(DatasetBlock).where(DatasetBlock.snapshot_id == key)
+    return db.scalars(query.where(DatasetBlock.lifted_at.is_(None))).first()
+
+
+def block(db: Session, key: uuid.UUID, reason: str, user_id: uuid.UUID) -> None:
+    if db.get(DatasetSnapshot, key, with_for_update=True) is None:
+        raise ApiError(404, "NOT_FOUND", "No existe ese conjunto de datos.")
+    if active_block(db, key):
+        raise ApiError(409, "ALREADY_BLOCKED", "Este conjunto de datos ya estaba bloqueado.")
+    db.add(DatasetBlock(snapshot_id=key, reason=reason, blocked_by=user_id))
+    db.commit()
+
+
+def lift_block(db: Session, key: uuid.UUID, user_id: uuid.UUID) -> None:
+    """Only what a person blocked: a critical failure of the rules cannot be waved through."""
+    found = active_block(db, key)
+    if found is None:
+        raise ApiError(404, "NOT_FOUND", "Nadie ha bloqueado ese conjunto de datos a mano.")
+    found.lifted_at, found.lifted_by = datetime.now(UTC), user_id
+    db.commit()
+
+
+def universe_complete(db: Session, snapshot: DatasetSnapshot) -> bool:
+    report = db.get(QualityReport, (snapshot.id, RULES_VERSION))
+    return bool(report and report.coverage["universe_complete"])
+
+
+def issuer(db: Session, snapshot: DatasetSnapshot, key: uuid.UUID) -> str | None:
+    """Its number at the SEC, if the source gives it."""
+    member = db.get(SnapshotInstrument, (snapshot.id, key))
+    return member.cik if member else None
+
+
+def published_facts(
+    db: Session, snapshot: DatasetSnapshot, key: uuid.UUID, as_of: datetime
+) -> list[FactRow]:
+    """Every revision, also those replaced since: each one was news on its day."""
+    return _load(
+        db,
+        snapshot,
+        "facts",
+        FundamentalFact.instrument_id == key,
+        FundamentalFact.available_at <= as_of,
+    )
+
+
+def verdict(report: QualityReport, manual: DatasetBlock | None = None) -> str:
+    if report.blocked or manual:
         return "blocked"
     warned = any(c["count"] and c["severity"] == Severity.WARNING for c in report.checks)
     return "warnings" if warned else "passed"

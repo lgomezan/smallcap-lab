@@ -266,3 +266,26 @@ Sections 1-7 remain the reference. This is what exists today and where it differ
 | `GET /market/instruments/{id}/bars` | Raw and adjusted | `price_basis=raw` (default) or `split_adjusted`; `adjusted_for` lists the splits applied |
 | `GET /datasets` | - | Adds `universe_complete` |
 | Default dataset | - | The newest version of each source that is not blocked; those with a complete universe first |
+
+## 12. As built in E2.4
+
+| Topic | Reference | As built |
+|---|---|---|
+| Module | `screener` | `modules/screener`: `engine` (pure), `service`, `router` |
+| Question | - | `ScreenerDefinition`: enumerated fields with inclusive limits, `match` all/any, flags to leave out, order. No expressions |
+| Routes | §4 | `POST /screeners/preview`, `GET` and `POST /screeners/runs`, `GET` and `DELETE /screeners/runs/{id}`, `POST .../verification`, `GET .../export.csv` |
+| Table | `ScreenerDefinition`, `ScreenerRun` | `screener_runs` holds both; it rejects updates. Migration `0007` |
+| Reproducibility | Snapshot, engine, parameters | `result_sha256` over snapshot checksum, calendar, moment, definition, `ENGINE_VERSION` and the whole answer |
+| Pages | `/market/screener` | The same, and `/market/screener/runs/:id` |
+
+## 13. As built in E2.5
+
+| Topic | Reference | As built |
+|---|---|---|
+| Replay | `POST /replay/sessions` | `POST /research/cases` opens it; `POST /research/cases/{id}/advance` reveals 1 to 20 sessions. Prices come from the market routes at the moment of the case |
+| Notes | `POST /research/notes` | `GET` and `POST /research/cases/{id}/notes`, append-only, with `base_revision` against lost updates |
+| Tables | - | `research_cases`, `research_notes` (rejects updates), `dataset_blocks`. Migration `0008` |
+| Timeline | - | `GET /market/instruments/{id}/timeline`: actions, every revision of facts, and SEC filings when the source gives the CIK |
+| Blocking | `QualityReport.blocker_flag` | Also `PUT` and `DELETE /admin/datasets/{id}/block` |
+| Pages | `/market/replay/:caseId`, `/research/*`, `/datasets*` | `/market/cases`, `/market/cases/:id`, `/market/quality`, `/market/quality/:id` |
+| Provider settings (E2-P09) | Activation, credentials, quotas | Read-only state for administrators. Credentials are only environment variables |

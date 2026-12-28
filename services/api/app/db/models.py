@@ -7,6 +7,7 @@ from app.modules.ingest.models import IngestionRun, RawCapture, SecFiling
 from app.modules.learning.models import LearnerProfile, LessonProgress, QuizAttempt
 from app.modules.market.models import (
     CorporateAction,
+    DatasetBlock,
     DatasetSnapshot,
     DataSource,
     FloatObservation,
@@ -17,6 +18,8 @@ from app.modules.market.models import (
     SymbolHistory,
 )
 from app.modules.mentor.models import MentorCitation, MentorExchange, MentorUsage
+from app.modules.research.models import ResearchCase, ResearchNote
+from app.modules.screener.models import ScreenerRun
 
 __all__ = [
     "AuthAttempt",
@@ -25,6 +28,7 @@ __all__ = [
     "ContentVersion",
     "CorporateAction",
     "DataSource",
+    "DatasetBlock",
     "DatasetSnapshot",
     "FloatObservation",
     "FundamentalFact",
@@ -39,6 +43,9 @@ __all__ = [
     "QualityReport",
     "QuizAttempt",
     "RawCapture",
+    "ResearchCase",
+    "ResearchNote",
+    "ScreenerRun",
     "SecFiling",
     "SnapshotInstrument",
     "SymbolHistory",

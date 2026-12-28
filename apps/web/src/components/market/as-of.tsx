@@ -4,11 +4,16 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { buttonClass, Notice, Tag } from "@/components/ui";
 import type { MarketContext } from "@/lib/api/market";
-import { formatDate, formatNewYork } from "@/lib/labels";
-import { marketHref } from "@/lib/market";
+import type { Dataset } from "@/lib/api/types";
+import { formatDate, formatNewYork, VERDICTS } from "@/lib/labels";
+import { marketHref, type Query } from "@/lib/market";
 
 /** What the data are and what they leave out. Above any figure, never folded. */
-export function DatasetWarning({ dataset }: Pick<MarketContext, "dataset">) {
+export function DatasetWarning({
+  dataset,
+}: {
+  dataset: Pick<Dataset, "synthetic" | "universe_complete">;
+}) {
   return (
     <aside
       aria-label="Aviso sobre los datos"
@@ -53,21 +58,23 @@ export function AsOfControl({
   context: { datasets, dataset, moment, moved },
   path,
   keep,
-  search,
+  fields,
+  submit = "Ver esa fecha",
   children,
 }: {
   context: MarketContext;
   path: string;
   /** Other choices in the address that a change of date must not lose. */
   keep: Record<string, string | undefined>;
-  /** Already a field of the form; the links to other sessions need it too. */
-  search?: string;
+  /** Already in the form as `children`; the links to other sessions need them too. */
+  fields?: Query;
+  submit?: string;
   children?: ReactNode;
 }) {
   const others = { ...keep, datos: dataset.source_id };
   const step = (day: string | null | undefined) =>
     day && day >= dataset.first_session && day <= dataset.last_session
-      ? marketHref(path, { ...others, q: search, fecha: day })
+      ? marketHref(path, { ...others, ...fields, fecha: day })
       : null;
   const previous = step(moment.previous_session);
   const next = step(moment.next_session);
@@ -138,7 +145,7 @@ export function AsOfControl({
         )}
         {children}
         <button type="submit" className={buttonClass()}>
-          Ver esa fecha
+          {submit}
         </button>
       </Form>
       <nav
@@ -197,10 +204,7 @@ export function SourceCard({ dataset, basis }: Pick<MarketContext, "dataset"> & 
     ["Tratamiento", basis],
     ["Derechos", dataset.rights],
     ["Incorporado", formatDate(dataset.ingested_at)],
-    [
-      "Calidad",
-      dataset.verdict === "passed" ? "Apto, sin avisos" : "Apto, con avisos en algunos registros",
-    ],
+    ["Calidad", VERDICTS[dataset.verdict]],
     [
       "Huella",
       <span key="hash" className="font-mono break-all">
