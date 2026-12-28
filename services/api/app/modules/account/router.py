@@ -7,6 +7,8 @@ from pydantic import BaseModel
 
 from app.core.errors import error_responses
 from app.db.session import Db
+from app.modules.backtest import runs as backtest_runs
+from app.modules.backtest.schemas import RunRecord
 from app.modules.identity import service as identity_service
 from app.modules.identity.deps import AppSettings, CurrentIdentity
 from app.modules.identity.schemas import SessionOut, UserOut
@@ -41,6 +43,7 @@ class AccountExport(BaseModel):
     screener_runs: list[RunSummary]  # what was asked, without the market data it found
     research_cases: list[CaseRecord]
     strategies: list[StrategyRecord]
+    backtests: list[RunRecord]  # each one has its own complete download
     sessions: list[SessionOut]
 
 
@@ -58,5 +61,6 @@ def export_my_data(identity: CurrentIdentity, db: Db, settings: AppSettings) -> 
         screener_runs=screener_service.my_runs(db, user_id),
         research_cases=research_service.export(db, user_id),
         strategies=strategy_service.export(db, user_id),
+        backtests=backtest_runs.records(db, user_id),
         sessions=identity_service.my_sessions(db, settings, identity.session),
     )

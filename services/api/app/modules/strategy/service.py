@@ -180,6 +180,11 @@ def _mine(db: Session, user_id: uuid.UUID, key: uuid.UUID, *, locked: bool = Fal
     return found
 
 
+def owned(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> Strategy:
+    """The person's own strategy, locked until the end of the transaction."""
+    return _mine(db, user_id, key, locked=True)
+
+
 def _version(db: Session, key: uuid.UUID, number: int) -> StrategyVersion:
     found = db.get(StrategyVersion, (key, number))
     if found is None:

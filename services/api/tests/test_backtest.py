@@ -16,7 +16,7 @@ from sqlalchemy.orm import Session
 from app import cli
 from app.core.config import get_settings
 from app.core.errors import ApiError
-from app.modules.backtest import console, engine, service
+from app.modules.backtest import engine, service, words
 from app.modules.backtest.engine import Book, Costs, Side, Wanted
 from app.modules.backtest.rules import RulesPolicy
 from app.modules.backtest.tape import Listing, LookAhead, Tape, Track, Unsupported
@@ -663,7 +663,7 @@ def test_from_the_console(
     assert said.startswith("SINTÉTICO/DEMO")
     assert "no demuestra" in said
     assert "sin sitio en la cartera" in said
-    assert set(console.REASONS) == set(engine.Reason)
+    assert set(words.REASONS) == set(engine.Reason)
     detail = json.loads(output.read_text(encoding="utf-8"))
     assert detail["manifest"]["label"] == "SINTETICO/DEMO"
     assert detail["result_sha256"] in said

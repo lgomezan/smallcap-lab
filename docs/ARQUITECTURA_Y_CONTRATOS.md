@@ -314,7 +314,19 @@ Sections 1-7 remain the reference. This is what exists today and where it differ
 | Output | - | `orders` (also the rejected ones), `ledger`, `trades`, `sessions`, `open`. Plain JSON with a SHA-256 |
 | Manifest | List of fields | All of them, plus the label, `exploratory_only`, the part of the period and the cost scenario |
 | Period | - | In-sample only until E3.4 |
-| Routes and tables | `/backtests/*` | None yet: E3.3. Entry point: `python -m app.cli backtest` |
+| Routes and tables | `/backtests/*` | Added in E3.3 (§16). Console: `python -m app.cli backtest` |
 | Dataset | - | A `delisting` may carry the amount paid. Migration `0010` |
 
 Rules and a worked example: `docs/MOTOR_DE_BACKTEST.md`.
+
+## 16. As built in E3.3
+
+| Topic | Reference (§5) | As built |
+|---|---|---|
+| Module | - | `modules/backtest`: `runs` (use cases), `worker` (queue), `metrics` (pure), `words` (Spanish texts), `router` |
+| Tables | - | `backtest_runs`, `backtest_results` (immutable, by trigger). Migration `0011` |
+| Queue | Job queue only if needed | PostgreSQL with `SKIP LOCKED`, one thread in the API lifespan (`SCL_BACKTEST_WORKER`) |
+| States | - | `queued`, `running`, `succeeded`, `failed`, `cancelled`. A heartbeat finds lost workers; an attempt number keeps a late one from writing |
+| Routes | `/backtests/*` | `POST` and `GET /backtests`, `GET` and `DELETE /backtests/{id}`, `/cancel`, `/orders`, `/trades`, `/trades/{number}`, `/export` |
+| Run config | Dates, capital, costs | Version plus cost scenario. Everything else belongs to the version |
+| Period | - | In-sample only until E3.4 |

@@ -2,6 +2,29 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E3.3 — 2026-12-28
+
+Mismo entorno cloud. **Todos los datos son sintéticos: ningún resultado dice nada del mercado.**
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| Formato, reglas y tipos (Python y web); compilación | PASS | |
+| API con PostgreSQL real (pytest) | PASS | 354 tests, 18 más que en E3.2. En tres partes simultáneas |
+| Web (vitest) | PASS | 74 tests, 7 más |
+| Navegador (Playwright), escritorio y móvil | PASS | Todos, con el trabajador real. Incluye accesibilidad de las páginas nuevas |
+| Medidas calculadas a mano | PASS | Resultado, caída, aciertos, profit factor, expectancy y costes |
+| Sin operaciones, sin pérdidas o con menos de un año (QA-15) | PASS | N/A con su motivo, nunca cero ni infinito |
+| Fallo de las reglas, de los datos y del programa | PASS | Sin ninguna cifra; se puede reintentar |
+| Cancelar en cola, en marcha y justo al terminar | PASS | Nunca queda un resultado |
+| Trabajador perdido, o que vuelve tarde; cierre del programa | PASS | Se retoma una vez; el que vuelve tarde no escribe nada |
+| Otra cuenta no puede ver ni descargar | PASS | API y navegador |
+| Descarga etiquetada `SINTETICO/DEMO` | PASS | La cuenta de una operación coincide con la pantalla |
+| Fallos introducidos a propósito, en una copia | PASS | 9 de 9 detectados; 2 solo tras añadir pruebas que faltaban |
+| Migración `0011` aplicada, revertida y reaplicada | PASS | En una base de datos vacía |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
+| Datos reales; varias personas a la vez | NOT RUN | No hay proveedor; no se ha medido la carga |
+| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
+
 ## E3.2 — 2026-12-28
 
 Mismo entorno cloud. **Todos los datos son sintéticos: ningún resultado dice nada del mercado.**
@@ -22,7 +45,7 @@ Mismo entorno cloud. **Todos los datos son sintéticos: ningún resultado dice n
 | Velocidad | Medida | 200 empresas y 5 años: unos 6 s y 330 MB, contando los datos de la prueba |
 | `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
 | Estrategia completa en LEAN; datos reales | NOT RUN | Solo se contrastó el caso de E3.0; no hay proveedor |
-| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta al abrir la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Pull Request 11 |
 
 ## E3.1 — 2026-12-28
 

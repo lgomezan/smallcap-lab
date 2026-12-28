@@ -1,6 +1,7 @@
 """From a frozen dataset and a reviewed strategy to a result that can be repeated.
 
-Nothing is stored yet. What cannot be simulated honestly stops, without a partial result.
+Nothing is stored here: the worker does it. What cannot be simulated honestly stops, without a
+partial result.
 """
 
 from dataclasses import dataclass
@@ -23,6 +24,11 @@ from app.modules.strategy.describe import day as written
 from app.modules.strategy.dsl import StrategyDefinition, digest, sessions_needed
 
 Scenario = Literal["optimistic", "base", "stress"]
+SCENARIOS: dict[str, Scenario] = {
+    "optimistic": "optimistic",
+    "base": "base",
+    "stress": "stress",
+}
 
 _WHY = {
     "late_action": "{symbol} tuvo un split o un dividendo el {day} que se conoció después. No se "
@@ -41,7 +47,11 @@ class Run:
 
 
 def simulate(
-    db: Session, store: BarStore, definition: StrategyDefinition, scenario: Scenario
+    db: Session,
+    store: BarStore,
+    definition: StrategyDefinition,
+    scenario: Scenario,
+    progress: engine.Progress | None = None,
 ) -> Run:
     """Only the part for adjusting the rules. The final test is kept for once they are decided."""
     if reasons := strategies.blockers(db, definition):
@@ -65,6 +75,7 @@ def simulate(
             definition.sizing.initial_cash,
             costs,
             RulesPolicy(definition, costs),
+            progress,
         )
     except Unsupported as stop:
         reason = _WHY[stop.code].format(symbol=stop.symbol, day=written(stop.day))

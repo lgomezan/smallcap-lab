@@ -29,6 +29,7 @@ from app.core.logging import configure_logging
 from app.db.session import get_engine
 from app.db.throwaway import recreate
 from app.modules.backtest import console as backtest
+from app.modules.backtest.service import SCENARIOS
 from app.modules.content.seed import seed
 from app.modules.identity import service
 from app.modules.identity.models import Role
@@ -84,7 +85,7 @@ def main(argv: list[str] | None = None) -> None:
     simulate = commands.add_parser("backtest", help="Simular la parte de ajuste de una estrategia")
     simulate.add_argument("--strategy", type=uuid.UUID, required=True)
     simulate.add_argument("--version", type=int, help="Por defecto, la última")
-    simulate.add_argument("--costs", choices=backtest.SCENARIOS, default="base")
+    simulate.add_argument("--costs", choices=SCENARIOS, default="base")
     simulate.add_argument("--output", type=Path, help="Guardar el detalle completo en JSON")
     commands.add_parser("recreate-e2e-db", help="Vaciar la base de datos *_e2e de las pruebas")
 

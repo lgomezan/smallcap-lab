@@ -11,31 +11,12 @@ from sqlalchemy.orm import Session
 from app.core.errors import ApiError
 from app.modules.backtest import service
 from app.modules.backtest.engine import Reason
+from app.modules.backtest.service import SCENARIOS
+from app.modules.backtest.words import REASONS
 from app.modules.market.bars import BarStore
 from app.modules.strategy.describe import number, usd
 from app.modules.strategy.dsl import StrategyDefinition
 from app.modules.strategy.models import StrategyVersion
-
-SCENARIOS: dict[str, service.Scenario] = {
-    "optimistic": "optimistic",
-    "base": "base",
-    "stress": "stress",
-}
-
-REASONS = {
-    Reason.NO_SLOT: "sin sitio en la cartera",
-    Reason.NOT_ENOUGH_CASH: "sin dinero suficiente",
-    Reason.TOO_EXPENSIVE: "una acción ya supera el máximo por posición",
-    Reason.TOO_VOLATILE: "demasiado volátil para el riesgo elegido",
-    Reason.TOO_ILLIQUID: "volumen demasiado bajo",
-    Reason.VOLUME_UNKNOWN: "volumen desconocido",
-    Reason.VOLATILITY_UNKNOWN: "volatilidad desconocida",
-    Reason.NO_PRICE: "nadie negoció ese día",
-    Reason.SUSPENDED: "suspendida",
-    Reason.DELISTED: "excluida de la bolsa",
-    Reason.NOTHING_LEFT: "sin acciones tras un split inverso",
-    Reason.END_OF_PERIOD: "fin del periodo",
-}
 
 
 def simulate(

@@ -1,8 +1,8 @@
 # SmallCap Lab - estado del proyecto
 
 Fecha: 2026-12-28
-Entrega actual: **E3.2 Motor de backtest — COMPLETA solo por consola, pendiente de validación del propietario**
-Siguiente entrega propuesta: **E3.3** Resultados en la web (no iniciada; requiere autorización expresa)
+Entrega actual: **E3.3 Resultados de los backtests en la web — COMPLETA con datos sintéticos, pendiente de validación del propietario**
+Siguiente entrega propuesta: **E3.4** Prueba final reservada, robustez y comparaciones (no iniciada; requiere autorización expresa)
 
 ## Qué existe y funciona
 
@@ -33,7 +33,8 @@ Siguiente entrega propuesta: **E3.3** Resultados en la web (no iniciada; requier
 - [x] Comparación puntuada de proveedores (`docs/PROVEEDORES_DE_DATOS.md`).
 - [x] Comparación de motores de backtest con un caso calculado a mano (`spikes/e3_0_engines/README.md`). Es una prueba para decidir; no hay nada nuevo en la aplicación.
 - [x] Estrategias: dos ejemplos, asistente por pasos, lectura de ideas sin IA, revisión en palabras, versiones que no cambian y sus diferencias (E3.1).
-- [x] Motor de backtest diario con sus cuentas explicadas (`docs/MOTOR_DE_BACKTEST.md`). **Solo por consola, con datos sintéticos y sin guardar los resultados.**
+- [x] Motor de backtest diario con sus cuentas explicadas (`docs/MOTOR_DE_BACKTEST.md`). **Solo con datos sintéticos.**
+- [x] Backtests en la web: cola, progreso, cancelar, reintentar, resultado con sus fórmulas, costes, órdenes, cada operación y descarga (E3.3). **Solo con datos sintéticos y solo la parte de ajuste.**
 
 ## Qué NO existe todavía
 
@@ -42,8 +43,22 @@ Siguiente entrega propuesta: **E3.3** Resultados en la web (no iniciada; requier
 - [ ] Precios reales: no hay ningún proveedor contratado ni su adaptador escrito.
 - [ ] Una descarga real de la SEC: falta el contacto del propietario.
 - [ ] Documentos de la SEC en la ficha: programado y probado con registros de prueba, pero ninguna fuente actual da el número de la empresa en la SEC.
-- [ ] Ver, guardar y comparar backtests en la web (E3.3).
-- [ ] Prueba final reservada, robustez e informes (E3.4).
+- [ ] Prueba final reservada, comparación de costes y versiones, sensibilidad e informes (E3.4).
+
+## Criterios de aceptación de E3.3
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | En cola, en marcha, terminado, sin resultado y cancelado se distinguen | PASS |
+| 2 | Un fallo no enseña ninguna cifra y dice el motivo | PASS |
+| 3 | Patrimonio, rentabilidad, caída, aciertos, profit factor, expectancy y costes, con su fórmula | PASS |
+| 4 | N/A con su motivo si faltan observaciones (QA-15) | PASS |
+| 5 | De la señal a la orden, la ejecución y la operación | PASS |
+| 6 | Reglas, datos, motor, costes y huella guardados con el resultado | PASS |
+| 7 | Avisos y etiqueta sintética en páginas, gráfico y descarga | PASS |
+| 8 | Cada persona solo ve y descarga lo suyo | PASS |
+| 9 | Sharpe, índice de comparación y R | **N/A en pantalla**: faltan el interés sin riesgo, un índice y una regla de pérdida máxima |
+| 10 | Datos reales | **NOT RUN**: no hay proveedor |
 
 ## Criterios de aceptación de E3.2
 
@@ -286,7 +301,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E3.2 y autorizar E3.3, que puede hacerse con datos sintéticos. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
+1. Validar E3.3 y autorizar E3.4, que puede hacerse con datos sintéticos. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
@@ -308,4 +323,5 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E2.5 Casos, cuaderno, cronología y calidad | COMPLETA con datos sintéticos, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.0 |
 | 2026-12-28 | E3.0 Comparación de motores | COMPLETA, integrada en `main` | `spikes/e3_0_engines/README.md` | E3.1 |
 | 2026-12-28 | E3.1 Contrato de estrategias y asistente | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.2 |
-| 2026-12-28 | E3.2 Motor de backtest | COMPLETA por consola, por validar | `docs/TEST_EVIDENCE.md` | E3.3 con autorización |
+| 2026-12-28 | E3.2 Motor de backtest | COMPLETA, por validar | `docs/TEST_EVIDENCE.md` | E3.3 |
+| 2026-12-28 | E3.3 Resultados de los backtests | COMPLETA, por validar | `docs/TEST_EVIDENCE.md` | E3.4 con autorización |

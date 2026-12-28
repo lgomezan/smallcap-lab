@@ -36,6 +36,14 @@ Si hay más candidatas que sitio, van primero las que mueven más dinero; en cas
 
 Tener en cuenta el volumen **no** reproduce cómo movería el precio una orden grande: el deslizamiento es un porcentaje fijo.
 
+## Las medidas
+
+Cada una se enseña en la web con su fórmula. Todas llevan los costes descontados.
+
+- **Aciertos, profit factor y resultado medio** solo cuentan operaciones cerradas. Las abiertas se enseñan aparte.
+- **La caída (drawdown)** se mide con el patrimonio de cada cierre: dentro del día pudo ser mayor.
+- **N/A** significa que no hay observaciones suficientes. No es un cero.
+
 ## Ejemplo calculado a mano
 
 10.000 USD, comisión de 1 USD y deslizamiento del 1 %. Compra si el cierre supera el máximo de las 3 sesiones anteriores. Vende si

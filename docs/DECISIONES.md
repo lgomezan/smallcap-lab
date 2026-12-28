@@ -278,6 +278,26 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - El motor no lee la prueba final. Se reserva hasta E3.4, para que nadie ajuste las reglas mirándola.
 - Nada se guarda en la base de datos ni aparece en la web hasta E3.3. La consola es para la administración del equipo y puede leer cualquier estrategia.
 
+## ADRs de E3.3 (2026-12-28)
+
+### ADR-058 · La cola vive en PostgreSQL
+- Un hilo junto a la API hace los backtests de uno en uno. No hace falta contratar ni instalar otro servicio.
+- Si el programa se cierra, el backtest vuelve a la cola. Si desaparece sin avisar, se retoma a los 2 minutos, como mucho una vez más.
+- `SCL_BACKTEST_WORKER=false` lo apaga en un proceso, para poder separarlo en el futuro.
+
+### ADR-059 · El resultado y el éxito se guardan juntos
+- Hasta que termina no hay ninguna cifra. Si falla o se cancela, tampoco. La base de datos rechaza cambiar un resultado.
+- Las medidas se calculan al leer, a partir del detalle guardado: corregir una fórmula no obliga a repetir nada.
+- Si la administración bloquea los datos, el resultado deja de enseñarse.
+
+### ADR-060 · Al hacer un backtest solo se eligen los costes
+- Capital, fechas y datos pertenecen a la versión. Para cambiarlos se crea otra, y así queda rastro de cada intento.
+- Límites por persona: 3 en curso y 200 guardados.
+
+### ADR-061 · N/A antes que una cifra dudosa
+- Sin pérdidas no hay profit factor; con menos de 252 sesiones no hay rentabilidad anual. Se dice el motivo.
+- Sharpe, índice y R aparecen como N/A porque faltan sus datos. Con menos de 30 operaciones cerradas se avisa de que la muestra es pequeña.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

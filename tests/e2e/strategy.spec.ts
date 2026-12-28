@@ -1,25 +1,10 @@
-import { expect, test, type Page } from "@playwright/test";
-import { newAccount, register } from "./helpers";
-
-const step = (page: Page, name: string) => page.getByRole("button", { name }).click();
-const read = "He leído todas las reglas y son las que quiero";
-
-/** From an example, only the data and the dates are left to decide. */
-async function saveExample(page: Page) {
-  await page.goto("/strategies/new?plantilla=daily_momentum_breakout_v1");
-  await step(page, "7. Periodo");
-  await page.getByLabel("Datos").selectOption({ index: 1 });
-  await step(page, "Repartir 70 % y 30 %");
-  await step(page, "8. Revisión");
-  await page.getByLabel(read).check();
-  await step(page, "Guardar versión 1");
-  await expect(page).toHaveURL(/\/strategies\/[0-9a-f-]{36}$/);
-}
+import { expect, test } from "@playwright/test";
+import { newAccount, read, register, saveExample, step } from "./helpers";
 
 test("de una idea vaga a reglas exactas, sin rellenar nada por la persona", async ({ page }) => {
   await register(page, newAccount("idea"));
   await page.goto("/strategies");
-  await expect(page.getByText("Los backtests todavía no están disponibles")).toBeVisible();
+  await expect(page.getByText("ninguna estrategia se ha demostrado rentable")).toBeVisible();
   await page.getByRole("link", { name: "Empezar de cero" }).click();
 
   await page.getByLabel("Nombre").fill("Ruptura con volumen");

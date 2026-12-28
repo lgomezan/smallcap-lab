@@ -6,7 +6,7 @@ Pure: no storage, and all that comes out is text and whole numbers with the same
 """
 
 import uuid
-from collections.abc import Iterator, Sequence
+from collections.abc import Callable, Iterator, Sequence
 from dataclasses import dataclass, field
 from decimal import Decimal, localcontext
 from enum import StrEnum
@@ -92,11 +92,21 @@ class Policy(Protocol):
         """What to do at the next open, and notes about the session."""
 
 
+Progress = Callable[[int, int], None]  # sessions done, and how many there are
+
+
 def run(
-    tape: Tape, first: int, last: int, cash: Decimal, costs: Costs, policy: Policy
+    tape: Tape,
+    first: int,
+    last: int,
+    cash: Decimal,
+    costs: Costs,
+    policy: Policy,
+    progress: Progress | None = None,
 ) -> dict[str, Any]:
+    """`progress` is told after each session, and may raise to stop. It changes nothing else."""
     with localcontext(prec=40):
-        return _Run(tape, cash, costs, policy).through(first, last)
+        return _Run(tape, cash, costs, policy).through(first, last, progress)
 
 
 def plain(value: Decimal) -> str:
@@ -117,7 +127,7 @@ class _Run:
         self.trades: list[dict[str, Any]] = []
         self.sessions: list[dict[str, Any]] = []
 
-    def through(self, first: int, last: int) -> dict[str, Any]:
+    def through(self, first: int, last: int, progress: Progress | None) -> dict[str, Any]:
         for index in range(first, last + 1):
             if index > first:
                 self.tape.before_open(index)
@@ -127,6 +137,8 @@ class _Run:
             self.tape.close(index)
             self._value(index)
             self._decide()
+            if progress:
+                progress(index - first + 1, last - first + 1)
         for order in self.book.waiting:
             self._reject(order.record, Reason.END_OF_PERIOD)
         return {

@@ -1,3 +1,6 @@
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
+
 from fastapi import FastAPI
 from fastapi.routing import APIRoute
 
@@ -6,13 +9,17 @@ from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
+from app.db.session import get_engine
 from app.modules.account.router import router as account_router
+from app.modules.backtest.router import router as backtest_router
+from app.modules.backtest.worker import Worker
 from app.modules.content.router import admin_router as content_admin_router
 from app.modules.content.router import router as content_router
 from app.modules.identity.router import router as identity_router
 from app.modules.ingest.router import admin_router as ingest_admin_router
 from app.modules.ingest.router import router as ingest_router
 from app.modules.learning.router import router as learning_router
+from app.modules.market.bars import BarStore
 from app.modules.market.router import admin_router as market_admin_router
 from app.modules.market.router import router as market_router
 from app.modules.mentor.router import router as mentor_router
@@ -27,6 +34,18 @@ def _operation_id(route: APIRoute) -> str:
     return route.name
 
 
+@asynccontextmanager
+async def _with_worker(_: FastAPI) -> AsyncIterator[None]:
+    settings = get_settings()
+    if not settings.backtest_worker:
+        yield
+        return
+    worker = Worker(get_engine(), BarStore(settings.data_dir))
+    worker.start()
+    yield
+    worker.stop()
+
+
 def create_app() -> FastAPI:
     settings = get_settings()
     configure_logging()
@@ -38,6 +57,7 @@ def create_app() -> FastAPI:
         docs_url="/docs" if public_docs else None,
         redoc_url=None,
         generate_unique_id_function=_operation_id,
+        lifespan=_with_worker,
     )
     install_error_handlers(app)
     app.add_middleware(RequestContextMiddleware, allowed_origins=settings.allowed_origins)
@@ -54,6 +74,7 @@ def create_app() -> FastAPI:
         screener_router,
         research_router,
         strategy_router,
+        backtest_router,
         ingest_router,
         ingest_admin_router,
         account_router,

@@ -1118,6 +1118,130 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/backtests": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Backtests */
+        get: operations["list_backtests"];
+        put?: never;
+        /** Start Backtest */
+        post: operations["start_backtest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backtests/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Read Backtest
+         * @description `report` exists only if it succeeded: a failure is never shown as zero trades.
+         */
+        get: operations["read_backtest"];
+        put?: never;
+        post?: never;
+        /** Delete Backtest */
+        delete: operations["delete_backtest"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backtests/{run_id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Cancel Backtest */
+        post: operations["cancel_backtest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backtests/{run_id}/orders": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Backtest Orders */
+        get: operations["list_backtest_orders"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backtests/{run_id}/trades": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Backtest Trades */
+        get: operations["list_backtest_trades"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backtests/{run_id}/trades/{number}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Backtest Trade */
+        get: operations["read_backtest_trade"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/backtests/{run_id}/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Backtest */
+        get: operations["export_backtest"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sec/issuers/{cik}/filings": {
         parameters: {
             query?: never;
@@ -1284,6 +1408,8 @@ export interface components {
             research_cases: components["schemas"]["CaseRecord"][];
             /** Strategies */
             strategies: components["schemas"]["StrategyRecord"][];
+            /** Backtests */
+            backtests: components["schemas"]["RunRecord"][];
             /** Sessions */
             sessions: components["schemas"]["SessionOut"][];
         };
@@ -1426,6 +1552,36 @@ export interface components {
          * @enum {string}
          */
         Availability: "available" | "partial" | "missing" | "not_valid";
+        /** BacktestReport */
+        BacktestReport: {
+            /** Label */
+            label: string | null;
+            /** Warnings */
+            warnings: string[];
+            /** Initial Cash */
+            initial_cash: string;
+            /** Final Equity */
+            final_equity: string;
+            /** Metrics */
+            metrics: components["schemas"]["ResultMetric"][];
+            fall: components["schemas"]["Fall"] | null;
+            /** Series */
+            series: components["schemas"]["Point"][];
+            /** Signals */
+            signals: number;
+            /** Filled */
+            filled: number;
+            /** Rejections */
+            rejections: components["schemas"]["Rejection"][];
+            /** Holdings */
+            holdings: components["schemas"]["Holding"][];
+            /** Manifest */
+            manifest: {
+                [key: string]: unknown;
+            };
+            /** Result Sha256 */
+            result_sha256: string;
+        };
         /**
          * BarField
          * @enum {string}
@@ -1974,6 +2130,16 @@ export interface components {
         ErrorResponse: {
             error: components["schemas"]["ErrorBody"];
         };
+        /** Event */
+        Event: {
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
+            /** Text */
+            text: string;
+        };
         /**
          * Exchange
          * @enum {string}
@@ -2088,6 +2254,37 @@ export interface components {
             available_at: string;
             /** Source Id */
             source_id: string;
+        };
+        /** Failure */
+        Failure: {
+            /** Code */
+            code: string;
+            /** Message */
+            message: string;
+        };
+        /**
+         * Fall
+         * @description The worst fall from an earlier maximum.
+         */
+        Fall: {
+            /** Amount */
+            amount: string;
+            /** Ratio */
+            ratio: string;
+            /**
+             * Peak On
+             * Format: date
+             */
+            peak_on: string;
+            /**
+             * Lowest On
+             * Format: date
+             */
+            lowest_on: string;
+            /** Recovered On */
+            recovered_on: string | null;
+            /** Sessions */
+            sessions: number;
         };
         /**
          * Fallback
@@ -2211,6 +2408,17 @@ export interface components {
             /** Detail */
             detail?: components["schemas"]["ValidationError"][];
         };
+        /** Headline */
+        Headline: {
+            /** Equity */
+            equity: string;
+            /** Net */
+            net: string;
+            /** Ratio */
+            ratio: string;
+            /** Trades */
+            trades: number;
+        };
         /** Health */
         Health: {
             /**
@@ -2219,6 +2427,24 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /** Holding */
+        Holding: {
+            /** Trade */
+            trade: number;
+            /** Symbol */
+            symbol: string;
+            /** Shares */
+            shares: number;
+            /** Price */
+            price: string;
+            /**
+             * Priced On
+             * Format: date
+             */
+            priced_on: string;
+            /** Value */
+            value: string;
         };
         /** IdeaIn */
         IdeaIn: {
@@ -2777,6 +3003,26 @@ export interface components {
             /** Next Session */
             next_session: string | null;
         };
+        /** Move */
+        Move: {
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
+            /** Kind */
+            kind: string;
+            /** Text */
+            text: string;
+            /** Shares */
+            shares: number;
+            /** Price */
+            price: string;
+            /** Amount */
+            amount: string;
+            /** Balance */
+            balance: string;
+        };
         /**
          * NextAction
          * @enum {string}
@@ -2891,6 +3137,66 @@ export interface components {
          * @enum {string}
          */
         Op: "gt" | "gte" | "lt" | "lte";
+        /** OrderOut */
+        OrderOut: {
+            /** Number */
+            number: number;
+            /**
+             * Side
+             * @enum {string}
+             */
+            side: "buy" | "sell";
+            /**
+             * Instrument
+             * Format: uuid
+             */
+            instrument: string;
+            /** Symbol */
+            symbol: string;
+            /**
+             * Decided On
+             * Format: date
+             */
+            decided_on: string;
+            /** Quantity */
+            quantity: number;
+            /** Limited By */
+            limited_by: string | null;
+            /** Why */
+            why: components["schemas"]["Reasoned"][];
+            /** Events */
+            events: components["schemas"]["Event"][];
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "filled" | "rejected";
+            /** Reason */
+            reason: string | null;
+            /** Trade */
+            trade: number | null;
+            /** Filled On */
+            filled_on: string | null;
+            /** Filled */
+            filled: number;
+            /** Open */
+            open: string | null;
+            /** Price */
+            price: string | null;
+            /** Commission */
+            commission: string | null;
+            /** Slippage */
+            slippage: string | null;
+        };
+        /** OrderPage */
+        OrderPage: {
+            /** Label */
+            label: string | null;
+            /** Total */
+            total: number;
+            /** Items */
+            items: components["schemas"]["OrderOut"][];
+        };
         /** Origin */
         Origin: {
             /**
@@ -3076,6 +3382,22 @@ export interface components {
              * @default
              */
             pricing: string;
+        };
+        /** Point */
+        Point: {
+            /**
+             * On
+             * Format: date
+             */
+            on: string;
+            /** Equity */
+            equity: string;
+            /** Cash */
+            cash: string;
+            /** Positions */
+            positions: number;
+            /** Old Prices */
+            old_prices: string[];
         };
         /** Portfolio */
         "Portfolio-Input": {
@@ -3274,6 +3596,20 @@ export interface components {
             /** Answers */
             answers: number[];
         };
+        /**
+         * Reasoned
+         * @description A condition that was met, with the figures compared at that close.
+         */
+        Reasoned: {
+            /** Text */
+            text: string;
+            /** Left */
+            left: string;
+            /** Op */
+            op: string | null;
+            /** Right */
+            right: string | null;
+        };
         /** RecordedVersion */
         RecordedVersion: {
             /** Number */
@@ -3312,6 +3648,15 @@ export interface components {
              */
             password: string;
         };
+        /** Rejection */
+        Rejection: {
+            /** Reason */
+            reason: string;
+            /** Text */
+            text: string;
+            /** Orders */
+            orders: number;
+        };
         /**
          * Release
          * @enum {string}
@@ -3344,6 +3689,24 @@ export interface components {
              * @description Related lessons that are published now.
              */
             lessons: components["schemas"]["LessonSummary"][];
+        };
+        /** ResultMetric */
+        ResultMetric: {
+            /** Key */
+            key: string;
+            /** Label */
+            label: string;
+            /**
+             * Unit
+             * @enum {string}
+             */
+            unit: "usd" | "percent" | "ratio" | "count" | "sessions";
+            /** Value */
+            value: string | null;
+            /** Formula */
+            formula: string;
+            /** Reason */
+            reason?: string | null;
         };
         /** Review */
         Review: {
@@ -3463,6 +3826,141 @@ export interface components {
             /** Market Cap Period */
             market_cap_period: string | null;
         };
+        /** RunBrief */
+        RunBrief: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Strategy Id
+             * Format: uuid
+             */
+            strategy_id: string;
+            /** Version */
+            version: number;
+            /** Title */
+            title: string;
+            /**
+             * Scenario
+             * @enum {string}
+             */
+            scenario: "optimistic" | "base" | "stress";
+            status: components["schemas"]["Status"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Finished At */
+            finished_at: string | null;
+            headline: components["schemas"]["Headline"] | null;
+        };
+        /** RunDetail */
+        RunDetail: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Strategy Id
+             * Format: uuid
+             */
+            strategy_id: string;
+            /** Version */
+            version: number;
+            /** Title */
+            title: string;
+            /**
+             * Scenario
+             * @enum {string}
+             */
+            scenario: "optimistic" | "base" | "stress";
+            status: components["schemas"]["Status"];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Finished At */
+            finished_at: string | null;
+            headline: components["schemas"]["Headline"] | null;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+            /** Initial Cash */
+            initial_cash: string;
+            /** Slippage */
+            slippage: string;
+            /** Commission */
+            commission: string;
+            /** Started At */
+            started_at: string | null;
+            /** Sessions Done */
+            sessions_done: number;
+            /** Sessions Total */
+            sessions_total: number | null;
+            /** Cancel Requested */
+            cancel_requested: boolean;
+            failure: components["schemas"]["Failure"] | null;
+            /** Unavailable */
+            unavailable: string | null;
+            report: components["schemas"]["BacktestReport"] | null;
+        };
+        /**
+         * RunExport
+         * @description Everything about a run, to check it elsewhere or to take it away.
+         */
+        RunExport: {
+            /** Label */
+            label: string | null;
+            /** Notice */
+            notice: string;
+            /** Warnings */
+            warnings: string[];
+            run: components["schemas"]["RunBrief"];
+            /** Strategy */
+            strategy: {
+                [key: string]: unknown;
+            };
+            /** Manifest */
+            manifest: {
+                [key: string]: unknown;
+            };
+            /** Result Sha256 */
+            result_sha256: string;
+            /** Metrics */
+            metrics: components["schemas"]["ResultMetric"][];
+            fall: components["schemas"]["Fall"] | null;
+            /** Outcome */
+            outcome: {
+                [key: string]: unknown;
+            };
+        };
+        /** RunIn */
+        RunIn: {
+            /**
+             * Strategy Id
+             * Format: uuid
+             */
+            strategy_id: string;
+            /** Version */
+            version: number;
+            /**
+             * Scenario
+             * @enum {string}
+             */
+            scenario: "optimistic" | "base" | "stress";
+        };
         /** RunOut */
         RunOut: {
             dataset: components["schemas"]["DatasetRef"];
@@ -3507,6 +4005,39 @@ export interface components {
             created_at: string;
             /** Export Allowed */
             export_allowed: boolean;
+        };
+        /**
+         * RunRecord
+         * @description For the person's own copy of their data: what was asked, and how it ended.
+         */
+        RunRecord: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Strategy Id
+             * Format: uuid
+             */
+            strategy_id: string;
+            /** Version */
+            version: number;
+            /** Scenario */
+            scenario: string;
+            /** Status */
+            status: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Finished At */
+            finished_at: string | null;
+            /** Error Code */
+            error_code: string | null;
+            /** Result Sha256 */
+            result_sha256: string | null;
         };
         /** RunRequest */
         RunRequest: {
@@ -3830,6 +4361,11 @@ export interface components {
             /** Shares After */
             shares_after: number;
         };
+        /**
+         * Status
+         * @enum {string}
+         */
+        Status: "queued" | "running" | "succeeded" | "failed" | "cancelled";
         /** StrategyDefinition */
         "StrategyDefinition-Input": {
             /**
@@ -4176,6 +4712,67 @@ export interface components {
             total: number;
             /** Items */
             items: components["schemas"]["TimelineEntry"][];
+        };
+        /** TradeDetail */
+        TradeDetail: {
+            /** Label */
+            label: string | null;
+            trade: components["schemas"]["TradeOut"];
+            /** Total */
+            total: number;
+            buy: components["schemas"]["OrderOut"];
+            sell: components["schemas"]["OrderOut"] | null;
+            /** Moves */
+            moves: components["schemas"]["Move"][];
+            holding: components["schemas"]["Holding"] | null;
+            /** Source Id */
+            source_id: string;
+        };
+        /** TradeOut */
+        TradeOut: {
+            /** Number */
+            number: number;
+            /**
+             * Instrument
+             * Format: uuid
+             */
+            instrument: string;
+            /** Symbol */
+            symbol: string;
+            /**
+             * Opened On
+             * Format: date
+             */
+            opened_on: string;
+            /** Closed On */
+            closed_on: string | null;
+            /** Closed By */
+            closed_by: string | null;
+            /** Sessions */
+            sessions: number | null;
+            /** Bought */
+            bought: number;
+            /** Paid */
+            paid: string;
+            /** Commissions */
+            commissions: string;
+            /** Slippage */
+            slippage: string;
+            /** Dividends */
+            dividends: string;
+            /** Result */
+            result: string | null;
+            /** Ratio */
+            ratio: string | null;
+        };
+        /** TradePage */
+        TradePage: {
+            /** Label */
+            label: string | null;
+            /** Total */
+            total: number;
+            /** Items */
+            items: components["schemas"]["TradeOut"][];
         };
         /** Understood */
         Understood: {
@@ -8278,6 +8875,518 @@ export interface operations {
             };
             /** @description Error */
             404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_backtests: {
+        parameters: {
+            query?: {
+                strategy_id?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunBrief"][];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    start_backtest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_backtest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_backtest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    cancel_backtest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunDetail"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_backtest_orders: {
+        parameters: {
+            query?: {
+                show?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OrderPage"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_backtest_trades: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradePage"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_backtest_trade: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+                number: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TradeDetail"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    export_backtest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunExport"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
                 headers: {
                     [name: string]: unknown;
                 };

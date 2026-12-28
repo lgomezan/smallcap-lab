@@ -4,12 +4,12 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1 y E2 completas y E3 programada hasta E3.2, solo con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
+**Estado: E1 y E2 completas y E3 programada hasta E3.3, solo con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
 (12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
 guardado. Un mentor busca en ese contenido y enseña los fragmentos que responden a tu pregunta; no usa
 IA mientras no la configures. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
 administración. En *Mercado* puedes volver a un día del pasado y ver una
-empresa como se conocía entonces, o buscar cuáles cumplían unos límites, pero **solo con datos inventados** (`SINTÉTICO/DEMO`). En *Estrategias* puedes convertir una idea en reglas exactas y guardar sus versiones. El motor de backtest existe, pero de momento **solo se usa desde la consola**: aún no hay pantalla de resultados. **No** hay datos de mercado reales. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
+empresa como se conocía entonces, o buscar cuáles cumplían unos límites, pero **solo con datos inventados** (`SINTÉTICO/DEMO`). En *Estrategias* puedes convertir una idea en reglas exactas y guardar sus versiones. Después puedes hacer un backtest y ver su resultado, sus costes y cada operación. **No** hay datos de mercado reales. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
 
 ## Probarla en el navegador, sin instalar nada (GitHub Codespaces)
 
@@ -154,7 +154,10 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
     anormal suben. Vendo a las 10 sesiones.` Pulsa *Buscar reglas*: pregunta por lo que no es exacto. Después usa
     el ejemplo *Ruptura diaria con volumen*, elige datos y fechas en *Periodo* y guárdalo en *Revisión*. Crea una
     versión nueva con otro *Tiempo máximo* y mira qué ha cambiado.
-17. **Backtest por consola:** abre una estrategia guardada y copia el identificador del final de su dirección
+17. **Backtest en la web:** abre una estrategia guardada. En *Backtests* elige los costes y pulsa *Hacer backtest*. Verás si
+    está en cola, en marcha, terminado o sin resultado. Al terminar, pulsa una operación para seguir su cuenta completa.
+    Los datos son inventados: **la rentabilidad que salga no dice nada del mercado real**.
+18. **Backtest por consola:** abre una estrategia guardada y copia el identificador del final de su dirección
     (`/strategies/IDENTIFICADOR`). Sustitúyelo aquí:
 
     ```powershell
