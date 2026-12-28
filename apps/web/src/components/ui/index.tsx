@@ -7,7 +7,7 @@ const BUTTON = {
 } as const;
 
 export function buttonClass(variant: keyof typeof BUTTON = "primary"): string {
-  return `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition disabled:opacity-60 ${BUTTON[variant]}`;
+  return `inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-5 text-sm font-semibold transition-colors disabled:opacity-60 ${BUTTON[variant]}`;
 }
 
 export function Button({
