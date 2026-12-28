@@ -24,13 +24,16 @@ import urllib.request
 from collections.abc import Iterator, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
-from urllib.parse import urlsplit
+from typing import Any
+from urllib.parse import unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 API = ROOT / "services" / "api"
 WEB = ROOT / "apps" / "web"
 CONTRACTS = ROOT / "packages" / "contracts"
 ENV_FILE = ROOT / ".env"
+HOSTED_FILE = ROOT / ".env.publicada"  # ignored by Git
+POSTGRES_MAJOR = "17"
 WINDOWS = os.name == "nt"
 VENV = ROOT / ".venv"
 PY = VENV / ("Scripts/python.exe" if WINDOWS else "bin/python")
@@ -318,10 +321,110 @@ def cmd_stop(_: argparse.Namespace) -> int:
     return 0
 
 
+def hosted_env() -> Env:
+    """The same program, but over the database of the published web."""
+    if not HOSTED_FILE.exists():
+        raise Problem(
+            f"Falta el archivo {HOSTED_FILE.name}. Los pasos están en docs/PUBLICAR.md."
+        )
+    for line in HOSTED_FILE.read_text(encoding="utf-8-sig").splitlines():
+        key, _, value = line.strip().partition("=")
+        if key == "SCL_DATABASE_URL" and "://" in value:
+            url = value.strip().strip("\"'")
+            if "sslmode=" not in url:
+                url += ("&" if "?" in url else "?") + "sslmode=require"
+            return {**base_env(), "SCL_DATABASE_URL": url}
+    raise Problem(
+        f"{HOSTED_FILE.name} necesita una línea SCL_DATABASE_URL=postgresql://…"
+    )
+
+
+def postgres(env: Env, command: str, *args: str, **options: Any) -> None:
+    """pg_dump and the like, version 17, from this computer or from Docker."""
+    url = urlsplit(env["SCL_DATABASE_URL"])
+    # In variables: the arguments of a program can be seen by others in the same computer.
+    access = {
+        "PGHOST": url.hostname or "", "PGPORT": str(url.port or 5432),
+        "PGUSER": unquote(url.username or ""), "PGPASSWORD": unquote(url.password or ""),
+        "PGDATABASE": url.path.lstrip("/"), "PGSSLMODE": "require",
+    }  # fmt: skip
+    own = shutil.which(command)
+    version = (
+        subprocess.run([own, "--version"], capture_output=True, text=True, check=False)
+        if own
+        else None
+    )
+    if own and version and f" {POSTGRES_MAJOR}." in version.stdout:
+        full = [own, *args]
+    else:
+        docker = tool("docker", "Abre Docker Desktop o hazlo desde Codespaces.")
+        names = [part for name in access for part in ("-e", name)]
+        image = f"postgres:{POSTGRES_MAJOR}-alpine"
+        full = [docker, "run", "--rm", "-i", *names, image, command, *args]
+    if subprocess.run(full, env={**env, **access}, check=False, **options).returncode:
+        raise Problem("No se ha podido terminar. El motivo está justo encima.")
+
+
+def backup(env: Env) -> int:
+    folder = ROOT / "private"  # ignored by Git
+    folder.mkdir(exist_ok=True)
+    target = folder / f"copia-{time.strftime('%Y%m%d-%H%M%S')}.dump"
+    partial = target.with_suffix(".incompleta")
+    with partial.open("wb") as output:
+        postgres(env, "pg_dump", "-Fc", "-n", "public", "--no-owner", "--no-privileges",
+                 stdout=output)  # fmt: skip
+    partial.replace(target)
+    say(
+        f"Copia guardada en private/{target.name} ({target.stat().st_size // 1024} KB)."
+    )
+    say("Tiene datos personales: descárgala y guárdala en un sitio privado.")
+    return 0
+
+
+def restore(env: Env, source: Path) -> int:
+    """Only into an empty database, so that it can never destroy anything."""
+    if not source.is_file():
+        raise Problem(f"No existe el archivo {source}.")
+    program = (
+        "from sqlalchemy import inspect; from app.db.session import get_engine; "
+        "print(len(inspect(get_engine()).get_table_names()))"
+    )
+    count = subprocess.run(
+        [str(PY), "-c", program],
+        cwd=API, env=env, capture_output=True, text=True, check=False,
+    )  # fmt: skip
+    if count.returncode:
+        raise Problem("No hay conexión con la base de datos.")
+    if count.stdout.strip() != "0":
+        raise Problem(
+            "Esa base de datos ya tiene datos. Restaura en un proyecto nuevo y vacío."
+        )
+    with source.open("rb") as saved:
+        postgres(env, "pg_restore", "--no-owner", "--no-privileges", "--single-transaction",
+                 "--exit-on-error", "-n", "public", "-d", urlsplit(env["SCL_DATABASE_URL"]).path[1:],
+                 stdin=saved)  # fmt: skip
+    prepare_data(env)
+    say("Copia restaurada.")
+    return 0
+
+
 def cmd_user(args: argparse.Namespace) -> int:
     ensure_env_file()
     ensure_dependencies()
-    env = base_env()
+    if args.rest[:1] == ["publicada"]:
+        args.rest = args.rest[1:]
+        env = hosted_env()
+        say("Trabajando sobre la web PUBLICADA.")
+        if args.rest[:1] == ["copia"]:
+            return backup(env)
+        if args.rest[:1] == ["restaurar"]:
+            if len(args.rest) != 2:
+                raise Problem(
+                    "Indica el archivo de la copia: publicada restaurar ARCHIVO"
+                )
+            return restore(env, Path(args.rest[1]))
+    else:
+        env = base_env()
     ensure_database(env)
     prepare_data(env)
     command = [str(PY), "-m", "app.cli", *args.rest]
@@ -423,6 +526,7 @@ def run_e2e(report: Report, env: Env) -> None:
         "SCL_WEB_ORIGINS": "http://127.0.0.1:3100",
         "SCL_REGISTRATION_ENABLED": "true",
         "SCL_COOKIE_SECURE": "false",
+        "SCL_PROXY_SECRET": secrets.token_urlsafe(32),  # as when it is hosted
         "SCL_AUTH_MAX_ATTEMPTS_PER_IP": "1000",
         "SCL_MENTOR_API_KEY": "",  # the browser tests never reach a paid service
         "E2E_BASE_URL": "http://127.0.0.1:3100",
@@ -451,7 +555,7 @@ def run_e2e(report: Report, env: Env) -> None:
             # A second web server whose API does not exist, to test the outage screen.
             web_server(env, "start", 3101, 1, logs / "web-down.log"),
         ):
-            wait_for("http://127.0.0.1:8100/health/ready", api, 30)
+            wait_for("http://127.0.0.1:8100/health", api, 30)
             wait_for("http://127.0.0.1:3100/api/v1/meta", web, 30)
             cli = ROOT / "node_modules" / "@playwright" / "test" / "cli.js"
             report.step(

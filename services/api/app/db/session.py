@@ -14,6 +14,7 @@ def get_engine() -> Engine:
     return create_engine(
         get_settings().database_url,
         pool_pre_ping=True,
+        max_overflow=5,  # ten connections in all: free databases allow few
         hide_parameters=True,  # keep emails and hashes out of exception messages
         connect_args={"connect_timeout": 3},
     )

@@ -1,0 +1,7 @@
+# Only what infra/api.Dockerfile copies. Never .env nor data/.
+*
+!services/api
+!fixtures/academy
+**/__pycache__
+**/.*
+services/api/tests

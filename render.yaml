@@ -1,0 +1,27 @@
+# Render: the API and its backtests, on the free plan. Guide: docs/PUBLICAR.md
+# https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: smallcap-lab-api
+    runtime: docker
+    plan: free
+    region: frankfurt
+    dockerfilePath: ./infra/api.Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    branch: main
+    autoDeployTrigger: checksPass # only what has passed every check on GitHub
+    envVars:
+      - key: SCL_ENV
+        value: production
+      - key: SCL_COOKIE_SECURE
+        value: "true"
+      - key: SCL_REGISTRATION_ENABLED
+        value: "false"
+      # Render asks for these. They are secret or depend on the address of the web.
+      - key: SCL_DATABASE_URL
+        sync: false
+      - key: SCL_PROXY_SECRET
+        sync: false
+      - key: SCL_WEB_ORIGINS
+        sync: false

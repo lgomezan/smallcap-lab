@@ -346,6 +346,15 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - Los nombres de hoy y los anteriores sirven para reconocer a la empresa en la lista y se presentan como tales. Se guardan con la descarga, nunca con un documento.
 - Se explican en español los tipos y apartados más habituales. Los demás se enseñan con su código, sin adivinar.
 
+### ADR-070 · Publicación gratuita en tres servicios
+- Web en Vercel, base de datos en Supabase y API en Render. **Autorizado preparar; falta que el propietario cree las cuentas.**
+- La API tendrá dirección pública, así que solo responde a quien presente una clave que comparte con la web (`SCL_PROXY_SECRET`). La única excepción es `/health`. La dirección del visitante, que limita los intentos de entrada, solo se cree con esa clave.
+- En producción la API no arranca sin esa clave, sin HTTPS o con una conexión sin cifrar a la base de datos.
+- Supabase publica las tablas por una interfaz propia. La migración `0014` retira el permiso a sus dos roles, además de desactivarla en el panel.
+- Migraciones y datos de muestra se preparan al arrancar, en un solo proceso, porque el plan gratuito no permite otro paso. Los precios sintéticos van dentro de la imagen.
+- No se intenta mantener despierta la API con visitas artificiales: la web espera y lo explica.
+- Las cuentas y las copias se hacen desde un Codespace o un ordenador (`user publicada …`). Restaurar solo funciona en una base de datos vacía.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

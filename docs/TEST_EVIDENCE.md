@@ -2,6 +2,24 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## Preparación para publicar — 2026-12-28
+
+Ensayo en el entorno de trabajo: imagen real de la API con 0,1 de procesador y 512 MB, como el plan gratuito de Render; PostgreSQL 17 con cifrado y los roles de Supabase; web compilada y HTTPS.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| Primer arranque, con la base de datos vacía | PASS | 70 s |
+| Despertar | PASS | 57 s; la web se recuperó sola en 60 s con la sesión abierta |
+| Memoria de la API | PASS | Máximo 183 MB, durante un backtest |
+| Entrar y recorrer seis páginas | PASS | Entrar, 2,9 s; páginas, menos de 2 s |
+| Backtest de una plantilla | PASS | 16 s |
+| La API rechaza a quien no trae la clave | PASS | 403 en todo salvo `/health`; la clave no aparece en el navegador |
+| Roles públicos de Supabase | PASS | 0 de 36 tablas visibles |
+| Copia y restauración | PASS | Mismas filas y mismo resultado del backtest; se niega a escribir sobre datos |
+| `./scripts/check.sh` | PASS | 12 de 12; 390 tests de API, 82 de web y las pruebas de navegador, que ahora pasan por la clave compartida |
+| Vercel, Supabase y Render reales | **NOT RUN** | No hay cuentas creadas para este proyecto |
+| CI (Linux, Windows, Codespaces, imagen) | Pendiente | Se ejecuta en la Pull Request |
+
 ## Primera descarga real de la SEC — 2026-12-28
 
 **Datos reales y públicos**, descargados de `data.sec.gov` con el contacto autorizado por el propietario. No se suben al repositorio.
@@ -20,7 +38,7 @@ Empresas (CIK): Apple (320193), la antigua Bed Bath & Beyond (886158), la antigu
 | Verlos en la web (ADR-069) | PASS | Revisado con las cuatro empresas, en ordenador y móvil; prueba de navegador con documentos inventados |
 | Comprobación completa con la página | PASS | 12 de 12 al segundo intento: en el primero, una prueba buscaba una frase que ya había cambiado |
 | `./scripts/check.sh` tras la corrección | PASS | 12 de 12 a la primera; 388 tests de API, 5 más |
-| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Pull Request 15 |
 
 ## Datos con licencia personal (ADR-068) — 2026-12-28
 

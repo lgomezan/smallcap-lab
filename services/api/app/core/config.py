@@ -2,8 +2,9 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal, Self
 
-from pydantic import Field, SecretStr, model_validator
+from pydantic import Field, SecretStr, field_validator, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
+from sqlalchemy import make_url
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
 
@@ -21,6 +22,10 @@ class Settings(BaseSettings):
     web_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
     registration_enabled: bool = False
     cookie_secure: bool = False
+
+    # Shared with the web server. Whoever does not know it gets no answer, so the API may have a
+    # public address. Without it, any program that reaches the API can ask.
+    proxy_secret: SecretStr = SecretStr("")
 
     backtest_worker: bool = True  # off if another process of this program does the backtests
 
@@ -61,6 +66,14 @@ class Settings(BaseSettings):
         # The __Host- prefix makes browsers enforce Secure, Path=/ and no Domain.
         return "__Host-scl_session" if self.cookie_secure else "scl_session"
 
+    @field_validator("database_url")
+    @classmethod
+    def _with_our_driver(cls, url: str) -> str:
+        """Hosting services write the address without the driver."""
+        scheme, separator, rest = url.partition("://")
+        plain = scheme in ("postgres", "postgresql")
+        return f"postgresql+psycopg{separator}{rest}" if plain else url
+
     @model_validator(mode="after")
     def _production_is_strict(self) -> Self:
         if self.env == "production":
@@ -70,6 +83,11 @@ class Settings(BaseSettings):
                 not o.startswith("https://") for o in self.allowed_origins
             ):
                 raise ValueError("SCL_WEB_ORIGINS must list only https:// origins in production")
+            if len(self.proxy_secret.get_secret_value()) < 32:
+                raise ValueError("SCL_PROXY_SECRET needs 32 characters or more in production")
+            encrypted = ("require", "verify-ca", "verify-full")
+            if make_url(self.database_url).query.get("sslmode") not in encrypted:
+                raise ValueError("SCL_DATABASE_URL must end in ?sslmode=require in production")
         return self
 
 

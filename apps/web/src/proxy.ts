@@ -1,5 +1,5 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { apiInternalUrl } from "@/lib/api/config";
+import { apiInternalUrl, forwardedHeaders } from "@/lib/api/config";
 import { contentSecurityPolicy } from "@/lib/csp";
 
 /**
@@ -9,7 +9,9 @@ import { contentSecurityPolicy } from "@/lib/csp";
 export function proxy(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   if (pathname.startsWith("/api/"))
-    return NextResponse.rewrite(new URL(pathname + search, apiInternalUrl()));
+    return NextResponse.rewrite(new URL(pathname + search, apiInternalUrl()), {
+      request: { headers: forwardedHeaders(request.headers) },
+    });
 
   const policy = contentSecurityPolicy(
     Buffer.from(crypto.randomUUID()).toString("base64"),
