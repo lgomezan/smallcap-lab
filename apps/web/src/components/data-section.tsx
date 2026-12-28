@@ -53,8 +53,8 @@ export function DataSection() {
     <>
       <p className="mt-2 mb-5 text-sm text-muted">
         Descarga lo que guardamos sobre ti: tus respuestas iniciales, tu progreso, tus tests, tus
-        preguntas al mentor, tus búsquedas guardadas, tus casos con todas sus notas y tus sesiones
-        abiertas. Es un archivo de texto en formato JSON.
+        preguntas al mentor, tus búsquedas guardadas, tus casos con todas sus notas, tus estrategias
+        con todas sus versiones y tus sesiones abiertas. Es un archivo de texto en formato JSON.
       </p>
       <Button variant="secondary" disabled={busy || !hydrated} onClick={exportData}>
         Descargar mis datos

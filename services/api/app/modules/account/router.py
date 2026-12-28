@@ -19,6 +19,8 @@ from app.modules.research import service as research_service
 from app.modules.research.schemas import CaseRecord
 from app.modules.screener import service as screener_service
 from app.modules.screener.schemas import RunSummary
+from app.modules.strategy import service as strategy_service
+from app.modules.strategy.schemas import StrategyRecord
 
 router = APIRouter(tags=["me"])
 
@@ -38,6 +40,7 @@ class AccountExport(BaseModel):
     mentor_exchanges: list[ExchangeOut]
     screener_runs: list[RunSummary]  # what was asked, without the market data it found
     research_cases: list[CaseRecord]
+    strategies: list[StrategyRecord]
     sessions: list[SessionOut]
 
 
@@ -54,5 +57,6 @@ def export_my_data(identity: CurrentIdentity, db: Db, settings: AppSettings) -> 
         mentor_exchanges=mentor_service.history(db, user_id, limit=None),
         screener_runs=screener_service.my_runs(db, user_id),
         research_cases=research_service.export(db, user_id),
+        strategies=strategy_service.export(db, user_id),
         sessions=identity_service.my_sessions(db, settings, identity.session),
     )

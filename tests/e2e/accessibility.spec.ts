@@ -2,6 +2,19 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { admin, answerQuiz, login, newAccount, register } from "./helpers";
 
+async function auditHere(page: Page, label: string) {
+  const { violations } = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+    .analyze();
+  const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`);
+  expect(summary, label).toEqual([]);
+
+  const overflow = await page.evaluate(
+    () => document.documentElement.scrollWidth - window.innerWidth,
+  );
+  expect(overflow, `${label} se desborda en horizontal`).toBeLessThanOrEqual(0);
+}
+
 async function audit(page: Page, path: string) {
   for (const theme of ["dark", "light"]) {
     await page
@@ -11,16 +24,7 @@ async function audit(page: Page, path: string) {
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     await expect(page.locator("html")).toHaveAttribute("data-theme", theme);
 
-    const { violations } = await new AxeBuilder({ page })
-      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
-      .analyze();
-    const summary = violations.map((v) => `${v.id}: ${v.nodes.map((n) => n.html).join(" | ")}`);
-    expect(summary, `${path} (${theme})`).toEqual([]);
-
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow, `${path} se desborda en horizontal`).toBeLessThanOrEqual(0);
+    await auditHere(page, `${path} (${theme})`);
   }
 }
 
@@ -102,6 +106,31 @@ test("casos y calidad accesibles", async ({ page }) => {
   await audit(page, "/market/quality");
   await page.getByRole("link", { name: /Bloqueado/ }).click();
   await expect(page.getByText(/fallos críticos/)).toBeVisible();
+  await audit(page, new URL(page.url()).pathname);
+});
+
+test("estrategias accesibles", async ({ page }) => {
+  test.slow();
+  await register(page, newAccount("a11y"));
+  await audit(page, "/strategies");
+  await audit(page, "/strategies/new");
+  await page.getByLabel("Hipótesis").fill("Rupturas del máximo de 20 sesiones con un stop");
+  await page.getByRole("button", { name: "Buscar reglas" }).click();
+  await expect(page.getByText("No se puede hacer aquí")).toBeVisible();
+  await auditHere(page, "ideas");
+  const steps = ["2. Universo", "3. Entrada", "5. Tamaño", "7. Periodo", "8. Revisión"];
+  await page.goto("/strategies/new?plantilla=daily_momentum_breakout_v1");
+  for (const name of steps) {
+    await page.getByRole("button", { name }).click();
+    if (name === "7. Periodo") {
+      await page.getByLabel("Datos").selectOption({ index: 1 });
+      await page.getByRole("button", { name: "Repartir 70 % y 30 %" }).click();
+    }
+    if (name === "8. Revisión") await page.getByLabel(/He leído/).check();
+    await auditHere(page, name);
+  }
+  await page.getByRole("button", { name: "Guardar versión 1" }).click();
+  await expect(page).toHaveURL(/\/strategies\/[0-9a-f-]{36}$/);
   await audit(page, new URL(page.url()).pathname);
 });
 

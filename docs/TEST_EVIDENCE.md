@@ -2,6 +2,25 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E3.1 — 2026-12-28
+
+Mismo entorno cloud. **Todos los datos son sintéticos. No se ejecuta ningún backtest.**
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS por partes | 11 de 12 a la primera. Falló un test antiguo que generaba mal los valores fijos «no»; corregido, los tests del servidor se repitieron enteros en tres partes |
+| · API con PostgreSQL real (pytest) | PASS | 307 tests, 54 más que en E2.5 |
+| · Web (vitest) | PASS | 67 tests |
+| · Navegador (Playwright), escritorio y móvil | PASS por partes | La suite completa encontró un enlace con mal nombre accesible; corregido, se repitieron accesibilidad, calidad y estrategias |
+| Código, opciones fuera del alcance y campos desconocidos | PASS | 18 intentos rechazados al revisar y al guardar |
+| Valores basura en cada campo de la revisión | PASS | Encontró un error real al explicar algunos límites; corregido |
+| Todo cambio aparece en las diferencias | PASS | Se modifica cada valor del contrato, uno a uno |
+| Fallos introducidos a propósito, en una copia | PASS | 6 de 6 detectados: estrategia ajena, versión modificable, capitalización ausente, campos desconocidos, versión pisada y resumen falso |
+| Migración `0009` aplicada, revertida y reaplicada | PASS | En una base de datos vacía. Revertirla borra las estrategias |
+| Revisión visual | PASS | Biblioteca, entrada y revisión, con tema oscuro. El claro solo se comprobó con las pruebas de contraste |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
+| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta al subir la rama |
+
 ## E3.0 — 2026-12-28
 
 Mismo entorno cloud. **Caso inventado.** No cambia nada de la aplicación.
@@ -14,7 +33,7 @@ Mismo entorno cloud. **Caso inventado.** No cambia nada de la aplicación.
 | Repetir LEAN | PASS | Dos ejecuciones idénticas en cada modo |
 | Tests del candidato en Python | PASS | 7 tests: no lee sesiones futuras, se detiene sin importe de exclusión, coste con más slippage |
 | Calendario de LEAN frente al nuestro | PASS | Mismos festivos y cierres tempranos, 2015 a 2026 |
-| Batería completa de la aplicación | NOT RUN | No cambia su código; pasó en `024bf00` |
+| CI (Linux, Windows, Codespaces) | PASS | Revisión `4bb97c1` |
 | Velocidad, cambios de ticker y datos reales | NOT RUN | Fuera de esta prueba |
 
 ## E2.5 — 2026-12-28

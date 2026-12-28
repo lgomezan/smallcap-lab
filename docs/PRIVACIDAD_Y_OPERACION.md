@@ -10,6 +10,7 @@
 | Sesiones: navegador y última actividad | Ver y cerrar dispositivos | Dejan de valer a los 14 días, o tras 72 horas sin uso. Se eliminan al volver a entrar |
 | Intentos de acceso, sin correo ni dirección legibles | Frenar ataques | 15 minutos; se eliminan con el siguiente intento |
 | Búsquedas guardadas; casos y todas las versiones de sus notas | Tu investigación | Hasta que los borres tú o la cuenta |
+| Estrategias y todas sus versiones | Tu investigación | Hasta que las borres tú o la cuenta |
 | Quién bloqueó o desbloqueó un conjunto de datos | Trazabilidad | Se conserva; al borrar la cuenta deja de estar unido a la persona |
 | Uso del mentor: fecha, coste y modelo, sin la pregunta | Límite de gasto | Se conserva; al borrar la cuenta deja de estar unido a la persona |
 | Registro técnico: ruta, resultado, duración e identificador interno | Diagnóstico y rastro de cambios de administración | Donde se ejecute la aplicación; no hay borrado automático |
@@ -18,7 +19,7 @@ El registro técnico no contiene correos, contraseñas, cookies ni preguntas. Tr
 
 Cada persona puede **descargar sus datos, cambiar su contraseña y borrar su cuenta** desde *Ajustes*. La única cuenta de administración no se puede borrar hasta que exista otra. Lo que alguien publicó como editor se conserva sin su nombre.
 
-Las notas y las búsquedas no llegan nunca al mentor, y la administración no tiene ninguna pantalla para leerlas.
+Las notas, las búsquedas y las estrategias no llegan nunca al mentor, y la administración no tiene ninguna pantalla para leerlas.
 
 Con el mentor sin IA, ninguna pregunta sale de la aplicación. Con IA, se envía lo descrito en ADR-021.
 

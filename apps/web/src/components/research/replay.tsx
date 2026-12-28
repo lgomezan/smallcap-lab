@@ -2,6 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useState, useTransition } from "react";
+import { ConfirmDelete } from "@/components/confirm-delete";
 import { Button, FormError } from "@/components/ui";
 import { api } from "@/lib/api/client";
 import { attempt } from "@/lib/api/errors";
@@ -62,47 +63,13 @@ export function Advance({
   );
 }
 
-export function DeleteCase({ id }: { id: string }) {
-  const router = useRouter();
-  const hydrated = useHydrated();
-  const [busy, setBusy] = useState(false);
-  const [confirming, setConfirming] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  async function remove() {
-    setBusy(true);
-    setError(null);
-    const result = await attempt(
-      api.DELETE("/api/v1/research/cases/{case_id}", { params: { path: { case_id: id } } }),
-    );
-    if (result.ok) {
-      router.push("/market/cases");
-      return router.refresh();
+export const DeleteCase = ({ id }: { id: string }) => (
+  <ConfirmDelete
+    label="Borrar caso"
+    confirm="Borrar el caso y sus notas"
+    then="/market/cases"
+    remove={() =>
+      api.DELETE("/api/v1/research/cases/{case_id}", { params: { path: { case_id: id } } })
     }
-    setBusy(false);
-    if (result.status === 401) leaveTo("/login?motivo=sesion");
-    else setError(result.message);
-  }
-
-  return (
-    <div className="space-y-3">
-      <div className="flex flex-wrap gap-3">
-        {confirming ? (
-          <>
-            <Button disabled={busy} onClick={remove}>
-              Borrar el caso y sus notas
-            </Button>
-            <Button variant="secondary" disabled={busy} onClick={() => setConfirming(false)}>
-              No borrar
-            </Button>
-          </>
-        ) : (
-          <Button variant="secondary" disabled={!hydrated} onClick={() => setConfirming(true)}>
-            Borrar caso
-          </Button>
-        )}
-      </div>
-      <FormError message={error} />
-    </div>
-  );
-}
+  />
+);

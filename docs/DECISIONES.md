@@ -233,6 +233,31 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - No supone ningún gasto. LEAN no pasa a ser una dependencia del proyecto.
 - El código de `spikes/` no es el motor y no debe importarse desde la aplicación.
 
+## ADRs de E3.1 (2026-12-28)
+
+### ADR-050 · Las estrategias son datos con tipos, nunca código
+- Un contrato cerrado (`modules/strategy/dsl.py`) enumera medidas, comparaciones y opciones. Un campo desconocido se rechaza, no se ignora.
+- Lo que no se puede elegir también está escrito: compra en la apertura siguiente, sin margen, sin cortos y sin stops dentro del día. Así una versión antigua sigue diciendo con qué reglas se hizo.
+- Se comprueban las unidades: no se puede comparar un precio con un volumen.
+- Las medias, máximos y mínimos obligan a decir si cuentan la sesión que acaba de cerrar. El ejemplo de la arquitectura lo dejaba por defecto.
+- Nada se rellena por la persona. Lo que falta vuelve como un problema con su sitio en el formulario.
+
+### ADR-051 · De la idea a las reglas, sin IA
+- Reconoce frases habituales con patrones fijos. El gasto de IA no está aprobado y así el texto no sale de la aplicación.
+- Una expresión vaga («volumen anormal») vuelve como pregunta con opciones exactas. Lo que queda fuera del alcance se rechaza con su motivo.
+- Ninguna propuesta entra en la estrategia sin que la persona la añada. Reconoce pocas frases: el asistente funciona igual sin esta ayuda.
+
+### ADR-052 · Versiones que no cambian
+- Cada versión guarda el contrato completo, su huella SHA-256 y el motivo. La base de datos rechaza las modificaciones.
+- La huella ignora diferencias de escritura (`1.0` y `1`, u otro orden de las bolsas).
+- El resumen y las diferencias salen de las mismas frases. Una prueba cambia cada valor y exige que se note.
+- Para guardar, la persona marca que ha leído las reglas. El servidor también lo exige.
+- Los datos y las fechas forman parte de la versión: cambiarlos después de ver un resultado deja rastro.
+
+### ADR-053 · Guardar no es poder simular
+- Una estrategia completa se guarda aunque los datos elegidos no puedan responderla, por ejemplo sin capitalización histórica. La revisión dice que impide simularla, y E3.2 debe negarse a hacerlo.
+- Con un universo incompleto se avisa de que el resultado será solo exploratorio.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

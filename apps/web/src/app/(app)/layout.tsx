@@ -1,3 +1,4 @@
+import { Settings } from "lucide-react";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
@@ -44,6 +45,13 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <span className="hidden md:block">
             <Tag>{ROLE_LABELS[user.role]}</Tag>
           </span>
+          <Link
+            href="/settings/profile"
+            aria-label="Ajustes"
+            className="inline-flex size-11 items-center justify-center rounded-lg text-muted hover:bg-raised hover:text-ink lg:hidden"
+          >
+            <Settings aria-hidden className="size-4" />
+          </Link>
           <ThemeToggle />
           <LogoutButton />
         </header>
