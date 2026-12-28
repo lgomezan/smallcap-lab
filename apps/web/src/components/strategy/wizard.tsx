@@ -53,6 +53,7 @@ export function StrategyWizard({
     rules ? readRules(rules) : { ...EMPTY, hypothesis },
   );
   const [step, setStep] = useState<StepId>("metadata");
+  const [fromIdea, setFromIdea] = useState(false);
   const [dirty, setDirty] = useState(false);
   const [review, setReview] = useState<StrategyReview | null>(null);
   const [read, setRead] = useState(false);
@@ -114,11 +115,16 @@ export function StrategyWizard({
     setBusy(true);
     setError(null);
     // Without problems in the review, it is a definition. The server checks it again.
+    const blank = target.mode === "create" && target.origin.kind === "blank";
     const definition = toDefinition(form) as unknown as StrategyDefinition;
     const result = await attempt(
       target.mode === "create"
         ? api.POST("/api/v1/strategies", {
-            body: { definition, reviewed: true, origin: target.origin },
+            body: {
+              definition,
+              reviewed: true,
+              origin: blank && fromIdea ? { kind: "idea" } : target.origin,
+            },
           })
         : api.POST("/api/v1/strategies/{strategy_id}/versions", {
             params: { path: { strategy_id: target.strategyId } },
@@ -135,6 +141,7 @@ export function StrategyWizard({
   }
 
   function add({ target: where, condition, max_sessions, minimum_close }: StrategyProposal) {
+    setFromIdea(true);
     if (condition) set({ [where]: [...form[where], conditionForm(condition)] });
     else if (max_sessions) set({ maxSessions: String(max_sessions) });
     else if (minimum_close) set({ minimumClose: String(minimum_close) });

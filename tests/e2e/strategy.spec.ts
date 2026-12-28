@@ -31,8 +31,11 @@ test("de una idea vaga a reglas exactas, sin rellenar nada por la persona", asyn
   await step(page, "Buscar reglas");
   await expect(page.getByText("«rupturas» no es una regla.")).toBeVisible();
   await expect(page.getByText("No se puede hacer aquí")).toBeVisible();
-  const options = page.getByRole("button", { name: /^Añadir: / });
-  await options.filter({ hasNotText: "Añadida" }).first().click();
+  const doubt = page.getByText("«rupturas» no es una regla.").locator("..");
+  await doubt
+    .getByRole("button", { name: /^Añadir: / })
+    .first()
+    .click();
   await expect(page.getByRole("button", { name: /^Añadida: / })).toHaveCount(1);
 
   await step(page, "8. Revisión");
@@ -42,6 +45,34 @@ test("de una idea vaga a reglas exactas, sin rellenar nada por la persona", asyn
   await page.getByRole("button", { name: "Ir a Universo" }).first().click();
   await expect(page.getByRole("heading", { name: "Universo", level: 2 })).toBeFocused();
   await expect(page.getByLabel("NASDAQ")).not.toBeChecked();
+
+  // The same path to the end, with every decision made by the person.
+  await page.getByLabel("NASDAQ").check();
+  await page.getByLabel("Acción ordinaria").check();
+  await step(page, "4. Salida");
+  await page.getByLabel("Tiempo máximo (sesiones)").fill("10");
+  await step(page, "5. Tamaño");
+  await page.getByLabel("Capital inicial (USD)").fill("10000");
+  await page.getByLabel("Máximo por posición (% del patrimonio)").fill("12,5");
+  await page.getByLabel("Posiciones a la vez").fill("3");
+  await page.getByLabel("Límite por volumen (%)").fill("1");
+  await page.getByLabel("Sesiones del volumen medio").fill("20");
+  await page.getByLabel("Si hay más señales que sitio").selectOption({ index: 1 });
+  await step(page, "6. Costes");
+  await page.getByLabel("Comisión por orden (USD)").fill("1");
+  await page.getByLabel("Slippage optimista (%)").fill("0,1");
+  await page.getByLabel("Slippage base (%)").fill("0,3");
+  await page.getByLabel("Slippage de estrés (%)").fill("1");
+  await step(page, "1. Idea");
+  await page.getByLabel("Se descarta si").fill("No mejora el no hacer nada");
+  await step(page, "7. Periodo");
+  await page.getByLabel("Datos").selectOption({ index: 1 });
+  await step(page, "Repartir 70 % y 30 %");
+  await step(page, "8. Revisión");
+  await expect(page.getByText("12,5 % del patrimonio")).toBeVisible();
+  await page.getByLabel(read).check();
+  await step(page, "Guardar versión 1");
+  await expect(page.getByText(/Alguna regla salió de leer la hipótesis/)).toBeVisible();
 });
 
 test("cada cambio es una versión nueva y se ve qué ha cambiado", async ({ page }) => {

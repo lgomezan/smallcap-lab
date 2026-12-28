@@ -54,6 +54,11 @@ export default async function StrategyPage({
         {origin.kind === "template" && (
           <p className="mt-3 text-sm text-muted">Empezó a partir de un ejemplo.</p>
         )}
+        {origin.kind === "idea" && (
+          <p className="mt-3 text-sm text-muted">
+            Alguna regla salió de leer la hipótesis, y la añadiste tú.
+          </p>
+        )}
         {origin.case_id && (
           <p className="mt-3 text-sm">
             <Link href={`/market/cases/${origin.case_id}`} className="underline underline-offset-4">
