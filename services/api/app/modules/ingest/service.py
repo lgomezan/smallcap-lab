@@ -250,7 +250,8 @@ def filings(
     db: Session, cik: str, as_of: datetime, form: str | None, limit: int, offset: int
 ) -> tuple[int, Sequence[SecFiling]]:
     latest = aliased(SecFiling, _latest(cik).subquery())
-    conditions = [latest.available_at <= as_of]
+    """Without those whose real date is unknown: showing them would tell the future."""
+    conditions = [latest.available_at <= as_of, latest.form.not_in(sec.RELEASED_LATER)]
     if form:
         conditions.append(latest.form == form)
     total = db.scalar(select(func.count()).select_from(latest).where(*conditions)) or 0

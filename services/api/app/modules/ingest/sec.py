@@ -1,12 +1,15 @@
 """Filings from SEC EDGAR: which exist and from when they could be read.
 
-Two facts shape this module (docs/PROVEEDORES_DE_DATOS.md):
+Three facts shape this module (docs/PROVEEDORES_DE_DATOS.md):
 
 - `acceptanceDateTime` ends in "Z", but EDGAR has served New York times under that mark. Both
   readings are 4 or 5 hours apart and nothing in the answer tells which one it is, so the later
   one counts. A filing may appear some hours late in a historical query, never early.
 - What is accepted after hours is not public until the next business day, which is the filing
   date it receives.
+
+- Drafts and the letters between the SEC and the company become public weeks later, and keep the
+  date on which they were sent. EDGAR does not say when they came out: they are saved, not served.
 
 The names and tickers in the answer are today's, so they are not stored.
 """
@@ -29,6 +32,7 @@ _BASE = f"https://{HOST}/submissions"
 _ACCESSION = re.compile(r"\d{10}-\d{2}-\d{6}")
 _DOCUMENT = re.compile(r"[A-Za-z0-9_\-][A-Za-z0-9_.\-]*(/[A-Za-z0-9_\-][A-Za-z0-9_.\-]*)*")
 _OLDER_FILE = re.compile(r"CIK\d{10}-submissions-\d{3}\.json")
+RELEASED_LATER = ("DRS", "DRS/A", "DRSLTR", "CORRESP", "UPLOAD")
 _COLUMNS = (
     "accessionNumber",
     "filingDate",

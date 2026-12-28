@@ -39,7 +39,9 @@ admin_router = APIRouter(
 
 TIMING = (
     "La hora de aceptación de la SEC puede estar en hora de Nueva York o universal. "
-    "Se usa la más tardía, así que un documento puede aparecer unas horas después de publicarse."
+    "Se usa la más tardía, así que un documento puede aparecer unas horas después de publicarse. "
+    "No se incluyen los borradores de registro ni las cartas con la SEC: se publican semanas "
+    "después de su fecha, y no consta cuándo."
 )
 
 

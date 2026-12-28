@@ -26,7 +26,7 @@ Siguiente entrega: **ninguna autorizada**. E4 (operativa simulada) necesita una 
 - [x] Conjuntos de datos congelados con huella y control de calidad que bloquea los defectuosos.
 - [x] API de consulta que solo responde con lo que se sabía en el momento indicado.
 - [x] Ingesta con ritmo limitado, reanudable y repetible sin conexión, que conserva las respuestas originales. Probada con un proveedor simulado.
-- [x] Adaptador de documentos de la SEC, probado con respuestas inventadas. Necesita un contacto para funcionar.
+- [x] Adaptador de documentos de la SEC, probado también con la SEC real. Necesita un contacto para funcionar.
 - [x] Mercado histórico: buscar una empresa en una fecha y ver su ficha, gráfico diario, precios con y sin ajuste por splits, eventos, tickers anteriores y datos conocidos entonces. **Solo con datos sintéticos.**
 - [x] Screener histórico: diez medidas con mínimo y máximo, avisos, motivo de cada exclusión, búsquedas guardadas que no cambian, comprobación de que se repiten igual y descarga en CSV. **Solo con datos sintéticos.**
 - [x] Casos con avance sesión a sesión, cuaderno con versiones, cronología y panel de calidad con bloqueo por la administración (E2.5). **Solo con datos sintéticos.**
@@ -42,7 +42,7 @@ Siguiente entrega: **ninguna autorizada**. E4 (operativa simulada) necesita una 
 - [ ] Probar el mentor con un servicio de IA real: requiere aprobar un gasto.
 - [ ] Recuperar la contraseña por correo.
 - [ ] Precios reales: no hay ningún proveedor contratado ni su adaptador escrito.
-- [ ] Una descarga real de la SEC: falta el contacto del propietario.
+- [x] Una descarga real de la SEC (2026-12-28).
 - [ ] Documentos de la SEC en la ficha: programado y probado con registros de prueba, pero ninguna fuente actual da el número de la empresa en la SEC.
 - [ ] Operativa simulada (E4): no autorizada.
 
@@ -129,7 +129,7 @@ Siguiente entrega: **ninguna autorizada**. E4 (operativa simulada) necesita una 
 | 5 | Panel de calidad con cobertura, reglas y bloqueos; la administración puede bloquear | PASS |
 | 6 | Batería completa de E2 sobre los datos sintéticos, con búsquedas reproducibles | PASS |
 | 7 | La misma batería con datos reales | **NOT RUN**: no hay proveedor contratado |
-| 8 | Documentos de la SEC enlazados a una empresa real | **NOT RUN**: falta el contacto para la SEC y una fuente con ese identificador |
+| 8 | Documentos de la SEC enlazados a una empresa real | **NOT RUN**: falta una fuente con ese identificador |
 
 ### Lo que sigue sin comprobarse sobre datos de mercado
 
@@ -178,7 +178,7 @@ Todo lo anterior demuestra que el programa trata bien unos datos inventados. **N
 | 1 | Decisión de proveedor puntuada y con evidencia | PASS; Tiingo se comprobó en la segunda revisión |
 | 2 | Interfaz común de proveedor | PASS con el simulado; **NOT RUN** con uno real |
 | 3 | Ingesta con ritmo limitado e idempotente | PASS |
-| 4 | Adaptador de la SEC con horas de publicación prudentes | PASS con respuestas inventadas; **NOT RUN** contra la SEC |
+| 4 | Adaptador de la SEC con horas de publicación prudentes | PASS, también contra la SEC |
 | 5 | Procedencia y registro de fuentes | PASS |
 | 6 | Modo sintético transparente y lista de lo que falta | PASS |
 | 7 | Tests de repetición y de datos de origen | PASS |
@@ -297,7 +297,7 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 - **Límite de intentos por IP:** confía en la cabecera `X-Forwarded-For` que llega por la web. Al publicar, el proxy de entrada debe sobrescribirla. El límite por correo no depende de ella.
 - **Bloqueo temporal:** alguien que conozca un correo puede provocar esperas de hasta 15 minutos en ese acceso.
 - **Los datos sintéticos no validan nada del mercado:** prueban que el programa respeta las fechas. La cobertura de un proveedor real sigue sin evaluar.
-- **El adaptador de la SEC nunca ha hablado con la SEC.** Su formato se programó a partir de documentación; puede necesitar ajustes en la primera descarga real.
+- **El adaptador de la SEC se ha probado con cuatro empresas.** Otras pueden tener casos distintos. Los documentos descargados no se ven todavía en la web: falta una página o una fuente que los enlace con cada empresa.
 - **Con datos reales, parte del resultado dependerá de un supuesto:** el proveedor propuesto no dice cuánto se cobró en la mayoría de las exclusiones. Cada estrategia elige qué suponer, y el resultado lo avisa (ADR-067).
 - **Las licencias personales no permiten dar acceso a los datos a otros usuarios.** Los datos comprados solo los verá el titular de la licencia (ADR-068). Falta que Sharadar confirme por escrito que basta con eso.
 - **Umbrales de calidad propios:** pendientes de contrastar con datos reales.
@@ -322,7 +322,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E3 con `docs/DEMO_E3.md` y decidir qué sigue: datos reales antes que E4 es lo recomendado, porque nada de lo hecho dice todavía algo del mercado. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
+1. Validar E3 con `docs/DEMO_E3.md` y decidir qué sigue: datos reales antes que E4 es lo recomendado, porque nada de lo hecho dice todavía algo del mercado. Decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
@@ -348,4 +348,5 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E3.3 Resultados de los backtests | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.4 |
 | 2026-12-28 | E3.4 Prueba final, robustez e informes | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decisión del propietario |
 | 2026-12-28 | Comparación de proveedores y exclusiones sin importe (ADR-067) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decidir quién verá los datos |
-| 2026-12-28 | Datos con licencia personal (ADR-068) | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Respuesta de Sharadar |
+| 2026-12-28 | Datos con licencia personal (ADR-068) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Respuesta de Sharadar |
+| 2026-12-28 | Primera descarga real de la SEC | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Página de documentos |

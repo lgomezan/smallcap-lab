@@ -150,6 +150,8 @@ Propuesta: Sharadar para precios y fundamentales, SEC EDGAR para fechas de publi
 
 ### ADR-034 · Cuándo se conoce un documento de la SEC
 La hora de aceptación se lee como universal y como de Nueva York, y vale la más tardía; nunca antes de las 6:00 de la fecha de presentación. Un documento puede aparecer unas horas tarde en una consulta histórica, pero no antes de tiempo. Se conserva el texto original, por si la SEC aclara el formato. Si la SEC cambia un dato, se guarda otra revisión.
+Prueba real (2026-12-28): en los 74 documentos comparados con la web de la SEC, 50 de ellos de agosto a diciembre de 2026, la hora era universal. Se mantiene la lectura más tardía: el fallo se ha documentado y no se sabe si puede volver.
+Los borradores de registro (`DRS`, `DRS/A`, `DRSLTR`) y las cartas con la SEC (`CORRESP`, `UPLOAD`) se publican semanas después, pero conservan la fecha en que se enviaron. Se guardan y **no se muestran**: EDGAR no dice cuándo salieron. La lista puede no ser completa.
 El nombre y el ticker que da EDGAR son los de hoy, así que no se guardan.
 
 ### ADR-035 · Ingestas desde la consola

@@ -428,6 +428,19 @@ def test_filings_as_of_a_moment(
     assert night["items"][0]["document_url"] is None  # the name was not a plain file
 
 
+@pytest.mark.parametrize("form", ["DRS", "DRS/A", "DRSLTR", "CORRESP", "UPLOAD"])
+def test_what_was_released_later_is_saved_but_never_served(
+    db: Session, archive: RawArchive, form: str
+) -> None:
+    """EDGAR dates a confidential draft on the day it was sent, not when it became public."""
+    secret = ("9999999901-22-000009", *ANNUAL[1:4], form, "", "draft.htm")
+    run = service.run(db, archive, Server(_edgar(ANNUAL, secret)), service.sec_job(CIK))
+    assert run.stats["filings"] == 3
+    total, rows = service.filings(db, CIK, _utc(2030, 1, 1), None, 50, 0)
+    assert (total, {r.form for r in rows}) == (2, {"10-K", "S-1"})
+    assert service.filings(db, CIK, _utc(2030, 1, 1), form, 50, 0) == (0, [])
+
+
 # --- Configuration and console -------------------------------------------------------------
 
 

@@ -2,6 +2,24 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## Primera descarga real de la SEC — 2026-12-28
+
+**Datos reales y públicos**, descargados de `data.sec.gov` con el contacto autorizado por el propietario. No se suben al repositorio.
+Empresas (CIK): Apple (320193), la antigua Bed Bath & Beyond (886158), la antigua Lordstown Motors (1759546) y Plug Power (1093691).
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| Descarga y traducción sin cambios en el formato | PASS | 4 de 4 a la primera |
+| Están todos los que anuncia la SEC | PASS | 6.575 de 6.575, de 1994 a 2026 |
+| Hora frente a la web de la SEC | PASS | 74 documentos: todas las horas eran universales. Con la lectura prudente aparecen de 4 a 6 horas tarde, nunca antes |
+| Enlaces a los documentos | PASS | 21 de 21 responden; los más antiguos no tienen documento propio |
+| Repetir sin conexión | PASS | 2 de 2 idénticas |
+| El contacto no se guarda con las respuestas | PASS | Ninguna aparición en los archivos |
+| Documentos con fecha anterior a su publicación | **FAIL, corregido** | 173 borradores y cartas se habrían enseñado antes de tiempo. Ya no se muestran |
+| Verlos en la web | NOT RUN | No hay página |
+| `./scripts/check.sh` tras la corrección | En curso | |
+| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
+
 ## Datos con licencia personal (ADR-068) — 2026-12-28
 
 Con los datos sintéticos marcados, solo durante la prueba, como si fueran comprados.
@@ -15,7 +33,7 @@ Con los datos sintéticos marcados, solo durante la prueba, como si fueran compr
 | Con titular, solo esa cuenta | PASS | Otra cuenta y un administrador reciben 404 en mercado, calidad, screener y casos, y no pueden lanzar backtests |
 | Al retirar al titular | PASS | Se cierran sus resultados, y un backtest en cola termina sin resultado |
 | Datos comprados de verdad | NOT RUN | No hay proveedor |
-| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Pull Request 14 |
 
 ## Exclusiones sin importe conocido (ADR-067) — 2026-12-28
 

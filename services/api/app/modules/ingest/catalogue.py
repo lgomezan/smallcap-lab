@@ -89,6 +89,7 @@ def cards(settings: Settings) -> list[SourceCard]:
             limits=[
                 "Solo documentos presentados a la SEC: no hay precios.",
                 "La hora de aceptación es ambigua: se usa siempre la lectura más tardía.",
+                "No se muestran borradores ni cartas con la SEC: no consta cuándo se publicaron.",
             ],
         ),
         SourceCard(
