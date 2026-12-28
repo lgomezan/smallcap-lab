@@ -2,7 +2,7 @@
 
 ## Status
 
-Only a reference policy. No real-market vendor or licensed historical dataset is currently present in this kit. Synthetic fixtures may be developed as explicitly labeled teaching/QA assets during E2/E3.
+No real-market vendor or licensed historical dataset is present. The provider comparison, with contractual limits and evidence, is in `PROVEEDORES_DE_DATOS.md`. Synthetic fixtures may be developed as explicitly labeled teaching/QA assets during E2/E3.
 
 ## Rules
 
@@ -15,4 +15,8 @@ Only a reference policy. No real-market vendor or licensed historical dataset is
 7. A real-world backtest is conclusive only to the degree justified by provider rights, data coverage, temporal correctness and execution assumptions. Block or label runs exploratory when these cannot be established.
 8. Never expose vendor credentials or privately licensed datasets via public hosting, Git, logs or a future multiuser product without explicit legal authorization.
 
-After E2.2, extend this file with provider-specific contractual limitations, tests, date coverage and acquisition economics. After E3.0, document all simulator price/fill policies.
+9. (E2.2) Every ingestion keeps the original answers with their URL, time and SHA-256. Credentials travel in headers, never in stored URLs.
+10. (E2.2) A SEC filing is available at the latest reading of its acceptance time and never before 6:00 New York of its filing date.
+11. (E2.2) A provider under a personal licence may not feed screens that other people can see, nor may its tables be sent to a hosted AI service.
+
+After E3.0, document all simulator price/fill policies.

@@ -203,6 +203,7 @@ def test_no_endpoint_breaks_with_hostile_input(
         "module_code": "A01",
         "slug": "que-es-una-accion",
         "source_id": "sec-risk",
+        "cik": "9999999901",
     }
     spec = app.openapi()
     checked = 0

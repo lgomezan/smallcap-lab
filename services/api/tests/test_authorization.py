@@ -15,6 +15,7 @@ SAMPLES = {
     "{instrument_id}": str(uuid.uuid4()),
     "{item_id}": str(uuid.uuid4()),
     "{number}": "1",
+    "{cik}": "9999999901",
     "{module_code}": "A01",
     "{slug}": "que-es-una-accion",
     "{attempt_id}": str(uuid.uuid4()),

@@ -4,7 +4,7 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1 completa y base de datos históricos de E2 (E2.1).** Se pueden leer los cuatro primeros módulos de Academy
+**Estado: E1 completa; datos históricos e ingesta de E2 (E2.2), sin pantallas todavía.** Se pueden leer los cuatro primeros módulos de Academy
 (12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
 guardado. Un mentor busca en ese contenido y enseña los fragmentos que responden a tu pregunta; no usa
 IA mientras no la configures. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
@@ -176,6 +176,35 @@ powershell -ExecutionPolicy Bypass -File scripts\user.ps1 market-report
 
 Los casos incluidos están en [fixtures/market_synthetic/README.md](fixtures/market_synthetic/README.md). Los precios se
 guardan en la carpeta `data/`, que no se sube a GitHub; si la borras, se regenera al arrancar.
+
+## Traer datos de una fuente
+
+El primer comando prueba la ingesta completa con un proveedor simulado (`SINTÉTICO/DEMO`). El segundo enseña qué
+fuentes hay, qué falta para usar cada una y las últimas ingestas:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\user.ps1 ingest --source synthetic-feed
+powershell -ExecutionPolicy Bypass -File scripts\user.ps1 ingestions
+```
+
+```bash
+./scripts/user.sh ingest --source synthetic-feed
+./scripts/user.sh ingestions
+```
+
+**Documentos de la SEC (gratis).** La SEC pide un contacto. Escribe el tuyo en `SCL_SEC_CONTACT`, dentro de `.env`
+(se le envía en cada petición), y pide una empresa por su número CIK:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\user.ps1 ingest --source sec-edgar --cik 320193
+```
+
+```bash
+./scripts/user.sh ingest --source sec-edgar --cik 320193
+```
+
+**Precios reales:** no hay ningún proveedor conectado. La comparación, el coste y los pasos están en
+[docs/PROVEEDORES_DE_DATOS.md](docs/PROVEEDORES_DE_DATOS.md).
 
 ## Problemas frecuentes
 

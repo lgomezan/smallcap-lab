@@ -2,6 +2,25 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E2.2 — 2026-12-28
+
+Mismo entorno cloud. **Ningún test usa la red ni datos reales.** Las respuestas de la SEC de los tests están escritas a mano para una empresa que no existe.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS | 12 de 12 comprobaciones. Web y navegador, sin cambios en esta entrega |
+| · API con PostgreSQL real (pytest) | PASS | 202 tests, 34 de ellos de ingesta |
+| Ritmo, reintentos y rechazos de la fuente | PASS | Con un reloj simulado. No sigue redirecciones ni contacta con otro servidor |
+| Interrumpir y continuar | PASS | Por fallo de la fuente y cerrando el programa: solo se pide lo que falta |
+| Repetir la misma ingesta | PASS | No crea otro conjunto ni duplica documentos |
+| Repetir sin conexión | PASS | Mismo resultado; detecta una respuesta alterada |
+| Hora de los documentos de la SEC | PASS | Horario de verano e invierno, después del cierre y sin hora |
+| Migración `0006` revertida y reaplicada con datos | PASS | En una copia: cuentas, contenido y conjuntos se conservan |
+| Paquetes de Python para Windows, macOS y Linux | PASS | Se resuelven ya compilados de Python 3.12 a 3.15 |
+| Descarga real de la SEC | NOT RUN | Falta el contacto del propietario |
+| Proveedor real de precios | NOT RUN | No hay ninguno contratado ni programado |
+| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+
 ## E2.1 — 2026-12-28
 
 Mismo entorno cloud. **Todos los datos son sintéticos**: estas pruebas no dicen nada sobre un mercado ni un proveedor reales.
@@ -17,7 +36,7 @@ Mismo entorno cloud. **Todos los datos son sintéticos**: estas pruebas no dicen
 | Migración `0005` revertida y reaplicada con datos | PASS | Volver a `0004` borra solo los datos históricos; cuentas y contenido se conservan |
 | Datos históricos perdidos y regenerados | PASS | Misma huella |
 | `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
-| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Commit `d430da1`, al tercer intento. Windows eligió Python 3.15, para el que DuckDB 1.5 no se publica, y se quedó compilándolo. Corregido con DuckDB 2 y prohibiendo compilar (ADR-036) |
 
 ## E1.5 — 2026-12-28
 

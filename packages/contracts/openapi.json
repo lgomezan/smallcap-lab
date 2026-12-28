@@ -3063,6 +3063,234 @@
         }
       }
     },
+    "/api/v1/sec/issuers/{cik}/filings": {
+      "get": {
+        "tags": [
+          "market"
+        ],
+        "summary": "List Filings",
+        "operationId": "list_filings",
+        "parameters": [
+          {
+            "name": "cik",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^[0-9]{1,10}$",
+              "title": "Cik"
+            }
+          },
+          {
+            "name": "as_of",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date-time",
+              "title": "As Of"
+            }
+          },
+          {
+            "name": "form",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 40
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Form"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FilingPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/data-sources": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "List Data Sources",
+        "operationId": "list_data_sources",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SourceCard"
+                  },
+                  "type": "array",
+                  "title": "Response List Data Sources"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/ingestions": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "List Ingestions",
+        "operationId": "list_ingestions",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/IngestionOut"
+                  },
+                  "title": "Response List Ingestions"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/me/export": {
       "get": {
         "tags": [
@@ -3844,6 +4072,15 @@
         ],
         "title": "CourseOut"
       },
+      "Cover": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "partial",
+          "no"
+        ],
+        "title": "Cover"
+      },
       "Coverage": {
         "properties": {
           "instruments": {
@@ -4328,6 +4565,136 @@
         "title": "Figure",
         "description": "Interactive figures built into the web; content can only pick one of these."
       },
+      "FilingOut": {
+        "properties": {
+          "accession": {
+            "type": "string",
+            "title": "Accession"
+          },
+          "form": {
+            "type": "string",
+            "title": "Form"
+          },
+          "filed_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Filed On"
+          },
+          "period_end": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Period End"
+          },
+          "accepted_raw": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Accepted Raw"
+          },
+          "available_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Available At"
+          },
+          "items": {
+            "type": "string",
+            "title": "Items"
+          },
+          "index_url": {
+            "type": "string",
+            "title": "Index Url"
+          },
+          "document_url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Document Url"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accession",
+          "form",
+          "filed_on",
+          "period_end",
+          "accepted_raw",
+          "available_at",
+          "items",
+          "index_url",
+          "document_url"
+        ],
+        "title": "FilingOut"
+      },
+      "FilingPage": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "rights": {
+            "type": "string",
+            "title": "Rights"
+          },
+          "cik": {
+            "type": "string",
+            "title": "Cik"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "timing": {
+            "type": "string",
+            "title": "Timing"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/FilingOut"
+            },
+            "type": "array",
+            "title": "Items"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "rights",
+          "cik",
+          "as_of",
+          "updated_at",
+          "timing",
+          "total",
+          "items"
+        ],
+        "title": "FilingPage"
+      },
       "FloatOut": {
         "properties": {
           "observed_on": {
@@ -4432,6 +4799,127 @@
         },
         "type": "object",
         "title": "Health"
+      },
+      "IngestionOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "adapter": {
+            "type": "string",
+            "title": "Adapter"
+          },
+          "adapter_version": {
+            "type": "string",
+            "title": "Adapter Version"
+          },
+          "params": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "type": "object",
+            "title": "Params"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "running",
+              "succeeded",
+              "failed"
+            ],
+            "title": "Status"
+          },
+          "started_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Started At"
+          },
+          "finished_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Finished At"
+          },
+          "error_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Error Code"
+          },
+          "answers": {
+            "type": "integer",
+            "title": "Answers"
+          },
+          "result_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Sha256"
+          },
+          "snapshot_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Snapshot Id"
+          },
+          "stats": {
+            "additionalProperties": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "string"
+                }
+              ]
+            },
+            "type": "object",
+            "title": "Stats"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "adapter",
+          "adapter_version",
+          "params",
+          "status",
+          "started_at",
+          "finished_at",
+          "error_code",
+          "answers",
+          "result_sha256",
+          "snapshot_id",
+          "stats"
+        ],
+        "title": "IngestionOut"
       },
       "InstrumentOut": {
         "properties": {
@@ -6301,6 +6789,106 @@
         ],
         "title": "Severity"
       },
+      "SourceCard": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "synthetic": {
+            "type": "boolean",
+            "title": "Synthetic"
+          },
+          "state": {
+            "$ref": "#/components/schemas/app__modules__ingest__catalogue__State"
+          },
+          "blockers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blockers"
+          },
+          "url": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Url"
+          },
+          "checked_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Checked On"
+          },
+          "cost": {
+            "type": "string",
+            "title": "Cost"
+          },
+          "rights": {
+            "type": "string",
+            "title": "Rights"
+          },
+          "redistribution_allowed": {
+            "type": "boolean",
+            "title": "Redistribution Allowed"
+          },
+          "delisted": {
+            "$ref": "#/components/schemas/Cover"
+          },
+          "raw_prices": {
+            "$ref": "#/components/schemas/Cover"
+          },
+          "corporate_actions": {
+            "$ref": "#/components/schemas/Cover"
+          },
+          "publication_time": {
+            "$ref": "#/components/schemas/Cover"
+          },
+          "historical_market_cap": {
+            "$ref": "#/components/schemas/Cover"
+          },
+          "historical_float": {
+            "$ref": "#/components/schemas/Cover"
+          },
+          "limits": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limits"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "synthetic",
+          "state",
+          "blockers",
+          "url",
+          "checked_on",
+          "cost",
+          "rights",
+          "redistribution_allowed",
+          "delisted",
+          "raw_prices",
+          "corporate_actions",
+          "publication_time",
+          "historical_market_cap",
+          "historical_float",
+          "limits"
+        ],
+        "title": "SourceCard"
+      },
       "SourceIn": {
         "properties": {
           "title": {
@@ -6463,15 +7051,6 @@
           "id"
         ],
         "title": "SourceOut"
-      },
-      "State": {
-        "type": "string",
-        "enum": [
-          "draft",
-          "published",
-          "retired"
-        ],
-        "title": "State"
       },
       "SymbolPeriod": {
         "properties": {
@@ -6775,7 +7354,7 @@
             "title": "Number"
           },
           "state": {
-            "$ref": "#/components/schemas/State"
+            "$ref": "#/components/schemas/app__modules__content__schemas__State"
           },
           "updated_at": {
             "type": "string",
@@ -6816,7 +7395,7 @@
             "title": "Number"
           },
           "state": {
-            "$ref": "#/components/schemas/State"
+            "$ref": "#/components/schemas/app__modules__content__schemas__State"
           },
           "updated_at": {
             "type": "string",
@@ -6902,6 +7481,24 @@
           "version"
         ],
         "title": "VersionRef"
+      },
+      "app__modules__content__schemas__State": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "published",
+          "retired"
+        ],
+        "title": "State"
+      },
+      "app__modules__ingest__catalogue__State": {
+        "type": "string",
+        "enum": [
+          "ready",
+          "needs_setup",
+          "not_connected"
+        ],
+        "title": "State"
       }
     }
   }

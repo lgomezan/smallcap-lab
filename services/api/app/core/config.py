@@ -29,6 +29,9 @@ class Settings(BaseSettings):
     auth_max_attempts_per_email: int = Field(default=10, ge=1)
     auth_max_attempts_per_ip: int = Field(default=30, ge=1)
 
+    # Name and email that identify the owner before the SEC, which asks for them. Sent to the SEC.
+    sec_contact: str = Field(default="", pattern=r"^([ -~]{1,80} )?[!-?A-~]+@[!-?A-~]+$|^$")
+
     # AI mentor: off until the owner sets the key, the model, its prices and a monthly budget.
     mentor_api_key: SecretStr = SecretStr("")
     mentor_model: str = ""

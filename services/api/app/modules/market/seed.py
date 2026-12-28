@@ -42,7 +42,7 @@ def report(db: Session, store: BarStore) -> Iterator[str]:
                 name = f"[{check['severity']:8}] {check['code']}"
                 yield f"  {name}: {check['count']} (p. ej. {check['samples'][0]})"
 
-    ready = [s for s, _, _ in service.snapshots(db) if s.status == "ready"]
+    ready = [s for s, _, _ in service.snapshots(db) if s.source_id == synthetic.MARKET.id]
     if not ready:
         return
     snapshot = ready[-1]

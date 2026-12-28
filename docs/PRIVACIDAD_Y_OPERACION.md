@@ -18,6 +18,8 @@ Cada persona puede **descargar sus datos, cambiar su contraseña y borrar su cue
 
 Con el mentor sin IA, ninguna pregunta sale de la aplicación. Con IA, se envía lo descrito en ADR-021.
 
+Si se configura `SCL_SEC_CONTACT`, ese nombre y correo se envían a la SEC en cada petición, porque ella lo pide. No se guardan en la base de datos ni en el registro, y la web no los enseña. Sin ese dato no se contacta con la SEC.
+
 ## Copia de seguridad
 
 Los mismos comandos sirven en PowerShell, macOS y Linux, desde la carpeta del proyecto y con la aplicación arrancada.
@@ -32,7 +34,7 @@ docker compose --env-file .env -f infra/compose.yaml cp db:/tmp/copia.dump small
 
 `smallcap.dump` contiene **datos personales**: guárdalo en un sitio privado. Git lo ignora. Guarda también `.env`, por separado. No hay copias automáticas.
 
-La carpeta `data/` guarda los precios históricos y no contiene datos personales. No hace falta copiarla mientras los datos sean sintéticos: se regenera al arrancar. Con datos reales, sí.
+La carpeta `data/` guarda los precios históricos y las respuestas originales de cada fuente (`data/raw/`), y no contiene datos personales. No hace falta copiarla mientras los datos sean sintéticos: se regenera al arrancar. Con datos reales, sí.
 
 ## Restaurar
 
