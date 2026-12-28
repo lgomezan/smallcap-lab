@@ -42,7 +42,7 @@ La API genera `openapi.json` y de ahí salen los tipos TypeScript; `check` falla
 La lógica vive una sola vez en `scripts/tasks.py` (Python estándar) y los `.ps1`/`.sh` solo la invocan, para que Windows y Linux no diverjan. pytest usa PostgreSQL real, no sustitutos. Playwright está fijado a 1.63.0 porque es el navegador del entorno cloud.
 
 ### ADR-014 · Entorno de pruebas en Codespaces (2026-12-28)
-Solicitado por el propietario. Reutiliza `scripts/dev` dentro de un contenedor con Python, Node y Docker. `tasks.py` detecta Codespaces y permite solo su dirección HTTPS y `http://localhost:3000`, con cookie `Secure`. Los puertos quedan privados. Es un entorno personal de desarrollo, no una publicación.
+Solicitado por el propietario. Reutiliza `scripts/dev` en un contenedor con Python y Node, con PostgreSQL en otro contenedor al lado. Se descartó ejecutar Docker dentro del contenedor porque falló en la CI. Esa base no usa contraseña: solo escucha en la dirección interna que comparten ambos contenedores. `tasks.py` detecta Codespaces y permite solo su dirección HTTPS y `http://localhost:3000`, con cookie `Secure`. Los puertos quedan privados. Es un entorno personal de desarrollo, no una publicación.
 
 ## Contradicciones detectadas y resolución aplicada
 

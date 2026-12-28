@@ -1,0 +1,34 @@
+services:
+  app:
+    build:
+      context: .
+    command: sleep infinity
+    network_mode: service:db
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SCL_DATABASE_URL: postgresql+psycopg://scl@127.0.0.1:5432/smallcaplab
+    volumes:
+      - ../..:/workspaces:cached
+
+  # No password, so none has to be committed: it listens only on the loopback address that it
+  # shares with "app", and nothing outside these two containers can connect.
+  db:
+    image: postgres:17-alpine
+    command: postgres -c listen_addresses=127.0.0.1
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: scl
+      POSTGRES_DB: smallcaplab
+      POSTGRES_HOST_AUTH_METHOD: trust
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U scl -d smallcaplab"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+    volumes:
+      - db-data:/var/lib/postgresql/data
+
+volumes:
+  db-data:
