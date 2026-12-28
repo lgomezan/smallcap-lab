@@ -1,0 +1,39 @@
+{
+  "label": "SINTETICO/DEMO",
+  "orders": {
+    "market": {
+      "symbol": "GAPX",
+      "decided_on": "2022-01-10",
+      "status": "filled",
+      "on": "2022-01-11",
+      "quantity": 1.0,
+      "price": "12.12"
+    },
+    "at_close": {
+      "symbol": "GAPX",
+      "decided_on": "2022-01-10",
+      "status": "filled",
+      "on": "2022-01-11",
+      "quantity": 1.0,
+      "price": "11.12"
+    }
+  },
+  "cash": {},
+  "equity": {},
+  "positions": {
+    "GAPX": 2.0
+  },
+  "log": [
+    "2022-01-10 GAPX order 'market' Submitted 0 @ 0 ",
+    "2022-01-10 GAPX order 'at_close' Submitted 0 @ 0 ",
+    "2022-01-11 GAPX order 'market' Filled 1 @ 12.12 ",
+    "2022-01-11 GAPX order 'at_close' Filled 1 @ 11.12 ",
+    "2022-01-12 split FWDX Warning 0.5",
+    "2022-01-12 split REVX Warning 10.0",
+    "2022-01-13 split FWDX SplitOccurred 0.5",
+    "2022-01-13 split REVX SplitOccurred 10.0",
+    "2022-01-19 dividend DIVX 0.50",
+    "2022-01-19 delisting DELX Warning 1.6000",
+    "2022-01-20 delisting DELX Delisted 1.5000"
+  ]
+}

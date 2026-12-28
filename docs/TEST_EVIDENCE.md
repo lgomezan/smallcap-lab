@@ -2,6 +2,21 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E3.0 — 2026-12-28
+
+Mismo entorno cloud. **Caso inventado.** No cambia nada de la aplicación.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| Motor en Python frente al cálculo a mano | PASS | 13 decisiones, caja de 9 sesiones, posiciones y patrimonio |
+| LEAN adaptado a nuestras reglas | PASS | Mismo resultado |
+| LEAN tal como viene | FAIL esperado | 12 diferencias: aplica otras reglas. Detalle en `spikes/e3_0_engines/README.md` |
+| Repetir LEAN | PASS | Dos ejecuciones idénticas en cada modo |
+| Tests del candidato en Python | PASS | 7 tests: no lee sesiones futuras, se detiene sin importe de exclusión, coste con más slippage |
+| Calendario de LEAN frente al nuestro | PASS | Mismos festivos y cierres tempranos, 2015 a 2026 |
+| Batería completa de la aplicación | NOT RUN | No cambia su código; pasó en `024bf00` |
+| Velocidad, cambios de ticker y datos reales | NOT RUN | Fuera de esta prueba |
+
 ## E2.5 — 2026-12-28
 
 Mismo entorno cloud. **Todos los datos son sintéticos.**
@@ -20,7 +35,7 @@ Mismo entorno cloud. **Todos los datos son sintéticos.**
 | Bloquear desde la pantalla | PASS parcial | La API, con base de datos real; el formulario, con respuestas simuladas |
 | `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
 | Datos de mercado reales y documentos reales de la SEC | NOT RUN | Ni proveedor ni contacto para la SEC |
-| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Revisión `024bf00`, junto con E2.4 |
 
 ## E2.4 — 2026-12-28
 

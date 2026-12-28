@@ -1,0 +1,30 @@
+{
+  "orders": {
+    "1": { "status": "filled", "on": "2022-01-11", "quantity": 100, "price": "12.12" },
+    "2": { "status": "filled", "on": "2022-01-11", "quantity": 105, "price": "1.01" },
+    "3": { "status": "filled", "on": "2022-01-11", "quantity": 200, "price": "2.02" },
+    "4": { "status": "not_filled", "reason": "NO_BAR" },
+    "5": { "status": "filled", "on": "2022-01-13", "quantity": 200, "price": "5.05" },
+    "6": { "status": "filled", "on": "2022-01-13", "quantity": 100, "price": "20.2" },
+    "7": { "status": "filled", "on": "2022-01-14", "quantity": 500, "price": "1.01" },
+    "8": { "status": "not_filled", "reason": "NOT_ENOUGH_CASH" },
+    "9": { "status": "filled", "on": "2022-01-18", "quantity": 300, "price": "10.1" },
+    "10": { "status": "filled", "on": "2022-01-18", "quantity": -100, "price": "10.89" },
+    "11": { "status": "filled", "on": "2022-01-19", "quantity": -10, "price": "10.89" },
+    "12": { "status": "not_filled", "reason": "DELISTED" },
+    "13": { "status": "not_filled", "reason": "END_OF_DATA" }
+  },
+  "cash": {
+    "2022-01-10": "10000",
+    "2022-01-11": "8274.95",
+    "2022-01-12": "8274.95",
+    "2022-01-13": "5247.95",
+    "2022-01-14": "4741.95",
+    "2022-01-18": "2798.95",
+    "2022-01-19": "2956.85",
+    "2022-01-20": "3456.85",
+    "2022-01-21": "3456.85"
+  },
+  "positions": { "AAAX": 300, "DIVX": 100, "FWDX": 200, "THIN": 500 },
+  "equity": "10006.85"
+}

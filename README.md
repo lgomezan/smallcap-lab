@@ -240,6 +240,7 @@ packages/contracts/   OpenAPI y tipos TypeScript generados (no editar a mano)
 infra/compose.yaml    PostgreSQL local
 scripts/              dev, check y user (.ps1 y .sh) sobre tasks.py
 tests/e2e/            Playwright
+spikes/               Pruebas para decidir; la aplicación no las usa
 docs/                 Producto, arquitectura, decisiones, estado y evidencias
 ```
 

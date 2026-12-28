@@ -12,7 +12,7 @@ Update this file at each increment. A proposed default is NOT an approved expens
 | ADR-006 | Mentor API provider | Pluggable, disabled with no paid key | Cost approval + source grounding E1.4 | Adapter built (ADR-020/021); real use pending cost approval |
 | ADR-007 | EOD data provider | Compare vendors after checking rights and delisted/PIT data | Coverage + license + price approval E2.2 | Open |
 | ADR-008 | SEC EDGAR | Public filings via documented API | Rate limits and source timestamps E2.2 | Proposed |
-| ADR-009 | Engine | Scored LEAN versus limited EOD Python engine | Reproducible spike E3.0 | Open |
+| ADR-009 | Engine | Scored LEAN versus limited EOD Python engine | Reproducible spike E3.0 | Accepted E3.0: own Python engine (ADR-049) |
 | ADR-010 | Public hosting | Local first | Security/legal review and deployment consent | Deferred |
 | ADR-011 | E4 paper trading | Separate later phase | Research and user authorization | Deferred |
 | ADR-012 | E5 live bot | No implementation in E1-E3 | Independent risk, broker and regulatory design | Deferred |
@@ -220,6 +220,18 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - La administración puede bloquear un conjunto que las reglas aprueban, con un motivo público. Lo que bloquean las reglas no se puede abrir a mano.
 - El bloqueo cierra también lo guardado con esos datos; las notas siguen siendo legibles porque son de su autor.
 - Quitar un bloqueo conserva quién lo puso, quién lo quitó y cuándo.
+
+## ADRs de E3.0 (2026-12-28)
+
+### ADR-049 · Motor propio en Python, con LEAN como segunda opinión
+- Los dos candidatos reprodujeron al céntimo un caso calculado a mano; LEAN, después de adaptarlo a nuestras reglas. Evidencia y puntuación (83 frente a 71): `spikes/e3_0_engines/README.md`.
+- Se elige el propio por tres motivos: lee nuestros datos por identidad y fecha sin convertirlos, guarda el motivo de cada paso y no añade otro lenguaje ni otro servicio.
+- Alcance cerrado: diario, solo compras, sin margen. Con intradía, margen o cortos habría que revisar la decisión.
+- Riesgo principal: es código nuevo, y un error en sus cuentas sería nuestro. E3.2 debe incluir casos calculados a mano y contrastarlos con LEAN.
+- Si no se sabe cuánto recibió el accionista en una exclusión, la ejecución se detiene. No se supone el último cierre.
+- La fracción de acción de un split se paga al último cierre conocido, expresado en acciones nuevas.
+- No supone ningún gasto. LEAN no pasa a ser una dependencia del proyecto.
+- El código de `spikes/` no es el motor y no debe importarse desde la aplicación.
 
 ## Contradicciones detectadas y resolución aplicada
 

@@ -1,0 +1,278 @@
+{
+  "label": "SINTETICO/DEMO",
+  "orders": {
+    "3": {
+      "symbol": "DELX",
+      "decided_on": "2022-01-10",
+      "asked": 200,
+      "events": [],
+      "status": "filled",
+      "on": "2022-01-11",
+      "quantity": 200,
+      "price": "2.02"
+    },
+    "1": {
+      "symbol": "GAPX",
+      "decided_on": "2022-01-10",
+      "asked": 100,
+      "events": [],
+      "status": "filled",
+      "on": "2022-01-11",
+      "quantity": 100,
+      "price": "12.12"
+    },
+    "2": {
+      "symbol": "REVX",
+      "decided_on": "2022-01-10",
+      "asked": 105,
+      "events": [],
+      "status": "filled",
+      "on": "2022-01-11",
+      "quantity": 105,
+      "price": "1.01"
+    },
+    "4": {
+      "symbol": "MISS",
+      "decided_on": "2022-01-11",
+      "asked": 50,
+      "events": [],
+      "status": "not_filled",
+      "reason": "NO_BAR"
+    },
+    "6": {
+      "symbol": "DIVX",
+      "decided_on": "2022-01-12",
+      "asked": 100,
+      "events": [],
+      "status": "filled",
+      "on": "2022-01-13",
+      "quantity": 100,
+      "price": "20.20"
+    },
+    "5": {
+      "symbol": "FWDX",
+      "decided_on": "2022-01-12",
+      "asked": 100,
+      "events": [
+        {
+          "split": "2",
+          "quantity": 200
+        }
+      ],
+      "status": "filled",
+      "on": "2022-01-13",
+      "quantity": 200,
+      "price": "5.05"
+    },
+    "7": {
+      "symbol": "THIN",
+      "decided_on": "2022-01-13",
+      "asked": 5000,
+      "events": [
+        {
+          "volume_cap": 500
+        }
+      ],
+      "status": "filled",
+      "on": "2022-01-14",
+      "quantity": 500,
+      "price": "1.01"
+    },
+    "10": {
+      "symbol": "GAPX",
+      "decided_on": "2022-01-14",
+      "asked": -100,
+      "events": [],
+      "status": "filled",
+      "on": "2022-01-18",
+      "quantity": -100,
+      "price": "10.89"
+    },
+    "9": {
+      "symbol": "AAAX",
+      "decided_on": "2022-01-14",
+      "asked": 300,
+      "events": [],
+      "status": "filled",
+      "on": "2022-01-18",
+      "quantity": 300,
+      "price": "10.10"
+    },
+    "8": {
+      "symbol": "BBBX",
+      "decided_on": "2022-01-14",
+      "asked": 300,
+      "events": [],
+      "status": "not_filled",
+      "reason": "NOT_ENOUGH_CASH"
+    },
+    "11": {
+      "symbol": "REVX",
+      "decided_on": "2022-01-18",
+      "asked": -10,
+      "events": [],
+      "status": "filled",
+      "on": "2022-01-19",
+      "quantity": -10,
+      "price": "10.89"
+    },
+    "12": {
+      "symbol": "DELX",
+      "decided_on": "2022-01-19",
+      "asked": 10,
+      "events": [],
+      "status": "not_filled",
+      "reason": "DELISTED"
+    },
+    "13": {
+      "symbol": "DIVX",
+      "decided_on": "2022-01-21",
+      "asked": -100,
+      "events": [],
+      "status": "not_filled",
+      "reason": "END_OF_DATA"
+    }
+  },
+  "ledger": [
+    {
+      "on": "2022-01-11",
+      "kind": "fill",
+      "symbol": "DELX",
+      "cash": "-405.00",
+      "balance": "9595.00",
+      "order": 3,
+      "open": "2",
+      "price": "2.02"
+    },
+    {
+      "on": "2022-01-11",
+      "kind": "fill",
+      "symbol": "GAPX",
+      "cash": "-1213.00",
+      "balance": "8382.00",
+      "order": 1,
+      "open": "12",
+      "price": "12.12"
+    },
+    {
+      "on": "2022-01-11",
+      "kind": "fill",
+      "symbol": "REVX",
+      "cash": "-107.05",
+      "balance": "8274.95",
+      "order": 2,
+      "open": "1",
+      "price": "1.01"
+    },
+    {
+      "on": "2022-01-13",
+      "kind": "split",
+      "symbol": "REVX",
+      "cash": "5",
+      "balance": "8279.95",
+      "shares": 10
+    },
+    {
+      "on": "2022-01-13",
+      "kind": "fill",
+      "symbol": "DIVX",
+      "cash": "-2021.00",
+      "balance": "6258.95",
+      "order": 6,
+      "open": "20",
+      "price": "20.20"
+    },
+    {
+      "on": "2022-01-13",
+      "kind": "fill",
+      "symbol": "FWDX",
+      "cash": "-1011.00",
+      "balance": "5247.95",
+      "order": 5,
+      "open": "5",
+      "price": "5.05"
+    },
+    {
+      "on": "2022-01-14",
+      "kind": "fill",
+      "symbol": "THIN",
+      "cash": "-506.00",
+      "balance": "4741.95",
+      "order": 7,
+      "open": "1",
+      "price": "1.01"
+    },
+    {
+      "on": "2022-01-18",
+      "kind": "fill",
+      "symbol": "GAPX",
+      "cash": "1088.00",
+      "balance": "5829.95",
+      "order": 10,
+      "open": "11",
+      "price": "10.89"
+    },
+    {
+      "on": "2022-01-18",
+      "kind": "fill",
+      "symbol": "AAAX",
+      "cash": "-3031.00",
+      "balance": "2798.95",
+      "order": 9,
+      "open": "10",
+      "price": "10.10"
+    },
+    {
+      "on": "2022-01-19",
+      "kind": "dividend",
+      "symbol": "DIVX",
+      "cash": "50.0",
+      "balance": "2848.95"
+    },
+    {
+      "on": "2022-01-19",
+      "kind": "fill",
+      "symbol": "REVX",
+      "cash": "107.90",
+      "balance": "2956.85",
+      "order": 11,
+      "open": "11",
+      "price": "10.89"
+    },
+    {
+      "on": "2022-01-20",
+      "kind": "delisting",
+      "symbol": "DELX",
+      "cash": "500.0",
+      "balance": "3456.85"
+    }
+  ],
+  "cash": {
+    "2022-01-10": "10000",
+    "2022-01-11": "8274.95",
+    "2022-01-12": "8274.95",
+    "2022-01-13": "5247.95",
+    "2022-01-14": "4741.95",
+    "2022-01-18": "2798.95",
+    "2022-01-19": "2956.85",
+    "2022-01-20": "3456.85",
+    "2022-01-21": "3456.85"
+  },
+  "positions": {
+    "AAAX": 300,
+    "DIVX": 100,
+    "FWDX": 200,
+    "THIN": 500
+  },
+  "equity": {
+    "2022-01-10": "10000",
+    "2022-01-11": "9879.95",
+    "2022-01-12": "9879.95",
+    "2022-01-13": "9912.95",
+    "2022-01-14": "9786.95",
+    "2022-01-18": "9928.95",
+    "2022-01-19": "9656.85",
+    "2022-01-20": "9956.85",
+    "2022-01-21": "10006.85"
+  }
+}
