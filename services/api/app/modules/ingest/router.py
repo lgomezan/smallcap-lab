@@ -8,7 +8,7 @@ from fastapi import APIRouter, Depends, Path, Query
 
 from app.core.errors import ApiError, error_responses
 from app.db.session import Db
-from app.modules.identity.deps import AppSettings, current_identity, require_role
+from app.modules.identity.deps import AppSettings, CurrentIdentity, current_identity, require_role
 from app.modules.identity.models import Role
 from app.modules.ingest import sec, service
 from app.modules.ingest.catalogue import SourceCard, cards
@@ -81,11 +81,12 @@ def read_timeline(
     instrument_id: uuid.UUID,
     snapshot_id: uuid.UUID,
     as_of: AsOf,
+    identity: CurrentIdentity,
     db: Db,
     limit: Annotated[int, Query(ge=1, le=100)] = 50,
 ) -> TimelineOut:
     """Events, results and documents in the order in which they could be known."""
-    snapshot, source = market.usable_snapshot(db, snapshot_id)
+    snapshot, source = market.usable_snapshot(db, snapshot_id, identity.user.id)
     known = market.profile(db, snapshot, instrument_id, as_of).known
     items = [
         TimelineEntry(

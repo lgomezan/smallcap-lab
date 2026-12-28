@@ -109,7 +109,7 @@ La información de sec.gov se considera pública y se puede copiar citando la fu
 **Documentos de la SEC (gratis):** añadir a `.env` un nombre y un correo de contacto en `SCL_SEC_CONTACT`. Se envían a la SEC en cada petición.
 
 **Precios, en este orden. Los dos primeros pasos no cuestan dinero:**
-1. Decidir quién verá los datos. Si habrá más personas, preguntar por escrito a Sharadar (y a Tiingo o Intrinio) qué permite y cuánto cuesta.
+1. Preguntar por escrito a Sharadar ([borrador](CORREO_SHARADAR.md)). Plan elegido: la web la usarán el propietario y tres amigos, sin cobrar, y solo el propietario verá los datos comprados (ADR-068).
 2. Programar el adaptador con la muestra gratuita de Sharadar. Usarla ya implica aceptar su licencia: solo puede decidirlo el propietario.
 3. Contratar un mes del paquete de 5 años, 29 USD. Con un plan mensual hay que borrar los datos en los 30 días siguientes a cancelar.
 4. Medir: excluidas por año frente a otra fuente, tickers reutilizados, splits inversos, huecos, calendario y redondeo de apertura, máximo y mínimo.

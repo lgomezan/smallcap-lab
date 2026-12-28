@@ -4,6 +4,7 @@ Nothing is stored here: the worker does it. What cannot be simulated honestly st
 partial result.
 """
 
+import uuid
 from dataclasses import dataclass
 from datetime import date
 from typing import Any, Literal
@@ -58,6 +59,7 @@ def period(definition: StrategyDefinition, part: Part) -> tuple[date, date]:
 def simulate(
     db: Session,
     store: BarStore,
+    user_id: uuid.UUID,
     definition: StrategyDefinition,
     scenario: Scenario,
     progress: engine.Progress | None = None,
@@ -65,9 +67,9 @@ def simulate(
     change: dict[str, Any] | None = None,
 ) -> Run:
     """One of the two parts. While adjusting, the final test is not even read."""
-    if reasons := strategies.blockers(db, definition):
+    if reasons := strategies.blockers(db, user_id, definition):
         raise ApiError(409, "CANNOT_SIMULATE", " ".join(reasons))
-    snapshot, source = market.usable_snapshot(db, definition.validation.snapshot_id)
+    snapshot, source = market.usable_snapshot(db, definition.validation.snapshot_id, user_id)
     start, end = period(definition, part)
     tape = load(db, store, snapshot, end)
     inside = [i for i, day in enumerate(tape.days) if start <= day <= end]

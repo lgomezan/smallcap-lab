@@ -299,7 +299,7 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 - **Los datos sintéticos no validan nada del mercado:** prueban que el programa respeta las fechas. La cobertura de un proveedor real sigue sin evaluar.
 - **El adaptador de la SEC nunca ha hablado con la SEC.** Su formato se programó a partir de documentación; puede necesitar ajustes en la primera descarga real.
 - **Con datos reales, parte del resultado dependerá de un supuesto:** el proveedor propuesto no dice cuánto se cobró en la mayoría de las exclusiones. Cada estrategia elige qué suponer, y el resultado lo avisa (ADR-067).
-- **Las licencias personales no permiten dar acceso a los datos a otros usuarios.** Si la web va a tener más personas, hay que pedir una licencia comercial antes de elegir.
+- **Las licencias personales no permiten dar acceso a los datos a otros usuarios.** Los datos comprados solo los verá el titular de la licencia (ADR-068). Falta que Sharadar confirme por escrito que basta con eso.
 - **Umbrales de calidad propios:** pendientes de contrastar con datos reales.
 - **Calendario hasta 2026:** hay que ampliarlo cada año. Se cotejó con dos librerías públicas, no con la web de la bolsa.
 - **El motor es código nuevo.** Sus cuentas se comprueban a mano y con un caso que LEAN también reprodujo, no con una estrategia completa en ambos.
@@ -347,4 +347,5 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E3.2 Motor de backtest | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.3 |
 | 2026-12-28 | E3.3 Resultados de los backtests | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.4 |
 | 2026-12-28 | E3.4 Prueba final, robustez e informes | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decisión del propietario |
-| 2026-12-28 | Comparación de proveedores y exclusiones sin importe (ADR-067) | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Decidir quién verá los datos |
+| 2026-12-28 | Comparación de proveedores y exclusiones sin importe (ADR-067) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decidir quién verá los datos |
+| 2026-12-28 | Datos con licencia personal (ADR-068) | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Respuesta de Sharadar |

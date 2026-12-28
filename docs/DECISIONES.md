@@ -331,6 +331,13 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - Descartado: usar el último precio en silencio. Suele favorecer el resultado, porque muchas exclusiones acaban valiendo mucho menos.
 - Límite: en una compra pagada con acciones, suponer cero es demasiado pesimista. Al escribir el adaptador habrá que tratar esos casos aparte.
 
+### ADR-068 · Datos con licencia personal
+- El propietario quiere compartir la web con tres amigos sin cobrar. Verán la Academy y los datos sintéticos; los datos comprados, solo el titular de la licencia. **Autorizado por el propietario.**
+- Una fuente que no es sintética ni se puede redistribuir está cerrada para todos hasta que se nombra a su titular desde la consola (`license-data`). Hay un titular por fuente, y ser administrador no da acceso.
+- El control está en el servidor, en la única función que abre un conjunto de datos, y exige decir quién mira. El programa que ejecuta los backtests también lo comprueba. Para los demás, esos datos no existen (404).
+- Al retirar al titular se cierran también sus búsquedas y backtests. No borra nada: borrar los datos al acabar la licencia es otro paso, pendiente de programar con el adaptador.
+- Límite: no sustituye a la respuesta de Sharadar sobre si esta forma de compartir la web cumple su licencia.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

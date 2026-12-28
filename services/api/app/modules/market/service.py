@@ -32,6 +32,7 @@ from app.modules.market.dataset import (
 )
 from app.modules.market.models import (
     CorporateAction,
+    DataLicence,
     DatasetBlock,
     DatasetSnapshot,
     DataSource,
@@ -231,9 +232,47 @@ def snapshots(db: Session) -> Sequence[tuple[DatasetSnapshot, DataSource, Qualit
     return [(s, source, report) for s, source, report in rows]
 
 
-def usable_snapshot(db: Session, key: uuid.UUID) -> tuple[DatasetSnapshot, DataSource]:
+def may_see(db: Session, source: DataSource, user_id: uuid.UUID) -> bool:
+    """Not even an administrator sees prices licensed to somebody else."""
+    if source.synthetic or source.redistribution_allowed:
+        return True
+    licence = db.get(DataLicence, source.id)
+    return licence is not None and licence.user_id == user_id
+
+
+def visible_snapshots(
+    db: Session, user_id: uuid.UUID
+) -> list[tuple[DatasetSnapshot, DataSource, QualityReport]]:
+    return [row for row in snapshots(db) if may_see(db, row[1], user_id)]
+
+
+def license_to(db: Session, source_id: str, user_id: uuid.UUID) -> None:
+    source = db.get(DataSource, source_id, with_for_update=True)
+    if source is None:
+        raise ApiError(404, "NOT_FOUND", "No hay datos de esa fuente.")
+    if source.synthetic or source.redistribution_allowed:
+        raise ApiError(409, "NOT_NEEDED", "Esa fuente ya la puede ver cualquier cuenta.")
+    if db.get(DataLicence, source_id):
+        raise ApiError(409, "ALREADY_LICENSED", "Esa fuente ya tiene titular. Retíralo antes.")
+    db.add(DataLicence(source_id=source_id, user_id=user_id))
+    db.commit()
+
+
+def end_licence(db: Session, source_id: str) -> None:
+    licence = db.get(DataLicence, source_id)
+    if licence is None:
+        raise ApiError(404, "NOT_FOUND", "Esa fuente no tiene titular.")
+    db.delete(licence)
+    db.commit()
+
+
+def usable_snapshot(
+    db: Session, key: uuid.UUID, user_id: uuid.UUID
+) -> tuple[DatasetSnapshot, DataSource]:
+    """The only door to the data of a snapshot. `user_id` is who is going to see them."""
     snapshot = db.get(DatasetSnapshot, key)
-    if snapshot is None:
+    source = db.get_one(DataSource, snapshot.source_id) if snapshot else None
+    if snapshot is None or source is None or not may_see(db, source, user_id):
         raise ApiError(404, "NOT_FOUND", "No existe ese conjunto de datos.")
     if snapshot.status == "blocked" or active_block(db, key):
         raise ApiError(
@@ -242,7 +281,6 @@ def usable_snapshot(db: Session, key: uuid.UUID) -> tuple[DatasetSnapshot, DataS
             "Este conjunto de datos está bloqueado y no se puede consultar. "
             "El motivo está en Mercado, en la sección Calidad.",
         )
-    source = db.get_one(DataSource, snapshot.source_id)
     return snapshot, source
 
 

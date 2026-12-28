@@ -230,6 +230,17 @@ powershell -ExecutionPolicy Bypass -File scripts\user.ps1 ingestions
 ./scripts/user.sh ingestions
 ```
 
+**Datos con licencia personal.** No los ve nadie, tampoco un administrador, hasta que digas de qué cuenta son. Los datos
+sintéticos los ve cualquier cuenta y no lo necesitan. `--end` en lugar de `--email` retira al titular:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File scripts\user.ps1 license-data --source IDENTIFICADOR --email tu-correo@example.com
+```
+
+```bash
+./scripts/user.sh license-data --source IDENTIFICADOR --email tu-correo@example.com
+```
+
 **Documentos de la SEC (gratis).** La SEC pide un contacto. Escribe el tuyo en `SCL_SEC_CONTACT`, dentro de `.env`
 (se le envía en cada petición), y pide una empresa por su número CIK:
 

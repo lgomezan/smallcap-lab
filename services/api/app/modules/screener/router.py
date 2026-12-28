@@ -29,7 +29,7 @@ Offset = Annotated[int, Query(ge=0, le=100_000)]
 @router.post("/screeners/preview", responses=error_responses(403, 404, 409, 503))
 def preview_screener(
     body: ScreenerRequest,
-    _: CurrentIdentity,
+    identity: CurrentIdentity,
     db: Db,
     store: Bars,
     show: Show = "matched",
@@ -37,7 +37,9 @@ def preview_screener(
     offset: Offset = 0,
 ) -> ScreenerResult:
     """Answers without storing anything."""
-    return service.preview(db, store, body, matched=show == "matched", limit=limit, offset=offset)
+    return service.preview(
+        db, store, identity.user.id, body, matched=show == "matched", limit=limit, offset=offset
+    )
 
 
 @router.post("/screeners/runs", status_code=201, responses=error_responses(403, 404, 409, 503))

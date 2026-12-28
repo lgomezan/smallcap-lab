@@ -368,8 +368,8 @@ def test_what_the_rules_blocked_cannot_be_opened_by_hand(
 ) -> None:
     store = BarStore(get_settings().data_dir)
     defects, _ = market_service.register(db, store, synthetic.defects())
-    make_user("admin@example.com", Role.ADMIN)
+    boss = make_user("admin@example.com", Role.ADMIN)
     admin = login_as("admin@example.com")
     assert admin.delete(f"/api/v1/admin/datasets/{defects.id}/block").status_code == 404
     with pytest.raises(Exception, match="DATASET_BLOCKED"):
-        market_service.usable_snapshot(db, defects.id)
+        market_service.usable_snapshot(db, defects.id, boss.id)

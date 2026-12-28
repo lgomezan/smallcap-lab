@@ -41,16 +41,16 @@ MAX_STRATEGIES = 100
 MAX_VERSIONS = 200
 
 
-def blockers(db: Session, definition: StrategyDefinition) -> list[str]:
+def blockers(db: Session, user_id: uuid.UUID, definition: StrategyDefinition) -> list[str]:
     """Why these rules cannot be simulated with their data."""
-    return [c.message for c in _data_checks(db, definition) if c.level == "blocks"]
+    return [c.message for c in _data_checks(db, user_id, definition) if c.level == "blocks"]
 
 
-def _data_checks(db: Session, definition: StrategyDefinition) -> list[Check]:
+def _data_checks(db: Session, user_id: uuid.UUID, definition: StrategyDefinition) -> list[Check]:
     """Whether the data can answer these rules. Saving does not depend on it: the data change."""
     v = definition.validation
     try:
-        snapshot, source = market.usable_snapshot(db, v.snapshot_id)
+        snapshot, source = market.usable_snapshot(db, v.snapshot_id, user_id)
     except ApiError as error:
         return [Check(level="blocks", message=error.message)]
     found = []
@@ -147,8 +147,8 @@ def _rule_checks(definition: StrategyDefinition) -> list[Check]:
     return [Check(level="warning", message=message) for message in found]
 
 
-def checks(db: Session, definition: StrategyDefinition) -> list[Check]:
-    return [*_data_checks(db, definition), *_rule_checks(definition)]
+def checks(db: Session, user_id: uuid.UUID, definition: StrategyDefinition) -> list[Check]:
+    return [*_data_checks(db, user_id, definition), *_rule_checks(definition)]
 
 
 def review(db: Session, user_id: uuid.UUID, request: ReviewIn) -> Review:
@@ -167,7 +167,7 @@ def review(db: Session, user_id: uuid.UUID, request: ReviewIn) -> Review:
     return Review(
         problems=[],
         lines=describe.rules(definition),
-        checks=checks(db, definition),
+        checks=checks(db, user_id, definition),
         changes=describe.changes(_definition(base), definition) if base else None,
         sha256=digest(definition),
     )
@@ -306,13 +306,13 @@ def _ref(row: StrategyVersion) -> VersionRef:
     )
 
 
-def _full(db: Session, row: StrategyVersion) -> StrategyVersionOut:
+def _full(db: Session, user_id: uuid.UUID, row: StrategyVersion) -> StrategyVersionOut:
     definition = _definition(row)
     return StrategyVersionOut(
         **_ref(row).model_dump(),
         definition=definition,
         lines=describe.rules(definition),
-        checks=checks(db, definition),
+        checks=checks(db, user_id, definition),
     )
 
 
@@ -333,14 +333,14 @@ def read(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> StrategyOut:
         **_summary(strategy, versions[0]).model_dump(),
         origin=_origin(strategy),
         history=[_ref(row) for row in versions],
-        version=_full(db, versions[0]),
+        version=_full(db, user_id, versions[0]),
     )
 
 
 def read_version(
     db: Session, user_id: uuid.UUID, key: uuid.UUID, number: int
 ) -> StrategyVersionOut:
-    return _full(db, _version(db, _mine(db, user_id, key).id, number))
+    return _full(db, user_id, _version(db, _mine(db, user_id, key).id, number))
 
 
 def compare(
