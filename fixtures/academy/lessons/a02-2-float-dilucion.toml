@@ -1,0 +1,66 @@
+slug = "float-y-dilucion"
+module_code = "A02"
+position = 2
+kind = "lesson"
+title = "Float y dilución"
+summary = "Cuántas acciones se pueden negociar de verdad y qué le pasa a tu parte cuando la empresa emite más."
+minutes = 9
+objectives = [
+  "Distinguir acciones en circulación de float.",
+  "Calcular cómo cambia tu porcentaje tras una emisión.",
+  "Reconocer las financiaciones convertibles más peligrosas para el accionista.",
+]
+source_ids = ["finra-pump-dump", "sec-convertibles", "sec-stock-split"]
+figure = "dilution"
+takeaways = [
+  "El float es la parte de las acciones disponible para el público.",
+  "Con un float pequeño, la misma compra puede mover mucho más el precio, hacia arriba y hacia abajo.",
+  "Cuando una empresa emite acciones, tu número de acciones no cambia, pero tu parte de la empresa se reduce.",
+]
+body = '''
+### Float: lo que se puede comprar
+
+No todas las acciones están a la venta. Una parte pertenece a fundadores, directivos o grandes socios que no negocian a diario, o que tienen restricciones para vender. El **float** (*public float*) es lo que queda disponible para el público.
+
+Con un float pequeño, una compra de cierto tamaño encuentra pocas acciones a la venta y empuja más el precio. Sucede lo mismo al vender. Por eso el float bajo atrae a quien busca subidas rápidas y también a quien manipula: acumular buena parte del float facilita mover el precio de forma artificial.
+
+El float cambia y, muchas veces, solo se estima. Una cifra actual **no sirve** para describir la situación de hace tres años.
+
+### Dilución: tu parte se encoge
+
+Muchas empresas pequeñas gastan más de lo que ingresan y cubren la diferencia vendiendo acciones nuevas. Si había 10 millones y emiten 5 más, tus 1.000 acciones siguen siendo 1.000, pero ahora la empresa se reparte entre 15 millones.
+
+A cambio entra dinero en la caja, y ese dinero puede crear valor o gastarse en pocos meses. La dilución no siempre es mala, pero siempre hay que contarla.
+
+### De dónde salen las acciones nuevas
+
+- **Ofertas de acciones**, a menudo con descuento sobre el precio de mercado.
+- ***Warrants* y opciones**, que dan derecho a comprar acciones a un precio fijado.
+- **Deuda o acciones convertibles**, que se pueden transformar en acciones ordinarias.
+
+Dentro de las convertibles hay un tipo especialmente dañino: las que calculan la conversión según el precio de mercado del momento. Cuanto más baja la acción, más acciones hay que entregar. Eso diluye más, puede hacer que el precio siga cayendo y obliga a entregar todavía más en la siguiente conversión. La SEC recoge el apodo que reciben: financiación *death spiral*, espiral de la muerte.
+
+### Un split no es dilución
+
+En un *split* de 2 por 1 pasas de 100 acciones a 200, pero todos los accionistas también. Tu porcentaje no cambia.
+'''
+example = '''
+La empresa ficticia **Cala** tiene 20 millones de acciones: 12 millones en manos de fundadores y directivos y 8 millones de float, el 40 %.
+
+Tienes 10.000 acciones, el 0,05 %. Cala vende 10 millones de acciones nuevas para pagar sus gastos: ahora hay 30 millones y tu parte es del 0,033 %. Has perdido **un tercio** de tu porcentaje sin vender nada.
+'''
+mistake = '''
+Fijarse solo en la noticia buena, por ejemplo «la empresa consigue 15 millones de dólares», sin leer cómo. Si los consigue con acciones baratas o convertibles, la noticia también anuncia dilución.
+'''
+exercise = '''
+Usa la calculadora de la figura o hazlo a mano. Una empresa ficticia tiene 40 millones de acciones y tú tienes 4.000. Emite 24 millones más.
+
+1. ¿Qué porcentaje tenías y cuál tienes ahora?
+2. ¿Cuánto se ha reducido tu parte?
+3. Si el beneficio total de la empresa no cambia, ¿qué ocurre con el beneficio por acción?
+'''
+solution = '''
+1. Antes: 4.000 ÷ 40.000.000 = **0,01 %**. Ahora: 4.000 ÷ 64.000.000 = **0,00625 %**.
+2. Un **37,5 %** (24 ÷ 64).
+3. Baja también un **37,5 %**, porque el mismo beneficio se reparte entre más acciones.
+'''

@@ -15,7 +15,7 @@ test("alta, onboarding, salida y regreso desde otro dispositivo", async ({ page,
 
   await expect(page).toHaveURL(/\/app$/);
   await expect(page.getByText("Empiezo desde cero")).toBeVisible();
-  await expect(page.getByText("0 de 12")).toBeVisible();
+  await expect(page.getByText("4 de 12")).toBeVisible();
 
   await page.getByRole("button", { name: "Cerrar sesión" }).click();
   await expect(page).toHaveURL(/\/login$/);

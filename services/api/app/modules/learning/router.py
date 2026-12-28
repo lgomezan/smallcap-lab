@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from app.core.errors import error_responses
 from app.db.session import Db
+from app.modules.content.service import published_lessons
 from app.modules.identity.deps import CurrentIdentity
 from app.modules.learning import curriculum
 from app.modules.learning.models import LearnerProfile
@@ -68,19 +69,22 @@ def save_onboarding(body: OnboardingUpdate, identity: CurrentIdentity, db: Db) -
 @router.get("/me/learning-dashboard", tags=["me"], responses=error_responses(401))
 def learning_dashboard(identity: CurrentIdentity, db: Db) -> LearningDashboard:
     onboarding = _read_onboarding(db, identity.user.id)
+    lessons = published_lessons(db)
+    if not onboarding.completed:
+        next_action = NextAction.COMPLETE_ONBOARDING
+    else:
+        next_action = NextAction.START_LEARNING if lessons else NextAction.WAIT_FOR_CONTENT
     return LearningDashboard(
         onboarding=onboarding,
-        total_modules=len(curriculum.MODULES),
-        published_modules=curriculum.PUBLISHED_COUNT,
+        total_modules=len(curriculum.PLAN),
+        published_modules=len({lesson.module_code for lesson in lessons}),
         progress_percent=None,
-        next_action=(
-            NextAction.WAIT_FOR_CONTENT if onboarding.completed else NextAction.COMPLETE_ONBOARDING
-        ),
+        next_action=next_action,
+        next_lesson=lessons[0] if next_action is NextAction.START_LEARNING else None,
     )
 
 
 @router.get("/academy/modules", tags=["academy"], responses=error_responses(401))
-def academy_modules(identity: CurrentIdentity) -> AcademyMap:
-    return AcademyMap(
-        modules=list(curriculum.MODULES), published_modules=curriculum.PUBLISHED_COUNT
-    )
+def academy_modules(identity: CurrentIdentity, db: Db) -> AcademyMap:
+    modules = curriculum.academy_modules([x.module_code for x in published_lessons(db)])
+    return AcademyMap(modules=modules, published_modules=sum(m.published for m in modules))

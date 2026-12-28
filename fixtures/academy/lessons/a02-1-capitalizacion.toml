@@ -1,0 +1,70 @@
+slug = "capitalizacion"
+module_code = "A02"
+position = 1
+kind = "lesson"
+title = "Capitalización: el tamaño de una empresa"
+summary = "Cómo se calcula el valor en bolsa de una empresa, qué se entiende por small cap y microcap y por qué el precio de la acción engaña."
+minutes = 7
+objectives = [
+  "Calcular la capitalización a partir del precio y de las acciones en circulación.",
+  "Situar small caps y microcaps en su tramo orientativo.",
+  "Explicar por qué no vale usar la capitalización de hoy para estudiar el pasado.",
+]
+source_ids = ["sec-market-cap", "finra-market-cap", "sec-microcap"]
+takeaways = [
+  "Capitalización = precio × acciones en circulación.",
+  "Los tramos de tamaño son convenciones: cada fuente pone la frontera en un sitio.",
+  "El tamaño cambia con el tiempo, así que hay que usar el de la fecha estudiada.",
+]
+body = '''
+La **capitalización de mercado** (*market cap*) es lo que cuesta, a precio de hoy, el conjunto de las acciones de una empresa:
+
+**Capitalización = precio de la acción × acciones en circulación**
+
+Las *acciones en circulación* (*shares outstanding*) son todas las emitidas que están en manos de alguien, incluidas las de directivos y fundadores.
+
+### Los tramos
+
+FINRA, el organismo que supervisa a los brókeres estadounidenses, ofrece esta orientación:
+
+| Tramo | Capitalización en dólares |
+|---|---|
+| Mega cap | 200.000 millones o más |
+| Large cap | De 10.000 a 200.000 millones |
+| Mid cap | De 2.000 a 10.000 millones |
+| **Small cap** | De 250 a 2.000 millones |
+| **Microcap** | Menos de 250 millones |
+
+No hay una frontera oficial única. La web para inversores de la SEC sitúa las microcaps por debajo de 250 o 300 millones, y llama a veces *nanocaps* a las que no llegan a 50. Por eso, cuando alguien hable de «small caps», conviene preguntar qué límites usa.
+
+### Lo que la capitalización no cuenta
+
+Es la valoración que hace el mercado, con expectativas incluidas. No mide el dinero que la empresa tiene en el banco, ni sus deudas, ni si gana algo. Las compañías pequeñas pueden crecer deprisa, pero en general son más sensibles a los altibajos que las grandes y suelen tener menos reservas para superar un mal año.
+
+### El tamaño también tiene fecha
+
+Una empresa que hoy vale 5.000 millones pudo ser una microcap hace seis años. Si buscas «small caps de 2020» usando el tamaño actual, dejas fuera a las que crecieron e incluyes a gigantes que se hundieron. En SmallCap Lab, si no se conoce la capitalización de aquella fecha, el dato aparecerá como **desconocido**. No se sustituirá por el de hoy.
+'''
+example = '''
+Dos empresas ficticias:
+
+| | Precio | Acciones en circulación | Capitalización |
+|---|---|---|---|
+| **Alba** | 2 dólares | 400 millones | 800 millones |
+| **Brisa** | 50 dólares | 3 millones | 150 millones |
+
+La acción de Brisa cuesta 25 veces más, pero la empresa vale menos de la quinta parte. Con los tramos de FINRA, Alba es una small cap y Brisa una microcap.
+'''
+mistake = '''
+Llamar *small cap* a cualquier acción de precio bajo. Una *penny stock* se define por su precio, normalmente menos de 5 dólares, y una microcap por su capitalización. A menudo coinciden, pero no siempre.
+'''
+exercise = '''
+Una empresa ficticia tiene 60 millones de acciones a 3,50 dólares.
+
+1. ¿Cuál es su capitalización y en qué tramo de FINRA está?
+2. Sin emitir acciones nuevas, ¿a qué precio dejaría de ser una microcap?
+'''
+solution = '''
+1. 60 millones × 3,50 = **210 millones de dólares**: microcap.
+2. 250 ÷ 60 = **4,17 dólares** aproximadamente. Bastaría una subida del 19 %, así que la etiqueta puede cambiar en pocos días.
+'''

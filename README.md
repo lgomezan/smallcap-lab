@@ -4,9 +4,10 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1.1 (cimientos).** Funcionan las cuentas, el onboarding, el inicio, los ajustes y el
-temario de la Academy. Todavía **no** hay lecciones, glosario, tests, mentor, datos de mercado ni
-backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
+**Estado: E1.2 (cursos y contenido).** Se pueden leer los cuatro primeros módulos de Academy (12
+lecciones con figuras interactivas), comparar herramientas y metodologías, y editar el contenido con
+una cuenta de administración. Todavía **no** hay glosario, tests, progreso, mentor, datos de mercado
+ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
 
 ## Probarla en el navegador, sin instalar nada (GitHub Codespaces)
 
@@ -56,7 +57,7 @@ powershell -ExecutionPolicy Bypass -File scripts\dev.ps1
 ```
 
 El script crea `.env` con una contraseña aleatoria, instala dependencias, arranca PostgreSQL, aplica
-las migraciones, arranca la API y la web, y **solo anuncia que está listo tras comprobarlo**.
+las migraciones, carga el contenido de Academy, arranca la API y la web, y **solo anuncia que está listo tras comprobarlo**.
 
 | Servicio | Dirección |
 |---|---|
@@ -117,6 +118,23 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
 2. **Sesiones:** entra desde dos navegadores y cierra uno desde *Ajustes*; al recargar, queda fuera.
 3. **Permisos:** crea una cuenta `learner` y abre `/admin/users`: verás que no tiene acceso.
 
+4. **Lecciones:** en *Academy*, abre A01 y llega hasta «Órdenes». Mueve el control de la figura a 700
+   acciones: el precio medio debe coincidir con la solución del ejercicio (4,079).
+5. **Recursos:** en *Academy → Recursos y referentes*, compara las herramientas y abre la ficha de
+   Nicolas Darvas: sus ganancias aparecen como no verificadas.
+6. **Edición:** con una cuenta `admin`, entra en *Contenido*, cambia el resumen de una lección y pulsa
+   *Guardar borrador*. La lección no cambia hasta que pulses *Publicar*. En *Historial* puedes cargar
+   el texto anterior.
+
+## Contenido de Academy
+
+Los textos iniciales están en `fixtures/academy/` y se cargan solos al arrancar. Repetir la carga es
+seguro: si has editado o retirado algo desde la web, se respeta tu versión. Todos los ejemplos usan
+empresas y precios inventados, marcados como `SINTÉTICO/DEMO`.
+
+Las lecciones están redactadas con ayuda de IA a partir de las fuentes que citan y **ninguna persona
+experta las ha revisado todavía**.
+
 ## Problemas frecuentes
 
 | Mensaje | Solución |
@@ -132,6 +150,7 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
 ```
 apps/web/             Next.js, TypeScript, Tailwind
 services/api/         FastAPI, SQLAlchemy, Alembic
+fixtures/academy/     Lecciones, fichas y fuentes iniciales (TOML)
 packages/contracts/   OpenAPI y tipos TypeScript generados (no editar a mano)
 infra/compose.yaml    PostgreSQL local
 scripts/              dev, check y user (.ps1 y .sh) sobre tasks.py

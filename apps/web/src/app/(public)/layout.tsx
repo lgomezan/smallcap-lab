@@ -34,8 +34,8 @@ export default async function PublicLayout({ children }: { children: ReactNode }
           Antes de arriesgar dinero, pon a prueba la idea.
         </h2>
         <p className="mt-4 max-w-md text-muted">
-          Este es el recorrido que estamos construyendo. Hoy está disponible la base: tu cuenta y tu
-          plan de aprendizaje.
+          Este es el recorrido que estamos construyendo. Hoy puedes empezar por el primer tramo:
+          aprender.
         </p>
         <ol className="mt-10 max-w-md">
           {JOURNEY.map(([title, text], index) => (

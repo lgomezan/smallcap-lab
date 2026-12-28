@@ -2,6 +2,7 @@
 
 python -m app.cli create-user --email ana@example.com --role admin
 python -m app.cli reset-password --email ana@example.com
+python -m app.cli seed-content
 python -m app.cli export-openapi --output ../../packages/contracts/openapi.json
 """
 
@@ -19,6 +20,7 @@ from app.core.errors import ApiError
 from app.core.logging import configure_logging
 from app.db.session import get_engine
 from app.db.throwaway import recreate
+from app.modules.content.seed import seed
 from app.modules.identity import service
 from app.modules.identity.models import Role
 from app.modules.identity.schemas import PASSWORD_MIN, RegisterRequest
@@ -58,6 +60,7 @@ def main(argv: list[str] | None = None) -> None:
     export = commands.add_parser("export-openapi", help="Escribir el contrato OpenAPI")
     export.add_argument("--output", type=Path, required=True)
 
+    commands.add_parser("seed-content", help="Cargar o actualizar las lecciones y fichas incluidas")
     commands.add_parser("recreate-e2e-db", help="Vaciar la base de datos *_e2e de las pruebas")
 
     args = parser.parse_args(argv)
@@ -72,6 +75,17 @@ def main(argv: list[str] | None = None) -> None:
 
     if args.command == "recreate-e2e-db":
         recreate(get_settings().database_url)
+        return
+
+    if args.command == "seed-content":
+        with Session(get_engine()) as db:
+            report = seed(db)
+        print(
+            f"Academy: {report.created} contenidos nuevos, {report.updated} actualizados, "
+            f"{report.unchanged} sin cambios."
+        )
+        if report.kept:
+            print(f"  Se respeta tu versión editada de: {', '.join(report.kept)}.")
         return
 
     email, password = _validated(args.email, _read_password(args.password_stdin))

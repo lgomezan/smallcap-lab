@@ -1,0 +1,38 @@
+slug = "kristjan-kullamagi"
+position = 7
+kind = "person"
+title = "Kristjan Kullamägi (Qullamaggie)"
+strategy_family = "Momentum y rupturas a corto plazo"
+summary = "Trader que publica gratis su forma de operar en un blog y en vídeos. Describe tres configuraciones: rupturas, reacciones a noticias inesperadas y movimientos parabólicos."
+official_url = "https://qullamaggie.com/"
+level = "advanced"
+checked_on = 2026-12-28
+teachings = [
+  "Especializarse en muy pocas configuraciones y estudiar cientos de casos.",
+  "Conocer la salida y el número de acciones antes de entrar.",
+  "Vender una parte pronto y dejar correr el resto con una regla.",
+]
+observable_rules = [
+  "Ruptura: entrar al superar el máximo del primer tramo de la sesión, con stop en el mínimo del día.",
+  "El stop no debe ser más amplio que el rango diario medio de la acción.",
+  "Vender entre un tercio y la mitad a los 3–5 días, y el resto al primer cierre por debajo de la media de 10 o 20 sesiones.",
+  "Noticia inesperada: hueco alcista del 10 % o más, con mucho volumen.",
+]
+discretionary = [
+  "Qué ruptura tiene buena forma y cuál se descarta.",
+  "Si la noticia sorprende de verdad al mercado.",
+  "Cuándo el mercado en general acompaña.",
+]
+limitations = [
+  "Exige decisiones en los primeros minutos de la sesión. No se puede reproducir fielmente con datos diarios.",
+  "Su tercera configuración consiste sobre todo en vender en corto, algo fuera del alcance de SmallCap Lab y con pérdidas potencialmente muy grandes.",
+  "La propia persona cuenta que perdió su cuenta varias veces al empezar y que tuvo una pérdida de 1,5 millones de dólares en un día.",
+  "Los ejemplos del blog son casos elegidos que funcionaron.",
+]
+unverified_claims = [
+  "Afirma haber ganado decenas de millones de dólares. Las cifras y los saldos los declara la propia persona; no hemos encontrado una auditoría independiente.",
+  "Relaciona parte de sus resultados de 2021 con una burbuja del mercado, así que no conviene extrapolarlos.",
+]
+small_caps = "Se fija en acciones muy volátiles, a menudo pequeñas. Un hueco en contra o la falta de compradores puede hacer que la pérdida sea mayor que la prevista por el stop."
+lesson_slugs = ["gaps-spreads-y-costes", "drawdown-y-perdidas", "ohlc-y-velas"]
+source_ids = ["qull-setups", "qull-faq"]

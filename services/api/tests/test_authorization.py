@@ -9,6 +9,15 @@ from fastapi.testclient import TestClient
 from app.main import app
 from app.modules.identity.models import Role, User
 
+SAMPLES = {
+    "{session_id}": str(uuid.uuid4()),
+    "{item_id}": str(uuid.uuid4()),
+    "{number}": "1",
+    "{module_code}": "A01",
+    "{slug}": "que-es-una-accion",
+    "{source_id}": "sec-risk",
+}
+
 MakeUser = Callable[..., User]
 LoginAs = Callable[[str], TestClient]
 
@@ -29,11 +38,13 @@ def test_every_non_public_endpoint_requires_a_session(client: TestClient) -> Non
         for method in operations:
             if (method, path) in PUBLIC:
                 continue
-            url = path.replace("{session_id}", str(uuid.uuid4()))
+            url = path
+            for name, value in SAMPLES.items():
+                url = url.replace(name, value)
             assert "{" not in url, f"add a sample value for {path}"
             assert client.request(method, url).status_code == 401, f"{method} {path}"
             checked += 1
-    assert checked >= 7
+    assert checked >= 20
 
 
 def test_onboarding_is_isolated(make_user: MakeUser, login_as: LoginAs) -> None:
@@ -73,13 +84,23 @@ def test_user_can_close_own_other_session(make_user: MakeUser, login_as: LoginAs
 
 
 @pytest.mark.parametrize("role", [Role.LEARNER, Role.RESEARCHER])
-def test_admin_endpoint_rejects_other_roles(
+def test_admin_endpoints_reject_other_roles(
     make_user: MakeUser, login_as: LoginAs, role: Role
 ) -> None:
     make_user("a@example.com", role)
-    response = login_as("a@example.com").get("/api/v1/admin/users")
-    assert response.status_code == 403
-    assert "items" not in response.json()
+    browser = login_as("a@example.com")
+    checked = 0
+    for path, operations in app.openapi()["paths"].items():
+        if not path.startswith("/api/v1/admin/"):
+            continue
+        for name, value in SAMPLES.items():
+            path = path.replace(name, value)
+        for method in operations:
+            response = browser.request(method, path)
+            assert response.status_code == 403, f"{method} {path}"
+            assert set(response.json()) == {"error"}
+            checked += 1
+    assert checked >= 11
 
 
 def test_admin_sees_accounts_but_no_private_data(make_user: MakeUser, login_as: LoginAs) -> None:

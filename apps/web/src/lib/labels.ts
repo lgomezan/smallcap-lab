@@ -1,4 +1,4 @@
-import type { ExperienceLevel, Goal, Role } from "./api/types";
+import type { ExperienceLevel, Goal, Kind, Level, Role } from "./api/types";
 
 export const ROLE_LABELS: Record<Role, string> = {
   learner: "Aprendiz",
@@ -57,3 +57,33 @@ export function describeUserAgent(userAgent: string): string {
   ].find(([token]) => userAgent.includes(token!))?.[1];
   return system ? `${browser} en ${system}` : browser;
 }
+
+const formatters = new Map<number, Intl.NumberFormat>();
+
+/** Spanish format, grouping four-digit numbers too: 4.115,00. */
+export function formatNumber(value: number, decimals = 0): string {
+  let format = formatters.get(decimals);
+  if (!format) {
+    format = new Intl.NumberFormat("es-ES", {
+      minimumFractionDigits: decimals,
+      maximumFractionDigits: decimals,
+      useGrouping: "always",
+    });
+    formatters.set(decimals, format);
+  }
+  return format.format(value);
+}
+export const formatPercent = (ratio: number, decimals = 1) =>
+  `${formatNumber(ratio * 100, decimals)} %`;
+
+export const CONTENT_LEVELS: Record<Level, string> = {
+  beginner: "Inicial",
+  intermediate: "Intermedio",
+  advanced: "Avanzado",
+};
+
+export const KIND_LABELS: Record<Kind, string> = {
+  lesson: "Lección",
+  platform: "Herramienta",
+  person: "Persona y metodología",
+};

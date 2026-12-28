@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { AcademyTabs } from "@/components/academy/tabs";
 import { Notice, PageHeader, Tag } from "@/components/ui";
 import type { AcademyModule } from "@/lib/api/types";
 import { serverApi, unwrap } from "@/lib/api/server";
@@ -18,8 +20,10 @@ export default async function AcademyPage() {
     <>
       <PageHeader title="Academy">
         Doce módulos para pasar de no saber qué es una acción a evaluar una estrategia con espíritu
-        crítico.
+        crítico. Puedes abrirlos en el orden que quieras, aunque están pensados para leerse
+        seguidos.
       </PageHeader>
+      <AcademyTabs />
       {academy.published_modules === 0 && (
         <Notice>
           Todavía no hay ninguna lección publicada. Este es el temario previsto; los módulos se
@@ -42,10 +46,23 @@ export default async function AcademyPage() {
                   >
                     <span className="font-mono text-sm text-accent">{module.code}</span>
                     <span className="min-w-0 flex-1 basis-56">
-                      <span className="block font-medium">{module.title}</span>
+                      {module.published ? (
+                        <Link
+                          href={`/academy/course/${module.code}`}
+                          className="block font-medium underline underline-offset-4"
+                        >
+                          {module.title}
+                        </Link>
+                      ) : (
+                        <span className="block font-medium">{module.title}</span>
+                      )}
                       <span className="block text-sm text-muted">{module.summary}</span>
                     </span>
-                    <Tag>{module.published ? "Publicado" : status}</Tag>
+                    <Tag>
+                      {module.published
+                        ? `${module.lessons} ${module.lessons === 1 ? "lección" : "lecciones"}`
+                        : status}
+                    </Tag>
                   </li>
                 ))}
             </ol>

@@ -44,6 +44,21 @@ La lógica vive una sola vez en `scripts/tasks.py` (Python estándar) y los `.ps
 ### ADR-014 · Entorno de pruebas en Codespaces (2026-12-28)
 Solicitado por el propietario. Reutiliza `scripts/dev` en un único contenedor con Python, Node y PostgreSQL. Se descartaron Docker anidado y Docker Compose porque fallaron en la CI. Esa base no usa contraseña: solo escucha en la dirección interna del contenedor. Los datos se conservan al parar el Codespace, pero se pierden si se borra o se reconstruye el contenedor (*Rebuild*). `tasks.py` detecta Codespaces y permite solo su dirección HTTPS y `http://localhost:3000`, con cookie `Secure`. Los puertos quedan privados. Es un entorno personal de desarrollo, no una publicación.
 
+## ADRs de E1.2 (2026-12-28)
+
+### ADR-015 · Contenido editorial versionado
+- `content_items` es la identidad estable (dirección, módulo, orden) y `content_versions` guarda cada texto. Solo cambian los borradores: una versión publicada se conserva tal cual. Índices únicos parciales garantizan como máximo un borrador y una publicada por elemento.
+- Quien estudia solo recibe la versión publicada; los borradores y las fuentes que solo ellos usan responden 404 o no aparecen. Editar, publicar y retirar exige `admin` en la API, no solo en la pantalla.
+- No se publica nada incompleto ni sin fuentes. Volver atrás es cargar el texto antiguo en un borrador nuevo, de modo que el historial nunca se reescribe.
+- El módulo («curso») no es una tabla: el plan de 12 módulos está aprobado en el PRD y vive en código. Un módulo está publicado cuando tiene alguna lección publicada. Se separa del modelo sugerido en la arquitectura para no mantener dos listas.
+- El texto es Markdown sin HTML (`react-markdown`, `remark-gfm`): el HTML y las imágenes externas no se interpretan.
+
+### ADR-016 · Contenido inicial
+`fixtures/academy/*.toml` se carga con `seed-content` en cada arranque. Es repetible: publica una versión nueva si el archivo ha cambiado y no toca lo editado o retirado desde la web. Solo se citan páginas abiertas y leídas (`checked_on`); la fecha de publicación aparece solo si la página la muestra.
+
+### ADR-017 · Figuras de las lecciones
+Seis figuras interactivas escritas como componentes; el contenido solo puede elegir una de esa lista. La aritmética está en `lib/figures.ts` y sus tests comprueban los mismos números que imprimen las lecciones. Datos inventados, con etiqueta `SINTÉTICO/DEMO`. Las velas distinguen subida y bajada por relleno, no por color, y tienen tabla de datos.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |
@@ -51,4 +66,5 @@ Solicitado por el propietario. Reutiliza `scripts/dev` en un único contenedor c
 | Recuperar contraseña | PRD E1-P01 la pide; el plan de E1.1 no la incluye y exige un servicio de correo | No implementada; la pantalla lo dice y existe `reset-password` por consola. **Requiere decisión del propietario** sobre el correo |
 | Secciones futuras en el menú | `PROMPT_MAESTRO` admite mostrarlas desactivadas; PRD §3 pide que no aparezcan | Prevalece el PRD: solo aparece lo que funciona |
 | Buscador de la cabecera | PRD §3 lo pide; aún no hay nada que buscar | Aplazado hasta que haya contenido |
+| Guardar el avance de una lección | PRD E1-P05 lo incluye; el plan lo asigna a E1.3 | Prevalece el plan: E1.2 no guarda avance y el inicio lo dice |
 | `git push` y Pull Request | `CLAUDE.md` exige aprobación | Autorizados por el propietario en la petición de E1.1 |

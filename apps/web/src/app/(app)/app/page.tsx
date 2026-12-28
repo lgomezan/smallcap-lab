@@ -7,10 +7,9 @@ import { GOAL_LABELS, LEVEL_LABELS, weeklyTimeLabel } from "@/lib/labels";
 
 export const metadata: Metadata = { title: "Inicio" };
 
-const NEXT_STEP: Record<
-  Dashboard["next_action"],
-  { title: string; text: string; href: string; action: string }
-> = {
+type Step = { title: string; text: string; href: string; action: string };
+
+const NEXT_STEP: Record<Exclude<Dashboard["next_action"], "start_learning">, Step> = {
   complete_onboarding: {
     title: "Cuéntanos desde dónde partes",
     text: "Son tres preguntas opcionales y un aviso de riesgos. Podrás cambiar tus respuestas cuando quieras.",
@@ -19,15 +18,26 @@ const NEXT_STEP: Record<
   },
   wait_for_content: {
     title: "Tu plan está listo. Las lecciones, todavía no",
-    text: "El primer módulo, «Qué es la bolsa», será lo primero en publicarse. Mientras tanto puedes ver el temario completo.",
+    text: "Ahora mismo no hay ninguna lección publicada. Mientras tanto puedes ver el temario completo.",
     href: "/academy",
     action: "Ver el temario",
   },
 };
 
+function nextStep({ next_action, next_lesson }: Dashboard): Step {
+  if (next_action !== "start_learning") return NEXT_STEP[next_action];
+  if (!next_lesson) return NEXT_STEP.wait_for_content;
+  return {
+    title: next_lesson.title,
+    text: `${next_lesson.summary} Es la primera lección y se lee en unos ${next_lesson.minutes} minutos.`,
+    href: `/academy/lesson/${next_lesson.slug}`,
+    action: "Abrir la lección",
+  };
+}
+
 export default async function DashboardPage() {
   const data = unwrap(await (await serverApi()).GET("/api/v1/me/learning-dashboard"));
-  const step = NEXT_STEP[data.next_action];
+  const step = nextStep(data);
   const { onboarding } = data;
 
   return (
@@ -47,7 +57,7 @@ export default async function DashboardPage() {
           <h2 className="text-lg">Tu progreso</h2>
           <p className="mt-3 text-muted">
             {data.progress_percent === null
-              ? "Aún no hay lecciones que completar, así que no hay progreso que medir."
+              ? "Todavía no registramos qué lecciones terminas. Llegará junto con los tests."
               : `${data.progress_percent} % completado`}
           </p>
           <p className="mt-4 border-t border-line pt-4 text-sm">
@@ -99,10 +109,15 @@ export default async function DashboardPage() {
         <Card>
           <h2 className="text-lg">Qué puedes hacer hoy</h2>
           <p className="mt-3 text-sm">
-            Gestionar tu cuenta, definir tu plan y consultar el temario.
+            Leer las lecciones publicadas, probar sus figuras interactivas y comparar herramientas y
+            metodologías en{" "}
+            <Link href="/academy/resources" className="underline underline-offset-4">
+              Recursos y referentes
+            </Link>
+            .
           </p>
           <p className="mt-3 text-sm text-muted">
-            Todavía no están construidos: lecciones, glosario, tests, mentor, datos históricos ni
+            Todavía no están construidos: glosario, tests, progreso, mentor, datos históricos ni
             backtests. Aparecerán en el menú cuando funcionen de verdad.
           </p>
         </Card>

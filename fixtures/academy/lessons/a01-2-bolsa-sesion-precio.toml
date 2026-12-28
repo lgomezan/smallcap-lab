@@ -1,0 +1,72 @@
+slug = "bolsa-sesion-y-precio"
+module_code = "A01"
+position = 2
+kind = "lesson"
+title = "La bolsa, la sesión y el precio"
+summary = "Quién fija el precio de una acción, qué son el bid y el ask y por qué importa la hora a la que se negocia."
+minutes = 8
+objectives = [
+  "Leer una cotización con bid, ask y spread.",
+  "Situar la sesión regular y las sesiones ampliadas.",
+  "Explicar por qué el último precio puede no ser el tuyo.",
+]
+source_ids = ["sec-bid-ask", "sec-order-types", "nyse-hours", "finra-extended-hours"]
+takeaways = [
+  "Hay dos precios: el que ofrecen quienes compran (bid) y el que piden quienes venden (ask).",
+  "La diferencia, el spread, es un coste que pagas aunque la comisión sea cero.",
+  "La sesión regular va de 9:30 a 16:00, hora de Nueva York.",
+]
+body = '''
+Una **bolsa** es un mercado organizado donde se encuentran órdenes de compra y de venta. Nadie decide el precio desde un despacho: sale de lo que unas personas están dispuestas a pagar y otras a aceptar en cada momento.
+
+### Dos precios, no uno
+
+- **Bid:** el precio más alto que alguien ofrece por comprar.
+- **Ask:** el precio más bajo al que alguien acepta vender.
+- **Spread:** la diferencia entre ambos.
+
+Si quieres comprar ya, lo normal es pagar el ask. Si quieres vender ya, recibirás el bid. Por eso, justo después de comprar, ya vas perdiendo el spread.
+
+El número grande que ves en una web suele ser el **último precio negociado**. Describe una operación que ya ocurrió. Tu orden puede ejecutarse a otro precio.
+
+### La sesión
+
+En la bolsa de Nueva York (NYSE), la **sesión regular** va de 9:30 a 16:00, hora de Nueva York, con una subasta de apertura y otra de cierre. En la península española suele coincidir con el horario de 15:30 a 22:00. Durante unas semanas de marzo y otra entre octubre y noviembre hay una hora menos de diferencia, porque los dos países no cambian la hora a la vez.
+
+También se puede negociar fuera de ese horario:
+
+| Tramo (hora de Nueva York) | Nombre habitual |
+|---|---|
+| 4:00 – 9:30 | Premarket |
+| 9:30 – 16:00 | Sesión regular |
+| 16:00 – 20:00 | After-hours |
+| 20:00 – 4:00 | Sesión nocturna |
+
+Desde diciembre de 2026, varias bolsas estadounidenses abren 23 horas al día, cinco días por semana. Poder negociar a cualquier hora no significa que convenga: fuera de la sesión regular suele haber menos participantes, spreads más amplios y movimientos más bruscos, y cada bróker aplica sus propias reglas.
+
+### Por qué importa en este laboratorio
+
+SmallCap Lab trabajará con datos de **cierre diario** de la sesión regular. Un precio de cierre solo se conoce cuando la sesión ha terminado, así que una decisión basada en él se puede ejecutar, como pronto, en la sesión siguiente.
+'''
+example = '''
+Una acción ficticia muestra: último precio **4,00**, bid **3,95** y ask **4,05**.
+
+Compras 500 acciones al ask: pagas 2.025 dólares. Si las vendieras al instante al bid, recibirías 1.975. Has perdido **50 dólares**, cerca del 2,5 %, sin que el precio se haya movido y sin contar comisiones.
+
+En una acción muy negociada el spread puede ser de un céntimo. En una small cap con poca actividad puede ser mucho mayor.
+'''
+mistake = '''
+Calcular el resultado de una idea con el último precio, como si siempre se pudiera comprar y vender ahí. En acciones con spread amplio, ese detalle puede convertir una ganancia sobre el papel en una pérdida.
+'''
+exercise = '''
+Una acción ficticia tiene un bid de 1,90 y un ask de 2,00.
+
+1. ¿Cuánto mide el spread en dólares?
+2. Compras 1.000 acciones y las vendes de inmediato. ¿Cuánto pierdes?
+3. ¿Cuánto tiene que subir el bid para que recuperes lo pagado?
+'''
+solution = '''
+1. 2,00 − 1,90 = **0,10 dólares**.
+2. Pagas 2.000 y recibes 1.900: pierdes **100 dólares**, el 5 %.
+3. De 1,90 a 2,00: algo más del **5,2 %** (0,10 ÷ 1,90).
+'''

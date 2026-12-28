@@ -1,0 +1,453 @@
+# Páginas abiertas y leídas el día indicado en checked_on. published_on solo si la página muestra la fecha.
+
+[sec-stocks]
+title = "Stocks – FAQs"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/investment-products/stocks"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Acciones y mercado"
+small_cap_note = "Explica qué es una acción y la clasificación por tamaño."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-risk]
+title = "What is Risk?"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/what-risk"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Riesgo"
+small_cap_note = "Recuerda que quien tiene acciones ordinarias cobra en último lugar si la empresa quiebra."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-order-types]
+title = "Types of Orders"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/how-stock-markets-work/types-orders"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Órdenes y ejecución"
+small_cap_note = "El último precio negociado puede no ser el precio de ejecución."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-bid-ask]
+title = "Bid Price/Ask Price"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/glossary/ask-price"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Órdenes y ejecución"
+small_cap_note = "Define bid, ask y spread."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-stop-orders]
+title = "Stop, Stop-Limit, and Trailing Stop Orders – Investor Bulletin"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-15"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Órdenes y ejecución"
+small_cap_note = "El precio de ejecución de un stop puede alejarse mucho del precio fijado."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-market-cap]
+title = "Market Capitalization"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/glossary/market-capitalization"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Small Caps"
+small_cap_note = "Fórmula de la capitalización."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-microcap]
+title = "Microcap stock"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/glossary/microcap-stock"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Small Caps"
+small_cap_note = "Umbrales orientativos de microcap y nanocap."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-convertibles]
+title = "Convertible Securities"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/glossary/convertible-securities"
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Small Caps"
+small_cap_note = "Cómo una financiación convertible puede diluir al accionista."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-stock-split]
+title = "Stock Split"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/glossary/stock-split"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Gráficos y datos"
+small_cap_note = "Un split no diluye."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-reverse-split]
+title = "Reverse Stock Splits"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/glossary/reverse-stock-splits"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Gráficos y datos"
+small_cap_note = "Motivos habituales de un reverse split, frecuentes en empresas de precio muy bajo."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-pump-dump]
+title = "Pump and Dump Schemes"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/glossary/pump-and-dump-schemes"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Fraude"
+small_cap_note = "Las microcaps son especialmente vulnerables por la poca información pública."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[finra-market-cap]
+title = "Market Cap Explained"
+publisher = "FINRA"
+url = "https://www.finra.org/investors/insights/market-cap"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Small Caps"
+small_cap_note = "Tramos orientativos: small cap, de 250 a 2.000 millones de dólares."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[finra-low-priced]
+title = "Low-Priced Stocks Can Spell Big Problems"
+publisher = "FINRA"
+url = "https://www.finra.org/investors/insights/low-priced-stocks-big-problems"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Small Caps"
+small_cap_note = "Riesgos de liquidez, información y fraude en acciones de precio bajo."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[finra-pump-dump]
+title = "Avoiding Pump-and-Dump Scams"
+publisher = "FINRA"
+url = "https://www.finra.org/investors/insights/pump-and-dump-scams"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Fraude"
+small_cap_note = "Describe las fases del fraude y define el public float."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[finra-order-types]
+title = "Order Types"
+publisher = "FINRA"
+url = "https://www.finra.org/investors/investing/investment-products/stocks/order-types"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Órdenes y ejecución"
+small_cap_note = "Ventajas e inconvenientes de cada tipo de orden."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[finra-stop-orders]
+title = "Stop Orders: Factors to Consider During Volatile Markets"
+publisher = "FINRA"
+url = "https://www.finra.org/investors/insights/stop-orders-factors-consider-during-volatile-markets"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Órdenes y ejecución"
+small_cap_note = "Riesgos propios de los stops cuando hay volatilidad."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[finra-extended-hours]
+title = "Extended Hours Trading: Know the Facts"
+publisher = "FINRA"
+url = "https://www.finra.org/investors/insights/extended-hours-trading"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Acciones y mercado"
+small_cap_note = "Fuera del horario regular suele haber menos liquidez y más volatilidad."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[finra-volatility]
+title = "Volatility"
+publisher = "FINRA"
+url = "https://www.finra.org/investors/investing/investing-basics/volatility"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Riesgo"
+small_cap_note = "Qué es la volatilidad y qué mide la beta."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[nyse-hours]
+title = "Holidays & Trading Hours"
+publisher = "NYSE"
+url = "https://www.nyse.com/trade/hours-calendars"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Acciones y mercado"
+small_cap_note = "Horario y festivos oficiales de sus mercados."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sc-candlesticks]
+title = "Introduction to Candlesticks"
+publisher = "StockCharts ChartSchool"
+url = "https://chartschool.stockcharts.com/table-of-contents/chart-analysis/candlestick-charts/introduction-to-candlesticks"
+published_on = 2024-07-18
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Gráficos y datos"
+small_cap_note = "Anatomía de una vela."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sc-trend-lines]
+title = "Trend Lines"
+publisher = "StockCharts ChartSchool"
+url = "https://chartschool.stockcharts.com/table-of-contents/chart-analysis/trend-lines"
+published_on = 2024-06-04
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Gráficos y datos"
+small_cap_note = "Convención de los tres puntos y ejemplos de roturas falsas."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sc-rvol]
+title = "Relative Volume (RVOL)"
+publisher = "StockCharts ChartSchool"
+url = "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-volume-rvol"
+published_on = 2026-09-14
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Gráficos y datos"
+small_cap_note = "Compara el volumen con su propia media."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sc-ta101-3]
+title = "TA 101 – Part 3"
+publisher = "StockCharts ChartSchool"
+url = "https://chartschool.stockcharts.com/table-of-contents/overview/technical-analysis-101/ta-101-part-3"
+published_on = 2024-07-03
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Gráficos y datos"
+small_cap_note = "Por qué el análisis de gráficos falla con poca liquidez o datos sin ajustar."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sc-ta101-9]
+title = "TA 101 – Part 9"
+publisher = "StockCharts ChartSchool"
+url = "https://chartschool.stockcharts.com/table-of-contents/overview/technical-analysis-101/ta-101-part-9"
+published_on = 2026-06-05
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Gráficos y datos"
+small_cap_note = "Máximos y mínimos de una tendencia y ajuste por dividendos."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sc-gaps]
+title = "Gaps and Gap Analysis"
+publisher = "StockCharts ChartSchool"
+url = "https://chartschool.stockcharts.com/table-of-contents/chart-analysis/gaps-and-gap-analysis"
+published_on = 2024-09-25
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Gráficos y datos"
+small_cap_note = "Los huecos casi diarios son típicos de valores con poca negociación."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[qc-research-guide]
+title = "Research Guide"
+publisher = "QuantConnect"
+url = "https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/research-guide"
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Investigación y sesgos"
+small_cap_note = "Sesgos de supervivencia, anticipación y sobreajuste."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[qc-security-master]
+title = "US Equity Security Master"
+publisher = "QuantConnect"
+url = "https://www.quantconnect.com/docs/v2/writing-algorithms/datasets/quantconnect/us-equity-security-master"
+checked_on = 2026-12-28
+level = "advanced"
+topic = "Plataformas"
+small_cap_note = "Splits, dividendos, exclusiones y cambios de ticker. Cobertura declarada por el proveedor."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[qc-home]
+title = "Research, Backtest and Live Trade Your Strategies"
+publisher = "QuantConnect"
+url = "https://www.quantconnect.com/"
+checked_on = 2026-12-28
+level = "advanced"
+topic = "Plataformas"
+small_cap_note = "Página oficial del producto."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[lean-github]
+title = "Lean Algorithmic Trading Engine"
+publisher = "QuantConnect (GitHub)"
+url = "https://github.com/QuantConnect/Lean"
+checked_on = 2026-12-28
+level = "advanced"
+topic = "Plataformas"
+small_cap_note = "Código abierto del motor, con licencia Apache 2.0."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[tv-home]
+title = "TradingView — Track All Markets"
+publisher = "TradingView"
+url = "https://www.tradingview.com/"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Plataformas"
+small_cap_note = "Página oficial del producto."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[tv-disclaimer]
+title = "Disclaimer"
+publisher = "TradingView"
+url = "https://www.tradingview.com/disclaimer/"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Plataformas"
+small_cap_note = "La propia plataforma avisa de que nada de lo publicado es asesoramiento."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[tv-bar-replay]
+title = "Bar Replay: how and why to test a strategy in the past"
+publisher = "TradingView"
+url = "https://www.tradingview.com/support/solutions/43000712747-bar-replay-how-and-why-to-test-a-strategy-in-the-past/"
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Plataformas"
+small_cap_note = "Función para recorrer un gráfico vela a vela."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[ti-home]
+title = "Real-Time AI Stock Scanner with Holly AI Signals"
+publisher = "Trade Ideas"
+url = "https://www.trade-ideas.com/"
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Plataformas"
+small_cap_note = "Página oficial del producto. Contiene afirmaciones comerciales."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[ti-pricing]
+title = "Pricing"
+publisher = "Trade Ideas"
+url = "https://www.trade-ideas.com/pricing/"
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Plataformas"
+small_cap_note = "Planes, y avisos sobre pruebas hipotéticas."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[ti-help]
+title = "Stock Alerts & Screener Filters"
+publisher = "Trade Ideas"
+url = "https://www.trade-ideas.com/help/"
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Plataformas"
+small_cap_note = "Lista de alertas y filtros, incluido el de float."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[ib-paper]
+title = "Paper Trading Account"
+publisher = "Interactive Brokers"
+url = "https://www.interactivebrokers.com/campus/glossary-terms/paper-trading-account/"
+published_on = 2026-10-13
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Plataformas"
+small_cap_note = "Cuenta simulada y sus diferencias con una real."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[ib-paper-limits]
+title = "What are the limitations of the paper trading account?"
+publisher = "Interactive Brokers"
+url = "https://www.interactivebrokers.com/support/faq/content/limitations-paper-trading-account-35807733"
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Plataformas"
+small_cap_note = "Las ejecuciones simuladas solo miran el mejor precio del libro."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[time-darvas-1960]
+title = "Wall Street: $216,000 or $2,000,000?"
+publisher = "TIME"
+url = "https://content.time.com/time/subscriber/article/0,33009,873372,00.html"
+published_on = 1960-12-19
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Metodologías"
+small_cap_note = "Documenta que la fiscalía de Nueva York puso en duda las ganancias del libro."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[ol-darvas]
+title = "How I Made $2,000,000 In The Stock Market"
+publisher = "Open Library"
+url = "https://openlibrary.org/works/OL6662939W"
+checked_on = 2026-12-28
+level = "beginner"
+topic = "Metodologías"
+small_cap_note = "Ficha bibliográfica del libro."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[tv-darvas-script]
+title = "Darvas Box MTF Trend Tracker"
+publisher = "LevelUpTools en TradingView"
+url = "https://www.tradingview.com/script/ygJLhYt4-Darvas-Box-MTF-Trend-Tracker-LevelUp/"
+published_on = 2021-06-11
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Metodologías"
+small_cap_note = "Resumen de terceros de la teoría de las cajas, publicado junto a un producto de pago."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[tv-canslim]
+title = "CANSLIM Overview — The 7 Traits of Big Stock Winners"
+publisher = "GabrielAmadeusLau en TradingView"
+url = "https://www.tradingview.com/chart/STX/5NwMZgSy-CANSLIM-Overview/"
+published_on = 2025-11-09
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Metodologías"
+small_cap_note = "Resumen de terceros, no material oficial."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[oneil-company]
+title = "William O'Neil + Company"
+publisher = "William O'Neil + Company"
+url = "https://www.williamoneil.com/"
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Metodologías"
+small_cap_note = "Página de la empresa. Contiene afirmaciones comerciales de rentabilidad."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[qull-setups]
+title = "3 Timeless Setups That Have Made Me Tens of Millions!"
+publisher = "Qullamaggie (Kristjan Kullamägi)"
+url = "https://qullamaggie.com/my-3-timeless-setups-that-have-made-me-tens-of-millions/"
+published_on = 2021-01-08
+checked_on = 2026-12-28
+level = "advanced"
+topic = "Metodologías"
+small_cap_note = "Reglas contadas en primera persona. El título es una afirmación propia sin auditar."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[qull-faq]
+title = "Frequently Asked Questions"
+publisher = "Qullamaggie (Kristjan Kullamägi)"
+url = "https://qullamaggie.com/faq/"
+published_on = 2021-04-27
+checked_on = 2026-12-28
+level = "advanced"
+topic = "Metodologías"
+small_cap_note = "Incluye pérdidas y saldos declarados por la propia persona."
+rights = "Enlace y resumen propio; no se reproduce el contenido."

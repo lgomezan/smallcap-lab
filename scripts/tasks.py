@@ -170,8 +170,9 @@ def compose(docker: str, *args: str) -> list[str]:
             "-f", str(ROOT / "infra" / "compose.yaml"), *args]  # fmt: skip
 
 
-def migrate(env: Env) -> None:
+def prepare_data(env: Env) -> None:
     run([PY, "-m", "alembic", "upgrade", "head"], cwd=API, env=env)
+    run([PY, "-m", "app.cli", "seed-content"], cwd=API, env=env)
 
 
 # --- Processes ---------------------------------------------------------------------------
@@ -260,7 +261,7 @@ def cmd_dev(args: argparse.Namespace) -> int:
     ensure_dependencies()
     env = base_env()
     ensure_database(env)
-    migrate(env)
+    prepare_data(env)
     with api_server(env, 8000) as api, web_server(env, "dev", 3000, 8000) as web:
         wait_for("http://127.0.0.1:8000/health/ready", api)
         wait_for("http://127.0.0.1:3000/login", web)
@@ -295,7 +296,7 @@ def cmd_user(args: argparse.Namespace) -> int:
     ensure_dependencies()
     env = base_env()
     ensure_database(env)
-    migrate(env)
+    prepare_data(env)
     command = [str(PY), "-m", "app.cli", *args.rest]
     return subprocess.run(command, cwd=API, env=env, check=False).returncode
 
@@ -393,7 +394,7 @@ def run_e2e(report: Report, env: Env) -> None:
     }
     try:
         run([PY, "-m", "app.cli", "recreate-e2e-db"], cwd=API, env=env)
-        migrate(env)
+        prepare_data(env)
         subprocess.run(
             [str(PY), "-m", "app.cli", "create-user", "--role", "admin", "--password-stdin",
              "--email", env["E2E_ADMIN_EMAIL"]],

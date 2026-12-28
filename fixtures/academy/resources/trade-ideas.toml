@@ -1,0 +1,25 @@
+slug = "trade-ideas"
+position = 3
+kind = "platform"
+title = "Trade Ideas"
+category = "Escáner en tiempo real"
+summary = "Servicio que vigila las acciones estadounidenses durante la sesión y avisa cuando una cumple las condiciones elegidas."
+official_url = "https://www.trade-ideas.com/"
+level = "intermediate"
+checked_on = 2026-12-28
+audience = "Personas con experiencia que siguen el mercado durante la sesión."
+uses = [
+  "Crear alertas por precio, volumen, huecos o máximos.",
+  "Filtrar acciones por criterios como precio, float o volumen relativo.",
+  "Ver listas de las acciones con más movimiento.",
+]
+pricing = "El 28/12/2026 anunciaba una cuenta gratuita con 15 minutos de retraso y planes anuales de 1.068 y 2.136 dólares. Comprueba el precio actual en su web."
+limitations = [
+  "Orientado a operar durante el día, un estilo que este curso no enseña.",
+  "Muestra ejemplos seleccionados de señales ganadoras; su propia web avisa de que son ejemplos elegidos.",
+  "Sus pruebas históricas son hipotéticas y cubren unos 64 días, un periodo corto para sacar conclusiones.",
+  "Recibir muchas alertas puede empujar a operar de más.",
+]
+small_caps = "Muchas alertas de subidas fuertes corresponden a acciones pequeñas y poco líquidas. Que aparezcan en un escáner no dice nada sobre la calidad de la empresa ni sobre si podrás vender."
+lesson_slugs = ["liquidez-y-fraude", "tendencia-y-volumen", "sesgos-y-disciplina"]
+source_ids = ["ti-home", "ti-pricing", "ti-help"]

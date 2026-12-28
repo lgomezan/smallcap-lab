@@ -1,0 +1,36 @@
+slug = "nicolas-darvas"
+position = 5
+kind = "person"
+title = "Nicolas Darvas"
+strategy_family = "Seguimiento de tendencia por rupturas"
+summary = "Bailarín profesional que publicó en 1960 un libro sobre su método de «cajas». Las ganancias que dan título al libro fueron cuestionadas por la fiscalía de Nueva York."
+official_url = "https://openlibrary.org/works/OL6662939W"
+level = "beginner"
+checked_on = 2026-12-28
+teachings = [
+  "El precio suele moverse dentro de franjas, que llamó «cajas».",
+  "Prestar atención a acciones que encadenan cajas cada vez más altas.",
+  "Definir de antemano dónde se reconoce el error.",
+]
+observable_rules = [
+  "Una caja se delimita con el máximo y el mínimo de un periodo.",
+  "La señal es que el precio supere el techo de la caja.",
+  "Las cajas apiladas una sobre otra se interpretan como tendencia alcista.",
+]
+discretionary = [
+  "Cuántas sesiones hacen falta para dar por cerrada una caja: cada adaptación usa un número distinto.",
+  "Qué acciones merecen seguimiento.",
+  "Cuánto volumen es suficiente.",
+]
+limitations = [
+  "Las rupturas falsas son frecuentes y cada una supone una pérdida.",
+  "El método se popularizó con unas pocas operaciones de una época concreta.",
+  "Las reglas proceden aquí de un resumen de terceros; para el detalle hay que acudir al libro.",
+]
+unverified_claims = [
+  "El título afirma ganancias de 2 millones de dólares. En diciembre de 1960, TIME informó de que la fiscalía de Nueva York calificó el relato de falso y solo pudo identificar unos 216.000.",
+  "La misma noticia recoge que no se localizaron todas sus cuentas, que la cifra podía ser cierta y que Darvas negó la acusación. No hemos verificado cómo terminó el caso.",
+]
+small_caps = "En una small cap poco líquida, una sola orden puede «romper» una caja sin que signifique nada. Además, un hueco de apertura puede saltarse la salida prevista."
+lesson_slugs = ["tendencia-y-volumen", "gaps-spreads-y-costes", "sesgos-y-disciplina"]
+source_ids = ["ol-darvas", "time-darvas-1960", "tv-darvas-script"]

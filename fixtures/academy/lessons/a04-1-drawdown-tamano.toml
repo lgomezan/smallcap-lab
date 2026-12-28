@@ -1,0 +1,85 @@
+slug = "drawdown-y-perdidas"
+module_code = "A04"
+position = 1
+kind = "lesson"
+title = "Drawdown: lo que cuesta recuperarse"
+summary = "Por qué perder la mitad obliga a doblar el dinero y cómo una mala racha normal puede acabar con una cuenta."
+minutes = 8
+objectives = [
+  "Calcular el drawdown de una serie.",
+  "Calcular la ganancia necesaria para recuperar una pérdida.",
+  "Relacionar el riesgo por operación con las malas rachas.",
+]
+source_ids = ["sec-risk", "finra-volatility"]
+figure = "drawdown"
+takeaways = [
+  "El drawdown mide la caída desde el máximo anterior.",
+  "Cuanto mayor es la pérdida, mucho mayor es la ganancia necesaria para recuperarla.",
+  "Las rachas de pérdidas son normales: el tamaño del riesgo decide si las superas.",
+]
+body = '''
+Toda inversión implica incertidumbre y posibles pérdidas. No se puede eliminar, pero sí decidir **cuánto** daño puede hacerte un error.
+
+### Drawdown
+
+El **drawdown** es la caída desde el máximo que había alcanzado tu dinero hasta el punto más bajo posterior:
+
+**Drawdown = (máximo − mínimo posterior) ÷ máximo**
+
+El *drawdown máximo* es la peor de esas caídas. Dice más sobre lo difícil que es soportar una estrategia que su ganancia final. Una que termina en +40 % tras haber caído un 60 % habría hecho abandonar a casi cualquiera.
+
+### Las pérdidas pesan más
+
+Si pierdes un 10 %, necesitas ganar un 11,1 % para volver al principio, porque partes de una cantidad menor:
+
+| Pérdida | Ganancia necesaria |
+|---|---|
+| 10 % | 11,1 % |
+| 25 % | 33,3 % |
+| 50 % | 100 % |
+| 75 % | 300 % |
+| 90 % | 900 % |
+
+La fórmula es: ganancia = 1 ÷ (1 − pérdida) − 1. Muévela en la figura.
+
+### Las malas rachas llegan
+
+Aunque una estrategia acertara la mitad de las veces, encadenar pérdidas sería normal. En una serie larga de lanzamientos de moneda también salen muchas caras seguidas. Lo que cambia el desenlace es cuánto arriesgas cada vez:
+
+| Riesgo por operación | Capital tras 10 pérdidas seguidas |
+|---|---|
+| 1 % | 90,4 % |
+| 2 % | 81,7 % |
+| 5 % | 59,9 % |
+| 10 % | 34,9 % |
+
+Con un 2 % por operación necesitas un 22 % para recuperarte. Con un 10 %, un 187 %.
+
+### Riesgo no es lo mismo que importe invertido
+
+Comprar 1.000 dólares de una acción no significa arriesgar 1.000 si tienes un plan de salida. Tampoco significa que el plan se cumpla: en la [lección siguiente](/academy/lesson/gaps-spreads-y-costes) verás cómo se calcula el tamaño y qué lo estropea.
+'''
+example = '''
+Una cuenta ficticia pasa por 10.000 → 12.000 → 9.000 → 13.000 dólares.
+
+- El resultado final es +30 %.
+- El drawdown máximo es (12.000 − 9.000) ÷ 12.000 = **25 %**.
+- Desde 9.000 hizo falta un +33,3 % solo para volver a 12.000.
+
+Quien mira únicamente el resultado final no ve la parte difícil.
+'''
+mistake = '''
+Aumentar el tamaño después de perder para «recuperar antes». Es la forma más rápida de convertir una mala racha normal en una pérdida de la que no se vuelve.
+'''
+exercise = '''
+Una cuenta ficticia pasa por 5.000 → 6.000 → 4.200 → 4.800 → 3.900 → 6.300 dólares.
+
+1. ¿Cuál es el drawdown máximo?
+2. ¿Qué ganancia hizo falta desde el punto más bajo para volver a 6.000?
+3. ¿Cuál es el resultado final?
+'''
+solution = '''
+1. Desde 6.000 hasta 3.900: 2.100 ÷ 6.000 = **35 %**. La subida intermedia a 4.800 no lo interrumpe, porque no superó el máximo.
+2. 6.000 ÷ 3.900 − 1 = **53,8 %**.
+3. 6.300 ÷ 5.000 − 1 = **+26 %**.
+'''

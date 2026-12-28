@@ -1,0 +1,72 @@
+slug = "que-es-una-accion"
+module_code = "A01"
+position = 1
+kind = "lesson"
+title = "Qué es una acción"
+summary = "Qué compras exactamente al comprar una acción, de dónde puede venir la ganancia y por qué puedes perderlo todo."
+minutes = 7
+objectives = [
+  "Explicar qué parte de una empresa representa una acción.",
+  "Distinguir empresa, acción y ticker.",
+  "Diferenciar invertir de hacer trading.",
+]
+source_ids = ["sec-stocks", "sec-risk"]
+takeaways = [
+  "Una acción es una parte de la propiedad de una empresa, no un número en una pantalla.",
+  "Se puede ganar por subida de precio o por dividendos; ninguna de las dos cosas está garantizada.",
+  "Si la empresa quiebra, quien tiene acciones ordinarias cobra al final y puede no recibir nada.",
+]
+body = '''
+Una **acción** es una parte de la propiedad de una empresa. Si una compañía está dividida en un millón de acciones y tienes mil, te corresponde una milésima parte.
+
+Las empresas venden acciones para conseguir dinero: abrir otra fábrica, entrar en un país nuevo o desarrollar un producto. A cambio, quien las compra participa en lo que ocurra después, bueno o malo.
+
+### De dónde puede venir la ganancia
+
+- **Subida del precio.** Vendes la acción por más de lo que pagaste.
+- **Dividendos.** La empresa reparte parte de sus beneficios. Muchas compañías pequeñas o en crecimiento no pagan ninguno.
+
+Las acciones ordinarias, que son las más habituales, suelen dar además derecho a votar en la junta de accionistas.
+
+### Qué puedes perder
+
+Todo lo que pagaste por ella. El precio cae cuando el mercado espera menos de la empresa, y a veces cae por motivos ajenos a ella. En una quiebra hay un orden de cobro: primero quienes prestaron dinero, después las acciones preferentes y al final las ordinarias. Con frecuencia, para entonces no queda nada.
+
+### Empresa, acción y ticker
+
+Son tres cosas distintas que se confunden a menudo:
+
+| Concepto | Qué es |
+|---|---|
+| Empresa | La organización que vende productos o servicios |
+| Acción | Una parte de la propiedad de esa empresa |
+| Ticker | El código corto con el que se negocia en una bolsa |
+
+El ticker **puede cambiar**, y un código que hoy usa una empresa puede haber pertenecido antes a otra. Al investigar el pasado hay que seguir a la empresa y no solo a sus letras.
+
+### Invertir y hacer trading
+
+*Invertir* suele significar comprar una parte de un negocio y mantenerla años. *Hacer trading* significa buscar movimientos de precio en plazos más cortos: días, horas o minutos. El trading exige más operaciones, y cada operación tiene costes y nuevas ocasiones de equivocarse. Un plazo corto no hace que el riesgo sea menor.
+'''
+example = '''
+La empresa ficticia **Faro Norte** tiene 1.000.000 de acciones. Compras 500 a 4 dólares: pagas 2.000 dólares y te corresponde el 0,05 % de la empresa.
+
+- Si el precio sube a 5 dólares, tus acciones valen 2.500. La ganancia solo existe de verdad cuando vendes, y antes de restar costes.
+- Si baja a 1 dólar, valen 500. Has perdido 1.500 dólares, el 75 %.
+- Si Faro Norte quiebra y no queda dinero tras pagar sus deudas, valen 0.
+'''
+mistake = '''
+Pensar que una acción de 2 dólares es «barata» y una de 200 es «cara». El precio de una acción no dice cuánto vale la empresa: falta saber en cuántas partes está dividida. Lo verás en [Capitalización: el tamaño de una empresa](/academy/lesson/capitalizacion).
+'''
+exercise = '''
+Una empresa ficticia tiene 8.000.000 de acciones y tú tienes 2.000, compradas a 3 dólares.
+
+1. ¿Qué porcentaje de la empresa tienes?
+2. ¿Cuánto has perdido si el precio baja a 1,80 dólares?
+3. ¿Cuál es la pérdida máxima posible?
+'''
+solution = '''
+1. 2.000 ÷ 8.000.000 = 0,00025, es decir, el **0,025 %**.
+2. 2.000 × (3 − 1,80) = **2.400 dólares**, el 40 % de lo que pagaste.
+3. Los **6.000 dólares** que pagaste, si la acción llega a valer cero.
+'''
