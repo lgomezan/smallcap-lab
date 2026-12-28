@@ -17,7 +17,7 @@ Empresas (CIK): Apple (320193), la antigua Bed Bath & Beyond (886158), la antigu
 | El contacto no se guarda con las respuestas | PASS | Ninguna aparición en los archivos |
 | Documentos con fecha anterior a su publicación | **FAIL, corregido** | 173 borradores y cartas se habrían enseñado antes de tiempo. Ya no se muestran |
 | Verlos en la web | NOT RUN | No hay página |
-| `./scripts/check.sh` tras la corrección | En curso | |
+| `./scripts/check.sh` tras la corrección | PASS | 12 de 12 a la primera; 388 tests de API, 5 más |
 | CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
 
 ## Datos con licencia personal (ADR-068) — 2026-12-28
