@@ -321,6 +321,14 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - Los dos salen de los mismos datos. Incluyen los intentos fallidos y cuántos resultados se han visto, también los borrados.
 - Si la fuente no permite redistribuir sus datos, la descarga de cada backtest, que contiene precios, se rechaza.
 
+## ADR de datos reales (2026-12-28)
+
+### ADR-067 · Exclusiones sin importe conocido (propuesta, sin programar)
+- El motor se detiene si no sabe cuánto se cobró en una exclusión. Sharadar solo da un importe por acción en las compras en efectivo.
+- Propuesta: un supuesto elegido en la estrategia y visible en el resultado y el informe, con cero como valor inicial por prudencia, y el último precio como comparación. Nunca se presentaría como un dato.
+- Descartado: usar el último precio en silencio. Suele favorecer el resultado, porque muchas exclusiones acaban valiendo mucho menos.
+- **Requiere autorización del propietario.** Hasta entonces el motor sigue deteniéndose.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

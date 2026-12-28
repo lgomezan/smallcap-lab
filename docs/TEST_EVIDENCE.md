@@ -17,7 +17,7 @@ Mismo entorno cloud. **Todos los datos son sintéticos: ningún resultado dice n
 | `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
 | Estrategia completa en LEAN; varias personas a la vez | NOT RUN | |
 | Datos reales | NOT RUN | No hay proveedor |
-| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Pull Request 12 |
 
 ### QA-01 a QA-15 del PRD
 
