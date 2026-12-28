@@ -120,8 +120,9 @@ def ensure_dependencies() -> None:
 def _install_python(lock: Path) -> None:
     if not PY.exists():
         run([sys.executable, "-m", "venv", VENV])
+    # Ready-made packages only: compiling one can take an hour and needs tools nobody has.
     run([PY, "-m", "pip", "install", "--quiet", "--disable-pip-version-check",
-         "--require-hashes", "-r", lock])  # fmt: skip
+         "--only-binary", ":all:", "--require-hashes", "-r", lock])  # fmt: skip
 
 
 def _install_once(stamp: Path, lock: Path, message: str, install: object) -> None:

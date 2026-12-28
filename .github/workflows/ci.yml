@@ -34,6 +34,7 @@ jobs:
     timeout-minutes: 30
     env:
       SCL_DATABASE_URL: postgresql+psycopg://postgres:root@127.0.0.1:5432/smallcaplab
+      PIP_VERBOSE: "1" # says which package it is installing
     steps:
       - uses: actions/checkout@v6
       - uses: actions/setup-python@v6
@@ -47,6 +48,7 @@ jobs:
           Get-Service postgresql* | Set-Service -StartupType Manual -PassThru | Start-Service
           & "$env:PGBIN\psql.exe" -h 127.0.0.1 -U postgres -c "CREATE DATABASE smallcaplab"
       - run: .\scripts\dev.ps1 --smoke
+        timeout-minutes: 10
         shell: powershell
       - run: npx playwright install chromium
       - run: .\scripts\check.ps1
