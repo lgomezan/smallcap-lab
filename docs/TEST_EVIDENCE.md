@@ -18,7 +18,7 @@ Empresas (CIK): Apple (320193), la antigua Bed Bath & Beyond (886158), la antigu
 | Documentos con fecha anterior a su publicación | **FAIL, corregido** | 173 borradores y cartas se habrían enseñado antes de tiempo. Ya no se muestran |
 | Repetir la descarga en línea | PASS | 4 de 4: ningún documento nuevo, cambiado ni desaparecido |
 | Verlos en la web (ADR-069) | PASS | Revisado con las cuatro empresas, en ordenador y móvil; prueba de navegador con documentos inventados |
-| Comprobación completa con la página | En curso | |
+| Comprobación completa con la página | PASS | 12 de 12 al segundo intento: en el primero, una prueba buscaba una frase que ya había cambiado |
 | `./scripts/check.sh` tras la corrección | PASS | 12 de 12 a la primera; 388 tests de API, 5 más |
 | CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
 

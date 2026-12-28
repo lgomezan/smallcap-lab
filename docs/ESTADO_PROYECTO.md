@@ -317,7 +317,7 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 No hay ninguna dirección pública. Opciones:
 
 1. **GitHub Codespaces (preparado):** pasos en `README.md`. Dirección privada, con cuota gratuita limitada. Falta que el propietario lo abra por primera vez.
-2. **Entorno de pruebas alojado (sin contratar ni probar):** tres piezas (web Next.js, API Python y PostgreSQL gestionado), con HTTPS, `SCL_ENV=production`, `SCL_COOKIE_SECURE=true` y registro cerrado. Requiere elegir proveedor y aprobar el coste.
+2. **Entorno de pruebas alojado (sin contratar ni probar):** tres piezas (web Next.js, API Python y PostgreSQL gestionado), con HTTPS, `SCL_ENV=production`, `SCL_COOKIE_SECURE=true` y registro cerrado. Requiere elegir proveedor y aprobar el coste: comparación en `docs/ALOJAMIENTO.md`.
 3. **En un ordenador propio**, con el README.
 
 ## Decisiones que necesita el propietario
