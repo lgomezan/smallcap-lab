@@ -44,6 +44,8 @@ test("todas las lecciones publicadas se abren desde el mapa", async ({ page }) =
   let opened = 0;
   for (const path of paths) {
     await page.goto(path);
+    // The list arrives after the page shell: reading it earlier finds nothing on a slow machine.
+    await expect(page.getByRole("link", { name: "Empezar el módulo" })).toBeVisible();
     const lessons = await page
       .locator('main ol a[href^="/academy/lesson/"]')
       .evaluateAll((links) => links.map((a) => [a.getAttribute("href")!, a.textContent!] as const));
