@@ -2,6 +2,21 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## Datos con licencia personal (ADR-068) — 2026-12-28
+
+Con los datos sintéticos marcados, solo durante la prueba, como si fueran comprados.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS | 12 de 12 a la primera |
+| · API con PostgreSQL real (pytest) | PASS | 383 tests, 4 más. Incluye aplicar y revertir la migración `0013` |
+| · Navegador (Playwright), escritorio y móvil | PASS | Sin recorrido propio: la web no cambia |
+| Sin titular, nadie ve los datos | PASS | |
+| Con titular, solo esa cuenta | PASS | Otra cuenta y un administrador reciben 404 en mercado, calidad, screener y casos, y no pueden lanzar backtests |
+| Al retirar al titular | PASS | Se cierran sus resultados, y un backtest en cola termina sin resultado |
+| Datos comprados de verdad | NOT RUN | No hay proveedor |
+| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
+
 ## Exclusiones sin importe conocido (ADR-067) — 2026-12-28
 
 Con datos sintéticos.
