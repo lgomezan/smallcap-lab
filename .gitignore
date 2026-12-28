@@ -1,0 +1,40 @@
+# Secrets and runtime configuration
+.env
+.env.*
+!.env.example
+**/.env
+**/.env.*
+!**/.env.example
+*.pem
+*.key
+
+# Python
+__pycache__/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.venv/
+*.py[cod]
+*.egg-info/
+
+# JS
+node_modules/
+.next/
+*.tsbuildinfo
+coverage/
+playwright-report/
+test-results/
+
+# Market data, private artifacts, databases
+data/
+*.parquet
+*.duckdb
+*.sqlite3
+backtest-results/
+private/
+
+# OS/editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

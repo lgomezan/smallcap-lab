@@ -1,0 +1,13 @@
+{
+  "name": "smallcap-lab",
+  "private": true,
+  "engines": { "node": ">=20.19" },
+  "workspaces": ["apps/web", "packages/contracts", "tests/e2e"],
+  "scripts": {
+    "generate": "npm run generate -w @scl/contracts",
+    "format": "prettier --write apps packages tests/e2e",
+    "format:check": "prettier --check apps packages tests/e2e"
+  },
+  "devDependencies": { "prettier": "3.10.3" },
+  "overrides": { "playwright-core": "1.63.0" }
+}

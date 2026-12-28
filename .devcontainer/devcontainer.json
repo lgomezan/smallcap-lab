@@ -1,0 +1,19 @@
+// GitHub Codespaces: entorno de pruebas personal en el navegador. Ver README.md.
+{
+  "name": "SmallCap Lab",
+  "build": { "dockerfile": "Dockerfile" },
+  "remoteUser": "vscode",
+  "hostRequirements": { "cpus": 2 },
+  "containerEnv": {
+    "SCL_DATABASE_URL": "postgresql+psycopg://scl@127.0.0.1:5432/smallcaplab"
+  },
+  "postStartCommand": "sudo service postgresql start",
+  // Arranca la aplicación al abrir el Codespace. Los puertos son privados: solo los ve su dueño.
+  "postAttachCommand": "./scripts/dev.sh",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "SmallCap Lab (web)", "onAutoForward": "notify" },
+    "8000": { "label": "API", "onAutoForward": "silent" },
+    "5432": { "label": "PostgreSQL", "onAutoForward": "ignore" }
+  }
+}

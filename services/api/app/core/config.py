@@ -1,0 +1,54 @@
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal, Self
+
+from pydantic import Field, model_validator
+from pydantic_settings import BaseSettings, SettingsConfigDict
+
+REPO_ROOT = Path(__file__).resolve().parents[4]
+
+
+class Settings(BaseSettings):
+    """Runtime configuration. Real environment variables win over the root .env file."""
+
+    model_config = SettingsConfigDict(
+        env_prefix="SCL_", env_file=REPO_ROOT / ".env", extra="ignore", hide_input_in_errors=True
+    )
+
+    env: Literal["local", "test", "production"] = "local"
+    database_url: str = Field(description="postgresql+psycopg://user:password@host:port/db")
+    web_origins: str = "http://localhost:3000,http://127.0.0.1:3000"
+    registration_enabled: bool = False
+    cookie_secure: bool = False
+
+    session_absolute_days: int = Field(default=14, ge=1, le=90)
+    session_idle_hours: int = Field(default=72, ge=1)
+
+    auth_window_minutes: int = Field(default=15, ge=1)
+    auth_max_attempts_per_email: int = Field(default=10, ge=1)
+    auth_max_attempts_per_ip: int = Field(default=30, ge=1)
+
+    @property
+    def allowed_origins(self) -> frozenset[str]:
+        return frozenset(o.strip().rstrip("/") for o in self.web_origins.split(",") if o.strip())
+
+    @property
+    def session_cookie_name(self) -> str:
+        # The __Host- prefix makes browsers enforce Secure, Path=/ and no Domain.
+        return "__Host-scl_session" if self.cookie_secure else "scl_session"
+
+    @model_validator(mode="after")
+    def _production_is_strict(self) -> Self:
+        if self.env == "production":
+            if not self.cookie_secure:
+                raise ValueError("SCL_COOKIE_SECURE must be true in production")
+            if not self.allowed_origins or any(
+                not o.startswith("https://") for o in self.allowed_origins
+            ):
+                raise ValueError("SCL_WEB_ORIGINS must list only https:// origins in production")
+        return self
+
+
+@lru_cache
+def get_settings() -> Settings:
+    return Settings()  # database_url comes from the environment

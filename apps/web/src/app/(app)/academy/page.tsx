@@ -1,0 +1,57 @@
+import type { Metadata } from "next";
+import { Notice, PageHeader, Tag } from "@/components/ui";
+import type { AcademyModule } from "@/lib/api/types";
+import { serverApi, unwrap } from "@/lib/api/server";
+
+export const metadata: Metadata = { title: "Academy" };
+
+const STAGES: { release: AcademyModule["planned_release"]; title: string; status: string }[] = [
+  { release: "E1", title: "Fundamentos", status: "Próximamente" },
+  { release: "E2", title: "Investigar el mercado", status: "Más adelante" },
+  { release: "E3", title: "Probar estrategias", status: "Más adelante" },
+];
+
+export default async function AcademyPage() {
+  const academy = unwrap(await (await serverApi()).GET("/api/v1/academy/modules"));
+
+  return (
+    <>
+      <PageHeader title="Academy">
+        Doce módulos para pasar de no saber qué es una acción a evaluar una estrategia con espíritu
+        crítico.
+      </PageHeader>
+      {academy.published_modules === 0 && (
+        <Notice>
+          Todavía no hay ninguna lección publicada. Este es el temario previsto; los módulos se
+          podrán abrir cuando su contenido esté escrito y revisado.
+        </Notice>
+      )}
+      <div className="mt-10 space-y-12">
+        {STAGES.map(({ release, title, status }) => (
+          <section key={release} aria-labelledby={`stage-${release}`}>
+            <h2 id={`stage-${release}`} className="text-xl">
+              {title}
+            </h2>
+            <ol className="mt-4 border-l border-line-strong">
+              {academy.modules
+                .filter((module) => module.planned_release === release)
+                .map((module) => (
+                  <li
+                    key={module.code}
+                    className="flex flex-wrap items-baseline gap-x-5 gap-y-1 border-b border-line py-4 pl-5 last:border-b-0"
+                  >
+                    <span className="font-mono text-sm text-accent">{module.code}</span>
+                    <span className="min-w-0 flex-1 basis-56">
+                      <span className="block font-medium">{module.title}</span>
+                      <span className="block text-sm text-muted">{module.summary}</span>
+                    </span>
+                    <Tag>{module.published ? "Publicado" : status}</Tag>
+                  </li>
+                ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </>
+  );
+}

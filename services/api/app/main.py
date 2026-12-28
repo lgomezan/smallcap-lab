@@ -1,0 +1,39 @@
+from fastapi import FastAPI
+from fastapi.routing import APIRoute
+
+from app import __version__
+from app.core.config import get_settings
+from app.core.errors import install_error_handlers
+from app.core.logging import configure_logging
+from app.core.middleware import RequestContextMiddleware
+from app.modules.identity.router import router as identity_router
+from app.modules.learning.router import router as learning_router
+from app.modules.system.router import health_router
+from app.modules.system.router import router as system_router
+
+
+def _operation_id(route: APIRoute) -> str:
+    return route.name
+
+
+def create_app() -> FastAPI:
+    settings = get_settings()
+    configure_logging()
+    public_docs = settings.env != "production"
+    app = FastAPI(
+        title="SmallCap Lab API",
+        version=__version__,
+        openapi_url="/openapi.json" if public_docs else None,
+        docs_url="/docs" if public_docs else None,
+        redoc_url=None,
+        generate_unique_id_function=_operation_id,
+    )
+    install_error_handlers(app)
+    app.add_middleware(RequestContextMiddleware, allowed_origins=settings.allowed_origins)
+    app.include_router(health_router)
+    for router in (system_router, identity_router, learning_router):
+        app.include_router(router, prefix="/api/v1")
+    return app
+
+
+app = create_app()

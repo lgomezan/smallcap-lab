@@ -1,0 +1,59 @@
+import type { ExperienceLevel, Goal, Role } from "./api/types";
+
+export const ROLE_LABELS: Record<Role, string> = {
+  learner: "Aprendiz",
+  researcher: "Investigador/a",
+  admin: "Administración",
+};
+
+export const LEVEL_LABELS: Record<ExperienceLevel, { label: string; hint: string }> = {
+  none: { label: "Empiezo desde cero", hint: "Nunca he comprado ni analizado una acción." },
+  basic: { label: "Conozco lo básico", hint: "Sé qué es una acción, un ticker y una orden." },
+  intermediate: { label: "Ya analizo gráficos", hint: "Entiendo velas, volumen y tendencias." },
+  advanced: { label: "Tengo experiencia", hint: "He operado o he probado estrategias." },
+};
+
+export const GOAL_LABELS: Record<Goal, string> = {
+  understand_market: "Entender cómo funciona el mercado",
+  read_charts: "Aprender a leer gráficos",
+  manage_risk: "Gestionar el riesgo",
+  research_history: "Investigar casos históricos",
+  test_strategies: "Poner a prueba estrategias",
+};
+
+export function weeklyTimeLabel(minutes: number): string {
+  if (minutes < 60) return `${minutes} min a la semana`;
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  return `${hours} h${rest ? ` ${rest} min` : ""} a la semana`;
+}
+
+const dateTime = new Intl.DateTimeFormat("es-ES", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "UTC",
+});
+const date = new Intl.DateTimeFormat("es-ES", { dateStyle: "long", timeZone: "UTC" });
+
+export const formatDateTime = (iso: string) => `${dateTime.format(new Date(iso))} UTC`;
+export const formatDate = (iso: string) => date.format(new Date(iso));
+
+/** Short, readable name for a browser session; falls back to an honest "unknown". */
+export function describeUserAgent(userAgent: string): string {
+  const browser =
+    [
+      ["Edg/", "Edge"],
+      ["Firefox/", "Firefox"],
+      ["Chrome/", "Chrome"],
+      ["Safari/", "Safari"],
+    ].find(([token]) => userAgent.includes(token!))?.[1] ?? "Navegador desconocido";
+  const system = [
+    ["Android", "Android"],
+    ["iPhone", "iPhone"],
+    ["iPad", "iPad"],
+    ["Windows", "Windows"],
+    ["Mac OS", "macOS"],
+    ["Linux", "Linux"],
+  ].find(([token]) => userAgent.includes(token!))?.[1];
+  return system ? `${browser} en ${system}` : browser;
+}
