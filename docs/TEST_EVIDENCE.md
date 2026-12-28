@@ -14,7 +14,7 @@ Con datos sintéticos.
 | · Navegador (Playwright), escritorio y móvil | PASS | No hay recorrido propio para la opción nueva: se comprueba en el formulario y en la API |
 | Lo anunciado gana al supuesto; cero, último precio tras un split y detención | PASS | Resultados calculados a mano |
 | El supuesto aparece en los avisos y en las operaciones | PASS | |
-| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Pull Request 13 |
 
 ## E3.4 — 2026-12-28
 

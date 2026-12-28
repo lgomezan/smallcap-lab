@@ -347,4 +347,4 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E3.2 Motor de backtest | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.3 |
 | 2026-12-28 | E3.3 Resultados de los backtests | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.4 |
 | 2026-12-28 | E3.4 Prueba final, robustez e informes | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decisión del propietario |
-| 2026-12-28 | Comparación de proveedores y exclusiones sin importe (ADR-067) | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Decidir quién verá los datos |
+| 2026-12-28 | Comparación de proveedores y exclusiones sin importe (ADR-067) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decidir quién verá los datos |
