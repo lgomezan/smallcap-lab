@@ -10,7 +10,9 @@ import { formatDateTime } from "@/lib/labels";
 import { leaveTo } from "@/lib/leave";
 import { useHydrated } from "@/lib/use-hydrated";
 import { LessonView } from "../academy/lesson-view";
+import { QuizReview } from "../academy/quiz-review";
 import { ResourceView } from "../academy/resource-view";
+import { TermView } from "../academy/term-view";
 import { Button, FormError, Tag } from "../ui";
 import { FieldInput, type Value } from "./field-input";
 import { cleanContent, fieldLabel, FIELDS } from "./fields";
@@ -20,11 +22,11 @@ const STATES = { draft: "Borrador", published: "Publicada", retired: "Retirada" 
 export function ContentEditor({
   initial,
   sources,
-  lessons,
+  items,
 }: {
   initial: ItemDetail;
   sources: Source[];
-  lessons: ItemSummary[];
+  items: ItemSummary[];
 }) {
   const router = useRouter();
   const hydrated = useHydrated();
@@ -125,8 +127,13 @@ export function ContentEditor({
   const change = (name: string, value: Value) =>
     setContent((current) => ({ ...current, [name]: value }) as Content);
 
-  const publicPath =
-    item.kind === "lesson" ? `/academy/lesson/${item.slug}` : `/academy/resources/${item.slug}`;
+  const publicPath = {
+    lesson: `/academy/lesson/${item.slug}`,
+    platform: `/academy/resources/${item.slug}`,
+    person: `/academy/resources/${item.slug}`,
+    term: `/glossary/${item.slug}`,
+    quiz: `/academy/checkpoint/${item.module_code}`,
+  }[item.kind];
   const clean = cleanContent(content);
   const cited = sources.filter((source) => clean.source_ids.includes(source.id));
 
@@ -192,9 +199,17 @@ export function ContentEditor({
         <section aria-label="Vista previa">
           <h2 className="text-3xl">{clean.title || "Sin título"}</h2>
           <p className="mt-3 mb-8 max-w-prose text-muted">{clean.summary}</p>
-          {clean.kind === "lesson" ? (
-            <LessonView content={clean} sources={cited} />
-          ) : (
+          {clean.kind === "lesson" && <LessonView content={clean} sources={cited} />}
+          {clean.kind === "term" && <TermView content={clean} sources={cited} />}
+          {clean.kind === "quiz" && (
+            <QuizReview
+              questions={clean.questions.map((question) => ({
+                ...question,
+                lesson: items.find((other) => other.slug === question.lesson_slug),
+              }))}
+            />
+          )}
+          {(clean.kind === "platform" || clean.kind === "person") && (
             <ResourceView content={clean} sources={cited} />
           )}
         </section>
@@ -206,7 +221,7 @@ export function ContentEditor({
               field={field}
               value={(content as unknown as Record<string, Value>)[field.name]}
               sources={sources}
-              lessons={lessons}
+              items={items}
               onChange={(value) => change(field.name, value)}
             />
           ))}

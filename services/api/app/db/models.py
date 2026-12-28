@@ -3,7 +3,7 @@
 from app.db.base import Base
 from app.modules.content.models import ContentItem, ContentVersion, KnowledgeSource
 from app.modules.identity.models import AuthAttempt, User, UserSession
-from app.modules.learning.models import LearnerProfile
+from app.modules.learning.models import LearnerProfile, LessonProgress, QuizAttempt
 
 __all__ = [
     "AuthAttempt",
@@ -12,6 +12,8 @@ __all__ = [
     "ContentVersion",
     "KnowledgeSource",
     "LearnerProfile",
+    "LessonProgress",
+    "QuizAttempt",
     "User",
     "UserSession",
 ]

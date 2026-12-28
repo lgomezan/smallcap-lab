@@ -1,0 +1,48 @@
+slug = "test-a04"
+module_code = "A04"
+position = 1
+kind = "quiz"
+title = "Test: Riesgo y sesgos"
+summary = "Seis preguntas sobre pérdidas, tamaño de posición y errores al investigar. Los datos son inventados."
+
+[[questions]]
+prompt = "Una cuenta ficticia pasa por 8.000 → 10.000 → 7.000 → 9.000 → 6.000 → 11.000 dólares. ¿Cuál es el drawdown máximo?"
+options = ["El 25 %", "El 30 %", "No hay, porque termina ganando", "El 40 %"]
+correct = 3
+rationale = "Desde el máximo de 10.000 hasta 6.000: 4.000 ÷ 10.000 = 40 %. La subida a 9.000 no lo interrumpe, porque no superó ese máximo."
+lesson_slug = "drawdown-y-perdidas"
+
+[[questions]]
+prompt = "Has perdido el 50 % de tu dinero. ¿Cuánto tienes que ganar para volver al principio?"
+options = ["Un 50 %", "Un 100 %", "Un 75 %", "Un 150 %"]
+correct = 1
+rationale = "Si 1.000 bajan a 500, hay que ganar otros 500 partiendo de 500: el 100 %."
+lesson_slug = "drawdown-y-perdidas"
+
+[[questions]]
+prompt = "Aceptas perder 50 dólares en una acción ficticia. Compras a 4,00 y saldrías en 3,75. ¿Cuántas acciones te permite la fórmula?"
+options = ["200", "12", "50", "1.250"]
+correct = 0
+rationale = "Arriesgas 0,25 dólares por acción: 50 ÷ 0,25 = 200 acciones, es decir, 800 dólares invertidos."
+lesson_slug = "gaps-spreads-y-costes"
+
+[[questions]]
+prompt = "Con esas 200 acciones a 4,00 y el stop en 3,75, la acción abre al día siguiente en 3,00. ¿Cuánto pierdes, aproximadamente?"
+options = ["50 dólares, porque el stop lo garantiza", "100 dólares", "200 dólares"]
+correct = 2
+rationale = "El stop se activa, pero se vende cerca de 3,00: 200 × (4,00 − 3,00) = 200 dólares, cuatro veces lo previsto."
+lesson_slug = "gaps-spreads-y-costes"
+
+[[questions]]
+prompt = "Alguien prueba una idea solo con las empresas que cotizan hoy. ¿Qué problema tiene?"
+options = ["Ninguno, son las que se pueden comprar", "Sesgo de supervivencia: faltan las que quebraron o fueron excluidas", "Que hay demasiados datos", "Sesgo de confirmación"]
+correct = 1
+rationale = "Las que desaparecieron se llevan consigo muchas de las peores pérdidas, así que el resultado parece mejor de lo que fue."
+lesson_slug = "sesgos-y-disciplina"
+
+[[questions]]
+prompt = "Después de probar 80 combinaciones de parámetros, la mejor gana un 45 % anual en los mismos datos. ¿Qué es lo más razonable?"
+options = ["Usarla ya con dinero real", "Probar otras 80 por si hay una mejor", "Publicar solo ese resultado", "Sospechar sobreajuste y comprobarla con datos que no se usaron"]
+correct = 3
+rationale = "Entre muchos intentos, alguno sale bien por casualidad. Solo los datos reservados indican si la regla sirve para algo más que para describir el pasado."
+lesson_slug = "sesgos-y-disciplina"

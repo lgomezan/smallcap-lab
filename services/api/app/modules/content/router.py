@@ -1,7 +1,7 @@
 import uuid
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, Path
+from fastapi import APIRouter, Depends, Path, Query
 
 from app.core.errors import error_responses
 from app.db.session import Db
@@ -10,6 +10,7 @@ from app.modules.content.schemas import (
     SLUG,
     CourseOut,
     DraftUpdate,
+    GlossaryPage,
     ItemCreate,
     ItemDetail,
     ItemSummary,
@@ -19,6 +20,7 @@ from app.modules.content.schemas import (
     ResourceOut,
     SourceIn,
     SourceOut,
+    TermOut,
     VersionOut,
     VersionRef,
 )
@@ -48,6 +50,23 @@ def get_course(module_code: ModuleCode, identity: CurrentIdentity, db: Db) -> Co
 @router.get("/lessons/{slug}", responses=error_responses(401, 404, 422))
 def get_lesson(slug: SlugPath, identity: CurrentIdentity, db: Db) -> LessonOut:
     return service.get_lesson(db, slug, {m.code: m.title for m in curriculum.PLAN})
+
+
+@router.get("/glossary", tags=["glossary"], responses=error_responses(401, 422))
+def search_glossary(
+    identity: CurrentIdentity,
+    db: Db,
+    q: Annotated[str, Query(max_length=80)] = "",
+    limit: Annotated[int, Query(ge=1, le=200)] = 200,
+    offset: Annotated[int, Query(ge=0, le=10_000)] = 0,
+) -> GlossaryPage:
+    found = service.search_glossary(db, q)
+    return GlossaryPage(items=found[offset : offset + limit], total=len(found))
+
+
+@router.get("/glossary/{slug}", tags=["glossary"], responses=error_responses(401, 404, 422))
+def get_term(slug: SlugPath, identity: CurrentIdentity, db: Db) -> TermOut:
+    return service.get_term(db, slug)
 
 
 @router.get("/academy/resources", responses=error_responses(401))

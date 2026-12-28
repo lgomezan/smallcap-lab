@@ -29,3 +29,13 @@ export async function login(page: Page, account: Account) {
   await page.goto("/login");
   await submit(page, account, "Iniciar sesión");
 }
+
+/** Picks the same position in every question and submits. */
+export async function answerQuiz(page: Page, position: number) {
+  const submit = page.getByRole("button", { name: "Corregir el test" });
+  await expect(submit).toBeEnabled();
+  for (const question of await page.locator("main fieldset").all())
+    await question.getByRole("radio").nth(position).check();
+  await submit.click();
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(/^\d de \d aciertos$/);
+}

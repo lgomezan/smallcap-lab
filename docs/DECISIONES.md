@@ -59,6 +59,18 @@ Solicitado por el propietario. Reutiliza `scripts/dev` en un único contenedor c
 ### ADR-017 · Figuras de las lecciones
 Seis figuras interactivas escritas como componentes; el contenido solo puede elegir una de esa lista. La aritmética está en `lib/figures.ts` y sus tests comprueban los mismos números que imprimen las lecciones. Datos inventados, con etiqueta `SINTÉTICO/DEMO`. Las velas distinguen subida y bajada por relleno, no por color, y tienen tabla de datos.
 
+## ADRs de E1.3 (2026-12-28)
+
+### ADR-018 · Glosario y tests como contenido editorial
+Son dos tipos más de `content_items` (`term` y `quiz`), con el mismo ciclo de borrador, publicación e historial. Hay como máximo un test por módulo, garantizado por la base de datos. Un test se publica con 4 a 8 preguntas completas; cada una enlaza la lección que la explica, que es donde están las fuentes. Los enlaces entre términos funcionan en los dos sentidos.
+
+### ADR-019 · Progreso e intentos
+- `lesson_progress` guarda una fila por persona y lección abierta. Abrir una lección la deja *en curso*; solo quien estudia la marca como completada, y puede quitar la marca. El sistema no puede verificar que se haya hecho el ejercicio: es una declaración propia.
+- `quiz_attempts` no se modifica nunca y apunta a la versión exacta del test, así que un resultado antiguo se lee igual aunque el test cambie después.
+- El servidor corrige. Las respuestas correctas no se envían antes de responder y la API ignora cualquier puntuación que mande el navegador. Máximo 30 intentos por hora y persona, también con peticiones simultáneas. Tras un intento sí se ven las soluciones: es una herramienta de estudio, no un examen.
+- Un módulo está completado con todas sus lecciones hechas y el test respondido una vez. No hay nota de corte porque el PRD no la define. El porcentaje cuenta solo lecciones publicadas; publicar más lo reduce.
+- «Qué repasar» sale de los fallos del último intento de cada test. La competencia que mide cada pregunta es su lección.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |
@@ -66,5 +78,5 @@ Seis figuras interactivas escritas como componentes; el contenido solo puede ele
 | Recuperar contraseña | PRD E1-P01 la pide; el plan de E1.1 no la incluye y exige un servicio de correo | No implementada; la pantalla lo dice y existe `reset-password` por consola. **Requiere decisión del propietario** sobre el correo |
 | Secciones futuras en el menú | `PROMPT_MAESTRO` admite mostrarlas desactivadas; PRD §3 pide que no aparezcan | Prevalece el PRD: solo aparece lo que funciona |
 | Buscador de la cabecera | PRD §3 lo pide; aún no hay nada que buscar | Aplazado hasta que haya contenido |
-| Guardar el avance de una lección | PRD E1-P05 lo incluye; el plan lo asigna a E1.3 | Prevalece el plan: E1.2 no guarda avance y el inicio lo dice |
+| Guardar el avance de una lección | PRD E1-P05 lo incluye; el plan lo asigna a E1.3 | Prevalece el plan: resuelto en E1.3 |
 | `git push` y Pull Request | `CLAUDE.md` exige aprobación | Autorizados por el propietario en la petición de E1.1 |

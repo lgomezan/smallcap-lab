@@ -10,8 +10,15 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy.orm import Session
 
-from app.modules.content.schemas import LessonContent, PersonContent, PlatformContent
+from app.modules.content.schemas import (
+    LessonContent,
+    PersonContent,
+    PlatformContent,
+    QuizContent,
+    TermContent,
+)
 from app.modules.content.seed import ACADEMY, read_items, read_sources, seed
+from app.modules.content.service import fold
 from app.modules.identity.models import Role, User
 
 MakeUser = Callable[..., User]
@@ -197,8 +204,35 @@ def test_shipped_academy_meets_the_e12_scope() -> None:
             assert 5 <= content.minutes <= 12
             text = "\n".join((content.body, content.example, content.mistake, content.exercise))
             assert set(re.findall(r"\(/academy/lesson/([^)]+)\)", text)) <= slugs
-        else:
+        elif not isinstance(content, QuizContent):
             assert set(content.lesson_slugs) <= slugs
+
+
+def test_shipped_glossary_has_no_loose_ends() -> None:
+    items = read_items()
+    terms = {i.slug: i.content for i in items if isinstance(i.content, TermContent)}
+    lessons = {i.slug for i in items if isinstance(i.content, LessonContent)}
+    assert len(terms) >= 40
+    names = [fold(name) for t in terms.values() for name in (t.title, *t.aliases)]
+    assert sorted(names) == sorted(set(names)), "two entries claim the same name"
+    for slug, term in terms.items():
+        assert term.related_slugs, slug
+        assert term.lesson_slugs, slug
+        assert set(term.related_slugs) <= set(terms) - {slug}, slug
+    assert {s for t in terms.values() for s in t.lesson_slugs} == lessons
+
+
+def test_shipped_quizzes_cover_every_lesson() -> None:
+    items = read_items()
+    quizzes = {i.module_code: i.content for i in items if isinstance(i.content, QuizContent)}
+    assert set(quizzes) == {"A01", "A02", "A03", "A04"}
+    for code, quiz in quizzes.items():
+        module = {
+            i.slug for i in items if isinstance(i.content, LessonContent) and i.module_code == code
+        }
+        assert {q.lesson_slug for q in quiz.questions} == module, code
+        # The position of the right answer must not give it away.
+        assert len({q.correct for q in quiz.questions}) >= 3, code
 
 
 def test_seed_is_visible_repeatable_and_updates(

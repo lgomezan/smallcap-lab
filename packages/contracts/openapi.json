@@ -577,6 +577,479 @@
         }
       }
     },
+    "/api/v1/me/progress": {
+      "get": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Get Progress",
+        "operationId": "get_progress",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LearningProgress"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/lessons/{slug}/progress": {
+      "put": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Save Lesson Progress",
+        "operationId": "save_lesson_progress",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "title": "Slug"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LessonProgressUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonProgressOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "me"
+        ],
+        "summary": "Reset Lesson Progress",
+        "operationId": "reset_lesson_progress",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quizzes/{module_code}": {
+      "get": {
+        "tags": [
+          "quizzes"
+        ],
+        "summary": "Get Quiz",
+        "operationId": "get_quiz",
+        "parameters": [
+          {
+            "name": "module_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^A(0[1-9]|1[0-2])$",
+              "title": "Module Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/QuizOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/quizzes/{module_code}/attempts": {
+      "post": {
+        "tags": [
+          "quizzes"
+        ],
+        "summary": "Submit Quiz",
+        "operationId": "submit_quiz",
+        "parameters": [
+          {
+            "name": "module_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^A(0[1-9]|1[0-2])$",
+              "title": "Module Code"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/QuizSubmission"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/quiz-attempts": {
+      "get": {
+        "tags": [
+          "quizzes"
+        ],
+        "summary": "List Quiz Attempts",
+        "operationId": "list_quiz_attempts",
+        "parameters": [
+          {
+            "name": "module_code",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^A(0[1-9]|1[0-2])$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "Module Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AttemptSummary"
+                  },
+                  "title": "Response List Quiz Attempts"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/quiz-attempts/{attempt_id}": {
+      "get": {
+        "tags": [
+          "quizzes"
+        ],
+        "summary": "Get Quiz Attempt",
+        "operationId": "get_quiz_attempt",
+        "parameters": [
+          {
+            "name": "attempt_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Attempt Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AttemptOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/academy/modules": {
       "get": {
         "tags": [
@@ -698,6 +1171,150 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/LessonOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/glossary": {
+      "get": {
+        "tags": [
+          "academy",
+          "glossary"
+        ],
+        "summary": "Search Glossary",
+        "operationId": "search_glossary",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "default": "",
+              "title": "Q"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 200,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 10000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GlossaryPage"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/glossary/{slug}": {
+      "get": {
+        "tags": [
+          "academy",
+          "glossary"
+        ],
+        "summary": "Get Term",
+        "operationId": "get_term",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TermOut"
                 }
               }
             }
@@ -1686,6 +2303,151 @@
         ],
         "title": "AdminUserPage"
       },
+      "AnswerReview": {
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Options"
+          },
+          "chosen": {
+            "type": "integer",
+            "title": "Chosen"
+          },
+          "correct": {
+            "type": "integer",
+            "title": "Correct"
+          },
+          "rationale": {
+            "type": "string",
+            "title": "Rationale"
+          },
+          "lesson": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LessonSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "prompt",
+          "options",
+          "chosen",
+          "correct",
+          "rationale",
+          "lesson"
+        ],
+        "title": "AnswerReview"
+      },
+      "AttemptOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "module_code": {
+            "type": "string",
+            "title": "Module Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "module_title": {
+            "type": "string",
+            "title": "Module Title"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "answers": {
+            "items": {
+              "$ref": "#/components/schemas/AnswerReview"
+            },
+            "type": "array",
+            "title": "Answers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "module_code",
+          "title",
+          "score",
+          "total",
+          "created_at",
+          "module_title",
+          "version",
+          "answers"
+        ],
+        "title": "AttemptOut"
+      },
+      "AttemptSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "module_code": {
+            "type": "string",
+            "title": "Module Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "score": {
+            "type": "integer",
+            "title": "Score"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "module_code",
+          "title",
+          "score",
+          "total",
+          "created_at"
+        ],
+        "title": "AttemptSummary"
+      },
       "CourseOut": {
         "properties": {
           "code": {
@@ -1741,6 +2503,12 @@
               },
               {
                 "$ref": "#/components/schemas/PersonContent"
+              },
+              {
+                "$ref": "#/components/schemas/TermContent"
+              },
+              {
+                "$ref": "#/components/schemas/QuizContent"
               }
             ],
             "title": "Content",
@@ -1749,7 +2517,9 @@
               "mapping": {
                 "lesson": "#/components/schemas/LessonContent",
                 "person": "#/components/schemas/PersonContent",
-                "platform": "#/components/schemas/PlatformContent"
+                "platform": "#/components/schemas/PlatformContent",
+                "quiz": "#/components/schemas/QuizContent",
+                "term": "#/components/schemas/TermContent"
               }
             }
           }
@@ -1844,6 +2614,28 @@
         "title": "Figure",
         "description": "Interactive figures built into the web; content can only pick one of these."
       },
+      "GlossaryPage": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/TermSummary"
+            },
+            "type": "array",
+            "title": "Items"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total",
+            "description": "Matches for this search."
+          }
+        },
+        "type": "object",
+        "required": [
+          "items",
+          "total"
+        ],
+        "title": "GlossaryPage"
+      },
       "Goal": {
         "type": "string",
         "enum": [
@@ -1910,6 +2702,12 @@
               },
               {
                 "$ref": "#/components/schemas/PersonContent"
+              },
+              {
+                "$ref": "#/components/schemas/TermContent"
+              },
+              {
+                "$ref": "#/components/schemas/QuizContent"
               }
             ],
             "title": "Content",
@@ -1918,7 +2716,9 @@
               "mapping": {
                 "lesson": "#/components/schemas/LessonContent",
                 "person": "#/components/schemas/PersonContent",
-                "platform": "#/components/schemas/PlatformContent"
+                "platform": "#/components/schemas/PlatformContent",
+                "quiz": "#/components/schemas/QuizContent",
+                "term": "#/components/schemas/TermContent"
               }
             }
           }
@@ -2075,7 +2875,9 @@
         "enum": [
           "lesson",
           "platform",
-          "person"
+          "person",
+          "term",
+          "quiz"
         ],
         "title": "Kind"
       },
@@ -2092,17 +2894,8 @@
             "type": "integer",
             "title": "Published Modules"
           },
-          "progress_percent": {
-            "anyOf": [
-              {
-                "type": "integer"
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "title": "Progress Percent",
-            "description": "Null until lesson progress is recorded (E1.3): it is not measured yet."
+          "progress": {
+            "$ref": "#/components/schemas/LearningProgress"
           },
           "next_action": {
             "$ref": "#/components/schemas/NextAction"
@@ -2116,6 +2909,25 @@
                 "type": "null"
               }
             ]
+          },
+          "next_quiz": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Next Quiz",
+            "description": "Module code of the quiz to answer next."
+          },
+          "recent_attempts": {
+            "items": {
+              "$ref": "#/components/schemas/AttemptSummary"
+            },
+            "type": "array",
+            "title": "Recent Attempts"
           }
         },
         "type": "object",
@@ -2123,11 +2935,61 @@
           "onboarding",
           "total_modules",
           "published_modules",
-          "progress_percent",
+          "progress",
           "next_action",
-          "next_lesson"
+          "next_lesson",
+          "next_quiz",
+          "recent_attempts"
         ],
         "title": "LearningDashboard"
+      },
+      "LearningProgress": {
+        "properties": {
+          "total_lessons": {
+            "type": "integer",
+            "title": "Total Lessons"
+          },
+          "completed_lessons": {
+            "type": "integer",
+            "title": "Completed Lessons"
+          },
+          "percent": {
+            "type": "integer",
+            "title": "Percent"
+          },
+          "modules": {
+            "items": {
+              "$ref": "#/components/schemas/ModuleProgress"
+            },
+            "type": "array",
+            "title": "Modules"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/LessonProgressOut"
+            },
+            "type": "array",
+            "title": "Lessons"
+          },
+          "review": {
+            "items": {
+              "$ref": "#/components/schemas/LessonSummary"
+            },
+            "type": "array",
+            "title": "Review",
+            "description": "Lessons behind the questions missed in the latest attempt at each quiz."
+          }
+        },
+        "type": "object",
+        "required": [
+          "total_lessons",
+          "completed_lessons",
+          "percent",
+          "modules",
+          "lessons",
+          "review"
+        ],
+        "title": "LearningProgress"
       },
       "LessonContent": {
         "properties": {
@@ -2297,6 +3159,14 @@
                 "type": "null"
               }
             ]
+          },
+          "terms": {
+            "items": {
+              "$ref": "#/components/schemas/TermSummary"
+            },
+            "type": "array",
+            "title": "Terms",
+            "description": "Glossary entries linked to this lesson."
           }
         },
         "type": "object",
@@ -2311,9 +3181,54 @@
           "position",
           "module_lessons",
           "previous",
-          "next"
+          "next",
+          "terms"
         ],
         "title": "LessonOut"
+      },
+      "LessonProgressOut": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LessonStatus"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "status"
+        ],
+        "title": "LessonProgressOut"
+      },
+      "LessonProgressUpdate": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "in_progress",
+              "completed"
+            ],
+            "title": "Status"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status"
+        ],
+        "title": "LessonProgressUpdate",
+        "description": "`in_progress` is sent on opening a lesson and never undoes a completed one."
+      },
+      "LessonStatus": {
+        "type": "string",
+        "enum": [
+          "not_started",
+          "in_progress",
+          "completed"
+        ],
+        "title": "LessonStatus"
       },
       "LessonSummary": {
         "properties": {
@@ -2404,11 +3319,60 @@
         ],
         "title": "Meta"
       },
+      "ModuleProgress": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "total_lessons": {
+            "type": "integer",
+            "title": "Total Lessons"
+          },
+          "completed_lessons": {
+            "type": "integer",
+            "title": "Completed Lessons"
+          },
+          "quiz": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/QuizStanding"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "completed": {
+            "type": "boolean",
+            "title": "Completed",
+            "description": "Every lesson completed and the quiz answered once."
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "title",
+          "total_lessons",
+          "completed_lessons",
+          "quiz",
+          "completed"
+        ],
+        "title": "ModuleProgress",
+        "description": "Only counts what is published now."
+      },
       "NextAction": {
         "type": "string",
         "enum": [
           "complete_onboarding",
           "start_learning",
+          "continue_learning",
+          "take_quiz",
+          "all_done",
           "wait_for_content"
         ],
         "title": "NextAction"
@@ -2770,6 +3734,238 @@
         "type": "object",
         "title": "PlatformContent"
       },
+      "QuizContent": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Title",
+            "default": ""
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Summary",
+            "default": ""
+          },
+          "source_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Source Ids",
+            "default": []
+          },
+          "kind": {
+            "type": "string",
+            "const": "quiz",
+            "title": "Kind",
+            "default": "quiz"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/QuizQuestion"
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Questions",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "QuizContent",
+        "description": "Sources are optional: every question points to a lesson that cites its own."
+      },
+      "QuizOut": {
+        "properties": {
+          "module_code": {
+            "type": "string",
+            "title": "Module Code"
+          },
+          "module_title": {
+            "type": "string",
+            "title": "Module Title"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "questions": {
+            "items": {
+              "$ref": "#/components/schemas/QuizQuestionOut"
+            },
+            "type": "array",
+            "title": "Questions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "module_code",
+          "module_title",
+          "version",
+          "title",
+          "summary",
+          "questions"
+        ],
+        "title": "QuizOut"
+      },
+      "QuizQuestion": {
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Prompt",
+            "default": ""
+          },
+          "options": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 5,
+            "title": "Options",
+            "default": []
+          },
+          "correct": {
+            "type": "integer",
+            "maximum": 4.0,
+            "minimum": 0.0,
+            "title": "Correct",
+            "description": "Index of the right option.",
+            "default": 0
+          },
+          "rationale": {
+            "type": "string",
+            "maxLength": 1000,
+            "title": "Rationale",
+            "default": ""
+          },
+          "lesson_slug": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Lesson Slug",
+            "description": "Lesson to review after a miss."
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "QuizQuestion"
+      },
+      "QuizQuestionOut": {
+        "properties": {
+          "prompt": {
+            "type": "string",
+            "title": "Prompt"
+          },
+          "options": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Options"
+          }
+        },
+        "type": "object",
+        "required": [
+          "prompt",
+          "options"
+        ],
+        "title": "QuizQuestionOut",
+        "description": "What is sent before answering: neither the right option nor its explanation."
+      },
+      "QuizStanding": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "questions": {
+            "type": "integer",
+            "title": "Questions"
+          },
+          "attempts": {
+            "type": "integer",
+            "title": "Attempts"
+          },
+          "last_score": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Score"
+          },
+          "last_total": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Last Total"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "questions",
+          "attempts",
+          "last_score",
+          "last_total"
+        ],
+        "title": "QuizStanding"
+      },
+      "QuizSubmission": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "description": "The version the learner has just read."
+          },
+          "answers": {
+            "items": {
+              "type": "integer",
+              "maximum": 4.0,
+              "minimum": 0.0
+            },
+            "type": "array",
+            "maxItems": 8,
+            "title": "Answers"
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "answers"
+        ],
+        "title": "QuizSubmission"
+      },
       "RegisterRequest": {
         "properties": {
           "email": {
@@ -3109,6 +4305,183 @@
         ],
         "title": "State"
       },
+      "TermContent": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Title",
+            "default": ""
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Summary",
+            "default": ""
+          },
+          "source_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Source Ids",
+            "default": []
+          },
+          "kind": {
+            "type": "string",
+            "const": "term",
+            "title": "Kind",
+            "default": "term"
+          },
+          "aliases": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Aliases",
+            "default": []
+          },
+          "advanced": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Advanced",
+            "default": ""
+          },
+          "formula": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Formula",
+            "default": ""
+          },
+          "example": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Example",
+            "default": ""
+          },
+          "risk_note": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Risk Note",
+            "default": ""
+          },
+          "related_slugs": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Related Slugs",
+            "default": []
+          },
+          "lesson_slugs": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Lesson Slugs",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "TermContent",
+        "description": "Glossary entry: `title` is the term and `summary` its short definition."
+      },
+      "TermOut": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "content": {
+            "$ref": "#/components/schemas/TermContent"
+          },
+          "related": {
+            "items": {
+              "$ref": "#/components/schemas/TermSummary"
+            },
+            "type": "array",
+            "title": "Related"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/LessonSummary"
+            },
+            "type": "array",
+            "title": "Lessons",
+            "description": "Lessons about it that are published now."
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "published_at",
+          "sources",
+          "slug",
+          "content",
+          "related",
+          "lessons"
+        ],
+        "title": "TermOut"
+      },
+      "TermSummary": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "aliases": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Aliases"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "title",
+          "summary",
+          "aliases"
+        ],
+        "title": "TermSummary"
+      },
       "UserOut": {
         "properties": {
           "id": {
@@ -3267,6 +4640,12 @@
               },
               {
                 "$ref": "#/components/schemas/PersonContent"
+              },
+              {
+                "$ref": "#/components/schemas/TermContent"
+              },
+              {
+                "$ref": "#/components/schemas/QuizContent"
               }
             ],
             "title": "Content",
@@ -3275,7 +4654,9 @@
               "mapping": {
                 "lesson": "#/components/schemas/LessonContent",
                 "person": "#/components/schemas/PersonContent",
-                "platform": "#/components/schemas/PlatformContent"
+                "platform": "#/components/schemas/PlatformContent",
+                "quiz": "#/components/schemas/QuizContent",
+                "term": "#/components/schemas/TermContent"
               }
             }
           },

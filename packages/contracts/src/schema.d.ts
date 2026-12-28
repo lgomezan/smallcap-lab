@@ -218,6 +218,109 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/me/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Progress */
+        get: operations["get_progress"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/lessons/{slug}/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Save Lesson Progress */
+        put: operations["save_lesson_progress"];
+        post?: never;
+        /** Reset Lesson Progress */
+        delete: operations["reset_lesson_progress"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quizzes/{module_code}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Quiz */
+        get: operations["get_quiz"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/quizzes/{module_code}/attempts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Submit Quiz */
+        post: operations["submit_quiz"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/quiz-attempts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Quiz Attempts */
+        get: operations["list_quiz_attempts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/quiz-attempts/{attempt_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Quiz Attempt */
+        get: operations["get_quiz_attempt"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/academy/modules": {
         parameters: {
             query?: never;
@@ -261,6 +364,40 @@ export interface paths {
         };
         /** Get Lesson */
         get: operations["get_lesson"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/glossary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Search Glossary */
+        get: operations["search_glossary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/glossary/{slug}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Get Term */
+        get: operations["get_term"];
         put?: never;
         post?: never;
         delete?: never;
@@ -494,6 +631,68 @@ export interface components {
             /** Offset */
             offset: number;
         };
+        /** AnswerReview */
+        AnswerReview: {
+            /** Prompt */
+            prompt: string;
+            /** Options */
+            options: string[];
+            /** Chosen */
+            chosen: number;
+            /** Correct */
+            correct: number;
+            /** Rationale */
+            rationale: string;
+            lesson: components["schemas"]["LessonSummary"] | null;
+        };
+        /** AttemptOut */
+        AttemptOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Module Code */
+            module_code: string;
+            /** Title */
+            title: string;
+            /** Score */
+            score: number;
+            /** Total */
+            total: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Module Title */
+            module_title: string;
+            /** Version */
+            version: number;
+            /** Answers */
+            answers: components["schemas"]["AnswerReview"][];
+        };
+        /** AttemptSummary */
+        AttemptSummary: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Module Code */
+            module_code: string;
+            /** Title */
+            title: string;
+            /** Score */
+            score: number;
+            /** Total */
+            total: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /** CourseOut */
         CourseOut: {
             /** Code */
@@ -510,7 +709,7 @@ export interface components {
         /** DraftUpdate */
         DraftUpdate: {
             /** Content */
-            content: components["schemas"]["LessonContent"] | components["schemas"]["PlatformContent"] | components["schemas"]["PersonContent"];
+            content: components["schemas"]["LessonContent"] | components["schemas"]["PlatformContent"] | components["schemas"]["PersonContent"] | components["schemas"]["TermContent"] | components["schemas"]["QuizContent"];
         };
         /** ErrorBody */
         ErrorBody: {
@@ -548,6 +747,16 @@ export interface components {
          * @enum {string}
          */
         Figure: "order_book" | "dilution" | "candles" | "split" | "drawdown" | "position_size";
+        /** GlossaryPage */
+        GlossaryPage: {
+            /** Items */
+            items: components["schemas"]["TermSummary"][];
+            /**
+             * Total
+             * @description Matches for this search.
+             */
+            total: number;
+        };
         /**
          * Goal
          * @enum {string}
@@ -574,7 +783,7 @@ export interface components {
             /** Module Code */
             module_code?: string | null;
             /** Content */
-            content: components["schemas"]["LessonContent"] | components["schemas"]["PlatformContent"] | components["schemas"]["PersonContent"];
+            content: components["schemas"]["LessonContent"] | components["schemas"]["PlatformContent"] | components["schemas"]["PersonContent"] | components["schemas"]["TermContent"] | components["schemas"]["QuizContent"];
         };
         /** ItemDetail */
         ItemDetail: {
@@ -621,7 +830,7 @@ export interface components {
          * Kind
          * @enum {string}
          */
-        Kind: "lesson" | "platform" | "person";
+        Kind: "lesson" | "platform" | "person" | "term" | "quiz";
         /** LearningDashboard */
         LearningDashboard: {
             onboarding: components["schemas"]["OnboardingOut"];
@@ -629,13 +838,34 @@ export interface components {
             total_modules: number;
             /** Published Modules */
             published_modules: number;
-            /**
-             * Progress Percent
-             * @description Null until lesson progress is recorded (E1.3): it is not measured yet.
-             */
-            progress_percent: number | null;
+            progress: components["schemas"]["LearningProgress"];
             next_action: components["schemas"]["NextAction"];
             next_lesson: components["schemas"]["LessonSummary"] | null;
+            /**
+             * Next Quiz
+             * @description Module code of the quiz to answer next.
+             */
+            next_quiz: string | null;
+            /** Recent Attempts */
+            recent_attempts: components["schemas"]["AttemptSummary"][];
+        };
+        /** LearningProgress */
+        LearningProgress: {
+            /** Total Lessons */
+            total_lessons: number;
+            /** Completed Lessons */
+            completed_lessons: number;
+            /** Percent */
+            percent: number;
+            /** Modules */
+            modules: components["schemas"]["ModuleProgress"][];
+            /** Lessons */
+            lessons: components["schemas"]["LessonProgressOut"][];
+            /**
+             * Review
+             * @description Lessons behind the questions missed in the latest attempt at each quiz.
+             */
+            review: components["schemas"]["LessonSummary"][];
         };
         /**
          * LessonContent
@@ -731,7 +961,34 @@ export interface components {
             module_lessons: components["schemas"]["LessonSummary"][];
             previous: components["schemas"]["LessonSummary"] | null;
             next: components["schemas"]["LessonSummary"] | null;
+            /**
+             * Terms
+             * @description Glossary entries linked to this lesson.
+             */
+            terms: components["schemas"]["TermSummary"][];
         };
+        /** LessonProgressOut */
+        LessonProgressOut: {
+            /** Slug */
+            slug: string;
+            status: components["schemas"]["LessonStatus"];
+        };
+        /**
+         * LessonProgressUpdate
+         * @description `in_progress` is sent on opening a lesson and never undoes a completed one.
+         */
+        LessonProgressUpdate: {
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "in_progress" | "completed";
+        };
+        /**
+         * LessonStatus
+         * @enum {string}
+         */
+        LessonStatus: "not_started" | "in_progress" | "completed";
         /** LessonSummary */
         LessonSummary: {
             /** Slug */
@@ -776,10 +1033,30 @@ export interface components {
             market_data: "not_connected";
         };
         /**
+         * ModuleProgress
+         * @description Only counts what is published now.
+         */
+        ModuleProgress: {
+            /** Code */
+            code: string;
+            /** Title */
+            title: string;
+            /** Total Lessons */
+            total_lessons: number;
+            /** Completed Lessons */
+            completed_lessons: number;
+            quiz: components["schemas"]["QuizStanding"] | null;
+            /**
+             * Completed
+             * @description Every lesson completed and the quiz answered once.
+             */
+            completed: boolean;
+        };
+        /**
          * NextAction
          * @enum {string}
          */
-        NextAction: "complete_onboarding" | "start_learning" | "wait_for_content";
+        NextAction: "complete_onboarding" | "start_learning" | "continue_learning" | "take_quiz" | "all_done" | "wait_for_content";
         /** OnboardingOut */
         OnboardingOut: {
             /** Completed */
@@ -965,6 +1242,114 @@ export interface components {
              */
             pricing: string;
         };
+        /**
+         * QuizContent
+         * @description Sources are optional: every question points to a lesson that cites its own.
+         */
+        QuizContent: {
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+            /**
+             * Source Ids
+             * @default []
+             */
+            source_ids: string[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "quiz";
+            /**
+             * Questions
+             * @default []
+             */
+            questions: components["schemas"]["QuizQuestion"][];
+        };
+        /** QuizOut */
+        QuizOut: {
+            /** Module Code */
+            module_code: string;
+            /** Module Title */
+            module_title: string;
+            /** Version */
+            version: number;
+            /** Title */
+            title: string;
+            /** Summary */
+            summary: string;
+            /** Questions */
+            questions: components["schemas"]["QuizQuestionOut"][];
+        };
+        /** QuizQuestion */
+        QuizQuestion: {
+            /**
+             * Prompt
+             * @default
+             */
+            prompt: string;
+            /**
+             * Options
+             * @default []
+             */
+            options: string[];
+            /**
+             * Correct
+             * @description Index of the right option.
+             * @default 0
+             */
+            correct: number;
+            /**
+             * Rationale
+             * @default
+             */
+            rationale: string;
+            /**
+             * Lesson Slug
+             * @description Lesson to review after a miss.
+             */
+            lesson_slug?: string | null;
+        };
+        /**
+         * QuizQuestionOut
+         * @description What is sent before answering: neither the right option nor its explanation.
+         */
+        QuizQuestionOut: {
+            /** Prompt */
+            prompt: string;
+            /** Options */
+            options: string[];
+        };
+        /** QuizStanding */
+        QuizStanding: {
+            /** Title */
+            title: string;
+            /** Questions */
+            questions: number;
+            /** Attempts */
+            attempts: number;
+            /** Last Score */
+            last_score: number | null;
+            /** Last Total */
+            last_total: number | null;
+        };
+        /** QuizSubmission */
+        QuizSubmission: {
+            /**
+             * Version
+             * @description The version the learner has just read.
+             */
+            version: number;
+            /** Answers */
+            answers: number[];
+        };
         /** RegisterRequest */
         RegisterRequest: {
             /**
@@ -1122,6 +1507,100 @@ export interface components {
          * @enum {string}
          */
         State: "draft" | "published" | "retired";
+        /**
+         * TermContent
+         * @description Glossary entry: `title` is the term and `summary` its short definition.
+         */
+        TermContent: {
+            /**
+             * Title
+             * @default
+             */
+            title: string;
+            /**
+             * Summary
+             * @default
+             */
+            summary: string;
+            /**
+             * Source Ids
+             * @default []
+             */
+            source_ids: string[];
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "term";
+            /**
+             * Aliases
+             * @default []
+             */
+            aliases: string[];
+            /**
+             * Advanced
+             * @default
+             */
+            advanced: string;
+            /**
+             * Formula
+             * @default
+             */
+            formula: string;
+            /**
+             * Example
+             * @default
+             */
+            example: string;
+            /**
+             * Risk Note
+             * @default
+             */
+            risk_note: string;
+            /**
+             * Related Slugs
+             * @default []
+             */
+            related_slugs: string[];
+            /**
+             * Lesson Slugs
+             * @default []
+             */
+            lesson_slugs: string[];
+        };
+        /** TermOut */
+        TermOut: {
+            /** Version */
+            version: number;
+            /**
+             * Published At
+             * Format: date-time
+             */
+            published_at: string;
+            /** Sources */
+            sources: components["schemas"]["SourceOut"][];
+            /** Slug */
+            slug: string;
+            content: components["schemas"]["TermContent"];
+            /** Related */
+            related: components["schemas"]["TermSummary"][];
+            /**
+             * Lessons
+             * @description Lessons about it that are published now.
+             */
+            lessons: components["schemas"]["LessonSummary"][];
+        };
+        /** TermSummary */
+        TermSummary: {
+            /** Slug */
+            slug: string;
+            /** Title */
+            title: string;
+            /** Summary */
+            summary: string;
+            /** Aliases */
+            aliases: string[];
+        };
         /** UserOut */
         UserOut: {
             /**
@@ -1186,7 +1665,7 @@ export interface components {
             /** From Seed */
             from_seed: boolean;
             /** Content */
-            content: components["schemas"]["LessonContent"] | components["schemas"]["PlatformContent"] | components["schemas"]["PersonContent"];
+            content: components["schemas"]["LessonContent"] | components["schemas"]["PlatformContent"] | components["schemas"]["PersonContent"] | components["schemas"]["TermContent"] | components["schemas"]["QuizContent"];
             /** Missing */
             missing: string[];
         };
@@ -1696,6 +2175,371 @@ export interface operations {
             };
         };
     };
+    get_progress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LearningProgress"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    save_lesson_progress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LessonProgressUpdate"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LessonProgressOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    reset_lesson_progress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_quiz: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                module_code: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["QuizOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    submit_quiz: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                module_code: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["QuizSubmission"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_quiz_attempts: {
+        parameters: {
+            query?: {
+                module_code?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptSummary"][];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_quiz_attempt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                attempt_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AttemptOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     academy_modules: {
         parameters: {
             query?: never;
@@ -1792,6 +2636,97 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["LessonOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    search_glossary: {
+        parameters: {
+            query?: {
+                q?: string;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GlossaryPage"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    get_term: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                slug: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["TermOut"];
                 };
             };
             /** @description Error */

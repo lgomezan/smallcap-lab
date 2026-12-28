@@ -1,0 +1,48 @@
+slug = "test-a02"
+module_code = "A02"
+position = 1
+kind = "quiz"
+title = "Test: Anatomía de las Small Caps"
+summary = "Seis preguntas sobre tamaño, float, dilución y liquidez. Los datos son inventados."
+
+[[questions]]
+prompt = "Empresa ficticia A: 300 millones de acciones a 3 dólares. Empresa ficticia B: 10 millones de acciones a 40 dólares. ¿Cuál es más grande en bolsa?"
+options = ["A, con 900 millones de capitalización", "B, porque su acción cuesta más", "Son iguales", "B, con 4.000 millones de capitalización"]
+correct = 0
+rationale = "A capitaliza 300 × 3 = 900 millones y B, 10 × 40 = 400 millones. El precio de una acción no indica el tamaño de la empresa."
+lesson_slug = "capitalizacion"
+
+[[questions]]
+prompt = "Quieres estudiar las Small Caps de 2019. ¿Qué capitalización debes usar para elegirlas?"
+options = ["La de hoy, porque es la más fiable", "La media entre 2019 y hoy", "La que tenían en 2019; si no se conoce, el dato falta", "Da igual, el tamaño apenas cambia"]
+correct = 2
+rationale = "El tamaño cambia con el tiempo. Usar el de hoy deja fuera a las que crecieron, incluye a gigantes que se hundieron y utiliza información del futuro."
+lesson_slug = "capitalizacion"
+
+[[questions]]
+prompt = "Tienes 1.000 de los 10 millones de acciones de una empresa ficticia. Emite 10 millones más y tú no compras. ¿Qué ocurre?"
+options = ["Pasas a tener 2.000 acciones", "Tienes las mismas acciones, pero la mitad de porcentaje", "Tu porcentaje no cambia", "Pierdes la mitad de tus acciones"]
+correct = 1
+rationale = "Sigues teniendo 1.000, pero ahora sobre 20 millones: del 0,01 % al 0,005 %. Eso es la dilución."
+lesson_slug = "float-y-dilucion"
+
+[[questions]]
+prompt = "¿Por qué un float pequeño hace más bruscos los movimientos del precio?"
+options = ["Porque la bolsa limita el precio de esas acciones", "Porque la empresa tiene menos deudas", "Porque sus accionistas no pueden vender nunca", "Porque hay pocas acciones disponibles y cada orden pesa más"]
+correct = 3
+rationale = "Con pocas acciones disponibles, una compra o una venta de cierto tamaño agota antes las que hay cerca del precio actual. Funciona en los dos sentidos."
+lesson_slug = "float-y-dilucion"
+
+[[questions]]
+prompt = "¿Qué acción ficticia mueve más dinero al día?"
+options = ["Una que negocia 2.000.000 de acciones a 0,10 dólares", "Una que negocia 50.000 acciones a 20 dólares", "Una que negocia 300.000 acciones a 1 dólar"]
+correct = 1
+rationale = "50.000 × 20 = 1.000.000 de dólares, frente a 200.000 y 300.000. El volumen monetario informa más que el número de acciones."
+lesson_slug = "liquidez-y-fraude"
+
+[[questions]]
+prompt = "Un desconocido te escribe: «Esta acción a 0,60 dólares subirá mañana, entra ya». ¿Cuál es la respuesta más prudente?"
+options = ["No participar: no hace falta demostrar el fraude para decir que no", "Comprar poco y vender en cuanto suba", "Comprar si la acción cotiza en una bolsa nacional", "Preguntar en el mismo grupo si es fiable"]
+correct = 0
+rationale = "Contacto no solicitado, prisa e información supuestamente anticipada son señales de alarma. También hay fraudes con acciones de bolsas nacionales, y quien entra tarde suele ser a quien le venden."
+lesson_slug = "liquidez-y-fraude"

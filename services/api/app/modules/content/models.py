@@ -46,8 +46,18 @@ class ContentItem(Base):
 
     __tablename__ = "content_items"
     __table_args__ = (
-        CheckConstraint("kind IN ('lesson', 'platform', 'person')", name="kind_valid"),
-        CheckConstraint("(kind = 'lesson') = (module_code IS NOT NULL)", name="module_for_lessons"),
+        CheckConstraint(
+            "kind IN ('lesson', 'platform', 'person', 'term', 'quiz')", name="kind_valid"
+        ),
+        CheckConstraint(
+            "(kind IN ('lesson', 'quiz')) = (module_code IS NOT NULL)", name="module_when_needed"
+        ),
+        Index(
+            "uq_content_items_one_quiz_per_module",
+            "module_code",
+            unique=True,
+            postgresql_where=text("kind = 'quiz'"),
+        ),
     )
 
     id: Mapped[uuid.UUID] = mapped_column(primary_key=True, default=uuid.uuid4)

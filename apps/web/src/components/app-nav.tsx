@@ -1,12 +1,13 @@
 "use client";
 
-import { FilePen, GraduationCap, House, Settings, Users } from "lucide-react";
+import { BookOpenText, FilePen, GraduationCap, House, Settings, Users } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 const ITEMS = [
   { href: "/app", label: "Inicio", icon: House, adminOnly: false },
   { href: "/academy", label: "Academy", icon: GraduationCap, adminOnly: false },
+  { href: "/glossary", label: "Glosario", icon: BookOpenText, adminOnly: false },
   { href: "/settings/profile", label: "Ajustes", icon: Settings, adminOnly: false },
   { href: "/admin/content", label: "Contenido", icon: FilePen, adminOnly: true },
   { href: "/admin/users", label: "Cuentas", icon: Users, adminOnly: true },

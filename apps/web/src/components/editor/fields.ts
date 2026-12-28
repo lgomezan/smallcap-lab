@@ -5,7 +5,18 @@ export type Field = {
   name: string;
   label: string;
   hint?: string;
-  type: "line" | "url" | "date" | "number" | "prose" | "lines" | "choice" | "sources" | "lessons";
+  type:
+    | "line"
+    | "url"
+    | "date"
+    | "number"
+    | "prose"
+    | "lines"
+    | "choice"
+    | "sources"
+    | "lessons"
+    | "terms"
+    | "questions";
   options?: [value: string, label: string][];
 };
 
@@ -100,17 +111,37 @@ export const FIELDS: Record<Kind, Field[]> = {
     ),
     ...CLOSING,
   ],
+  term: [
+    { name: "title", label: "Término", type: "line" },
+    { name: "summary", label: "Definición corta", type: "line" },
+    lines("aliases", "Otros nombres (opcional)", "Uno por línea. También sirven para buscar."),
+    { name: "advanced", label: "Con más detalle", type: "prose", hint: MARKDOWN },
+    { name: "formula", label: "Fórmula (opcional)", type: "line" },
+    {
+      name: "example",
+      label: "Ejemplo",
+      type: "prose",
+      hint: "Con empresas y precios inventados: se muestra como SINTÉTICO/DEMO.",
+    },
+    { name: "risk_note", label: "Ten cuidado", type: "prose" },
+    { name: "related_slugs", label: "Términos relacionados", type: "terms" },
+    { name: "lesson_slugs", label: "Lecciones donde se explica", type: "lessons" },
+    SOURCES,
+  ],
+  quiz: [...TITLE, { name: "questions", label: "Preguntas", type: "questions" }],
 };
 
 export const fieldLabel = (kind: Kind, name: string) =>
   FIELDS[kind].find((field) => field.name === name)?.label ?? name;
 
-/** Lists are edited as text; blank lines are dropped only when saving, not while typing. */
+/** Text lists drop their blank lines only when saving, not while typing. */
 export function cleanContent(content: Content): Content {
   return Object.fromEntries(
     Object.entries(content).map(([name, value]) => [
       name,
-      Array.isArray(value) ? value.map((v) => v.trim()).filter(Boolean) : value,
+      Array.isArray(value) && value.every((item) => typeof item === "string")
+        ? value.map((item) => item.trim()).filter(Boolean)
+        : value,
     ]),
   ) as Content;
 }

@@ -451,3 +451,13 @@ level = "advanced"
 topic = "Metodologías"
 small_cap_note = "Incluye pérdidas y saldos declarados por la propia persona."
 rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[qc-glossary]
+title = "Glossary"
+publisher = "QuantConnect"
+url = "https://www.quantconnect.com/docs/v2/writing-algorithms/key-concepts/glossary"
+checked_on = 2026-12-28
+level = "intermediate"
+topic = "Investigación y sesgos"
+small_cap_note = "Define drawdown, sesgo de anticipación y otras medidas de una prueba histórica."
+rights = "Enlace y resumen propio; no se reproduce el contenido."

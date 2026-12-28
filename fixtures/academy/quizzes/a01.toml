@@ -1,0 +1,48 @@
+slug = "test-a01"
+module_code = "A01"
+position = 1
+kind = "quiz"
+title = "Test: Qué es la bolsa"
+summary = "Seis preguntas sobre acciones, cotizaciones y órdenes. Los datos son inventados."
+
+[[questions]]
+prompt = "Una empresa ficticia tiene 5.000.000 de acciones y tú tienes 1.000. ¿Qué parte de la empresa te corresponde?"
+options = ["El 0,2 %", "El 0,02 %", "El 2 %", "No se puede saber sin conocer el precio"]
+correct = 1
+rationale = "1.000 ÷ 5.000.000 = 0,0002, es decir, el 0,02 %. Tu parte depende del número de acciones, no de su precio."
+lesson_slug = "que-es-una-accion"
+
+[[questions]]
+prompt = "Una empresa quiebra y vende todo lo que tiene. ¿Quién cobra al final?"
+options = ["Quienes le prestaron dinero", "Las acciones preferentes", "Todos a la vez y en la misma proporción", "Las acciones ordinarias"]
+correct = 3
+rationale = "Primero cobran los acreedores, después las preferentes y al final las ordinarias, que a menudo no reciben nada."
+lesson_slug = "que-es-una-accion"
+
+[[questions]]
+prompt = "Una acción ficticia muestra último precio 3,00, bid 2,90 y ask 3,10. Compras 100 acciones a mercado. ¿Cuánto pagas, aproximadamente?"
+options = ["310 dólares", "300 dólares", "290 dólares"]
+correct = 0
+rationale = "Al comprar a mercado pagas el ask: 100 × 3,10 = 310 dólares. El último precio describe una operación que ya ocurrió."
+lesson_slug = "bolsa-sesion-y-precio"
+
+[[questions]]
+prompt = "¿Qué suele ocurrir fuera de la sesión regular?"
+options = ["El spread desaparece", "El precio no puede moverse", "Hay menos participantes y el spread suele ser más amplio", "Las órdenes se ejecutan siempre al último cierre"]
+correct = 2
+rationale = "Con menos compradores y vendedores, el spread suele ampliarse, y tu orden puede ejecutarse solo en parte o a un precio peor."
+lesson_slug = "bolsa-sesion-y-precio"
+
+[[questions]]
+prompt = "Quieres comprar, pero de ninguna manera por encima de 4,10 dólares. ¿Qué orden usas y a qué renuncias?"
+options = ["A mercado; renuncio a conocer la comisión", "Limitada a 4,10; renuncio a la certeza de comprar", "Limitada a 4,10; no renuncio a nada", "Stop en 4,10; renuncio a vender después"]
+correct = 1
+rationale = "La orden limitada asegura el peor precio que aceptas. A cambio, si nadie vende a 4,10 o menos, no compras o compras solo una parte."
+lesson_slug = "tipos-de-orden"
+
+[[questions]]
+prompt = "Tienes una acción ficticia con un stop de venta en 4,50. Cierra en 4,80 y al día siguiente abre en 3,60. ¿Qué pasa?"
+options = ["Se vende a 4,50 exactos", "El stop se cancela porque el precio lo ha saltado", "Se activa y se vende cerca de 3,60"]
+correct = 2
+rationale = "Al activarse, el stop se convierte en una orden a mercado. Se vende al precio que haya en ese momento, no al nivel que fijaste."
+lesson_slug = "tipos-de-orden"

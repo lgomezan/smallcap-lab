@@ -2,6 +2,22 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E1.3 — 2026-12-28
+
+Mismo entorno cloud.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS | 12 de 12 comprobaciones |
+| · API con PostgreSQL real (pytest) | PASS | 69 tests. Nuevos: recorrido completo, corrección en el servidor, respuestas inválidas, dos personas aisladas, límite de intentos con peticiones simultáneas, resultados antiguos tras editar un test, búsqueda y enlaces del glosario |
+| · Web (vitest) | PASS | 37 tests |
+| · E2E y accesibilidad (Playwright + axe) | PASS | 47 pasan y 1 se omite a propósito (teclado en móvil). Nuevos: completar A01 y seguir en otro dispositivo, dos personas, quitar la marca, buscar en el glosario, editar término y test |
+| Migración `0003` revertida y reaplicada con 8 intentos y 56 lecciones guardadas | PASS | Volver a `0002` borra glosario, tests y progreso, que allí no existen |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas |
+| Revisión visual de capturas | PASS | Escritorio y móvil, tema oscuro. El tema claro solo se ha comprobado con axe |
+| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| Revisión del contenido por una persona experta | NOT RUN | Decisión del propietario |
+
 ## E1.2 — 2026-12-28
 
 Mismo entorno cloud que E1.1.
@@ -17,7 +33,7 @@ Mismo entorno cloud que E1.1.
 | `npm audit` | PASS | 0 vulnerabilidades conocidas |
 | Fuentes citadas abiertas y leídas | PASS | 44 páginas, el 28-12-2026 |
 | Revisión visual de capturas | PASS | Escritorio y móvil, oscuro y claro. Corregidos: una figura que desbordaba en móvil y una etiqueta cortada |
-| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Commit `83aa969`. En el anterior falló Windows: una prueba contaba las lecciones antes de que apareciera la página. Reproducido con una API lenta y corregido |
 | Revisión del contenido por una persona experta | NOT RUN | Decisión del propietario |
 
 ## E1.1 — 2026-12-27

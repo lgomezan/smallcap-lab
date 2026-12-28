@@ -31,6 +31,8 @@ export function CreateForm({ modules }: { modules: { code: string; title: string
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const inModule = kind === "lesson" || kind === "quiz";
+
   async function submit(event: FormEvent) {
     event.preventDefault();
     setBusy(true);
@@ -39,7 +41,7 @@ export function CreateForm({ modules }: { modules: { code: string; title: string
       api.POST("/api/v1/admin/content", {
         body: {
           slug: slugify(title),
-          module_code: kind === "lesson" ? module : null,
+          module_code: inModule ? module : null,
           // The API fills in every other field with an empty draft value.
           content: { kind, title } as Content,
         },
@@ -76,7 +78,7 @@ export function CreateForm({ modules }: { modules: { code: string; title: string
           ))}
         </select>
       </div>
-      {kind === "lesson" && (
+      {inModule && (
         <div>
           <label htmlFor="module" className="mb-1.5 block text-sm font-medium">
             Módulo

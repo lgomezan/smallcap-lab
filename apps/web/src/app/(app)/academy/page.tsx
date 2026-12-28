@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { AcademyTabs } from "@/components/academy/tabs";
 import { Notice, PageHeader, Tag } from "@/components/ui";
-import type { AcademyModule } from "@/lib/api/types";
+import type { AcademyModule, ModuleProgress } from "@/lib/api/types";
 import { serverApi, unwrap } from "@/lib/api/server";
 
 export const metadata: Metadata = { title: "Academy" };
@@ -13,8 +13,21 @@ const STAGES: { release: AcademyModule["planned_release"]; title: string; status
   { release: "E3", title: "Probar estrategias", status: "Más adelante" },
 ];
 
+function moduleStatus(module: ModuleProgress): string {
+  if (module.completed) return "Completado";
+  const lessons = `${module.completed_lessons} de ${module.total_lessons} lecciones`;
+  if (module.completed_lessons < module.total_lessons) return lessons;
+  return `${lessons} · Falta el test`;
+}
+
 export default async function AcademyPage() {
-  const academy = unwrap(await (await serverApi()).GET("/api/v1/academy/modules"));
+  const api = await serverApi();
+  const [modules, mine] = await Promise.all([
+    api.GET("/api/v1/academy/modules"),
+    api.GET("/api/v1/me/progress"),
+  ]);
+  const academy = unwrap(modules);
+  const progress = new Map(unwrap(mine).modules.map((module) => [module.code, module]));
 
   return (
     <>
@@ -59,8 +72,8 @@ export default async function AcademyPage() {
                       <span className="block text-sm text-muted">{module.summary}</span>
                     </span>
                     <Tag>
-                      {module.published
-                        ? `${module.lessons} ${module.lessons === 1 ? "lección" : "lecciones"}`
+                      {progress.has(module.code)
+                        ? moduleStatus(progress.get(module.code)!)
                         : status}
                     </Tag>
                   </li>

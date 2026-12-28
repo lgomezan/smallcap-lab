@@ -1,3 +1,4 @@
+import uuid
 from datetime import datetime
 from enum import StrEnum
 from typing import Annotated, Literal
@@ -66,9 +67,104 @@ class AcademyMap(BaseModel):
     published_modules: int
 
 
+class LessonStatus(StrEnum):
+    NOT_STARTED = "not_started"
+    IN_PROGRESS = "in_progress"
+    COMPLETED = "completed"
+
+
+class LessonProgressUpdate(BaseModel):
+    """`in_progress` is sent on opening a lesson and never undoes a completed one."""
+
+    status: Literal[LessonStatus.IN_PROGRESS, LessonStatus.COMPLETED]
+
+
+class LessonProgressOut(BaseModel):
+    slug: str
+    status: LessonStatus
+
+
+class QuizStanding(BaseModel):
+    title: str
+    questions: int
+    attempts: int
+    last_score: int | None
+    last_total: int | None
+
+
+class ModuleProgress(BaseModel):
+    """Only counts what is published now."""
+
+    code: str
+    title: str
+    total_lessons: int
+    completed_lessons: int
+    quiz: QuizStanding | None
+    completed: bool = Field(description="Every lesson completed and the quiz answered once.")
+
+
+class LearningProgress(BaseModel):
+    total_lessons: int
+    completed_lessons: int
+    percent: int
+    modules: list[ModuleProgress]
+    lessons: list[LessonProgressOut]
+    review: list[LessonSummary] = Field(
+        description="Lessons behind the questions missed in the latest attempt at each quiz."
+    )
+
+
+class QuizQuestionOut(BaseModel):
+    """What is sent before answering: neither the right option nor its explanation."""
+
+    prompt: str
+    options: list[str]
+
+
+class QuizOut(BaseModel):
+    module_code: str
+    module_title: str
+    version: int
+    title: str
+    summary: str
+    questions: list[QuizQuestionOut]
+
+
+class QuizSubmission(BaseModel):
+    version: int = Field(description="The version the learner has just read.")
+    answers: Annotated[list[Annotated[int, Field(ge=0, le=4)]], Field(max_length=8)]
+
+
+class AttemptSummary(BaseModel):
+    id: uuid.UUID
+    module_code: str
+    title: str
+    score: int
+    total: int
+    created_at: datetime
+
+
+class AnswerReview(BaseModel):
+    prompt: str
+    options: list[str]
+    chosen: int
+    correct: int
+    rationale: str
+    lesson: LessonSummary | None
+
+
+class AttemptOut(AttemptSummary):
+    module_title: str
+    version: int
+    answers: list[AnswerReview]
+
+
 class NextAction(StrEnum):
     COMPLETE_ONBOARDING = "complete_onboarding"
     START_LEARNING = "start_learning"
+    CONTINUE_LEARNING = "continue_learning"
+    TAKE_QUIZ = "take_quiz"
+    ALL_DONE = "all_done"
     WAIT_FOR_CONTENT = "wait_for_content"
 
 
@@ -76,8 +172,8 @@ class LearningDashboard(BaseModel):
     onboarding: OnboardingOut
     total_modules: int
     published_modules: int
-    progress_percent: int | None = Field(
-        description="Null until lesson progress is recorded (E1.3): it is not measured yet."
-    )
+    progress: LearningProgress
     next_action: NextAction
     next_lesson: LessonSummary | None
+    next_quiz: str | None = Field(description="Module code of the quiz to answer next.")
+    recent_attempts: list[AttemptSummary]

@@ -4,10 +4,10 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1.2 (cursos y contenido).** Se pueden leer los cuatro primeros módulos de Academy (12
-lecciones con figuras interactivas), comparar herramientas y metodologías, y editar el contenido con
-una cuenta de administración. Todavía **no** hay glosario, tests, progreso, mentor, datos de mercado
-ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
+**Estado: E1.3 (glosario, tests y progreso).** Se pueden leer los cuatro primeros módulos de Academy
+(12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
+guardado. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
+administración. Todavía **no** hay mentor de IA, datos de mercado ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
 
 ## Probarla en el navegador, sin instalar nada (GitHub Codespaces)
 
@@ -126,14 +126,20 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
    *Guardar borrador*. La lección no cambia hasta que pulses *Publicar*. En *Historial* puedes cargar
    el texto anterior.
 
+7. **Progreso:** termina las tres lecciones de A01 marcando *He leído la lección y he hecho el
+   ejercicio*, haz el test y falla una pregunta a propósito. En *Inicio* verás 3 de 12 lecciones y qué
+   repasar. Entra desde otro navegador: tu avance sigue ahí.
+8. **Glosario:** busca `dilucion`, sin acento, y abre el término.
+
 ## Contenido de Academy
 
 Los textos iniciales están en `fixtures/academy/` y se cargan solos al arrancar. Repetir la carga es
 seguro: si has editado o retirado algo desde la web, se respeta tu versión. Todos los ejemplos usan
-empresas y precios inventados, marcados como `SINTÉTICO/DEMO`.
+empresas y precios inventados, marcados como `SINTÉTICO/DEMO`. El glosario está en `glossary.toml` y
+los tests, en `quizzes/`.
 
-Las lecciones están redactadas con ayuda de IA a partir de las fuentes que citan y **ninguna persona
-experta las ha revisado todavía**.
+Las lecciones, los tests y el glosario están redactados con ayuda de IA a partir de las fuentes que citan y **ninguna persona
+experta los ha revisado todavía**.
 
 ## Problemas frecuentes
 
@@ -150,7 +156,7 @@ experta las ha revisado todavía**.
 ```
 apps/web/             Next.js, TypeScript, Tailwind
 services/api/         FastAPI, SQLAlchemy, Alembic
-fixtures/academy/     Lecciones, fichas y fuentes iniciales (TOML)
+fixtures/academy/     Lecciones, tests, glosario, fichas y fuentes (TOML)
 packages/contracts/   OpenAPI y tipos TypeScript generados (no editar a mano)
 infra/compose.yaml    PostgreSQL local
 scripts/              dev, check y user (.ps1 y .sh) sobre tasks.py
