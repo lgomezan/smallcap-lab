@@ -23,7 +23,7 @@ backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
 
 La dirección es **privada**: solo funciona con tu sesión de GitHub. No cambies el puerto a «Public».
 Para volver otro día, entra en https://github.com/codespaces y abre el mismo; tus datos siguen ahí
-mientras no lo borres. GitHub elimina los Codespaces que llevan mucho tiempo sin usarse.
+mientras no lo borres ni reconstruyas el contenedor (*Rebuild*). GitHub elimina los Codespaces que llevan mucho tiempo sin usarse.
 
 **Coste:** las cuentas personales incluyen una cuota mensual gratuita. Consume cuota mientras está
 encendido, y algo de almacenamiento mientras existe. Para no gastarla, en https://github.com/codespaces
