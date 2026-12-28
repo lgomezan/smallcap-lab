@@ -17,7 +17,9 @@ Entorno cloud: Linux, Python 3.13, Node 22, Docker 29, PostgreSQL 17, Chromium d
 | `npm audit` | PASS | 0 vulnerabilidades conocidas |
 | `check.ps1`, `user.ps1` y `dev.ps1` con PowerShell 7 en Linux | PASS | En la primera ejecución de `check.ps1`, un FAIL de tipos E2E, ya corregido |
 | `check` con la base de datos parada | PASS | Informa NOT RUN y termina con error, como debe |
-| Windows real con PowerShell 5.1 (GitHub Actions) | BLOCKED | Se ejecutará al abrir la Pull Request; falta permiso de escritura en GitHub |
+| CI Linux: `dev.sh --smoke`, `check.sh`, `npm audit` | PASS | [Ejecución 52207074183](https://github.com/lgomezan/smallcap-lab/actions/runs/52207074183), commit `41c4465` |
+| CI Windows, PowerShell 5.1: `dev.ps1 --smoke`, `check.ps1` | PASS | Misma ejecución, 12 de 12, con PostgreSQL instalado en el sistema |
+| Windows con Docker Desktop | NOT RUN | El servidor de CI de Windows no ejecuta contenedores Linux |
 | Auditoría manual con lector de pantalla | NOT RUN | Prevista en E1.5 |
 | Publicación en Internet | NOT RUN | Fuera de alcance |
 

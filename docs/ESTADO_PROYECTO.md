@@ -25,7 +25,7 @@ Siguiente entrega propuesta: **E1.2** (no iniciada; requiere autorización expre
 
 | # | Criterio | Estado |
 |---|---|---|
-| 1 | Entorno nuevo arranca siguiendo el README | PASS en Linux; Windows, ver `TEST_EVIDENCE.md` |
+| 1 | Entorno nuevo arranca siguiendo el README | PASS en Linux (Docker) y Windows (PostgreSQL nativo) |
 | 2 | API responde y migraciones sobre base vacía | PASS |
 | 3 | Admin por consola, sin contraseña por defecto | PASS |
 | 4 | Login/logout, roles en servidor, A no lee a B | PASS |
@@ -37,7 +37,6 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 
 ## Limitaciones y riesgos abiertos
 
-- **Pendiente de publicar en GitHub:** al cerrar la entrega, la sesión tenía acceso de lectura pero no de escritura (falta la Claude GitHub App). La rama y la Pull Request se crean en cuanto se conceda; hasta entonces la CI y la prueba en Windows están BLOCKED.
 - **Recuperación de contraseña por correo:** no existe; necesita elegir un servicio de correo. Mientras tanto, `reset-password` por consola.
 - **Límite de intentos por IP:** confía en la cabecera `X-Forwarded-For` que llega por la web. Al publicar, el proxy de entrada debe sobrescribirla. El límite por correo no depende de ella.
 - **Bloqueo temporal:** alguien que conozca un correo puede provocar esperas de hasta 15 minutos en ese acceso.
