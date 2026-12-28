@@ -46,10 +46,10 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 
 ## Cómo ver la aplicación en un navegador
 
-No hay ninguna dirección pública. Opciones, ninguna contratada ni probada aún:
+No hay ninguna dirección pública. Opciones:
 
-1. **GitHub Codespaces** (la más sencilla para una prueba personal): ejecuta el repositorio en la nube de GitHub y ofrece una dirección privada. Tiene una cuota gratuita limitada. Habrá que poner esa dirección en `SCL_WEB_ORIGINS`.
-2. **Entorno de pruebas alojado:** tres piezas (web Next.js, API Python y PostgreSQL gestionado), con HTTPS, `SCL_ENV=production`, `SCL_COOKIE_SECURE=true` y registro cerrado. Requiere elegir proveedor y aprobar el coste.
+1. **GitHub Codespaces (preparado):** pasos en `README.md`. Dirección privada, con cuota gratuita limitada. Falta que el propietario lo abra por primera vez.
+2. **Entorno de pruebas alojado (sin contratar ni probar):** tres piezas (web Next.js, API Python y PostgreSQL gestionado), con HTTPS, `SCL_ENV=production`, `SCL_COOKIE_SECURE=true` y registro cerrado. Requiere elegir proveedor y aprobar el coste.
 3. **En un ordenador propio**, con el README.
 
 ## Decisiones que necesita el propietario

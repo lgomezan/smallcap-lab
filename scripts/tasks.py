@@ -84,7 +84,20 @@ def base_env() -> Env:
             key, separator, value = line.strip().partition("=")
             if separator and not key.startswith("#"):
                 values[key.strip()] = value.strip().strip("\"'")
+    if public_url := codespaces_url(3000):
+        # The browser uses an HTTPS address; GitHub's tunnel may present either one as Origin.
+        values["SCL_WEB_ORIGINS"] = f"{public_url},http://localhost:3000"
+        values["SCL_COOKIE_SECURE"] = "true"
     return {**values, **os.environ, "NEXT_TELEMETRY_DISABLED": "1", "PYTHONUTF8": "1"}
+
+
+def codespaces_url(port: int) -> str | None:
+    """Private address that GitHub Codespaces gives to a port; None anywhere else."""
+    name = os.environ.get("CODESPACE_NAME")
+    if os.environ.get("CODESPACES") != "true" or not name:
+        return None
+    domain = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    return f"https://{name}-{port}.{domain}"
 
 
 def ensure_dependencies() -> None:
@@ -206,6 +219,8 @@ def web_server(env: Env, mode: str, port: int, api_port: int, log: Path | None =
     node = tool("node", "Instala Node.js LTS desde https://nodejs.org/.")
     env = {**env, "SCL_API_INTERNAL_URL": f"http://127.0.0.1:{api_port}"}
     args = [node, NEXT, mode, "--hostname", "127.0.0.1", "--port", str(port)]
+    if public_url := codespaces_url(port):
+        env["SCL_DEV_ORIGIN"] = urlsplit(public_url).hostname or ""
     return process(args, WEB, env, log)
 
 
@@ -236,6 +251,10 @@ def wait_for(url: str, server: subprocess.Popen[bytes], timeout: float = 90) -> 
 
 
 def cmd_dev(args: argparse.Namespace) -> int:
+    if codespaces_url(3000) and port_open(3000) and port_open(8000):
+        # Reopening the browser tab runs this again while the first terminal is still alive.
+        say(f"SmallCap Lab ya estaba en marcha: {codespaces_url(3000)}")
+        return 0
     require_free(3000, 8000)
     ensure_env_file()
     ensure_dependencies()
@@ -248,9 +267,15 @@ def cmd_dev(args: argparse.Namespace) -> int:
         wait_for("http://127.0.0.1:3000/api/v1/meta", web)
         say()
         say("SmallCap Lab está en marcha (comprobado: base de datos, API y web).")
-        say("  Web:                 http://localhost:3000")
-        say("  Documentación API:   http://localhost:8000/docs")
-        say("  Crear tu cuenta:     abre otra terminal y usa scripts/user (ver README.md)")
+        user_script = (
+            r"powershell -ExecutionPolicy Bypass -File scripts\user.ps1"
+            if WINDOWS
+            else "./scripts/user.sh"
+        )
+        say(f"  Web:                 {codespaces_url(3000) or 'http://localhost:3000'}")
+        say(f"  Documentación API:   {codespaces_url(8000) or 'http://localhost:8000'}/docs")
+        say("  Crear tu cuenta:     en otra terminal, con tu correo:")
+        say(f"    {user_script} create-user --email tu@correo.com --role admin")
         if args.smoke:
             return 0
         say("Para parar la web y la API pulsa Ctrl+C. Los datos se conservan.")

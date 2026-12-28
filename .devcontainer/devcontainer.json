@@ -1,0 +1,18 @@
+// GitHub Codespaces: entorno de pruebas personal en el navegador. Ver README.md.
+{
+  "name": "SmallCap Lab",
+  "image": "mcr.microsoft.com/devcontainers/python:3.13",
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "22" },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": {}
+  },
+  "hostRequirements": { "cpus": 2 },
+  // Arranca la aplicación al abrir el Codespace. Los puertos son privados: solo los ve su dueño.
+  "postAttachCommand": "./scripts/dev.sh",
+  "forwardPorts": [3000],
+  "portsAttributes": {
+    "3000": { "label": "SmallCap Lab (web)", "onAutoForward": "notify" },
+    "8000": { "label": "API", "onAutoForward": "silent" },
+    "5433": { "label": "PostgreSQL", "onAutoForward": "silent" }
+  }
+}

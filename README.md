@@ -8,6 +8,29 @@ promete rentabilidad.
 temario de la Academy. Todavía **no** hay lecciones, glosario, tests, mentor, datos de mercado ni
 backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
 
+## Probarla en el navegador, sin instalar nada (GitHub Codespaces)
+
+1. Abre [un Codespace de este repositorio](https://codespaces.new/lgomezan/smallcap-lab) con tu cuenta de
+   GitHub y pulsa **Create codespace**. La primera vez tarda varios minutos.
+2. Espera a que el terminal diga «SmallCap Lab está en marcha».
+3. Abre otro terminal con el botón **+** y crea tu cuenta (la contraseña no se ve al escribirla):
+
+   ```bash
+   ./scripts/user.sh create-user --email tu@correo.com --role admin
+   ```
+
+4. Abre la pestaña **Ports** (Puertos) y pulsa el icono del globo junto a «SmallCap Lab (web)».
+
+La dirección es **privada**: solo funciona con tu sesión de GitHub. No cambies el puerto a «Public».
+Para volver otro día, entra en https://github.com/codespaces y abre el mismo; tus datos siguen ahí
+mientras no lo borres. GitHub elimina los Codespaces que llevan mucho tiempo sin usarse.
+
+**Coste:** las cuentas personales incluyen una cuota mensual gratuita. Consume cuota mientras está
+encendido, y algo de almacenamiento mientras existe. Para no gastarla, en https://github.com/codespaces
+pulsa **⋯ → Stop codespace** al terminar. Tu consumo se ve en https://github.com/settings/billing.
+
+El resto de esta guía es para ejecutarla en un ordenador propio.
+
 ## Qué necesitas
 
 | Programa | Versión | Para qué |

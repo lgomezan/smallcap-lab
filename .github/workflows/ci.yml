@@ -51,3 +51,15 @@ jobs:
       - run: npx playwright install chromium
       - run: .\scripts\check.ps1
         shell: powershell
+
+  # Builds the real Codespaces container and starts the app inside it.
+  codespaces:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v6
+      - run: npx --yes @devcontainers/cli@0.93.0 up --workspace-folder . --skip-post-attach
+      - run: >
+          npx --yes @devcontainers/cli@0.93.0 exec --workspace-folder .
+          --remote-env CODESPACES=true --remote-env CODESPACE_NAME=ci
+          ./scripts/dev.sh --smoke
