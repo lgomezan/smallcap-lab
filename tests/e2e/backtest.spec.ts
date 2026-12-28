@@ -29,11 +29,7 @@ test("de unas reglas guardadas a la cuenta exacta de una operación", async ({ p
   const moves = page.getByRole("region", { name: "Movimientos de dinero" });
   await expect(moves.getByRole("rowheader", { name: "Compra" })).toBeVisible();
   await expect(moves.getByRole("rowheader", { name: "Venta" })).toBeVisible();
-  const written = new Intl.NumberFormat("es-ES", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-    useGrouping: "always",
-  }).format(Number(first.result));
+  const written = Number(first.result).toFixed(2).replace(".", ",");
   await expect(moves.getByRole("row", { name: /Resultado neto/ })).toContainText(written);
   await page.getByRole("link", { name: "Ver la empresa como se conocía ese día" }).click();
   await expect(page.getByRole("heading", { level: 1 })).toContainText("Demo Compañía");
@@ -69,7 +65,16 @@ test("el resultado queda guardado, se puede borrar y nadie más lo ve", async ({
 
   const size = page.viewportSize()!;
   await page.setViewportSize({ width: 320, height: 640 });
-  for (const path of [run, `${run}/orders`, `${run}/trades/1`]) {
+  // Also before the chart has measured its place, which on a slow computer takes a moment.
+  await page.addInitScript(() => {
+    if (location.hash !== "#sin-medir") return;
+    window.ResizeObserver = class {
+      observe() {}
+      unobserve() {}
+      disconnect() {}
+    };
+  });
+  for (const path of [`${run}/orders`, `${run}/trades/1`, run, `${run}?pagina=1#sin-medir`]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
     const wide = await page.evaluate(() => document.documentElement.scrollWidth);

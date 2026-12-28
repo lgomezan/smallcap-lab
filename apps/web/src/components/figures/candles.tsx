@@ -35,7 +35,7 @@ export function Candles() {
       title="Quince sesiones de una acción inventada"
       caption="Vela hueca: el cierre está por encima de la apertura. Vela rellena: está por debajo. El volumen relativo compara con la media de las 10 sesiones anteriores."
     >
-      <div ref={ref} className="contain-inline-size">
+      <div ref={ref} className="overflow-hidden contain-inline-size">
         <svg
           role="img"
           aria-label="Gráfico de velas y volumen. Los valores están en la tabla de datos."

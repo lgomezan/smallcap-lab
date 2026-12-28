@@ -89,7 +89,7 @@ export function PriceChart({
         <p className="font-semibold">{title}</p>
         {label && <Tag>{label}</Tag>}
       </div>
-      <div ref={ref} className="mt-4 contain-inline-size">
+      <div ref={ref} className="mt-4 overflow-hidden contain-inline-size">
         <svg
           role="img"
           aria-label={`Precio y volumen de ${candles.length} sesiones. Los valores están en la tabla de datos.`}

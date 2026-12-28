@@ -55,7 +55,7 @@ export function EquityChart({ report }: { report: BacktestReport }) {
         <h2 className="text-xl">Patrimonio en cada cierre</h2>
         {report.label && <Tag>{DEMO}</Tag>}
       </div>
-      <div ref={ref} className="mt-4 contain-inline-size">
+      <div ref={ref} className="mt-4 overflow-hidden contain-inline-size">
         <svg
           role="img"
           aria-label={`Patrimonio en ${series.length} sesiones, de ${formatUsd(initial)} a ${formatUsd(report.final_equity)}. Los valores están en la tabla de datos.`}
