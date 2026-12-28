@@ -21,11 +21,11 @@ Entorno cloud: Linux, Python 3.13, Node 22, Docker 29, PostgreSQL 17, Chromium d
 | CI Windows, PowerShell 5.1: `dev.ps1 --smoke`, `check.ps1` | PASS | Misma ejecución, 12 de 12, con PostgreSQL instalado en el sistema |
 | Windows con Docker Desktop | NOT RUN | El servidor de CI de Windows no ejecuta contenedores Linux |
 | Codespaces simulado: dirección HTTPS, login y logout en navegador, cookie segura | PASS | Con y sin reescritura de `Origin` por el túnel |
-| Contenedor de Codespaces construido y arrancado | Ver CI | Trabajo `codespaces` de la Pull Request |
+| CI Codespaces: construye el contenedor real y ejecuta `dev.sh --smoke` dentro | PASS | [Commit `3be1764`](https://github.com/lgomezan/smallcap-lab/commit/3be1764) |
 | Codespace real en GitHub | NOT RUN | Debe abrirlo el propietario con su cuenta |
 | Auditoría manual con lector de pantalla | NOT RUN | Prevista en E1.5 |
 | Publicación en Internet | NOT RUN | Fuera de alcance |
 
-Fallos encontrados y corregidos: el contrato OpenAPI cambiaba según la versión de Python; dos versiones de Playwright incompatibles entre sí.
+Fallos encontrados y corregidos: el contrato OpenAPI cambiaba según la versión de Python; dos versiones de Playwright incompatibles entre sí; un fundido que dejaba el botón principal sin contraste suficiente al cargar (lo detectó la CI de Windows); tres configuraciones de Codespaces que no arrancaban.
 
 Datos: ninguno de mercado, ni real ni sintético. Las cuentas de prueba usan `example.com`.
