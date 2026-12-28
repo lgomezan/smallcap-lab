@@ -22,7 +22,7 @@ Mismo entorno cloud. **Todos los datos son sintéticos.**
 | `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
 | Rendimiento con miles de empresas | NOT RUN | Solo hay 60 sintéticas |
 | Datos de mercado reales | NOT RUN | No hay proveedor contratado |
-| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| CI, primer intento | FAIL en Windows | Commit `a369333`. Linux y Codespaces, PASS. Defecto real de E1.2: si alguien iba a otra sección mientras se guardaban las preguntas iniciales, la aplicación lo devolvía a Inicio. Reproducido con un guardado retrasado, corregido y con test propio |
 
 ## E2.3 — 2026-12-28
 

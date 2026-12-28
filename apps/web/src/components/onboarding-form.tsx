@@ -1,7 +1,7 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { api } from "@/lib/api/client";
 import { attempt } from "@/lib/api/errors";
 import { leaveTo } from "@/lib/leave";
@@ -27,6 +27,13 @@ export function OnboardingForm({ initial }: { initial: Onboarding }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [saved, setSaved] = useState(false);
+  const here = useRef(false);
+  useEffect(() => {
+    here.current = true;
+    return () => {
+      here.current = false;
+    };
+  }, []);
 
   async function save(answers: {
     experience_level: ExperienceLevel | null;
@@ -54,7 +61,8 @@ export function OnboardingForm({ initial }: { initial: Onboarding }) {
     if (editing) {
       setSaved(true);
       router.refresh();
-    } else {
+    } else if (here.current) {
+      // Whoever has already gone somewhere else is not brought back.
       router.push("/app");
       router.refresh();
     }

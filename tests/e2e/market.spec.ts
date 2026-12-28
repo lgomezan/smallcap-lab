@@ -107,6 +107,7 @@ test("la fecha se conserva y las fechas imposibles se explican", async ({ page }
   await register(page, newAccount("mercado"));
   await page.getByRole("checkbox", { name: /He leído/ }).check();
   await page.getByRole("button", { name: "Omitir preguntas" }).click();
+  await expect(page).toHaveURL(/\/app$/);
   await page
     .getByRole("navigation", { name: "Principal" })
     .getByRole("link", { name: "Mercado" })
