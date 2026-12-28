@@ -22,6 +22,15 @@ class RegisterRequest(BaseModel):
     password: SecretStr = Field(min_length=PASSWORD_MIN, max_length=PASSWORD_MAX)
 
 
+class PasswordChange(BaseModel):
+    current_password: SecretStr = Field(min_length=1, max_length=PASSWORD_MAX)
+    new_password: SecretStr = Field(min_length=PASSWORD_MIN, max_length=PASSWORD_MAX)
+
+
+class AccountDeletion(BaseModel):
+    password: SecretStr = Field(min_length=1, max_length=PASSWORD_MAX)
+
+
 class UserOut(BaseModel):
     model_config = ConfigDict(from_attributes=True)
 

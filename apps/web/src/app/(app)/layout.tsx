@@ -47,7 +47,11 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
           <ThemeToggle />
           <LogoutButton />
         </header>
-        <main id="contenido" className="mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-12">
+        <main
+          id="contenido"
+          tabIndex={-1}
+          className="outline-none mx-auto max-w-5xl px-4 py-8 sm:px-8 sm:py-12"
+        >
           {children}
         </main>
       </div>

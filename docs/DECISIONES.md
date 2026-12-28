@@ -90,6 +90,21 @@ Son dos tipos más de `content_items` (`term` y `quiz`), con el mismo ciclo de b
 - `mentor_usage` es un registro sin preguntas: borrar el historial o la cuenta no devuelve presupuesto ni límite.
 - Frente a `MentorMessage` y `conversation_id` del documento de arquitectura, se guardan pares pregunta-respuesta independientes: evita reenviar el historial y reduce coste y exposición.
 
+## ADRs de E1.5 (2026-12-28)
+
+### ADR-022 · Política de scripts del navegador
+Cada página lleva un código de un solo uso y el navegador solo ejecuta los scripts que lo tienen. Un script inyectado no se ejecuta. Exige generar cada página en el servidor, que ya era el caso. Los atributos `style` siguen permitidos porque las figuras calculan anchuras; no ejecutan código. `next dev` necesita además `unsafe-eval`; la versión de producción no lo lleva.
+
+### ADR-023 · Cuenta en manos de su dueño
+- Cambiar la contraseña y borrar la cuenta piden la contraseña actual, con el mismo límite de intentos que el acceso. Cambiarla cierra todas las sesiones y abre una nueva.
+- El borrado es inmediato y definitivo, en vez de una solicitud que alguien deba atender (PRD E1-P09 pide poder solicitarlo). Lo garantizan las claves de la base de datos, y un test busca restos de la persona en **todas** las tablas, también en las futuras.
+- La exportación es un JSON con el aviso `SINTÉTICO/DEMO`. No incluye notas porque el cuaderno llega en E2.
+
+### ADR-024 · Entradas y registro
+- Tamaño máximo por petición: 1 MB, varias veces la lección más larga.
+- Lo que PostgreSQL no puede guardar (un carácter nulo, un número enorme) responde 422, no 500.
+- Cada cambio hecho desde una ruta de administración deja quién, qué y cuándo en el registro técnico. No hay pantalla para consultarlo.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

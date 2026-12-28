@@ -214,3 +214,19 @@ POST /api/v1/backtests/comparisons
 - **E3.0**: spike LEAN vs limited specialist EOD engine with identical deterministic fixtures and score reproducibility, PIT support, corporate actions, tests, operational complexity and rights. Document one chosen solution.
 
 Documentation must be updated as implementation uncovers real constraints; do not leave architecture promises undocumented as delivered.
+
+## 8. As built at the end of E1
+
+Sections 1-7 remain the reference. This is what exists today and where it differs; reasons are in `DECISIONES.md`.
+
+| Topic | Reference | As built |
+|---|---|---|
+| API modules | `identity`, `learning`, `knowledge` | `identity`, `account` (export), `content`, `learning`, `mentor`, `system` |
+| Course, lesson, quiz, glossary and resource tables | One table each | `content_items` + `content_versions` (typed JSON by `kind`), `knowledge_sources` |
+| `Course` / `GET /api/v1/courses` | Stored entity | Fixed A01-A12 plan in code; `GET /api/v1/academy/modules` |
+| Roles | `memberships` or compact schema | One `role` column in `users` |
+| `MentorMessage`, `conversation_id` | Threads | Independent question and answer: `mentor_exchanges`, `mentor_citations`; spend in `mentor_usage` |
+| Browser to API | Not specified | Same origin through the web proxy, no CORS; nonce-based script policy |
+| Account | Not specified | `PUT /me/password`, `GET /me/export`, `POST /me/deletion` |
+| Parquet, DuckDB, job runner, market data | E2+ | Not started |
+| Password recovery by email | PRD E1-P01 | Not built: needs an email service. Console command instead |

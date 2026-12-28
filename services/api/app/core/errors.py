@@ -7,7 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
-from sqlalchemy.exc import OperationalError
+from sqlalchemy.exc import DataError, OperationalError
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 logger = logging.getLogger("scl.error")
@@ -72,6 +72,7 @@ def error_response(
 _HTTP_MESSAGES = {
     404: ("NOT_FOUND", "No se ha encontrado el recurso solicitado."),
     405: ("METHOD_NOT_ALLOWED", "Método no permitido."),
+    413: ("TOO_LARGE", "Has enviado demasiados datos de una vez."),
 }
 
 
@@ -108,6 +109,11 @@ def install_error_handlers(app: FastAPI) -> None:
         return error_response(
             _rid(request), 422, "VALIDATION_ERROR", "Revisa los datos enviados.", fields=fields
         )
+
+    @app.exception_handler(DataError)
+    async def _unstorable_value(request: Request, exc: DataError) -> JSONResponse:
+        # Valid JSON that PostgreSQL cannot store, such as a null character or a huge number.
+        return error_response(_rid(request), 422, "VALIDATION_ERROR", "Revisa los datos enviados.")
 
     @app.exception_handler(OperationalError)
     async def _db_unavailable(request: Request, exc: OperationalError) -> JSONResponse:

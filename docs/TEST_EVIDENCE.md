@@ -2,6 +2,25 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E1.5 — 2026-12-28
+
+Mismo entorno cloud. Detalle de lo encontrado y corregido en `ESTADO_PROYECTO.md`.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS | 12 de 12 comprobaciones |
+| · API con PostgreSQL real (pytest) | PASS | 113 tests. Nuevos: todas las rutas con entradas hostiles, tamaño máximo, cambio de contraseña, exportación y borrado sin restos en ninguna tabla, rastro de administración |
+| · Web (vitest) | PASS | 41 tests |
+| · E2E y accesibilidad (Playwright + axe) | PASS | 71 pasan y 3 se omiten a propósito (teclado en móvil y 320 px en escritorio). Nuevos: demostración completa, solo teclado, 320 px, scripts inyectados, formularios sin terminar de cargar, cortes y sesión caducada |
+| Modo de desarrollo en navegador | PASS | Sin errores con la nueva política de scripts |
+| Copia de seguridad y restauración | PASS | En una base aparte, con los comandos de `PRIVACIDAD_Y_OPERACION.md` |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas |
+| Revisión visual de capturas | PASS | *Ajustes* en escritorio e *Inicio* a 320 px, tema oscuro |
+| Lector de pantalla con una persona usuaria | NOT RUN | Necesita una persona |
+| Revisión de seguridad externa | NOT RUN | Recomendada antes de publicar |
+| Mentor con una IA real | NOT RUN | Requiere clave y presupuesto aprobado |
+| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+
 ## E1.4 — 2026-12-28
 
 Mismo entorno cloud. Ninguna prueba ha llamado a un servicio de IA real.
@@ -16,7 +35,7 @@ Mismo entorno cloud. Ninguna prueba ha llamado a un servicio de IA real.
 | `npm audit` | PASS | 0 vulnerabilidades conocidas |
 | Revisión visual de capturas | PASS | Escritorio y móvil, tema oscuro. Después se añadieron la etiqueta `SINTÉTICO/DEMO` y el salto a la respuesta, comprobados solo con tests |
 | Respuestas de una IA real: calidad, coste y resistencia a manipulación | NOT RUN | Requiere clave y presupuesto aprobado |
-| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Commit `9ea00e7`, a la primera |
 
 ## E1.3 — 2026-12-28
 

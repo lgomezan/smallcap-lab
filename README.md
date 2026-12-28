@@ -4,7 +4,7 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1.4 (mentor con fuentes).** Se pueden leer los cuatro primeros módulos de Academy
+**Estado: E1 completa y auditada (E1.5).** Se pueden leer los cuatro primeros módulos de Academy
 (12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
 guardado. Un mentor busca en ese contenido y enseña los fragmentos que responden a tu pregunta; no usa
 IA mientras no la configures. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
@@ -134,6 +134,11 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
 
 9. **Mentor:** desde el término *Float*, pulsa *Preguntar al mentor* y escribe `¿En qué se diferencia de
    capitalización?`. Después pregunta `¿A cuánto cotiza Tesla hoy?`: debe decir que no tiene evidencia.
+
+10. **Tus datos:** en *Ajustes*, descarga tus datos, cambia la contraseña o borra la cuenta.
+
+Para enseñársela a otra persona, sigue [docs/DEMO_E1.md](docs/DEMO_E1.md). Copias de seguridad, privacidad y
+qué falta para publicarla: [docs/PRIVACIDAD_Y_OPERACION.md](docs/PRIVACIDAD_Y_OPERACION.md).
 
 ## Mentor con IA (opcional y de pago)
 

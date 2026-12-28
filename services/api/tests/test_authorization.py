@@ -48,6 +48,18 @@ def test_every_non_public_endpoint_requires_a_session(client: TestClient) -> Non
     assert checked >= 20
 
 
+def test_admin_changes_leave_a_trace_with_who_made_them(
+    make_user: MakeUser, login_as: LoginAs, caplog: pytest.LogCaptureFixture
+) -> None:
+    admin = make_user("admin@example.com", Role.ADMIN)
+    browser = login_as("admin@example.com")
+    browser.get("/api/v1/admin/content")
+    browser.delete(f"/api/v1/admin/content/{uuid.uuid4()}/draft")
+    [record] = [r for r in caplog.records if r.getMessage() == "restricted_change"]
+    assert record.__dict__["user_id"] == admin.id
+    assert record.__dict__["path"].endswith("/draft")
+
+
 def test_onboarding_is_isolated(make_user: MakeUser, login_as: LoginAs) -> None:
     make_user("a@example.com")
     make_user("b@example.com")

@@ -1,9 +1,11 @@
-"""Request id, access log, no-store caching and CSRF defence, as one pure ASGI middleware."""
+"""Request id, access log, no-store caching, CSRF defence and size limit, as one pure ASGI
+middleware."""
 
 import logging
 import time
 import uuid
 
+from fastapi import HTTPException
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
@@ -13,6 +15,7 @@ logger = logging.getLogger("scl.access")
 
 SAFE_METHODS = frozenset({"GET", "HEAD", "OPTIONS"})
 CSRF_HEADER = "x-scl-request"
+MAX_BODY_BYTES = 1_000_000  # several times the longest lesson
 
 
 class RequestContextMiddleware:
@@ -39,6 +42,15 @@ class RequestContextMiddleware:
         scope.setdefault("state", {})["request_id"] = request_id
         started = time.perf_counter()
         status = 0
+        received = 0
+
+        async def receive_limited() -> Message:
+            nonlocal received
+            message = await receive()
+            received += len(message.get("body", b""))
+            if received > MAX_BODY_BYTES:
+                raise HTTPException(413)
+            return message
 
         async def send_wrapped(message: Message) -> None:
             nonlocal status
@@ -52,7 +64,7 @@ class RequestContextMiddleware:
 
         try:
             if self._csrf_ok(scope["method"], Headers(scope=scope)):
-                await self.app(scope, receive, send_wrapped)
+                await self.app(scope, receive_limited, send_wrapped)
             else:
                 response = error_response(
                     request_id,

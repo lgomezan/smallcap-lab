@@ -71,7 +71,7 @@ export function OnboardingForm({ initial }: { initial: Onboarding }) {
 
   return (
     <form method="post" onSubmit={submit} className="max-w-2xl space-y-9">
-      <fieldset>
+      <fieldset disabled={!hydrated}>
         <legend className="mb-3 text-lg font-semibold">¿Desde dónde partes?</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {keys(LEVEL_LABELS).map((value) => (
@@ -92,7 +92,7 @@ export function OnboardingForm({ initial }: { initial: Onboarding }) {
         </div>
       </fieldset>
 
-      <fieldset>
+      <fieldset disabled={!hydrated}>
         <legend className="mb-3 text-lg font-semibold">¿Qué quieres conseguir?</legend>
         <div className="grid gap-2 sm:grid-cols-2">
           {keys(GOAL_LABELS).map((value) => (
@@ -120,6 +120,7 @@ export function OnboardingForm({ initial }: { initial: Onboarding }) {
           </label>
           <select
             id="weekly"
+            disabled={!hydrated}
             value={minutes ?? ""}
             onChange={(event) => setMinutes(event.target.value ? Number(event.target.value) : null)}
             className="min-h-11 w-full rounded-lg border border-line-strong bg-surface px-3"
@@ -167,6 +168,7 @@ export function OnboardingForm({ initial }: { initial: Onboarding }) {
               type="checkbox"
               className="size-5 accent-(--accent)"
               checked={riskRead}
+              disabled={!hydrated}
               onChange={(event) => setRiskRead(event.target.checked)}
             />
             He leído y entiendo estos riesgos

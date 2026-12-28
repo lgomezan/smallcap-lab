@@ -68,6 +68,7 @@ export function CreateForm({ modules }: { modules: { code: string; title: string
         <select
           id="kind"
           className={select}
+          disabled={!hydrated}
           value={kind}
           onChange={(event) => setKind(event.target.value as Kind)}
         >
@@ -86,6 +87,7 @@ export function CreateForm({ modules }: { modules: { code: string; title: string
           <select
             id="module"
             className={select}
+            disabled={!hydrated}
             value={module}
             onChange={(event) => setModule(event.target.value)}
           >
@@ -107,6 +109,7 @@ export function CreateForm({ modules }: { modules: { code: string; title: string
         }
         required
         maxLength={200}
+        disabled={!hydrated}
         value={title}
         onChange={(event) => setTitle(event.target.value)}
       />

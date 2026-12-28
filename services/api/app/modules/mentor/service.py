@@ -274,13 +274,15 @@ def _read(db: Session, exchanges: list[MentorExchange]) -> list[ExchangeOut]:
     return result
 
 
-def history(db: Session, user_id: uuid.UUID) -> list[ExchangeOut]:
+def history(
+    db: Session, user_id: uuid.UUID, limit: int | None = HISTORY_SHOWN
+) -> list[ExchangeOut]:
     """Newest first."""
     rows = db.scalars(
         select(MentorExchange)
         .where(MentorExchange.user_id == user_id)
         .order_by(MentorExchange.created_at.desc())
-        .limit(HISTORY_SHOWN)
+        .limit(limit)
     )
     return _read(db, list(rows))
 

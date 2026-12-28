@@ -20,6 +20,7 @@ from app.modules.learning.schemas import (
     AttemptSummary,
     LearningProgress,
     LessonProgressOut,
+    LessonRecord,
     LessonStatus,
     ModuleProgress,
     NextAction,
@@ -181,8 +182,37 @@ def get_attempt(db: Session, user_id: uuid.UUID, attempt_id: uuid.UUID) -> Attem
     row = next((r for r in _attempts(db, user_id) if r[0].id == attempt_id), None)
     if row is None:
         raise not_found()
-    attempt, version, _ = row
+    return _review(row, {lesson.slug: lesson for lesson in published_lessons(db)})
+
+
+def export_attempts(db: Session, user_id: uuid.UUID) -> list[AttemptOut]:
     lessons = {lesson.slug: lesson for lesson in published_lessons(db)}
+    return [_review(row, lessons) for row in _attempts(db, user_id)]
+
+
+def export_lessons(db: Session, user_id: uuid.UUID) -> list[LessonRecord]:
+    """Also lessons that are no longer published: the person did open them."""
+    rows = db.execute(
+        select(ContentItem.slug, ContentItem.module_code, LessonProgress)
+        .join(LessonProgress, LessonProgress.item_id == ContentItem.id)
+        .where(LessonProgress.user_id == user_id)
+        .order_by(LessonProgress.updated_at)
+    )
+    return [
+        LessonRecord(
+            slug=slug,
+            module_code=module_code or "",
+            status=LessonStatus(row.status),
+            version=row.version,
+            updated_at=row.updated_at,
+            completed_at=row.completed_at,
+        )
+        for slug, module_code, row in rows
+    ]
+
+
+def _review(row: Row, lessons: dict[str, LessonSummary]) -> AttemptOut:
+    attempt, version, _ = row
     summary = _summary(row)
     questions = QuizContent.model_validate(version.content).questions
     return AttemptOut(

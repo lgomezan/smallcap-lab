@@ -214,7 +214,7 @@ export function ContentEditor({
           )}
         </section>
       ) : (
-        <div className="max-w-3xl space-y-6">
+        <fieldset disabled={!hydrated} className="max-w-3xl min-w-0 space-y-6">
           {FIELDS[item.kind].map((field) => (
             <FieldInput
               key={field.name}
@@ -225,7 +225,7 @@ export function ContentEditor({
               onChange={(value) => change(field.name, value)}
             />
           ))}
-        </div>
+        </fieldset>
       )}
 
       <section>
