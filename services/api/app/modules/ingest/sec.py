@@ -11,7 +11,8 @@ Three facts shape this module (docs/PROVEEDORES_DE_DATOS.md):
 - Drafts and the letters between the SEC and the company become public weeks later, and keep the
   date on which they were sent. EDGAR does not say when they came out: they are saved, not served.
 
-The names and tickers in the answer are today's, so they are not stored.
+The names in the answer are seen from today. They are only kept to choose a company from a list,
+and no filing carries them. The tickers are not stored.
 """
 
 import json
@@ -56,6 +57,13 @@ class Filing:
     document: str | None
 
 
+@dataclass(frozen=True)
+class Company:
+    name_today: str
+    former_names: str
+    filings: list[Filing]
+
+
 def normalize_cik(value: str) -> str:
     digits = value.strip().upper().removeprefix("CIK")
     if not re.fullmatch(r"[0-9]{1,10}", digits) or int(digits) == 0:
@@ -68,7 +76,7 @@ def transport(contact: str) -> HttpTransport:
     return HttpTransport(HOST, {"User-Agent": f"SmallCap Lab {contact}"}, PER_SECOND)
 
 
-def collect(fetch: Fetch, cik: str) -> list[Filing]:
+def collect(fetch: Fetch, cik: str) -> Company:
     main = _object(fetch(Request(f"CIK{cik}.json", f"{_BASE}/CIK{cik}.json")), "submissions")
     try:
         if normalize_cik(str(main["cik"])) != cik:
@@ -85,7 +93,21 @@ def collect(fetch: Fetch, cik: str) -> list[Filing]:
         older = _object(fetch(Request(name, f"{_BASE}/{name}")), name)
         for filing in _filings(older):
             found.setdefault(filing.accession, filing)
-    return sorted(found.values(), key=lambda f: f.accession)
+    former = main.get("formerNames")
+    before = [
+        _name(one.get("name"))
+        for one in (former if isinstance(former, list) else [])
+        if isinstance(one, dict)
+    ]
+    return Company(
+        name_today=_name(main.get("name")),
+        former_names=" · ".join(filter(None, before[:5])),
+        filings=sorted(found.values(), key=lambda f: f.accession),
+    )
+
+
+def _name(value: object) -> str:
+    return " ".join(value.split())[:150] if isinstance(value, str) else ""
 
 
 def _object(body: bytes, what: str) -> dict[str, Any]:

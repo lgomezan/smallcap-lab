@@ -21,6 +21,16 @@ class FilingOut(BaseModel):
     document_url: str | None
 
 
+class IssuerOut(BaseModel):
+    """A company whose list of documents has been downloaded."""
+
+    cik: str
+    # Seen from today, to recognise the company: not what it was called on the date asked for.
+    name_today: str | None
+    former_names: str | None
+    updated_at: datetime
+
+
 class FilingPage(BaseModel):
     source: str
     rights: str

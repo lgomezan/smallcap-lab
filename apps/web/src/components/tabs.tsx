@@ -10,7 +10,7 @@ function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
   const pathname = usePathname();
   return (
     <nav aria-label={label} className="mb-8 border-b border-line">
-      <ul className="flex gap-4 sm:gap-6">
+      <ul className="flex flex-wrap gap-x-4 sm:gap-x-6">
         {tabs.map(({ href, label, query = {} }) => {
           const active = pathname === href;
           return (
@@ -50,6 +50,7 @@ export const MarketTabs = ({ place }: { place: Record<string, string> }) => (
       { href: "/market", label: "Empresas", query: place },
       { href: "/market/screener", label: "Screener", query: place },
       { href: "/market/cases", label: "Casos", query: place },
+      { href: "/market/filings", label: "Documentos", query: place },
       { href: "/market/quality", label: "Calidad", query: place },
     ]}
   />

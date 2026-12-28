@@ -252,6 +252,9 @@ powershell -ExecutionPolicy Bypass -File scripts\user.ps1 ingest --source sec-ed
 ./scripts/user.sh ingest --source sec-edgar --cik 320193
 ```
 
+Después, la empresa aparece en **Mercado > Documentos**. El CIK se busca por nombre en
+[la web de la SEC](https://www.sec.gov/search-filings/cik-lookup). Repite el comando para traer los documentos nuevos.
+
 **Precios reales:** no hay ningún proveedor conectado. La comparación, el coste y los pasos están en
 [docs/PROVEEDORES_DE_DATOS.md](docs/PROVEEDORES_DE_DATOS.md).
 

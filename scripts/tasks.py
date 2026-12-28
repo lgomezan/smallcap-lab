@@ -96,12 +96,16 @@ def codespaces_url(port: int) -> str | None:
     name = os.environ.get("CODESPACE_NAME")
     if os.environ.get("CODESPACES") != "true" or not name:
         return None
-    domain = os.environ.get("GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev")
+    domain = os.environ.get(
+        "GITHUB_CODESPACES_PORT_FORWARDING_DOMAIN", "app.github.dev"
+    )
     return f"https://{name}-{port}.{domain}"
 
 
 def ensure_dependencies() -> None:
-    npm = tool("npm", "Instala Node.js LTS desde https://nodejs.org/ y abre otra terminal.")
+    npm = tool(
+        "npm", "Instala Node.js LTS desde https://nodejs.org/ y abre otra terminal."
+    )
     lock = API / "requirements-dev.txt"
     _install_once(
         VENV / ".scl-installed",
@@ -135,7 +139,10 @@ def _install_once(stamp: Path, lock: Path, message: str, install: object) -> Non
 
 
 def port_open(port: int, host: str = "127.0.0.1") -> bool:
-    with contextlib.suppress(OSError), socket.create_connection((host, port), timeout=1):
+    with (
+        contextlib.suppress(OSError),
+        socket.create_connection((host, port), timeout=1),
+    ):
         return True
     return False
 
@@ -143,20 +150,29 @@ def port_open(port: int, host: str = "127.0.0.1") -> bool:
 def ensure_database(env: Env) -> None:
     url = env.get("SCL_DATABASE_URL")
     if not url:
-        raise Problem("Falta SCL_DATABASE_URL en .env. Compara tu archivo con .env.example.")
+        raise Problem(
+            "Falta SCL_DATABASE_URL en .env. Compara tu archivo con .env.example."
+        )
     parts = urlsplit(url)
     host, port = parts.hostname or "127.0.0.1", parts.port or 5432
     if port_open(port, host):
         return
     if host not in ("127.0.0.1", "localhost"):
-        raise Problem(f"No hay conexión con la base de datos configurada en {host}:{port}.")
+        raise Problem(
+            f"No hay conexión con la base de datos configurada en {host}:{port}."
+        )
     docker = tool(
         "docker",
         "Instala Docker Desktop (https://www.docker.com/products/docker-desktop/) y ábrelo, "
         f"o arranca tu propio PostgreSQL en el puerto {port}.",
     )
-    if subprocess.run([docker, "info"], capture_output=True, check=False).returncode != 0:
-        raise Problem("Docker está instalado pero no está en marcha. Abre Docker Desktop y repite.")
+    if (
+        subprocess.run([docker, "info"], capture_output=True, check=False).returncode
+        != 0
+    ):
+        raise Problem(
+            "Docker está instalado pero no está en marcha. Abre Docker Desktop y repite."
+        )
     say("Arrancando PostgreSQL…")
     run(compose(docker, "up", "--detach", "--wait"), env=env)
     if not port_open(port, host):
@@ -199,7 +215,9 @@ def process(args: Sequence[str | Path], cwd: Path, env: Env, log: Path | None = 
     finally:
         if WINDOWS:
             subprocess.run(
-                ["taskkill", "/T", "/F", "/PID", str(child.pid)], capture_output=True, check=False
+                ["taskkill", "/T", "/F", "/PID", str(child.pid)],
+                capture_output=True,
+                check=False,
             )
         else:
             with contextlib.suppress(ProcessLookupError):
@@ -276,7 +294,9 @@ def cmd_dev(args: argparse.Namespace) -> int:
             else "./scripts/user.sh"
         )
         say(f"  Web:                 {codespaces_url(3000) or 'http://localhost:3000'}")
-        say(f"  Documentación API:   {codespaces_url(8000) or 'http://localhost:8000'}/docs")
+        say(
+            f"  Documentación API:   {codespaces_url(8000) or 'http://localhost:8000'}/docs"
+        )
         say("  Crear tu cuenta:     en otra terminal, con tu correo:")
         say(f"    {user_script} create-user --email tu@correo.com --role admin")
         if args.smoke:
@@ -284,11 +304,16 @@ def cmd_dev(args: argparse.Namespace) -> int:
         say("Para parar la web y la API pulsa Ctrl+C. Los datos se conservan.")
         while api.poll() is None and web.poll() is None:
             time.sleep(0.5)
-        raise Problem("Uno de los servidores se ha cerrado; revisa los mensajes anteriores.")
+        raise Problem(
+            "Uno de los servidores se ha cerrado; revisa los mensajes anteriores."
+        )
 
 
 def cmd_stop(_: argparse.Namespace) -> int:
-    run(compose(tool("docker", "Sin Docker no hay nada que parar."), "stop"), env=base_env())
+    run(
+        compose(tool("docker", "Sin Docker no hay nada que parar."), "stop"),
+        env=base_env(),
+    )
     say("PostgreSQL parado. Los datos se conservan.")
     return 0
 
@@ -306,7 +331,9 @@ def cmd_user(args: argparse.Namespace) -> int:
 def cmd_contracts(_: argparse.Namespace) -> int:
     ensure_env_file()
     ensure_dependencies()
-    export_contract(base_env(), CONTRACTS / "openapi.json", CONTRACTS / "src" / "schema.d.ts")
+    export_contract(
+        base_env(), CONTRACTS / "openapi.json", CONTRACTS / "src" / "schema.d.ts"
+    )
     return 0
 
 
@@ -366,7 +393,9 @@ def check_contract(report: Report, env: Env) -> None:
             a.read_text(encoding="utf-8") == b.read_text(encoding="utf-8")
             for a, b in zip(committed, fresh, strict=True)
         )
-    report.add(name, PASS if same else FAIL, "" if same else "Ejecuta: tasks.py contracts")
+    report.add(
+        name, PASS if same else FAIL, "" if same else "Ejecuta: tasks.py contracts"
+    )
 
 
 def run_e2e(report: Report, env: Env) -> None:
@@ -374,8 +403,14 @@ def run_e2e(report: Report, env: Env) -> None:
     node = tool("node", "")
     probe = "const {chromium}=require('@playwright/test');" \
         "process.exit(require('fs').existsSync(chromium.executablePath())?0:1)"  # fmt: skip
-    if subprocess.run([node, "-e", probe], cwd=ROOT / "tests" / "e2e", check=False).returncode:
-        report.add(name, NOT_RUN, "Falta el navegador. Ejecuta: npx playwright install chromium")
+    if subprocess.run(
+        [node, "-e", probe], cwd=ROOT / "tests" / "e2e", check=False
+    ).returncode:
+        report.add(
+            name,
+            NOT_RUN,
+            "Falta el navegador. Ejecuta: npx playwright install chromium",
+        )
         return
 
     require_free(3100, 3101, 8100)
@@ -399,7 +434,12 @@ def run_e2e(report: Report, env: Env) -> None:
         run([PY, "-m", "app.cli", "recreate-e2e-db"], cwd=API, env=env)
         prepare_data(env)
         # A second dataset, which does not claim to be complete.
-        run([PY, "-m", "app.cli", "ingest", "--source", "synthetic-feed"], cwd=API, env=env)
+        run(
+            [PY, "-m", "app.cli", "ingest", "--source", "synthetic-feed"],
+            cwd=API,
+            env=env,
+        )
+        run([PY, "-m", "tests.e2e_filings"], cwd=API, env=env)
         subprocess.run(
             [str(PY), "-m", "app.cli", "create-user", "--role", "admin", "--password-stdin",
              "--email", env["E2E_ADMIN_EMAIL"]],
@@ -414,7 +454,9 @@ def run_e2e(report: Report, env: Env) -> None:
             wait_for("http://127.0.0.1:8100/health/ready", api, 30)
             wait_for("http://127.0.0.1:3100/api/v1/meta", web, 30)
             cli = ROOT / "node_modules" / "@playwright" / "test" / "cli.js"
-            report.step(name, [node, cli, "test", "--trace", "off"], ROOT / "tests" / "e2e", env)
+            report.step(
+                name, [node, cli, "test", "--trace", "off"], ROOT / "tests" / "e2e", env
+            )
     except (Problem, subprocess.CalledProcessError) as problem:
         report.add(name, FAIL, f"{problem} Registros en {logs}")
 
@@ -444,7 +486,9 @@ def cmd_check(args: argparse.Namespace) -> int:
         else:
             python(name, "pytest")
 
-    def web_types_then_build() -> None:  # both write to .next, so never at the same time
+    def web_types_then_build() -> (
+        None
+    ):  # both write to .next, so never at the same time
         node("Web: tipos (tsc)", "typecheck", "-w", "@scl/web")
         node("Web: build de producción", "build", "-w", "@scl/web")
 
@@ -465,7 +509,9 @@ def cmd_check(args: argparse.Namespace) -> int:
             future.result()
 
     e2e_name = "E2E en navegador (Playwright)"
-    build_ok = any("build" in name and status == PASS for name, status, _ in report.rows)
+    build_ok = any(
+        "build" in name and status == PASS for name, status, _ in report.rows
+    )
     if args.skip_e2e:
         report.add(e2e_name, NOT_RUN, "Omitido con --skip-e2e")
     elif database_problem or not build_ok:
@@ -500,7 +546,9 @@ def main() -> int:
     check = commands.add_parser("check", help="Ejecutar todas las comprobaciones")
     check.add_argument("--skip-e2e", action="store_true")
     check.set_defaults(run=cmd_check)
-    user = commands.add_parser("user", help="create-user / reset-password / market-report")
+    user = commands.add_parser(
+        "user", help="create-user / reset-password / market-report"
+    )
     user.add_argument("rest", nargs=argparse.REMAINDER)
     user.set_defaults(run=cmd_user)
     args = parser.parse_args()

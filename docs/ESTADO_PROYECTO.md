@@ -36,13 +36,13 @@ Siguiente entrega: **ninguna autorizada**. E4 (operativa simulada) necesita una 
 - [x] Motor de backtest diario con sus cuentas explicadas (`docs/MOTOR_DE_BACKTEST.md`). **Solo con datos sintéticos.**
 - [x] Backtests en la web: cola, progreso, cancelar, reintentar, resultado con sus fórmulas, costes, órdenes, cada operación y descarga (E3.3). **Solo con datos sintéticos.**
 - [x] Prueba final reservada, tres costes, valores cercanos, veredicto prudente, comparación, diario e informe completo (E3.4). **Solo con datos sintéticos.**
+- [x] Documentos reales de la SEC en Mercado > Documentos, según la fecha elegida (ADR-069).
 
 ## Qué NO existe todavía
 
 - [ ] Probar el mentor con un servicio de IA real: requiere aprobar un gasto.
 - [ ] Recuperar la contraseña por correo.
 - [ ] Precios reales: no hay ningún proveedor contratado ni su adaptador escrito.
-- [x] Una descarga real de la SEC (2026-12-28).
 - [ ] Documentos de la SEC en la ficha: programado y probado con registros de prueba, pero ninguna fuente actual da el número de la empresa en la SEC.
 - [ ] Operativa simulada (E4): no autorizada.
 
@@ -297,7 +297,7 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 - **Límite de intentos por IP:** confía en la cabecera `X-Forwarded-For` que llega por la web. Al publicar, el proxy de entrada debe sobrescribirla. El límite por correo no depende de ella.
 - **Bloqueo temporal:** alguien que conozca un correo puede provocar esperas de hasta 15 minutos en ese acceso.
 - **Los datos sintéticos no validan nada del mercado:** prueban que el programa respeta las fechas. La cobertura de un proveedor real sigue sin evaluar.
-- **El adaptador de la SEC se ha probado con cuatro empresas.** Otras pueden tener casos distintos. Los documentos descargados no se ven todavía en la web: falta una página o una fuente que los enlace con cada empresa.
+- **El adaptador de la SEC se ha probado con cuatro empresas.** Otras pueden tener casos distintos. Se ven en Mercado > Documentos, pero no en la ficha de cada empresa.
 - **Con datos reales, parte del resultado dependerá de un supuesto:** el proveedor propuesto no dice cuánto se cobró en la mayoría de las exclusiones. Cada estrategia elige qué suponer, y el resultado lo avisa (ADR-067).
 - **Las licencias personales no permiten dar acceso a los datos a otros usuarios.** Los datos comprados solo los verá el titular de la licencia (ADR-068). Falta que Sharadar confirme por escrito que basta con eso.
 - **Umbrales de calidad propios:** pendientes de contrastar con datos reales.
@@ -349,4 +349,4 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E3.4 Prueba final, robustez e informes | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decisión del propietario |
 | 2026-12-28 | Comparación de proveedores y exclusiones sin importe (ADR-067) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decidir quién verá los datos |
 | 2026-12-28 | Datos con licencia personal (ADR-068) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Respuesta de Sharadar |
-| 2026-12-28 | Primera descarga real de la SEC | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Página de documentos |
+| 2026-12-28 | Primera descarga real de la SEC y página de documentos (ADR-069) | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Decisión del propietario |

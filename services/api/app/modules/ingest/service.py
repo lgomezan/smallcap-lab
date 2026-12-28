@@ -75,19 +75,18 @@ def sec_job(cik: str) -> Job:
     code = sec.normalize_cik(cik)
 
     def collect(fetch: Fetch) -> Outcome:
-        filings = sec.collect(fetch, code)
-        lines = "\n".join(sec.as_text(f) for f in filings)
+        company = sec.collect(fetch, code)
+        lines = "\n".join(sec.as_text(f) for f in company.filings)
         return Outcome(
             hashlib.sha256(lines.encode()).hexdigest(),
-            lambda db, run: _save_filings(db, run, code, filings),
+            lambda db, run: _save_filings(db, run, code, company),
         )
 
     return Job(sec.ADAPTER, sec.VERSION, {"cik": code}, collect)
 
 
-def _save_filings(
-    db: Session, run: IngestionRun, cik: str, filings: Sequence[sec.Filing]
-) -> dict[str, Any]:
+def _save_filings(db: Session, run: IngestionRun, cik: str, company: sec.Company) -> dict[str, Any]:
+    filings = company.filings
     names = [f.name for f in fields(sec.Filing)]
     known = {row.accession: row for row in db.scalars(_latest(cik))}
     new = revised = 0
@@ -104,6 +103,8 @@ def _save_filings(
         "revised": revised,
         "gone": len(known.keys() - {f.accession for f in filings}),
         "without_time": sum(f.accepted_raw is None for f in filings),
+        "name_today": company.name_today,
+        "former_names": company.former_names,
     }
 
 
@@ -244,6 +245,18 @@ def last_filings_run(db: Session, cik: str) -> IngestionRun | None:
         .order_by(IngestionRun.finished_at.desc())
         .limit(1)
     ).first()
+
+
+def issuers(db: Session) -> list[IngestionRun]:
+    """The last finished download of each company, in the order of their names today."""
+    cik = IngestionRun.params["cik"].as_string()
+    rows = db.scalars(
+        select(IngestionRun)
+        .where(IngestionRun.adapter == sec.ADAPTER, IngestionRun.status == "succeeded")
+        .ext(distinct_on(cik))
+        .order_by(cik, IngestionRun.finished_at.desc())
+    )
+    return sorted(rows, key=lambda r: (r.stats.get("name_today", "").casefold(), r.params["cik"]))
 
 
 def filings(

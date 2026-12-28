@@ -152,7 +152,7 @@ Propuesta: Sharadar para precios y fundamentales, SEC EDGAR para fechas de publi
 La hora de aceptación se lee como universal y como de Nueva York, y vale la más tardía; nunca antes de las 6:00 de la fecha de presentación. Un documento puede aparecer unas horas tarde en una consulta histórica, pero no antes de tiempo. Se conserva el texto original, por si la SEC aclara el formato. Si la SEC cambia un dato, se guarda otra revisión.
 Prueba real (2026-12-28): en los 74 documentos comparados con la web de la SEC, 50 de ellos de agosto a diciembre de 2026, la hora era universal. Se mantiene la lectura más tardía: el fallo se ha documentado y no se sabe si puede volver.
 Los borradores de registro (`DRS`, `DRS/A`, `DRSLTR`) y las cartas con la SEC (`CORRESP`, `UPLOAD`) se publican semanas después, pero conservan la fecha en que se enviaron. Se guardan y **no se muestran**: EDGAR no dice cuándo salieron. La lista puede no ser completa.
-El nombre y el ticker que da EDGAR son los de hoy, así que no se guardan.
+El ticker que da EDGAR es el de hoy, así que no se guarda. Los nombres, tampoco con cada documento (ver ADR-069).
 
 ### ADR-035 · Ingestas desde la consola
 Traer datos puede costar dinero o comprometer una licencia, así que solo se lanza desde la consola. La web de administración podrá consultarlas por API.
@@ -339,6 +339,12 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - El control está en el servidor, en la única función que abre un conjunto de datos, y exige decir quién mira. El programa que ejecuta los backtests también lo comprueba. Para los demás, esos datos no existen (404).
 - Al retirar al titular se cierran también sus búsquedas y backtests. No borra nada: borrar los datos al acabar la licencia es otro paso, pendiente de programar con el adaptador.
 - Límite: no sustituye a la respuesta de Sharadar sobre si esta forma de compartir la web cumple su licencia.
+
+### ADR-069 · Página de documentos de la SEC
+- Mercado > Documentos enseña lo que era público al acabar un día en Nueva York. Está separada de las empresas sintéticas y lo avisa: son datos reales junto a otros inventados. **Autorizado por el propietario.**
+- La ven todas las cuentas, porque son documentos públicos. Solo salen las empresas ya descargadas, y descargar sigue siendo un comando: así nadie provoca desde la web peticiones a la SEC con el contacto del propietario.
+- Los nombres de hoy y los anteriores sirven para reconocer a la empresa en la lista y se presentan como tales. Se guardan con la descarga, nunca con un documento.
+- Se explican en español los tipos y apartados más habituales. Los demás se enseñan con su código, sin adivinar.
 
 ## Contradicciones detectadas y resolución aplicada
 
