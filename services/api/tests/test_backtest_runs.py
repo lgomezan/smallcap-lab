@@ -1,5 +1,6 @@
 """Queue, worker, metrics and what each person can see of a backtest. Data are SYNTHETIC."""
 
+import json
 import threading
 import uuid
 from collections.abc import Callable
@@ -130,23 +131,48 @@ def test_a_failure_is_not_a_result_with_zero_trades(
     assert ask(ana, strategy).status_code == 201, "it can be tried again"
 
 
-def test_it_says_why_it_stopped(
-    ana: TestClient, store: BarStore, snapshot: DatasetSnapshot
-) -> None:
+def holds_all(snapshot: DatasetSnapshot, delisting: str) -> Json:
+    """Buys everything and keeps it: some of it leaves the exchange."""
     held = rules(snapshot, "2021-09-30")
     close = {"kind": "bar", "field": "close", "sessions_ago": 0}
     zero = {"kind": "number", "value": "0.01"}
     held["universe"] |= {"minimum_close": None, "market_cap": None, "liquidity": None}
     held["entry"]["all"] = [{"left": close, "op": "gt", "right": zero}]
     held["exit"] |= {"any": [{"left": close, "op": "lt", "right": zero}], "max_sessions": 200}
+    held["exit"]["delisting"] = delisting
     held["portfolio"] |= {"max_positions": 50, "volume_fraction": "0.1"}
     held["sizing"] |= {"position_fraction": "0.02", "risk": None}
+    return held
+
+
+def test_it_says_why_it_stopped(
+    ana: TestClient, store: BarStore, snapshot: DatasetSnapshot
+) -> None:
+    held = holds_all(snapshot, "announced_amount_or_stop")
     url = started(ana, save(ana, held))
     work(store)
     run = get(ana, url)
     assert run["failure"]["code"] == "SIMULATION_STOPPED"
     assert "01/09/2021" in run["failure"]["message"]
     assert run["report"] is None
+
+
+@pytest.mark.parametrize(
+    ("delisting", "said"),
+    [
+        ("announced_amount_or_nothing", "que no se cobró nada"),
+        ("announced_amount_or_last_price", "que se cobró el último precio conocido"),
+    ],
+)
+def test_an_assumed_delisting_is_never_shown_as_a_fact(
+    ana: TestClient, store: BarStore, snapshot: DatasetSnapshot, delisting: str, said: str
+) -> None:
+    url = started(ana, save(ana, holds_all(snapshot, delisting)))
+    work(store)
+    warnings = get(ana, url)["report"]["warnings"]
+    assert any("los datos no dicen cuánto se cobró" in w and said in w for w in warnings)
+    trades = get(ana, f"{url}/trades")
+    assert "Supuesto: " in json.dumps(trades, ensure_ascii=False)
 
 
 def test_zero_trades_is_a_result_without_invented_figures(

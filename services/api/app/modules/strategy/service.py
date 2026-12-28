@@ -18,7 +18,7 @@ from app.modules.market.quality import RULES_VERSION
 from app.modules.research.models import ResearchCase
 from app.modules.strategy import describe
 from app.modules.strategy.describe import LineChange
-from app.modules.strategy.dsl import StrategyDefinition, digest, sessions_needed, to_json
+from app.modules.strategy.dsl import Delisting, StrategyDefinition, digest, sessions_needed, to_json
 from app.modules.strategy.models import Strategy, StrategyVersion
 from app.modules.strategy.schemas import (
     Check,
@@ -133,6 +133,11 @@ def _rule_checks(definition: StrategyDefinition) -> list[Check]:
         found.append(
             "Con tantas condiciones es fácil describir el pasado en vez de encontrar algo que se "
             "repita."
+        )
+    if d.exit.delisting is Delisting.LAST_PRICE:
+        found.append(
+            "Si una empresa sale de bolsa sin que se sepa cuánto se cobró, supones el último "
+            "precio. Suele ser optimista: compáralo con no cobrar nada."
         )
     if d.universe.liquidity is None:
         found.append(

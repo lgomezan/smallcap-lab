@@ -22,7 +22,9 @@ un precio que aún no había ocurrido es un error y lo para todo.
 
 - **Split:** cambia las acciones y las compras pendientes. La fracción de acción se paga al último cierre.
 - **Dividendo:** se cobra el primer día sin derecho a él. En la realidad el dinero llega días después.
-- **Exclusión:** se cobra el importe anunciado. Si los datos no lo dicen, el backtest **se detiene sin dar resultado**.
+- **Exclusión:** se cobra el importe anunciado. Si los datos no lo dicen, se aplica lo elegido en la estrategia: no cobrar
+  nada (viene elegido), cobrar el último precio conocido o detener el backtest. Un supuesto tiene siempre su propio
+  nombre en el detalle y un aviso en el informe. No cobrar nada es prudente, aunque puede empeorar el resultado de más.
 - También se detiene si un split o un dividendo de una empresa en cartera, o que se va a comprar, se conoció tarde, o si
   coinciden varios cambios el mismo día.
 - **Sesiones sin datos:** la condición no se cumple y se cuenta. No se rellena ningún precio.

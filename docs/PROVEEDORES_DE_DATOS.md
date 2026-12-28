@@ -6,11 +6,11 @@ Primera consulta: 2026-12-28. Segunda revisión, el mismo día: se releyeron las
 
 ## Decisión propuesta
 
-**Sharadar, plan personal**, para precios y fundamentales; **SEC EDGAR** para saber cuándo se publicó cada documento. Sigue siendo la mejor opción para una sola persona, pero la segunda revisión encontró un problema que hay que resolver **antes de pagar**:
+**Sharadar, plan personal**, para precios y fundamentales; **SEC EDGAR** para saber cuándo se publicó cada documento. Sigue siendo la mejor opción para una sola persona, pero la segunda revisión encontró un problema:
 
-> Sharadar dice cuándo y por qué una empresa salió de bolsa, pero no cuánto recibió el accionista, salvo en las compras. El motor de backtest se detiene si le falta ese importe. En Small Caps las exclusiones son frecuentes, así que muchos backtests acabarían sin resultado.
+> Sharadar dice cuándo y por qué una empresa salió de bolsa, pero no cuánto recibió el accionista, salvo en las compras en efectivo. En Small Caps las exclusiones son frecuentes.
 
-Se propone añadir al motor un supuesto prudente y visible (por ejemplo, cobrar cero, y comparar con el último precio). Requiere autorización: cambia los resultados. Ver ADR-067.
+Desde ADR-067, cada estrategia elige qué suponer en esos casos, y el resultado lo avisa. Por defecto, no se cobra nada. **Sigue siendo un supuesto:** con Sharadar, parte del resultado dependerá de él.
 
 ## Quién va a ver los datos decide el proveedor
 
@@ -108,11 +108,10 @@ La información de sec.gov se considera pública y se puede copiar citando la fu
 
 **Documentos de la SEC (gratis):** añadir a `.env` un nombre y un correo de contacto en `SCL_SEC_CONTACT`. Se envían a la SEC en cada petición.
 
-**Precios, en este orden. Los tres primeros pasos no cuestan dinero:**
+**Precios, en este orden. Los dos primeros pasos no cuestan dinero:**
 1. Decidir quién verá los datos. Si habrá más personas, preguntar por escrito a Sharadar (y a Tiingo o Intrinio) qué permite y cuánto cuesta.
-2. Decidir qué supone el motor cuando no se sabe cuánto se cobró en una exclusión (ADR-067).
-3. Programar el adaptador con la muestra gratuita de Sharadar. Usarla ya implica aceptar su licencia: solo puede decidirlo el propietario.
-4. Contratar un mes del paquete de 5 años, 29 USD. Con un plan mensual hay que borrar los datos en los 30 días siguientes a cancelar.
-5. Medir: excluidas por año frente a otra fuente, tickers reutilizados, splits inversos, huecos, calendario y redondeo de apertura, máximo y mínimo.
+2. Programar el adaptador con la muestra gratuita de Sharadar. Usarla ya implica aceptar su licencia: solo puede decidirlo el propietario.
+3. Contratar un mes del paquete de 5 años, 29 USD. Con un plan mensual hay que borrar los datos en los 30 días siguientes a cancelar.
+4. Medir: excluidas por año frente a otra fuente, tickers reutilizados, splits inversos, huecos, calendario y redondeo de apertura, máximo y mínimo.
 
-Sin el paso 5 no se podrá decir que un backtest está libre de sesgo de supervivencia. Un servicio de IA alojado, incluido el que programa este proyecto, solo puede recibir extractos: las tablas completas deben quedarse en el ordenador o servidor del propietario.
+Sin el paso 4 no se podrá decir que un backtest está libre de sesgo de supervivencia. Un servicio de IA alojado, incluido el que programa este proyecto, solo puede recibir extractos: las tablas completas deben quedarse en el ordenador o servidor del propietario.

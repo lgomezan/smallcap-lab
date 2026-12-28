@@ -21,6 +21,8 @@ CLOSED_BY = {
     "sale": "Vendida",
     "split": "Un split inverso no dejó ninguna acción",
     "delisting": "Dejó de cotizar",
+    "delisting_nothing": "Dejó de cotizar. Supuesto: no se cobró nada",
+    "delisting_last_price": "Dejó de cotizar. Supuesto: se cobró el último precio",
 }
 
 MOVES = {
@@ -29,4 +31,6 @@ MOVES = {
     "dividend": "Dividendo",
     "split": "Split",
     "delisting": "Pago por la exclusión",
+    "delisting_nothing": "Exclusión sin importe conocido: se supone cero",
+    "delisting_last_price": "Exclusión sin importe conocido: se supone el último precio",
 }

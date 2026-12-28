@@ -36,7 +36,8 @@ _WHY = {
     "sabe qué precio veía el mercado.",
     "several_actions": "{symbol} tuvo varios cambios el {day}, y el orden altera el resultado.",
     "unknown_amount": "{symbol} dejó de cotizar con acciones en cartera ({day}), y los datos no "
-    "dicen cuánto recibieron sus accionistas.",
+    "dicen cuánto recibieron sus accionistas. En la salida de la estrategia puedes elegir qué "
+    "suponer.",
 }
 
 
@@ -88,6 +89,7 @@ def simulate(
             costs,
             RulesPolicy(definition, costs),
             progress,
+            definition.exit.delisting,
         )
     except Unsupported as stop:
         reason = _WHY[stop.code].format(symbol=stop.symbol, day=written(stop.day))

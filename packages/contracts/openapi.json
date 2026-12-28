@@ -9104,6 +9104,16 @@
         ],
         "title": "DatasetUsed"
       },
+      "Delisting": {
+        "type": "string",
+        "enum": [
+          "announced_amount_or_stop",
+          "announced_amount_or_nothing",
+          "announced_amount_or_last_price"
+        ],
+        "title": "Delisting",
+        "description": "What a share is worth when it leaves the exchange and nobody says what was paid for it."
+      },
       "Doubt": {
         "properties": {
           "quote": {
@@ -9530,9 +9540,7 @@
             "title": "Without Price"
           },
           "delisting": {
-            "type": "string",
-            "const": "announced_amount_or_stop",
-            "title": "Delisting"
+            "$ref": "#/components/schemas/Delisting"
           }
         },
         "additionalProperties": false,
@@ -9574,9 +9582,7 @@
             "title": "Without Price"
           },
           "delisting": {
-            "type": "string",
-            "const": "announced_amount_or_stop",
-            "title": "Delisting"
+            "$ref": "#/components/schemas/Delisting"
           }
         },
         "additionalProperties": false,

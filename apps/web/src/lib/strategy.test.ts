@@ -90,6 +90,13 @@ describe("strategy form", () => {
     expect(form.entry[1]?.right.value).toBe("-7.5");
   });
 
+  it("starts with the careful assumption, and keeps the one of a saved strategy", () => {
+    const start = toDefinition(EMPTY) as { exit: object };
+    expect(start.exit).toMatchObject({ delisting: "announced_amount_or_nothing" });
+    expect(readRules(DEFINITION).delisting).toBe("announced_amount_or_stop");
+    expect(locate("exit.delisting")).toEqual({ step: "exit", label: "Si la excluyen de bolsa" });
+  });
+
   it("leaves what is not decided empty", () => {
     const text = JSON.stringify(toDefinition({ ...EMPTY, entry: [newCondition()] }));
     expect(text).toContain('"max_sessions":null');

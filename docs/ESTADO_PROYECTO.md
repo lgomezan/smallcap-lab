@@ -298,7 +298,7 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 - **Bloqueo temporal:** alguien que conozca un correo puede provocar esperas de hasta 15 minutos en ese acceso.
 - **Los datos sintéticos no validan nada del mercado:** prueban que el programa respeta las fechas. La cobertura de un proveedor real sigue sin evaluar.
 - **El adaptador de la SEC nunca ha hablado con la SEC.** Su formato se programó a partir de documentación; puede necesitar ajustes en la primera descarga real.
-- **Con datos reales, muchos backtests podrían detenerse:** el proveedor propuesto no dice cuánto se cobró en la mayoría de las exclusiones (ADR-067).
+- **Con datos reales, parte del resultado dependerá de un supuesto:** el proveedor propuesto no dice cuánto se cobró en la mayoría de las exclusiones. Cada estrategia elige qué suponer, y el resultado lo avisa (ADR-067).
 - **Las licencias personales no permiten dar acceso a los datos a otros usuarios.** Si la web va a tener más personas, hay que pedir una licencia comercial antes de elegir.
 - **Umbrales de calidad propios:** pendientes de contrastar con datos reales.
 - **Calendario hasta 2026:** hay que ampliarlo cada año. Se cotejó con dos librerías públicas, no con la web de la bolsa.
@@ -322,7 +322,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E3 con `docs/DEMO_E3.md` y decidir qué sigue: datos reales antes que E4 es lo recomendado, porque nada de lo hecho dice todavía algo del mercado. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir qué hacer con las exclusiones sin importe (ADR-067). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
+1. Validar E3 con `docs/DEMO_E3.md` y decidir qué sigue: datos reales antes que E4 es lo recomendado, porque nada de lo hecho dice todavía algo del mercado. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
