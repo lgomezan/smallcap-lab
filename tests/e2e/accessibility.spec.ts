@@ -152,6 +152,13 @@ test("backtest accesible", async ({ page }) => {
   await page.goto(path);
   await page.getByText("Ver los datos en una tabla").click();
   await auditHere(page, "tabla del patrimonio");
+  const link = page.getByRole("link", { name: "Anotar en el diario" });
+  const journal = (await link.getAttribute("href"))!;
+  await audit(page, journal);
+  await audit(page, `${journal.split("/journal")[0]}/robustness?version=1`);
+  await page.getByRole("button", { name: /^Probar valores cercanos.*tiempo máximo/ }).click();
+  await expect(page.getByRole("region", { name: /tiempo máximo/ })).toBeVisible();
+  await auditHere(page, "valores cercanos");
 });
 
 test("mentor accesible", async ({ page }) => {

@@ -96,7 +96,9 @@ export function RunAgain({ run }: { run: Backtest }) {
 
   async function again() {
     setBusy(true);
-    const body = { strategy_id: run.strategy_id, version: run.version, scenario: run.scenario };
+    const { strategy_id, version, scenario, part } = run;
+    // Nothing was seen of a final test that did not finish: it had already been confirmed.
+    const body = { strategy_id, version, scenario, part, confirmed: true };
     const result = await attempt(api.POST("/api/v1/backtests", { body }));
     if (result.ok && result.data) return router.push(`/strategies/backtests/${result.data.id}`);
     setBusy(false);

@@ -313,7 +313,7 @@ Sections 1-7 remain the reference. This is what exists today and where it differ
 | Arithmetic | - | Prices are whole ten-thousandths of a dollar, comparisons use exact fractions, cash is decimal with 40 digits. No floats |
 | Output | - | `orders` (also the rejected ones), `ledger`, `trades`, `sessions`, `open`. Plain JSON with a SHA-256 |
 | Manifest | List of fields | All of them, plus the label, `exploratory_only`, the part of the period and the cost scenario |
-| Period | - | In-sample only until E3.4 |
+| Period | - | In-sample only until E3.4 (see §17) |
 | Routes and tables | `/backtests/*` | Added in E3.3 (§16). Console: `python -m app.cli backtest` |
 | Dataset | - | A `delisting` may carry the amount paid. Migration `0010` |
 
@@ -329,4 +329,16 @@ Rules and a worked example: `docs/MOTOR_DE_BACKTEST.md`.
 | States | - | `queued`, `running`, `succeeded`, `failed`, `cancelled`. A heartbeat finds lost workers; an attempt number keeps a late one from writing |
 | Routes | `/backtests/*` | `POST` and `GET /backtests`, `GET` and `DELETE /backtests/{id}`, `/cancel`, `/orders`, `/trades`, `/trades/{number}`, `/export` |
 | Run config | Dates, capital, costs | Version plus cost scenario. Everything else belongs to the version |
-| Period | - | In-sample only until E3.4 |
+| Period | - | In-sample only until E3.4 (see §17) |
+
+## 17. As built in E3.4
+
+| Topic | Reference (§5) | As built |
+|---|---|---|
+| Module | - | `modules/backtest`: `nearby` and `verdict` (pure), `looks` (seen dates), `lab` (robustness, comparison, audit), `journal` |
+| Tables | Experiment journal | `backtest_looks` and `experiment_entries`, both append-only by trigger. `backtest_runs` gains `part`, `change_path` and `change_value`. Migration `0012` |
+| Final test | Locked OOS | `POST /backtests` with `part` and `confirmed`. Codes `NOT_READY`, `NOT_CONFIRMED`, `ALREADY_OPENED` |
+| Seen dates | - | Written with the result, in the same transaction. No foreign key to the run or the strategy: only deleting the account removes them |
+| Sensitivity | Nearby parameters | `POST /backtests/sensitivity`. The server fixes the values. In-sample, base costs |
+| Reading | - | `GET /backtests/robustness`, `/compare` (2 to 4 runs), `/journal` |
+| Exports | Audit | `/compare/export.csv`, `/audit` (JSON), `/audit/report.md` |

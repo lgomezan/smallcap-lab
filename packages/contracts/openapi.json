@@ -5226,6 +5226,630 @@
         }
       }
     },
+    "/api/v1/backtests/sensitivity": {
+      "post": {
+        "tags": [
+          "backtests"
+        ],
+        "summary": "Try Nearby Values",
+        "description": "Never in the final test, and without choosing any of them.",
+        "operationId": "try_nearby_values",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SensitivityIn"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RunBrief"
+                  },
+                  "type": "array",
+                  "title": "Response Try Nearby Values"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtests/robustness": {
+      "get": {
+        "tags": [
+          "backtests"
+        ],
+        "summary": "Read Robustness",
+        "operationId": "read_robustness",
+        "parameters": [
+          {
+            "name": "strategy_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Strategy Id"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Robustness"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtests/compare": {
+      "get": {
+        "tags": [
+          "backtests"
+        ],
+        "summary": "Compare Backtests",
+        "description": "In the order they are asked for. No winner is named.",
+        "operationId": "compare_backtests",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 2,
+              "maxItems": 4,
+              "title": "Run"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Comparison"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtests/compare/export.csv": {
+      "get": {
+        "tags": [
+          "backtests"
+        ],
+        "summary": "Export Comparison",
+        "operationId": "export_comparison",
+        "parameters": [
+          {
+            "name": "run",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "minItems": 2,
+              "maxItems": 4,
+              "title": "Run"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/csv": {}
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtests/audit": {
+      "get": {
+        "tags": [
+          "backtests"
+        ],
+        "summary": "Export Audit",
+        "operationId": "export_audit",
+        "parameters": [
+          {
+            "name": "strategy_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Strategy Id"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Audit"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtests/audit/report.md": {
+      "get": {
+        "tags": [
+          "backtests"
+        ],
+        "summary": "Export Report",
+        "operationId": "export_report",
+        "parameters": [
+          {
+            "name": "strategy_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Strategy Id"
+            }
+          },
+          {
+            "name": "version",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "maximum": 1000000,
+              "minimum": 1,
+              "title": "Version"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/markdown": {}
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/backtests/journal": {
+      "get": {
+        "tags": [
+          "backtests"
+        ],
+        "summary": "Read Journal",
+        "operationId": "read_journal",
+        "parameters": [
+          {
+            "name": "strategy_id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Strategy Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/EntryOut"
+                  },
+                  "title": "Response Read Journal"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "backtests"
+        ],
+        "summary": "Write In Journal",
+        "description": "Entries are neither edited nor deleted one by one.",
+        "operationId": "write_in_journal",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EntryIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/EntryOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/backtests/{run_id}": {
       "get": {
         "tags": [
@@ -5764,6 +6388,16 @@
             }
           },
           "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
             "description": "Error",
             "content": {
               "application/json": {
@@ -6346,6 +6980,20 @@
             "type": "array",
             "title": "Backtests"
           },
+          "seen_dates": {
+            "items": {
+              "$ref": "#/components/schemas/LookRecord"
+            },
+            "type": "array",
+            "title": "Seen Dates"
+          },
+          "experiment_journal": {
+            "items": {
+              "$ref": "#/components/schemas/EntryOut"
+            },
+            "type": "array",
+            "title": "Experiment Journal"
+          },
           "sessions": {
             "items": {
               "$ref": "#/components/schemas/SessionOut"
@@ -6367,6 +7015,8 @@
           "research_cases",
           "strategies",
           "backtests",
+          "seen_dates",
+          "experiment_journal",
           "sessions"
         ],
         "title": "AccountExport"
@@ -6695,6 +7345,186 @@
           "created_at"
         ],
         "title": "AttemptSummary"
+      },
+      "Audit": {
+        "properties": {
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "notice": {
+            "type": "string",
+            "title": "Notice"
+          },
+          "generated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Generated At"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "strategy_sha256": {
+            "type": "string",
+            "title": "Strategy Sha256"
+          },
+          "strategy": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Strategy"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/AuditedVersion"
+            },
+            "type": "array",
+            "title": "Versions"
+          },
+          "engine": {
+            "type": "string",
+            "title": "Engine"
+          },
+          "dataset": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Dataset"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Credibility"
+          },
+          "assumptions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Assumptions"
+          },
+          "limitations": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Limitations"
+          },
+          "seen": {
+            "$ref": "#/components/schemas/Seen"
+          },
+          "final_test": {
+            "$ref": "#/components/schemas/FinalTest"
+          },
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/AuditedRun"
+            },
+            "type": "array",
+            "title": "Runs"
+          },
+          "journal": {
+            "items": {
+              "$ref": "#/components/schemas/EntryOut"
+            },
+            "type": "array",
+            "title": "Journal"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "notice",
+          "generated_at",
+          "title",
+          "version",
+          "strategy_sha256",
+          "strategy",
+          "versions",
+          "engine",
+          "dataset",
+          "verdict",
+          "assumptions",
+          "limitations",
+          "seen",
+          "final_test",
+          "runs",
+          "journal"
+        ],
+        "title": "Audit"
+      },
+      "AuditedRun": {
+        "properties": {
+          "done": {
+            "$ref": "#/components/schemas/ComparedRun"
+          },
+          "failure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Failure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "manifest": {
+            "anyOf": [
+              {
+                "additionalProperties": true,
+                "type": "object"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Manifest"
+          }
+        },
+        "type": "object",
+        "required": [
+          "done",
+          "failure",
+          "manifest"
+        ],
+        "title": "AuditedRun"
+      },
+      "AuditedVersion": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "sha256": {
+            "type": "string",
+            "title": "Sha256"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "created_at",
+          "reason",
+          "sha256"
+        ],
+        "title": "AuditedVersion"
       },
       "Availability": {
         "type": "string",
@@ -7288,6 +8118,30 @@
         "title": "Change",
         "description": "Change of the close against the one some sessions ago, as a ratio: 0.05 is 5 %."
       },
+      "Changed": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "value",
+          "text"
+        ],
+        "title": "Changed",
+        "description": "One number of the version, moved to a nearby value."
+      },
       "ChatRequest": {
         "properties": {
           "question": {
@@ -7403,6 +8257,117 @@
           "current"
         ],
         "title": "CitationOut"
+      },
+      "ComparedRun": {
+        "properties": {
+          "run": {
+            "$ref": "#/components/schemas/RunBrief"
+          },
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "initial_cash": {
+            "type": "string",
+            "title": "Initial Cash"
+          },
+          "metrics": {
+            "anyOf": [
+              {
+                "items": {
+                  "$ref": "#/components/schemas/ResultMetric"
+                },
+                "type": "array"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Metrics"
+          },
+          "dataset": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/DatasetUsed"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "result_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Result Sha256"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run",
+          "start",
+          "end",
+          "initial_cash",
+          "metrics",
+          "dataset",
+          "result_sha256"
+        ],
+        "title": "ComparedRun"
+      },
+      "Comparison": {
+        "properties": {
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "runs": {
+            "items": {
+              "$ref": "#/components/schemas/ComparedRun"
+            },
+            "type": "array",
+            "title": "Runs"
+          },
+          "differences": {
+            "items": {
+              "$ref": "#/components/schemas/RuleDifferences"
+            },
+            "type": "array",
+            "title": "Differences"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "warnings",
+          "runs",
+          "differences"
+        ],
+        "title": "Comparison"
       },
       "Condition-Input": {
         "properties": {
@@ -7538,6 +8503,40 @@
           "low"
         ],
         "title": "Confidence"
+      },
+      "CostRow": {
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "enum": [
+              "optimistic",
+              "base",
+              "stress"
+            ],
+            "title": "Scenario"
+          },
+          "slippage": {
+            "type": "string",
+            "title": "Slippage"
+          },
+          "done": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComparedRun"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "scenario",
+          "slippage",
+          "done"
+        ],
+        "title": "CostRow"
       },
       "Costs-Input": {
         "properties": {
@@ -7763,6 +8762,46 @@
           "universe_complete"
         ],
         "title": "Coverage"
+      },
+      "Credibility": {
+        "properties": {
+          "level": {
+            "type": "string",
+            "enum": [
+              "closed",
+              "demo",
+              "exploratory",
+              "unfinished",
+              "weak",
+              "no_objections"
+            ],
+            "title": "Level"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "checks": {
+            "items": {
+              "$ref": "#/components/schemas/Finding"
+            },
+            "type": "array",
+            "title": "Checks"
+          }
+        },
+        "type": "object",
+        "required": [
+          "level",
+          "title",
+          "text",
+          "checks"
+        ],
+        "title": "Credibility",
+        "description": "What the evidence allows to say. Even the best level promises nothing."
       },
       "CriterionIn-Input": {
         "properties": {
@@ -8042,6 +9081,29 @@
         ],
         "title": "DatasetSummary"
       },
+      "DatasetUsed": {
+        "properties": {
+          "source": {
+            "type": "string",
+            "title": "Source"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "checksum": {
+            "type": "string",
+            "title": "Checksum"
+          }
+        },
+        "type": "object",
+        "required": [
+          "source",
+          "version",
+          "checksum"
+        ],
+        "title": "DatasetUsed"
+      },
       "Doubt": {
         "properties": {
           "quote": {
@@ -8170,6 +9232,132 @@
         ],
         "title": "Entry",
         "description": "All the conditions, with the session closed. The order goes to the next open."
+      },
+      "EntryIn": {
+        "properties": {
+          "strategy_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Strategy Id"
+          },
+          "version": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "reason": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Reason"
+          },
+          "lesson": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Lesson"
+          },
+          "next_test": {
+            "type": "string",
+            "maxLength": 2000,
+            "minLength": 1,
+            "title": "Next Test"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "strategy_id",
+          "version",
+          "reason",
+          "lesson",
+          "next_test"
+        ],
+        "title": "EntryIn"
+      },
+      "EntryOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "strategy_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Strategy Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "run_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "uuid"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Run Id"
+          },
+          "observed": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Observed"
+          },
+          "reason": {
+            "type": "string",
+            "title": "Reason"
+          },
+          "lesson": {
+            "type": "string",
+            "title": "Lesson"
+          },
+          "next_test": {
+            "type": "string",
+            "title": "Next Test"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "strategy_id",
+          "version",
+          "run_id",
+          "observed",
+          "reason",
+          "lesson",
+          "next_test",
+          "created_at"
+        ],
+        "title": "EntryOut"
       },
       "ErrorBody": {
         "properties": {
@@ -8726,6 +9914,92 @@
           "items"
         ],
         "title": "FilingPage"
+      },
+      "FinalTest": {
+        "properties": {
+          "start": {
+            "type": "string",
+            "format": "date",
+            "title": "Start"
+          },
+          "end": {
+            "type": "string",
+            "format": "date",
+            "title": "End"
+          },
+          "ready": {
+            "type": "boolean",
+            "title": "Ready"
+          },
+          "reason": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Reason"
+          },
+          "notices": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Notices"
+          },
+          "done": {
+            "items": {
+              "$ref": "#/components/schemas/ComparedRun"
+            },
+            "type": "array",
+            "title": "Done"
+          }
+        },
+        "type": "object",
+        "required": [
+          "start",
+          "end",
+          "ready",
+          "reason",
+          "notices",
+          "done"
+        ],
+        "title": "FinalTest"
+      },
+      "Finding": {
+        "properties": {
+          "key": {
+            "type": "string",
+            "title": "Key"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "warning",
+              "pending"
+            ],
+            "title": "State"
+          },
+          "text": {
+            "type": "string",
+            "title": "Text"
+          }
+        },
+        "type": "object",
+        "required": [
+          "key",
+          "label",
+          "state",
+          "text"
+        ],
+        "title": "Finding"
       },
       "Flag": {
         "type": "string",
@@ -10046,6 +11320,48 @@
         ],
         "title": "LoginRequest"
       },
+      "LookRecord": {
+        "properties": {
+          "strategy_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Strategy Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "part": {
+            "type": "string",
+            "title": "Part"
+          },
+          "start_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Start On"
+          },
+          "end_on": {
+            "type": "string",
+            "format": "date",
+            "title": "End On"
+          },
+          "seen_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Seen At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "strategy_id",
+          "version",
+          "part",
+          "start_on",
+          "end_on",
+          "seen_at"
+        ],
+        "title": "LookRecord"
+      },
       "MarketCap-Input": {
         "properties": {
           "minimum": {
@@ -11066,6 +12382,46 @@
           "no_evidence"
         ],
         "title": "Outcome"
+      },
+      "Parameter": {
+        "properties": {
+          "path": {
+            "type": "string",
+            "title": "Path"
+          },
+          "label": {
+            "type": "string",
+            "title": "Label"
+          },
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "nearby": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Nearby"
+          }
+        },
+        "type": "object",
+        "required": [
+          "path",
+          "label",
+          "value",
+          "nearby"
+        ],
+        "title": "Parameter"
+      },
+      "Part": {
+        "type": "string",
+        "enum": [
+          "in_sample",
+          "out_of_sample"
+        ],
+        "title": "Part",
+        "description": "The dates of a version: one part to adjust the rules, and another kept for the final test."
       },
       "PasswordChange": {
         "properties": {
@@ -12299,6 +13655,79 @@
         "title": "Risk",
         "description": "Smaller positions in what moves more. It is a guide for the size, not a limit to losses."
       },
+      "Robustness": {
+        "properties": {
+          "label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Label"
+          },
+          "strategy_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Strategy Id"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "refuted_if": {
+            "type": "string",
+            "title": "Refuted If"
+          },
+          "blockers": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Blockers"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Credibility"
+          },
+          "costs": {
+            "items": {
+              "$ref": "#/components/schemas/CostRow"
+            },
+            "type": "array",
+            "title": "Costs"
+          },
+          "final_test": {
+            "$ref": "#/components/schemas/FinalTest"
+          },
+          "sensitivity": {
+            "items": {
+              "$ref": "#/components/schemas/Sensitivity"
+            },
+            "type": "array",
+            "title": "Sensitivity"
+          }
+        },
+        "type": "object",
+        "required": [
+          "label",
+          "strategy_id",
+          "version",
+          "title",
+          "refuted_if",
+          "blockers",
+          "verdict",
+          "costs",
+          "final_test",
+          "sensitivity"
+        ],
+        "title": "Robustness"
+      },
       "Role": {
         "type": "string",
         "enum": [
@@ -12480,6 +13909,28 @@
         ],
         "title": "RowOut"
       },
+      "RuleDifferences": {
+        "properties": {
+          "run_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Run Id"
+          },
+          "changes": {
+            "items": {
+              "$ref": "#/components/schemas/LineChange"
+            },
+            "type": "array",
+            "title": "Changes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "run_id",
+          "changes"
+        ],
+        "title": "RuleDifferences"
+      },
       "RunBrief": {
         "properties": {
           "id": {
@@ -12508,6 +13959,19 @@
               "stress"
             ],
             "title": "Scenario"
+          },
+          "part": {
+            "$ref": "#/components/schemas/Part"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Changed"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "status": {
             "$ref": "#/components/schemas/Status"
@@ -12547,6 +14011,8 @@
           "version",
           "title",
           "scenario",
+          "part",
+          "change",
           "status",
           "created_at",
           "finished_at",
@@ -12582,6 +14048,19 @@
               "stress"
             ],
             "title": "Scenario"
+          },
+          "part": {
+            "$ref": "#/components/schemas/Part"
+          },
+          "change": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Changed"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "status": {
             "$ref": "#/components/schemas/Status"
@@ -12705,6 +14184,8 @@
           "version",
           "title",
           "scenario",
+          "part",
+          "change",
           "status",
           "created_at",
           "finished_at",
@@ -12825,6 +14306,15 @@
               "stress"
             ],
             "title": "Scenario"
+          },
+          "part": {
+            "$ref": "#/components/schemas/Part",
+            "default": "in_sample"
+          },
+          "confirmed": {
+            "type": "boolean",
+            "title": "Confirmed",
+            "default": false
           }
         },
         "additionalProperties": false,
@@ -12953,6 +14443,32 @@
             "type": "string",
             "title": "Scenario"
           },
+          "part": {
+            "type": "string",
+            "title": "Part"
+          },
+          "change_path": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Path"
+          },
+          "change_value": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Change Value"
+          },
           "status": {
             "type": "string",
             "title": "Status"
@@ -13003,6 +14519,9 @@
           "strategy_id",
           "version",
           "scenario",
+          "part",
+          "change_path",
+          "change_value",
           "status",
           "created_at",
           "finished_at",
@@ -13339,6 +14858,25 @@
         ],
         "title": "ScreenerResult"
       },
+      "Seen": {
+        "properties": {
+          "in_sample": {
+            "type": "integer",
+            "title": "In Sample"
+          },
+          "out_of_sample": {
+            "type": "integer",
+            "title": "Out Of Sample"
+          }
+        },
+        "type": "object",
+        "required": [
+          "in_sample",
+          "out_of_sample"
+        ],
+        "title": "Seen",
+        "description": "Results that this person has seen with any version of the strategy, deleted ones included."
+      },
       "Segment": {
         "properties": {
           "text": {
@@ -13360,6 +14898,84 @@
           "citations"
         ],
         "title": "Segment"
+      },
+      "Sensitivity": {
+        "properties": {
+          "parameter": {
+            "$ref": "#/components/schemas/Parameter"
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/SensitivityPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "parameter",
+          "points"
+        ],
+        "title": "Sensitivity"
+      },
+      "SensitivityIn": {
+        "properties": {
+          "strategy_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Strategy Id"
+          },
+          "version": {
+            "type": "integer",
+            "maximum": 1000000.0,
+            "minimum": 1.0,
+            "title": "Version"
+          },
+          "parameter": {
+            "type": "string",
+            "maxLength": 60,
+            "pattern": "^[a-z_.0-9]+$",
+            "title": "Parameter"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "strategy_id",
+          "version",
+          "parameter"
+        ],
+        "title": "SensitivityIn"
+      },
+      "SensitivityPoint": {
+        "properties": {
+          "value": {
+            "type": "string",
+            "title": "Value"
+          },
+          "original": {
+            "type": "boolean",
+            "title": "Original"
+          },
+          "done": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ComparedRun"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "value",
+          "original",
+          "done"
+        ],
+        "title": "SensitivityPoint"
       },
       "SessionOut": {
         "properties": {

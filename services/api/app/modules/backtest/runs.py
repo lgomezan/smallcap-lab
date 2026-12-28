@@ -2,6 +2,7 @@
 
 import uuid
 from collections import Counter
+from collections.abc import Sequence
 from datetime import UTC, datetime
 from decimal import Decimal
 from typing import Any
@@ -10,11 +11,12 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.modules.backtest import metrics
+from app.modules.backtest import looks, metrics, nearby
 from app.modules.backtest.engine import Reason, plain
-from app.modules.backtest.models import ACTIVE, BacktestResult, BacktestRun, Status
+from app.modules.backtest.models import ACTIVE, BacktestResult, BacktestRun, Part, Status
 from app.modules.backtest.schemas import (
     BacktestReport,
+    Changed,
     Event,
     Failure,
     Headline,
@@ -30,21 +32,22 @@ from app.modules.backtest.schemas import (
     RunExport,
     RunIn,
     RunRecord,
+    SensitivityIn,
     TradeDetail,
     TradeOut,
     TradePage,
 )
-from app.modules.backtest.service import SCENARIOS
+from app.modules.backtest.service import SCENARIOS, Scenario, period
 from app.modules.backtest.words import CLOSED_BY, MOVES, REASONS
 from app.modules.market import service as market
 from app.modules.market.models import DatasetSnapshot
 from app.modules.strategy import service as strategies
 from app.modules.strategy.describe import condition, usd
-from app.modules.strategy.dsl import StrategyDefinition
+from app.modules.strategy.dsl import StrategyDefinition, to_json
 from app.modules.strategy.models import StrategyVersion
 
-MAX_ACTIVE = 3
-MAX_RUNS = 200
+MAX_ACTIVE = 8  # three costs, the values around a number and the final test
+MAX_RUNS = 500
 NOTICE = "Un resultado pasado no demuestra que la estrategia vaya a funcionar."
 
 Json = dict[str, Any]
@@ -58,46 +61,126 @@ def _mine(db: Session, user_id: uuid.UUID, key: uuid.UUID, *, locked: bool = Fal
     return found
 
 
-def _definition(db: Session, run: BacktestRun) -> StrategyDefinition:
+def definition_of(db: Session, run: BacktestRun) -> StrategyDefinition:
+    """The rules that were simulated: those of the version, with its change if it has one."""
     version = db.get_one(StrategyVersion, (run.strategy_id, run.version))
-    return StrategyDefinition.model_validate(version.definition)
+    definition = StrategyDefinition.model_validate(version.definition)
+    if run.change_path and run.change_value:
+        return nearby.changed(definition, run.change_path, run.change_value)
+    return definition
+
+
+def version_of(
+    db: Session, user_id: uuid.UUID, strategy_id: uuid.UUID, number: int, *, locked: bool = False
+) -> StrategyDefinition:
+    if locked:  # two clicks at once cannot ask for the same thing twice
+        strategies.owned(db, user_id, strategy_id)
+    return strategies.read_definition(db, user_id, strategy_id, number)
+
+
+def not_ready(
+    db: Session, user_id: uuid.UUID, strategy_id: uuid.UUID, version: int, scenario: Scenario
+) -> str | None:
+    """The final test comes after the rules have been tried in their own part."""
+    tried = select(func.count()).where(
+        BacktestRun.user_id == user_id,
+        BacktestRun.strategy_id == strategy_id,
+        BacktestRun.version == version,
+        BacktestRun.scenario == scenario,
+        BacktestRun.part == Part.IN_SAMPLE.value,
+        BacktestRun.change_path.is_(None),
+        BacktestRun.status == Status.SUCCEEDED.value,
+    )
+    if db.scalar(tried):
+        return None
+    return "Antes haz el backtest de la parte de ajuste con estos mismos costes."
 
 
 def create(db: Session, user_id: uuid.UUID, request: RunIn) -> RunDetail:
-    # Locks the strategy: two clicks at once cannot ask for the same thing twice.
-    strategies.owned(db, user_id, request.strategy_id)
-    version = db.get(StrategyVersion, (request.strategy_id, request.version))
-    if version is None:
-        raise ApiError(404, "NOT_FOUND", "No existe esa versión.")
-    definition = StrategyDefinition.model_validate(version.definition)
-    if reasons := strategies.blockers(db, definition):
-        raise ApiError(409, "CANNOT_SIMULATE", " ".join(reasons))
-    mine = select(func.count()).select_from(BacktestRun).where(BacktestRun.user_id == user_id)
-    if (db.scalar(mine) or 0) >= MAX_RUNS:
-        raise ApiError(
-            409, "TOO_MANY_RUNS", f"Puedes guardar {MAX_RUNS} backtests. Borra alguno antes."
-        )
-    active = mine.where(BacktestRun.status.in_(ACTIVE))
-    same = active.where(
-        BacktestRun.strategy_id == request.strategy_id,
-        BacktestRun.version == request.version,
-        BacktestRun.scenario == request.scenario,
-    )
-    if db.scalar(same):
-        raise ApiError(409, "ALREADY_RUNNING", "Ese mismo backtest ya está en marcha.")
-    if (db.scalar(active) or 0) >= MAX_ACTIVE:
-        raise ApiError(
-            409, "TOO_MANY_ACTIVE", f"Ya tienes {MAX_ACTIVE} backtests en marcha. Espera a uno."
-        )
+    definition = version_of(db, user_id, request.strategy_id, request.version, locked=True)
+    if request.part is Part.OUT_OF_SAMPLE:
+        if reason := not_ready(db, user_id, request.strategy_id, request.version, request.scenario):
+            raise ApiError(409, "NOT_READY", reason)
+        if not request.confirmed:
+            raise ApiError(
+                409, "NOT_CONFIRMED", "Confirma que las reglas están decididas antes de abrirla."
+            )
     run = BacktestRun(
         user_id=user_id,
         strategy_id=request.strategy_id,
         version=request.version,
         scenario=request.scenario,
+        part=request.part.value,
     )
-    db.add(run)
-    db.commit()
+    if request.part is Part.OUT_OF_SAMPLE and _same(db, run, [Status.SUCCEEDED.value]):
+        raise ApiError(
+            409,
+            "ALREADY_OPENED",
+            "Ya hiciste esta prueba final. Repetirla daría el mismo resultado.",
+        )
+    queue(db, user_id, definition, [run])
     return read(db, user_id, run.id)
+
+
+def _same(db: Session, run: BacktestRun, statuses: Sequence[str]) -> bool:
+    query = select(func.count()).where(
+        BacktestRun.user_id == run.user_id,
+        BacktestRun.strategy_id == run.strategy_id,
+        BacktestRun.version == run.version,
+        BacktestRun.scenario == run.scenario,
+        BacktestRun.part == run.part,
+        BacktestRun.change_path.is_not_distinct_from(run.change_path),
+        BacktestRun.change_value.is_not_distinct_from(run.change_value),
+        BacktestRun.status.in_(statuses),
+    )
+    return bool(db.scalar(query))
+
+
+def queue(
+    db: Session, user_id: uuid.UUID, definition: StrategyDefinition, wanted: list[BacktestRun]
+) -> None:
+    if reasons := strategies.blockers(db, definition):
+        raise ApiError(409, "CANNOT_SIMULATE", " ".join(reasons))
+    if any(_same(db, run, ACTIVE) for run in wanted):
+        raise ApiError(409, "ALREADY_RUNNING", "Ese mismo backtest ya está en marcha.")
+    mine = select(func.count()).select_from(BacktestRun).where(BacktestRun.user_id == user_id)
+    if (db.scalar(mine) or 0) + len(wanted) > MAX_RUNS:
+        raise ApiError(
+            409, "TOO_MANY_RUNS", f"Puedes guardar {MAX_RUNS} backtests. Borra alguno antes."
+        )
+    if (db.scalar(mine.where(BacktestRun.status.in_(ACTIVE))) or 0) + len(wanted) > MAX_ACTIVE:
+        raise ApiError(
+            409,
+            "TOO_MANY_ACTIVE",
+            f"Puedes tener {MAX_ACTIVE} backtests en marcha a la vez. Espera a que termine alguno.",
+        )
+    db.add_all(wanted)
+    db.commit()
+
+
+def nearby_runs(db: Session, user_id: uuid.UUID, request: SensitivityIn) -> list[RunBrief]:
+    """The values around a number, always in the part for adjusting and with the base costs."""
+    definition = version_of(db, user_id, request.strategy_id, request.version, locked=True)
+    chosen = next((p for p in nearby.parameters(definition) if p.path == request.parameter), None)
+    if chosen is None:
+        raise ApiError(404, "NOT_FOUND", "Esa versión no tiene ese número.")
+    wanted = [
+        BacktestRun(
+            user_id=user_id,
+            strategy_id=request.strategy_id,
+            version=request.version,
+            scenario=SCENARIOS["base"],
+            part=Part.IN_SAMPLE.value,
+            change_path=chosen.path,
+            change_value=value,
+        )
+        for value in chosen.nearby
+    ]
+    missing = [r for r in wanted if not _same(db, r, [*ACTIVE, Status.SUCCEEDED.value])]
+    if not missing:
+        raise ApiError(409, "NOTHING_LEFT", "Esos valores ya están probados o en marcha.")
+    queue(db, user_id, definition, missing)
+    return [_brief(run, definition, None) for run in missing]
 
 
 def cancel(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> RunDetail:
@@ -127,13 +210,20 @@ def _blocked(db: Session, snapshot_id: str) -> str | None:
     return None
 
 
-def _brief(run: BacktestRun, title: str, headline: Headline | None) -> RunBrief:
+def _brief(run: BacktestRun, version: StrategyDefinition, headline: Headline | None) -> RunBrief:
+    """`version` as it was saved: the change, if any, is described against it."""
+    change = None
+    if run.change_path and run.change_value:
+        text = nearby.described(run.change_path, run.change_value, version)
+        change = Changed(path=run.change_path, value=run.change_value, text=text)
     return RunBrief(
         id=run.id,
         strategy_id=run.strategy_id,
         version=run.version,
-        title=title,
+        title=version.metadata.title,
         scenario=SCENARIOS[run.scenario],
+        part=Part(run.part),
+        change=change,
         status=Status(run.status),
         created_at=run.created_at,
         finished_at=run.finished_at,
@@ -147,7 +237,9 @@ def _headline(equity: str, initial: Decimal, trades: int) -> Headline:
     return Headline(equity=equity, net=plain(net), ratio=plain(ratio), trades=trades)
 
 
-def my_runs(db: Session, user_id: uuid.UUID, strategy_id: uuid.UUID | None) -> list[RunBrief]:
+def my_runs(
+    db: Session, user_id: uuid.UUID, strategy_id: uuid.UUID | None, version: int | None = None
+) -> list[RunBrief]:
     """Without bringing the whole results: only the final figure of each."""
     query = (
         select(
@@ -167,18 +259,30 @@ def my_runs(db: Session, user_id: uuid.UUID, strategy_id: uuid.UUID | None) -> l
     )
     if strategy_id:
         query = query.where(BacktestRun.strategy_id == strategy_id)
+    if version:
+        query = query.where(BacktestRun.version == version)
     blocked = dict[str, bool]()
     found = []
-    for run, definition, equity, trades in db.execute(query):
-        snapshot = definition["validation"]["snapshot_id"]
+    versions = dict[tuple[uuid.UUID, int], StrategyDefinition]()
+    for run, saved, equity, trades in db.execute(query):
+        key = (run.strategy_id, run.version)
+        if key not in versions:
+            versions[key] = StrategyDefinition.model_validate(saved)
+        definition = versions[key]
+        snapshot = str(definition.validation.snapshot_id)
         if snapshot not in blocked:
             blocked[snapshot] = _blocked(db, snapshot) is not None
         headline = None
         if equity is not None and not blocked[snapshot]:
-            initial = Decimal(str(definition["sizing"]["initial_cash"]))
-            headline = _headline(equity, initial, trades)
-        found.append(_brief(run, definition["metadata"]["title"], headline))
+            headline = _headline(equity, definition.sizing.initial_cash, trades)
+        found.append(_brief(run, definition, headline))
     return found
+
+
+def brief(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> RunBrief:
+    run = _mine(db, user_id, key)
+    found = my_runs(db, user_id, run.strategy_id, run.version)
+    return next(one for one in found if one.id == key)
 
 
 def _result(
@@ -190,12 +294,17 @@ def _result(
         raise ApiError(409, "NO_RESULT", "Este backtest no tiene ningún resultado.")
     if reason := _blocked(db, result.manifest["dataset"]["snapshot_id"]):
         raise ApiError(409, "DATASET_BLOCKED", reason)
-    return run, result, _definition(db, run)
+    return run, result, definition_of(db, run)
+
+
+def saved_version(db: Session, run: BacktestRun) -> StrategyDefinition:
+    version = db.get_one(StrategyVersion, (run.strategy_id, run.version))
+    return StrategyDefinition.model_validate(version.definition)
 
 
 def read(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> RunDetail:
     run = _mine(db, user_id, key)
-    definition = _definition(db, run)
+    definition = definition_of(db, run)
     result = db.get(BacktestResult, key)
     unavailable = (
         _blocked(db, result.manifest["dataset"]["snapshot_id"]) if result is not None else None
@@ -203,16 +312,17 @@ def read(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> RunDetail:
     report, headline = None, None
     initial = definition.sizing.initial_cash
     if result is not None and unavailable is None:
-        report = _report(result, definition)
+        report = _report(db, run, result, definition)
         headline = _headline(result.outcome["equity"], initial, len(result.outcome["trades"]))
     failure = None
     if run.error_code:
         failure = Failure(code=run.error_code, message=run.error_message or "")
     slippage = getattr(definition.costs, f"slippage_bps_{run.scenario}") / 10_000
+    start, end = period(definition, Part(run.part))
     return RunDetail(
-        **_brief(run, definition.metadata.title, headline).model_dump(),
-        start=definition.validation.start,
-        end=definition.validation.in_sample_end,
+        **_brief(run, saved_version(db, run), headline).model_dump(),
+        start=start,
+        end=end,
         initial_cash=plain(initial),
         slippage=plain(Decimal(slippage)),
         commission=plain(definition.costs.commission_per_order),
@@ -226,14 +336,16 @@ def read(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> RunDetail:
     )
 
 
-def _report(result: BacktestResult, definition: StrategyDefinition) -> BacktestReport:
+def _report(
+    db: Session, run: BacktestRun, result: BacktestResult, definition: StrategyDefinition
+) -> BacktestReport:
     outcome, manifest = result.outcome, result.manifest
     found = metrics.report(outcome, definition.sizing.initial_cash)
     orders = outcome["orders"]
     reasons = Counter(o["reason"] for o in orders if o["status"] == "rejected")
     return BacktestReport(
         label=manifest["label"],
-        warnings=_warnings(manifest, outcome),
+        warnings=_warnings(manifest, outcome, looks.notices_of(db, run)),
         initial_cash=plain(definition.sizing.initial_cash),
         final_equity=outcome["equity"],
         metrics=found.metrics,
@@ -251,7 +363,7 @@ def _report(result: BacktestResult, definition: StrategyDefinition) -> BacktestR
     )
 
 
-def _warnings(manifest: Json, outcome: Json) -> list[str]:
+def _warnings(manifest: Json, outcome: Json, seen: list[str]) -> list[str]:
     """What makes the figures less credible than they look."""
     found = []
     if manifest["label"]:
@@ -261,10 +373,22 @@ def _warnings(manifest: Json, outcome: Json) -> list[str]:
             "Solo exploratorio: pueden faltar empresas que dejaron de cotizar, y eso mejora el "
             "resultado sin motivo."
         )
-    found.append(
-        "Es la parte de ajuste. Si cambias las reglas mirando estas cifras, dejan de ser una "
-        "prueba."
-    )
+    if manifest["part"] == Part.OUT_OF_SAMPLE.value:
+        found.append(
+            "Es la prueba final. Si ahora cambias las reglas, estas fechas ya no sirven para "
+            "comprobarlas."
+        )
+        found += seen
+    else:
+        found.append(
+            "Es la parte de ajuste. Si cambias las reglas mirando estas cifras, dejan de ser una "
+            "prueba."
+        )
+    if "change" in manifest:
+        found.append(
+            "Es una variante con un número cambiado, para ver cuánto depende de él el resultado. "
+            "No la elijas porque gane más."
+        )
     closed = sum(t["closed_on"] is not None for t in outcome["trades"])
     if closed < metrics.SMALL_SAMPLE:
         found.append(
@@ -387,16 +511,20 @@ def trade(db: Session, user_id: uuid.UUID, key: uuid.UUID, number: int) -> Trade
 
 def export(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> RunExport:
     run, result, definition = _result(db, user_id, key)
-    report = _report(result, definition)
-    version = db.get_one(StrategyVersion, (run.strategy_id, run.version))
+    _, source = market.usable_snapshot(db, definition.validation.snapshot_id)
+    if not source.redistribution_allowed:  # it has the prices of every order
+        raise ApiError(
+            403, "EXPORT_NOT_ALLOWED", "Los derechos de estos datos no permiten descargarlos."
+        )
+    report = _report(db, run, result, definition)
     trades_count = len(result.outcome["trades"])
     headline = _headline(report.final_equity, definition.sizing.initial_cash, trades_count)
     return RunExport(
         label=report.label,
         notice=NOTICE,
         warnings=report.warnings,
-        run=_brief(run, definition.metadata.title, headline),
-        strategy=version.definition,
+        run=_brief(run, saved_version(db, run), headline),
+        strategy=to_json(definition),
         manifest=result.manifest,
         result_sha256=result.result_sha256,
         metrics=report.metrics,

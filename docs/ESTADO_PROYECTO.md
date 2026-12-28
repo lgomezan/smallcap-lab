@@ -1,8 +1,8 @@
 # SmallCap Lab - estado del proyecto
 
 Fecha: 2026-12-28
-Entrega actual: **E3.3 Resultados de los backtests en la web — COMPLETA con datos sintéticos, pendiente de validación del propietario**
-Siguiente entrega propuesta: **E3.4** Prueba final reservada, robustez y comparaciones (no iniciada; requiere autorización expresa)
+Entrega actual: **E3.4 Prueba final, robustez, comparaciones, diario e informes — COMPLETA con datos sintéticos, pendiente de validación del propietario. Con ella termina E3**
+Siguiente entrega: **ninguna autorizada**. E4 (operativa simulada) necesita una decisión y un diseño propios
 
 ## Qué existe y funciona
 
@@ -34,7 +34,8 @@ Siguiente entrega propuesta: **E3.4** Prueba final reservada, robustez y compara
 - [x] Comparación de motores de backtest con un caso calculado a mano (`spikes/e3_0_engines/README.md`). Es una prueba para decidir; no hay nada nuevo en la aplicación.
 - [x] Estrategias: dos ejemplos, asistente por pasos, lectura de ideas sin IA, revisión en palabras, versiones que no cambian y sus diferencias (E3.1).
 - [x] Motor de backtest diario con sus cuentas explicadas (`docs/MOTOR_DE_BACKTEST.md`). **Solo con datos sintéticos.**
-- [x] Backtests en la web: cola, progreso, cancelar, reintentar, resultado con sus fórmulas, costes, órdenes, cada operación y descarga (E3.3). **Solo con datos sintéticos y solo la parte de ajuste.**
+- [x] Backtests en la web: cola, progreso, cancelar, reintentar, resultado con sus fórmulas, costes, órdenes, cada operación y descarga (E3.3). **Solo con datos sintéticos.**
+- [x] Prueba final reservada, tres costes, valores cercanos, veredicto prudente, comparación, diario e informe completo (E3.4). **Solo con datos sintéticos.**
 
 ## Qué NO existe todavía
 
@@ -43,7 +44,24 @@ Siguiente entrega propuesta: **E3.4** Prueba final reservada, robustez y compara
 - [ ] Precios reales: no hay ningún proveedor contratado ni su adaptador escrito.
 - [ ] Una descarga real de la SEC: falta el contacto del propietario.
 - [ ] Documentos de la SEC en la ficha: programado y probado con registros de prueba, pero ninguna fuente actual da el número de la empresa en la SEC.
-- [ ] Prueba final reservada, comparación de costes y versiones, sensibilidad e informes (E3.4).
+- [ ] Operativa simulada (E4): no autorizada.
+
+## Criterios de aceptación de E3.4
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | La prueba final exige terminar el ajuste y confirmarlo | PASS |
+| 2 | Cambiar las reglas después de verla deja un aviso que no se puede borrar (QA-12) | PASS |
+| 3 | Ajuste y prueba final, uno junto a otro | PASS |
+| 4 | Valores cercanos fijos, sin señalar el mejor | PASS |
+| 5 | Tres escenarios de costes | PASS |
+| 6 | Comparar backtests, con aviso de lo que no es igual | PASS |
+| 7 | Diario que no se puede cambiar | PASS |
+| 8 | Informe con reglas, motor, huella de los datos, supuestos, costes y límites | PASS |
+| 9 | Etiqueta sintética en pantallas, tabla e informes | PASS |
+| 10 | Con historia incompleta, nunca más que «Solo exploratorio» | PASS |
+| 11 | QA-01 a QA-15 | PASS con datos sintéticos (`docs/TEST_EVIDENCE.md`) |
+| 12 | Datos reales | **NOT RUN**: no hay proveedor |
 
 ## Criterios de aceptación de E3.3
 
@@ -121,7 +139,7 @@ Todo lo anterior demuestra que el programa trata bien unos datos inventados. **N
 - que las fechas de publicación de un proveedor sean fiables;
 - que existan capitalización o float históricos para las empresas pequeñas;
 - que la velocidad sea aceptable con miles de empresas;
-- que ninguna estrategia gane dinero: todavía no se ha probado ninguna.
+- que ninguna estrategia gane dinero: solo se han probado con datos inventados.
 
 ## Criterios de aceptación de E2.4
 
@@ -285,7 +303,9 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 - **Calendario hasta 2026:** hay que ampliarlo cada año. Se cotejó con dos librerías públicas, no con la web de la bolsa.
 - **El motor es código nuevo.** Sus cuentas se comprueban a mano y con un caso que LEAN también reprodujo, no con una estrategia completa en ambos.
 - **El backtest simplifica la realidad:** deslizamiento fijo, dividendos cobrados el primer día sin derecho a ellos, sin impuestos ni impacto de las órdenes grandes en el precio.
-- **Velocidad:** unos 6 segundos para 200 empresas y 5 años. Crece en proporción: miles de empresas serían minutos, y habrá que ejecutarlo en segundo plano.
+- **La aplicación solo sabe qué fechas has visto en ella y con tu cuenta.** Una prueba final puede no ser nueva si miraste esos precios en otro sitio.
+- **Los umbrales del veredicto son criterios propios**, no una prueba estadística.
+- **Velocidad:** unos 6 segundos para 200 empresas y 5 años. Crece en proporción: miles de empresas serían minutos. Se ejecuta en segundo plano, de uno en uno para todas las personas.
 - **La lectura de ideas reconoce pocas frases** y solo en español.
 - **Copias de seguridad:** manuales (`docs/PRIVACIDAD_Y_OPERACION.md`).
 - **Dependencias de desarrollo:** ESLint 9 está sin soporte (el plugin de Next aún no admite 10 completo) y el cliente de pruebas avisa de que `httpx` quedará obsoleto.
@@ -301,7 +321,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E3.3 y autorizar E3.4, que puede hacerse con datos sintéticos. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
+1. Validar E3 con `docs/DEMO_E3.md` y decidir qué sigue: datos reales antes que E4 es lo recomendado, porque nada de lo hecho dice todavía algo del mercado. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
@@ -323,5 +343,6 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E2.5 Casos, cuaderno, cronología y calidad | COMPLETA con datos sintéticos, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.0 |
 | 2026-12-28 | E3.0 Comparación de motores | COMPLETA, integrada en `main` | `spikes/e3_0_engines/README.md` | E3.1 |
 | 2026-12-28 | E3.1 Contrato de estrategias y asistente | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.2 |
-| 2026-12-28 | E3.2 Motor de backtest | COMPLETA, por validar | `docs/TEST_EVIDENCE.md` | E3.3 |
-| 2026-12-28 | E3.3 Resultados de los backtests | COMPLETA, por validar | `docs/TEST_EVIDENCE.md` | E3.4 con autorización |
+| 2026-12-28 | E3.2 Motor de backtest | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.3 |
+| 2026-12-28 | E3.3 Resultados de los backtests | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.4 |
+| 2026-12-28 | E3.4 Prueba final, robustez e informes | COMPLETA, por validar | `docs/TEST_EVIDENCE.md` | Decisión del propietario |

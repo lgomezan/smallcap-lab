@@ -15,12 +15,11 @@ from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from app.core.errors import ApiError
-from app.modules.backtest import service
-from app.modules.backtest.models import BacktestResult, BacktestRun, Status
+from app.modules.backtest import looks, service
+from app.modules.backtest.models import BacktestResult, BacktestRun, Part, Status
+from app.modules.backtest.runs import definition_of
 from app.modules.backtest.service import SCENARIOS
 from app.modules.market.bars import BarStore
-from app.modules.strategy.dsl import StrategyDefinition
-from app.modules.strategy.models import StrategyVersion
 
 logger = logging.getLogger("scl.backtest")
 
@@ -110,9 +109,15 @@ def work_once(engine: Engine, store: BarStore, stop: threading.Event | None = No
             run = db.get(BacktestRun, key)
             if run is None:
                 return True  # deleted in the meantime
-            version = db.get_one(StrategyVersion, (run.strategy_id, run.version))
-            definition = StrategyDefinition.model_validate(version.definition)
-            result = service.simulate(db, store, definition, SCENARIOS[run.scenario], progress)
+            result = service.simulate(
+                db,
+                store,
+                definition_of(db, run),
+                SCENARIOS[run.scenario],
+                progress,
+                Part(run.part),
+                {"path": run.change_path, "value": run.change_value} if run.change_path else None,
+            )
     except Interrupted:
         status = Status.CANCELLED
     except Stopping:
@@ -158,6 +163,7 @@ def _finish(
                         result_sha256=result.result_sha256,
                     )
                 )
+                looks.record(db, run, result.manifest)
         db.commit()
 
 

@@ -292,11 +292,34 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 
 ### ADR-060 · Al hacer un backtest solo se eligen los costes
 - Capital, fechas y datos pertenecen a la versión. Para cambiarlos se crea otra, y así queda rastro de cada intento.
-- Límites por persona: 3 en curso y 200 guardados.
+- Límites por persona: 3 en curso y 200 guardados. Desde E3.4, 8 y 500: tres costes, cuatro valores cercanos y la prueba final.
 
 ### ADR-061 · N/A antes que una cifra dudosa
 - Sin pérdidas no hay profit factor; con menos de 252 sesiones no hay rentabilidad anual. Se dice el motivo.
 - Sharpe, índice y R aparecen como N/A porque faltan sus datos. Con menos de 30 operaciones cerradas se avisa de que la muestra es pequeña.
+
+### ADR-062 · La prueba final no se bloquea: se recuerda
+- No se puede impedir que alguien cambie las reglas después de verla. Sí se puede impedir que se olvide.
+- Cada resultado deja anotadas las fechas vistas. No se puede cambiar, y sobrevive al borrado del backtest y de la estrategia.
+- Si otra versión u otra estrategia de la misma persona ya usó fechas de ese periodo y esa fuente, la prueba dice que no es limpia. Lo que se vea después no cambia una prueba anterior.
+- Exige haber terminado el ajuste con los mismos costes y una confirmación. Repetir la misma se rechaza.
+
+### ADR-063 · Los valores cercanos no buscan el mejor
+- El servidor fija los valores, mueve un solo número y los muestra por orden de valor, sin destacar ninguno.
+- Nunca se prueban en la prueba final. Usar uno exige crear una versión, y así queda rastro.
+
+### ADR-064 · Ningún veredicto dice que una estrategia gana
+- Seis niveles: sin conclusión, ejercicio con datos inventados, solo exploratorio, comprobación incompleta, evidencia débil y sin objeciones automáticas.
+- Los defectos de los datos pesan más que cualquier resultado. Con datos inventados o sin la lista completa de empresas no se pasa de los primeros niveles.
+- Los umbrales (30 operaciones; que una sola no sume más de la mitad de las ganancias) son criterios de prudencia propios, no una prueba estadística.
+
+### ADR-065 · El diario copia las cifras y no se corrige
+- La aplicación escribe el resultado de la entrada; la persona, el motivo, lo aprendido y la siguiente prueba. Borrar el backtest no borra lo anotado.
+- Un error se corrige con otra entrada.
+
+### ADR-066 · Un informe para personas y otro para programas
+- Los dos salen de los mismos datos. Incluyen los intentos fallidos y cuántos resultados se han visto, también los borrados.
+- Si la fuente no permite redistribuir sus datos, la descarga de cada backtest, que contiene precios, se rechaza.
 
 ## Contradicciones detectadas y resolución aplicada
 

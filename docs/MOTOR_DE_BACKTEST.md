@@ -68,4 +68,10 @@ El caso de E3.0, que también reprodujo LEAN, se ejecuta además con este motor 
 Cada ejecución guarda en su ficha la huella de la estrategia y de los datos, la versión del motor, el calendario, las fechas y
 los costes. Las mismas entradas dan la misma huella de resultado. No hay nada aleatorio.
 
-Solo usa la **parte de ajuste** de las fechas elegidas. La prueba final se reserva para E3.4.
+## Ajuste, valores cercanos y prueba final
+
+- Lo normal es simular la **parte de ajuste**. La **prueba final** empieza otra vez con el capital inicial, sin posiciones, y
+  va desde su primera fecha hasta el final. Para calcular medias puede leer sesiones anteriores, como cualquier otro día.
+- Para abrirla hace falta haber terminado el ajuste de esa versión con los mismos costes y confirmarlo.
+- **Valores cercanos:** cambian un solo número de las reglas o el tiempo máximo. Si es un número de sesiones, uno y dos
+  pasos del 10 % (al menos 1) a cada lado; si no, −20 %, −10 %, +10 % y +20 %. Siempre en la parte de ajuste y con costes base.

@@ -39,6 +39,10 @@ from app.db.session import get_engine  # noqa: E402
 from app.main import app  # noqa: E402
 from app.modules.identity import service  # noqa: E402
 from app.modules.identity.models import Role, User  # noqa: E402
+from app.modules.market import service as market_service  # noqa: E402
+from app.modules.market import synthetic  # noqa: E402
+from app.modules.market.bars import BarStore  # noqa: E402
+from app.modules.market.models import DatasetSnapshot  # noqa: E402
 
 PASSWORD = "correcto-caballo-grapa"
 CSRF = {"X-SCL-Request": "1"}
@@ -101,3 +105,22 @@ def login_as(db: Session) -> Callable[[str], TestClient]:
         return browser
 
     return login
+
+
+# Backtests
+
+
+@pytest.fixture
+def store() -> BarStore:
+    return BarStore(get_settings().data_dir)
+
+
+@pytest.fixture
+def snapshot(db: Session, store: BarStore) -> DatasetSnapshot:
+    return market_service.register(db, store, synthetic.market())[0]
+
+
+@pytest.fixture
+def ana(make_user: Callable[..., User], login_as: Callable[[str], TestClient]) -> TestClient:
+    make_user("ana@example.com")
+    return login_as("ana@example.com")

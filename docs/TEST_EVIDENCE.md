@@ -2,6 +2,45 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E3.4 — 2026-12-28
+
+Mismo entorno cloud. **Todos los datos son sintéticos: ningún resultado dice nada del mercado.**
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS por partes | 11 de 12 a la primera. Falló el formato de una página; corregido, se repitió esa comprobación |
+| · API con PostgreSQL real (pytest) | PASS | 372 tests, 18 más que en E3.3 |
+| · Web (vitest) | PASS | 77 tests, 3 más |
+| · Navegador (Playwright), escritorio y móvil | PASS | Incluye el recorrido de `docs/DEMO_E3.md` y la accesibilidad de las páginas nuevas |
+| Fallos introducidos a propósito, en una copia | PASS | 10 de 10 detectados: bloqueo de la prueba final, fechas vistas, veredicto y CSV |
+| Migración `0012` aplicada, revertida y reaplicada | PASS | Con un backtest antiguo dentro: sus fechas quedan anotadas como vistas |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
+| Estrategia completa en LEAN; varias personas a la vez | NOT RUN | |
+| Datos reales | NOT RUN | No hay proveedor |
+| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
+
+### QA-01 a QA-15 del PRD
+
+Cada caso se ejecutó por separado. **PASS significa que el programa se comporta bien con datos inventados.** La última columna dice qué depende de los datos que se contraten.
+
+| Caso | Resultado | Evidencia | Depende de los datos reales |
+|---|---|---|---|
+| QA-01 Look-ahead | PASS | La compra llega en la apertura siguiente. Pedir un dato futuro detiene el motor, y cambiar el futuro no altera el pasado | Que sus fechas de publicación sean fiables |
+| QA-02 Survivorship | PASS | Las empresas excluidas después participan en su fecha. Sin la lista completa, el veredicto no pasa de exploratorio | **Sí:** que incluya las excluidas. NOT RUN |
+| QA-03 Capitalización | PASS | Si no se conocía ese día, la empresa queda fuera y se cuenta | **Sí:** que exista la histórica. NOT RUN |
+| QA-04 Split 1:10 | PASS | Acciones, precio y resultado cuadran a mano; con información tardía se detiene | Que los eventos sean completos |
+| QA-05 Sin precio | PASS | La compra se cancela y la venta se reintenta, con su motivo | No |
+| QA-06 Liquidez | PASS | La orden se recorta al volumen permitido y se anota | No mide el impacto en el precio |
+| QA-07 Más slippage | PASS | Con las mismas acciones, el resultado es peor. En una estrategia entera también pueden cambiar las compras | Los costes son supuestos |
+| QA-08 Reproducible | PASS | Mismas entradas, misma huella | No |
+| QA-09 Privacidad | PASS | Otra cuenta recibe 404 en notas, búsquedas, estrategias, backtests, diario e informes. El mentor no los lee | No |
+| QA-10 Etiqueta demo | PASS | En pantallas, gráfico, JSON, CSV e informe | No |
+| QA-11 Selección | PASS | Mismo orden siempre; el empate se resuelve por identificador y se anota | No |
+| QA-12 Prueba final | PASS | Cambiar las reglas después de verla deja un aviso, aunque se copie la estrategia o se borre el backtest | No. Solo cuenta lo visto en la aplicación |
+| QA-13 Precio ajustado | PASS | Se compra al precio de ese día; los precios anteriores se ajustan solo por splits ya en vigor | Que los precios lleguen sin ajustar |
+| QA-14 Calendario | PASS | Festivos, cierres anticipados y cambio de hora | El calendario llega hasta 2026 |
+| QA-15 N/A | PASS | Sin operaciones o sin pérdidas no hay cero ni infinito | No |
+
 ## E3.3 — 2026-12-28
 
 Mismo entorno cloud. **Todos los datos son sintéticos: ningún resultado dice nada del mercado.**
@@ -23,7 +62,7 @@ Mismo entorno cloud. **Todos los datos son sintéticos: ningún resultado dice n
 | Migración `0011` aplicada, revertida y reaplicada | PASS | En una base de datos vacía |
 | `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
 | Datos reales; varias personas a la vez | NOT RUN | No hay proveedor; no se ha medido la carga |
-| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta en la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Pull Request 11. Antes falló: un tipo sin comprobar y un gráfico más ancho que el móvil; corregidos |
 
 ## E3.2 — 2026-12-28
 

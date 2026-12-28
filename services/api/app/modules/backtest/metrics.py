@@ -44,6 +44,19 @@ def _text(value: Decimal | int, places: str = "0.000001") -> str:
     return "0" if text == "-0" else text
 
 
+def written(metric: ResultMetric) -> str:
+    """For a file that a person reads."""
+    if metric.value is None:
+        return "N/A"
+    value = Decimal(metric.value)
+    if metric.unit == "percent":
+        value *= 100
+    if metric.unit not in ("count", "sessions"):
+        value = value.quantize(Decimal("0.01"))
+    unit = {"usd": " USD", "percent": " %"}.get(metric.unit, "")
+    return f"{value:,f}".translate(str.maketrans(",.", ".,")) + unit
+
+
 def worst_fall(sessions: Sequence[dict[str, Any]]) -> Fall | None:
     values = [Decimal(s["equity"]) for s in sessions]
     peak, worst, found = 0, Decimal(0), None

@@ -17,6 +17,38 @@ export const STATUSES: Record<Backtest["status"], string> = {
   cancelled: "Cancelado",
 };
 
+export const PARTS: Record<Backtest["part"], string> = {
+  in_sample: "Ajuste",
+  out_of_sample: "Prueba final",
+};
+
+export const CHECK_STATES = { ok: "Bien", warning: "Atención", pending: "Pendiente" } as const;
+
+const PLAIN = new Intl.NumberFormat("es-ES", { maximumFractionDigits: 6 });
+
+/** A number of the rules, as it was written: without zeros that nobody typed. */
+export const plainNumber = (value: string) => PLAIN.format(Number(value));
+
+/** Everything that tells one backtest from another, in one line. */
+export const runName = ({
+  version,
+  part,
+  scenario,
+  change,
+}: Pick<Backtest, "version" | "part" | "scenario" | "change">) =>
+  [
+    `Versión ${version}`,
+    PARTS[part],
+    `Costes: ${SCENARIOS[scenario].label.toLowerCase()}`,
+    ...(change ? [change.text] : []),
+  ].join(" · ");
+
+export const MAX_COMPARED = 4;
+
+/** As text and without repeats. What is not an identifier is left out: the server says the rest. */
+export const chosenRuns = (value: string | string[] | undefined) =>
+  [...new Set([value ?? []].flat())].filter((id) => /^[0-9a-f-]{36}$/.test(id));
+
 /** As in the rest of the site: files keep it without the accent. */
 export const DEMO = "SINTÉTICO/DEMO";
 
