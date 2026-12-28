@@ -24,6 +24,7 @@ def _prepare_environment() -> str:
         SCL_WEB_ORIGINS="http://testserver",
         SCL_REGISTRATION_ENABLED="false",
         SCL_COOKIE_SECURE="false",
+        SCL_MENTOR_API_KEY="",  # tests never reach a paid service
     )
     get_settings.cache_clear()
     return rendered

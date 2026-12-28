@@ -2177,6 +2177,225 @@
           }
         }
       }
+    },
+    "/api/v1/mentor": {
+      "get": {
+        "tags": [
+          "mentor"
+        ],
+        "summary": "Mentor Overview",
+        "operationId": "mentor_overview",
+        "parameters": [
+          {
+            "name": "about",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "maxLength": 80,
+                  "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "title": "About"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MentorOverview"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/mentor/chat": {
+      "post": {
+        "tags": [
+          "mentor"
+        ],
+        "summary": "Ask Mentor",
+        "operationId": "ask_mentor",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ChatRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ExchangeOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/me/mentor-exchanges": {
+      "get": {
+        "tags": [
+          "mentor"
+        ],
+        "summary": "List Mentor Exchanges",
+        "operationId": "list_mentor_exchanges",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ExchangeOut"
+                  },
+                  "type": "array",
+                  "title": "Response List Mentor Exchanges"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "mentor"
+        ],
+        "summary": "Delete Mentor Exchanges",
+        "operationId": "delete_mentor_exchanges",
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -2448,6 +2667,99 @@
         ],
         "title": "AttemptSummary"
       },
+      "ChatRequest": {
+        "properties": {
+          "question": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 3,
+            "title": "Question"
+          },
+          "about": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 80,
+                "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "About",
+            "description": "Lesson or term being read."
+          },
+          "level": {
+            "$ref": "#/components/schemas/Level",
+            "default": "beginner"
+          }
+        },
+        "type": "object",
+        "required": [
+          "question"
+        ],
+        "title": "ChatRequest"
+      },
+      "CitationOut": {
+        "properties": {
+          "position": {
+            "type": "integer",
+            "title": "Position"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/Kind"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "module_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Module Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "section": {
+            "type": "string",
+            "title": "Section"
+          },
+          "excerpt": {
+            "type": "string",
+            "title": "Excerpt"
+          },
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "current": {
+            "type": "boolean",
+            "title": "Current",
+            "description": "Whether this exact version is still the published one."
+          }
+        },
+        "type": "object",
+        "required": [
+          "position",
+          "kind",
+          "slug",
+          "module_code",
+          "title",
+          "section",
+          "excerpt",
+          "version",
+          "current"
+        ],
+        "title": "CitationOut"
+      },
       "CourseOut": {
         "properties": {
           "code": {
@@ -2573,6 +2885,80 @@
         ],
         "title": "ErrorResponse"
       },
+      "ExchangeOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "question": {
+            "type": "string",
+            "title": "Question"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/Outcome"
+          },
+          "fallback": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Fallback"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "segments": {
+            "items": {
+              "$ref": "#/components/schemas/Segment"
+            },
+            "type": "array",
+            "title": "Segments"
+          },
+          "citations": {
+            "items": {
+              "$ref": "#/components/schemas/CitationOut"
+            },
+            "type": "array",
+            "title": "Citations"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "type": "array",
+            "title": "Sources",
+            "description": "Original sources behind the cited content."
+          },
+          "quiz_modules": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Quiz Modules",
+            "description": "Published quizzes about the cited lessons."
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "question",
+          "outcome",
+          "fallback",
+          "segments",
+          "citations",
+          "sources",
+          "quiz_modules",
+          "created_at"
+        ],
+        "title": "ExchangeOut"
+      },
       "ExperienceLevel": {
         "type": "string",
         "enum": [
@@ -2582,6 +2968,18 @@
           "advanced"
         ],
         "title": "ExperienceLevel"
+      },
+      "Fallback": {
+        "type": "string",
+        "enum": [
+          "not_configured",
+          "budget",
+          "daily_limit",
+          "provider_error",
+          "unverified"
+        ],
+        "title": "Fallback",
+        "description": "Why the reply shows passages instead of a written answer."
       },
       "FieldError": {
         "properties": {
@@ -3295,6 +3693,60 @@
         ],
         "title": "LoginRequest"
       },
+      "MentorContext": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/Kind"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "kind",
+          "title"
+        ],
+        "title": "MentorContext"
+      },
+      "MentorOverview": {
+        "properties": {
+          "ai_enabled": {
+            "type": "boolean",
+            "title": "Ai Enabled"
+          },
+          "about": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/MentorContext"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "suggestions": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Suggestions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "ai_enabled",
+          "about",
+          "suggestions"
+        ],
+        "title": "MentorOverview"
+      },
       "Meta": {
         "properties": {
           "version": {
@@ -3489,6 +3941,15 @@
         ],
         "title": "OnboardingUpdate",
         "description": "The diagnostic is optional (nulls / empty list); the risk notice is not."
+      },
+      "Outcome": {
+        "type": "string",
+        "enum": [
+          "answered",
+          "references",
+          "no_evidence"
+        ],
+        "title": "Outcome"
       },
       "PersonContent": {
         "properties": {
@@ -4090,6 +4551,28 @@
           "admin"
         ],
         "title": "Role"
+      },
+      "Segment": {
+        "properties": {
+          "text": {
+            "type": "string",
+            "title": "Text"
+          },
+          "citations": {
+            "items": {
+              "type": "integer"
+            },
+            "type": "array",
+            "title": "Citations",
+            "description": "Positions in the list of citations."
+          }
+        },
+        "type": "object",
+        "required": [
+          "text",
+          "citations"
+        ],
+        "title": "Segment"
       },
       "SessionOut": {
         "properties": {

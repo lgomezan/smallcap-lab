@@ -1,8 +1,8 @@
 # SmallCap Lab - estado del proyecto
 
 Fecha: 2026-12-28
-Entrega actual: **E1.3 Glosario, tests y progreso — COMPLETA, pendiente de validación del propietario**
-Siguiente entrega propuesta: **E1.4** Mentor con fuentes (no iniciada; requiere autorización expresa)
+Entrega actual: **E1.4 Mentor con fuentes — COMPLETA en modo sin IA; conexión con IA real sin probar, pendiente de validación del propietario**
+Siguiente entrega propuesta: **E1.5** Revisión final de E1 (no iniciada; requiere autorización expresa)
 
 ## Qué existe y funciona
 
@@ -22,7 +22,10 @@ Siguiente entrega propuesta: **E1.4** Mentor con fuentes (no iniciada; requiere 
 
 ## Qué NO existe todavía
 
-- [ ] Mentor de IA (E1.4). Auditoría final de E1 (E1.5).
+- [x] Mentor con citas a la versión exacta, historial privado que se puede borrar y respuesta honesta cuando no hay evidencia.
+- [x] Adaptador de IA con presupuesto mensual y límites, apagado por defecto.
+- [ ] Probar el mentor con un servicio de IA real: requiere aprobar un gasto.
+- [ ] Auditoría final de E1 (E1.5).
 - [ ] Datos de mercado (E2), estrategias y backtests (E3). No hay ningún dato de mercado real; lo único sintético son los ejemplos y figuras de las lecciones.
 
 ## Criterios de aceptación de E1.1
@@ -36,6 +39,18 @@ Siguiente entrega propuesta: **E1.4** Mentor con fuentes (no iniciada; requiere 
 | 5 | Páginas con carga/error/vacío y móvil | PASS |
 | 6 | Lint, tipos, tests, build, E2E | PASS |
 | 7 | Este documento es fiel al estado real | PASS |
+
+## Criterios de aceptación de E1.4
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | Citas a la versión exacta de lecciones, términos y fuentes | PASS |
+| 2 | «No dispongo de evidencia» ante preguntas no respaldadas | PASS |
+| 3 | Modo sin IA honesto, sin respuestas simuladas | PASS |
+| 4 | Límites y presupuesto, también con peticiones simultáneas | PASS (proveedor simulado) |
+| 5 | Preguntas privadas entre personas, también frente a administración | PASS |
+| 6 | Recuperación ante fallos del proveedor o de la red | PASS (proveedor simulado) |
+| 7 | Calidad y resistencia a manipulación de una IA real | **NOT RUN** (requiere aprobar gasto) |
 
 ## Criterios de aceptación de E1.3
 
@@ -65,6 +80,8 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 
 - **Contenido sin revisión humana:** las lecciones, los tests, el glosario y las fichas se han redactado con ayuda de IA a partir de las fuentes citadas. Los cálculos se comprueban con tests; los textos necesitan la lectura de una persona experta. Cada lección lo avisa.
 - **Datos por verificar en las fichas:** precios y licencias de TradingView, QuantConnect e Interactive Brokers; desenlace del caso Darvas en los tribunales; ganancias declaradas por Darvas, la empresa de O'Neil y Kullamägi. Las reglas de Darvas y CAN SLIM proceden de resúmenes de terceros, no de los libros.
+- **Búsqueda del mentor:** compara palabras, no significados. Una pregunta válida con palabras que la Academy no usa puede quedarse sin respuesta, y alguna puede traer un fragmento poco relacionado.
+- **Tapar datos personales en las preguntas** es una ayuda, no una garantía: solo reconoce formatos habituales.
 - **Completar una lección es una declaración propia:** no se puede comprobar que se haya hecho el ejercicio.
 - **Términos sin incluir:** *warrant* y *libro de órdenes* se explican en las lecciones, pero no están en el glosario porque ninguna fuente consultada los definía bien.
 - **Exportar el progreso y pedir el borrado de la cuenta** (PRD E1-P09): no existen todavía; se proponen para E1.5.
@@ -86,7 +103,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E1.3 y autorizar E1.4. El mentor de IA puede tener coste: sin aprobarlo, se construiría en modo sin conexión.
+1. Validar E1.4 y autorizar E1.5. Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
@@ -98,4 +115,5 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-27 | Diseño | LISTO | PRD, contratos y plan | E1.1 |
 | 2026-12-27 | E1.1 Foundation | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.2 |
 | 2026-12-28 | E1.2 Cursos y contenido | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.3 |
-| 2026-12-28 | E1.3 Glosario, tests y progreso | COMPLETA, por validar | `docs/TEST_EVIDENCE.md` | E1.4 con autorización |
+| 2026-12-28 | E1.3 Glosario, tests y progreso | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.4 |
+| 2026-12-28 | E1.4 Mentor con fuentes | COMPLETA sin IA, por validar | `docs/TEST_EVIDENCE.md` | E1.5 con autorización |

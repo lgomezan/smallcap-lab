@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { cache } from "react";
 import { Breadcrumbs } from "@/components/academy/breadcrumbs";
 import { TermView } from "@/components/academy/term-view";
@@ -28,6 +29,12 @@ export default async function TermPage({ params }: Props) {
         related={term.related}
         lessons={term.lessons}
       />
+      <Link
+        href={`/mentor?about=${term.slug}`}
+        className="mt-8 inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+      >
+        Preguntar al mentor sobre este término
+      </Link>
       <p className="mt-10 max-w-prose border-t border-line pt-5 text-sm text-muted">
         Versión {term.version}, publicada el {formatDate(term.published_at)}. Texto redactado con
         ayuda de IA a partir de las fuentes citadas y pendiente de revisión por una persona experta.

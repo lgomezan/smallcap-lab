@@ -1,6 +1,14 @@
 "use client";
 
-import { BookOpenText, FilePen, GraduationCap, House, Settings, Users } from "lucide-react";
+import {
+  BookOpenText,
+  FilePen,
+  GraduationCap,
+  House,
+  MessageCircleQuestionMark,
+  Settings,
+  Users,
+} from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
@@ -8,6 +16,7 @@ const ITEMS = [
   { href: "/app", label: "Inicio", icon: House, adminOnly: false },
   { href: "/academy", label: "Academy", icon: GraduationCap, adminOnly: false },
   { href: "/glossary", label: "Glosario", icon: BookOpenText, adminOnly: false },
+  { href: "/mentor", label: "Mentor", icon: MessageCircleQuestionMark, adminOnly: false },
   { href: "/settings/profile", label: "Ajustes", icon: Settings, adminOnly: false },
   { href: "/admin/content", label: "Contenido", icon: FilePen, adminOnly: true },
   { href: "/admin/users", label: "Cuentas", icon: Users, adminOnly: true },
@@ -25,11 +34,11 @@ export function AppNav({ isAdmin }: { isAdmin: boolean }) {
         {ITEMS.filter((item) => isAdmin || !item.adminOnly).map(({ href, label, icon: Icon }) => {
           const active = pathname === href || pathname.startsWith(`${href}/`);
           return (
-            <li key={href} className="flex-1">
+            <li key={href} className="min-w-0 flex-1">
               <Link
                 href={href}
                 aria-current={active ? "page" : undefined}
-                className={`flex min-h-14 flex-col items-center justify-center gap-1 text-xs font-medium lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-lg lg:px-3 lg:text-sm ${
+                className={`flex min-h-14 flex-col items-center justify-center gap-1 text-[0.6875rem] font-medium lg:min-h-11 lg:flex-row lg:justify-start lg:gap-3 lg:rounded-lg lg:px-3 lg:text-sm ${
                   active ? "text-ink lg:bg-raised" : "text-muted hover:text-ink"
                 }`}
               >

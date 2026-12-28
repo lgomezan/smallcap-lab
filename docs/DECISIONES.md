@@ -9,7 +9,7 @@ Update this file at each increment. A proposed default is NOT an approved expens
 | ADR-003 | Identity | Secure cookie-based sessions, RBAC | E1.1 security tests + doc | Accepted E1.1 |
 | ADR-004 | Metadata DB | PostgreSQL local via Docker Compose | E1.1 install/migration proof | Accepted E1.1 |
 | ADR-005 | TS API types | Generate from FastAPI OpenAPI | E1.1 typecheck/contract proof | Accepted E1.1 |
-| ADR-006 | Mentor API provider | Pluggable, disabled with no paid key | Cost approval + source grounding E1.4 | Open |
+| ADR-006 | Mentor API provider | Pluggable, disabled with no paid key | Cost approval + source grounding E1.4 | Adapter built (ADR-020/021); real use pending cost approval |
 | ADR-007 | EOD data provider | Compare vendors after checking rights and delisted/PIT data | Coverage + license + price approval E2.2 | Open |
 | ADR-008 | SEC EDGAR | Public filings via documented API | Rate limits and source timestamps E2.2 | Proposed |
 | ADR-009 | Engine | Scored LEAN versus limited EOD Python engine | Reproducible spike E3.0 | Open |
@@ -70,6 +70,25 @@ Son dos tipos más de `content_items` (`term` y `quiz`), con el mismo ciclo de b
 - El servidor corrige. Las respuestas correctas no se envían antes de responder y la API ignora cualquier puntuación que mande el navegador. Máximo 30 intentos por hora y persona, también con peticiones simultáneas. Tras un intento sí se ven las soluciones: es una herramienta de estudio, no un examen.
 - Un módulo está completado con todas sus lecciones hechas y el test respondido una vez. No hay nota de corte porque el PRD no la define. El porcentaje cuenta solo lecciones publicadas; publicar más lo reduce.
 - «Qué repasar» sale de los fallos del último intento de cada test. La competencia que mide cada pregunta es su lección.
+
+## ADRs de E1.4 (2026-12-28)
+
+### ADR-020 · Búsqueda y respuestas del mentor
+- **Búsqueda léxica propia** (BM25) sobre lo publicado: lecciones, términos y fichas. Sin embeddings ni base vectorial: son unos 200 fragmentos y evitaría un coste y otro proveedor. Limitación: no entiende sinónimos que no estén escritos.
+- **Hay que cubrir la pregunta:** si los fragmentos no contienen al menos el 60 % de su peso, la respuesta es «No dispongo de evidencia» y no se llama a la IA. Una palabra desconocida (Tesla, Bitcoin) pesa mucho. Prefiere callar de más.
+- **Nunca se buscan** las respuestas de los tests ni las soluciones de los ejercicios.
+- **Sin IA** se enseñan los fragmentos literales y se dice. No se simula una respuesta.
+- **Con IA**, la respuesta se muestra solo si está completa, cita fragmentos entregados, no contiene enlaces y todas sus cifras aparecen en los fragmentos o en la pregunta. Si no, se descarta y se enseñan los fragmentos. Es una comprobación mecánica: no garantiza que cada frase sea correcta.
+- Cada cita apunta a la versión exacta y guarda el texto mostrado.
+
+### ADR-021 · Proveedor, gasto y privacidad
+- Un único adaptador (`provider.py`) usa el SDK oficial de Anthropic. Está apagado si falta clave, modelo, precios o presupuesto. Los precios los pone el propietario: escritos en el código quedarían obsoletos sin avisar.
+- **El gasto se reserva antes de llamar**, por el máximo posible, con un bloqueo que evita que preguntas simultáneas superen el presupuesto. Después se ajusta al coste real. Si la llamada se corta y pudo cobrarse, queda reservado el máximo. Sin reintentos automáticos ni modelo de reserva ante un rechazo, porque tendrían otro coste.
+- Límites por persona: 30 preguntas por hora y 20 respuestas con IA al día (configurable).
+- Se envían la pregunta, el nivel elegido y los fragmentos; nunca el nombre, el correo, el progreso ni preguntas anteriores. Antes de guardar y enviar se tapan correos, teléfonos, números de cuenta y claves que se reconozcan.
+- Los documentos y la pregunta van separados de las reglas. Aunque una instrucción maliciosa convenciera al modelo, este no tiene herramientas, datos de otras personas ni secretos.
+- `mentor_usage` es un registro sin preguntas: borrar el historial o la cuenta no devuelve presupuesto ni límite.
+- Frente a `MentorMessage` y `conversation_id` del documento de arquitectura, se guardan pares pregunta-respuesta independientes: evita reenviar el historial y reduce coste y exposición.
 
 ## Contradicciones detectadas y resolución aplicada
 

@@ -82,6 +82,12 @@ export default async function LessonPage({ params }: Props) {
               </ul>
             </section>
           )}
+          <Link
+            href={`/mentor?about=${slug}`}
+            className="mt-6 inline-flex min-h-11 items-center font-medium underline underline-offset-4"
+          >
+            Preguntar al mentor sobre esta lección
+          </Link>
           <LessonProgress key={slug} slug={slug} initial={statuses.get(slug) ?? "not_started"} />
           <p className="mt-10 max-w-prose border-t border-line pt-5 text-sm text-muted">
             Versión {lesson.version}, publicada el {formatDate(lesson.published_at)}. Texto
