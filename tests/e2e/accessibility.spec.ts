@@ -71,6 +71,22 @@ test("mercado accesible", async ({ page }) => {
     await audit(page, path);
 });
 
+test("screener accesible", async ({ page }) => {
+  test.slow();
+  await register(page, newAccount("a11y"));
+  const search = "/market/screener?fecha=2022-03-15&cap_min=50&precio_min=1";
+  for (const path of [
+    "/market/screener?precio_min=5&precio_max=1",
+    `${search}&sin=recent_split`,
+    `${search}&ver=excluidas`,
+  ])
+    await audit(page, path);
+  await page.getByLabel("Nombre de la búsqueda").fill("Accesible");
+  await page.getByRole("button", { name: "Guardar búsqueda" }).click();
+  await expect(page).toHaveURL(/\/runs\//);
+  await audit(page, new URL(page.url()).pathname);
+});
+
 test("mentor accesible", async ({ page }) => {
   await register(page, newAccount("a11y"));
   await audit(page, "/mentor?about=float");

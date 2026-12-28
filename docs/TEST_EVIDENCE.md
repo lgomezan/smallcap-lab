@@ -2,6 +2,28 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E2.4 — 2026-12-28
+
+Mismo entorno cloud. **Todos los datos son sintéticos.**
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS | 12 de 12 comprobaciones |
+| · API con PostgreSQL real (pytest) | PASS | 234 tests, 27 más que en E2.3 |
+| · Web (vitest) | PASS | 58 tests |
+| · Navegador (Playwright), escritorio y móvil | PASS | 104 casos definidos; los que solo aplican a un tamaño se omiten en el otro |
+| El futuro no cambia la respuesta | PASS | En tres fechas, mismo resultado con los datos completos y con los datos cortados ese día |
+| Cifras frente a un cálculo independiente | PASS | Nueve medidas en tres empresas, dos de ellas con split |
+| Fallos introducidos a propósito, en una copia | PASS | 5 de 5 detectados. **Corregido:** ningún test notaba que la sesión actual contara en su propio máximo; se añadió |
+| Repetir una búsqueda | PASS | Misma huella, también con los límites en otro orden; un cálculo distinto se detecta |
+| Privacidad | PASS | Otra cuenta no puede ver, comprobar, descargar ni borrar una búsqueda ajena; al borrar la cuenta desaparecen |
+| Migración `0007` revertida y reaplicada con datos | PASS | En una copia: cuentas, contenido y conjuntos se conservan. Revertirla borra las búsquedas guardadas |
+| Revisión visual | PASS | Escritorio y móvil, tema claro y oscuro |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
+| Rendimiento con miles de empresas | NOT RUN | Solo hay 60 sintéticas |
+| Datos de mercado reales | NOT RUN | No hay proveedor contratado |
+| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+
 ## E2.3 — 2026-12-28
 
 Mismo entorno cloud. **Todos los datos son sintéticos.**
@@ -17,7 +39,7 @@ Mismo entorno cloud. **Todos los datos son sintéticos.**
 | Revisión visual | PASS | Lista y ficha, en escritorio y móvil; la ficha, también en tema claro. **Corregido:** se avisa si las acciones se contaron antes de un split, y la búsqueda se conserva al cambiar de sesión |
 | `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
 | Datos de mercado reales | NOT RUN | No hay proveedor contratado |
-| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Commit `c9910dc`, a la primera |
 
 ## E2.2 — 2026-12-28
 

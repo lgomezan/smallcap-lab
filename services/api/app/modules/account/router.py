@@ -15,6 +15,8 @@ from app.modules.learning.router import read_onboarding
 from app.modules.learning.schemas import AttemptOut, LessonRecord, OnboardingOut
 from app.modules.mentor import service as mentor_service
 from app.modules.mentor.schemas import ExchangeOut
+from app.modules.screener import service as screener_service
+from app.modules.screener.schemas import RunSummary
 
 router = APIRouter(tags=["me"])
 
@@ -32,6 +34,7 @@ class AccountExport(BaseModel):
     lessons: list[LessonRecord]
     quiz_attempts: list[AttemptOut]
     mentor_exchanges: list[ExchangeOut]
+    screener_runs: list[RunSummary]  # what was asked, without the market data it found
     sessions: list[SessionOut]
 
 
@@ -46,5 +49,6 @@ def export_my_data(identity: CurrentIdentity, db: Db, settings: AppSettings) -> 
         lessons=progress.export_lessons(db, user_id),
         quiz_attempts=progress.export_attempts(db, user_id),
         mentor_exchanges=mentor_service.history(db, user_id, limit=None),
+        screener_runs=screener_service.my_runs(db, user_id),
         sessions=identity_service.my_sessions(db, settings, identity.session),
     )

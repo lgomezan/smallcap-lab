@@ -2,18 +2,21 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { marketHref } from "@/lib/market";
 
-function Tabs({ label, tabs }: { label: string; tabs: { href: string; label: string }[] }) {
+type Tab = { href: string; label: string; query?: Record<string, string> };
+
+function Tabs({ label, tabs }: { label: string; tabs: Tab[] }) {
   const pathname = usePathname();
   return (
     <nav aria-label={label} className="mb-8 border-b border-line">
       <ul className="flex gap-6">
-        {tabs.map(({ href, label }) => {
+        {tabs.map(({ href, label, query = {} }) => {
           const active = pathname === href;
           return (
             <li key={href}>
               <Link
-                href={href}
+                href={marketHref(href, query)}
                 aria-current={active ? "page" : undefined}
                 className={`-mb-px flex min-h-11 items-center border-b-2 text-sm font-medium ${
                   active ? "border-accent text-ink" : "border-transparent text-muted hover:text-ink"
@@ -35,6 +38,17 @@ export const AcademyTabs = () => (
     tabs={[
       { href: "/academy", label: "Módulos" },
       { href: "/academy/resources", label: "Recursos y referentes" },
+    ]}
+  />
+);
+
+/** The date goes along from one section to the other. */
+export const MarketTabs = ({ place }: { place: Record<string, string> }) => (
+  <Tabs
+    label="Secciones de Mercado"
+    tabs={[
+      { href: "/market", label: "Empresas", query: place },
+      { href: "/market/screener", label: "Screener", query: place },
     ]}
   />
 );

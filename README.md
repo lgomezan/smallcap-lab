@@ -4,12 +4,12 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1 completa; de E2, el explorador de mercado histórico (E2.3) con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
+**Estado: E1 completa; de E2, el explorador histórico y el screener (E2.4) con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
 (12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
 guardado. Un mentor busca en ese contenido y enseña los fragmentos que responden a tu pregunta; no usa
 IA mientras no la configures. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
 administración. En *Mercado* puedes volver a un día del pasado y ver una
-empresa como se conocía entonces, pero **solo con datos inventados** (`SINTÉTICO/DEMO`). Todavía **no** hay datos de mercado reales ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
+empresa como se conocía entonces, o buscar cuáles cumplían unos límites, pero **solo con datos inventados** (`SINTÉTICO/DEMO`). Todavía **no** hay datos de mercado reales ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
 
 ## Probarla en el navegador, sin instalar nada (GitHub Codespaces)
 
@@ -142,6 +142,9 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
     Pulsa *Sesión siguiente*: la empresa cambia de nombre y de ticker, y antes nada lo anunciaba.
 12. **Splits:** busca `DM08` el 20 de mayo de 2022. El precio salta por el reverse split; pulsa *Ajustado
     por splits* y el salto desaparece.
+13. **Screener:** en *Mercado → Screener*, elige el 16 de mayo de 2022, escribe `0` en el mínimo de
+    capitalización y pulsa *Buscar*. En *Se quedan fuera* está Demo Compañía 20, porque su capitalización no se
+    conocía. En la sesión siguiente ya cumple. Guarda la búsqueda y pulsa *Repetir y comparar*.
 
 Para enseñársela a otra persona, sigue [docs/DEMO_E1.md](docs/DEMO_E1.md). Copias de seguridad, privacidad y
 qué falta para publicarla: [docs/PRIVACIDAD_Y_OPERACION.md](docs/PRIVACIDAD_Y_OPERACION.md).

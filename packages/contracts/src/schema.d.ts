@@ -789,6 +789,96 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/screeners/preview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Preview Screener
+         * @description Answers without storing anything.
+         */
+        post: operations["preview_screener"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/screeners/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Screener Runs */
+        get: operations["list_screener_runs"];
+        put?: never;
+        /** Create Screener Run */
+        post: operations["create_screener_run"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/screeners/runs/{run_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Screener Run */
+        get: operations["read_screener_run"];
+        put?: never;
+        post?: never;
+        /** Delete Screener Run */
+        delete: operations["delete_screener_run"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/screeners/runs/{run_id}/verification": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Verify Screener Run */
+        post: operations["verify_screener_run"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/screeners/runs/{run_id}/export.csv": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Export Screener Run */
+        get: operations["export_screener_run"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sec/issuers/{cik}/filings": {
         parameters: {
             query?: never;
@@ -929,6 +1019,8 @@ export interface components {
             quiz_attempts: components["schemas"]["AttemptOut"][];
             /** Mentor Exchanges */
             mentor_exchanges: components["schemas"]["ExchangeOut"][];
+            /** Screener Runs */
+            screener_runs: components["schemas"]["RunSummary"][];
             /** Sessions */
             sessions: components["schemas"]["SessionOut"][];
         };
@@ -1053,6 +1145,11 @@ export interface components {
              */
             created_at: string;
         };
+        /**
+         * Availability
+         * @enum {string}
+         */
+        Availability: "available" | "partial" | "missing" | "not_valid";
         /** BarOut */
         BarOut: {
             /**
@@ -1191,6 +1288,44 @@ export interface components {
             corporate_actions: number;
             /** Universe Complete */
             universe_complete: boolean;
+        };
+        /**
+         * CriterionIn
+         * @description Limits included. Changes and distances are ratios: 0.05 is 5 %.
+         */
+        "CriterionIn-Input": {
+            field: components["schemas"]["Field"];
+            /** Minimum */
+            minimum?: number | string | null;
+            /** Maximum */
+            maximum?: number | string | null;
+        };
+        /**
+         * CriterionIn
+         * @description Limits included. Changes and distances are ratios: 0.05 is 5 %.
+         */
+        "CriterionIn-Output": {
+            field: components["schemas"]["Field"];
+            /** Minimum */
+            minimum?: string | null;
+            /** Maximum */
+            maximum?: string | null;
+        };
+        /**
+         * CriterionReport
+         * @description What a limit did by itself, among the instruments that it was applied to.
+         */
+        CriterionReport: {
+            field: components["schemas"]["Field"];
+            /** Met */
+            met: number;
+            /** Not Met */
+            not_met: number;
+            /** Missing */
+            missing: {
+                [key: string]: number;
+            };
+            availability: components["schemas"]["Availability"];
         };
         /**
          * DatasetRef
@@ -1355,6 +1490,12 @@ export interface components {
          * @enum {string}
          */
         Fallback: "not_configured" | "budget" | "daily_limit" | "provider_error" | "unverified";
+        /**
+         * Field
+         * @description Averages, highs and relative volume look only at sessions before the current one.
+         * @enum {string}
+         */
+        Field: "price" | "change_1" | "change_5" | "change_20" | "from_high_20" | "from_high_50" | "relative_volume_20" | "average_volume_20" | "average_dollar_volume_20" | "market_cap";
         /** FieldError */
         FieldError: {
             /** Field */
@@ -1420,6 +1561,11 @@ export interface components {
             /** Items */
             items: components["schemas"]["FilingOut"][];
         };
+        /**
+         * Flag
+         * @enum {string}
+         */
+        Flag: "recent_split" | "announced_event" | "missing_sessions";
         /** FloatOut */
         FloatOut: {
             /**
@@ -1885,6 +2031,11 @@ export interface components {
          */
         Metric: "market_cap" | "shares_outstanding" | "revenue";
         /**
+         * Missing
+         * @enum {string}
+         */
+        Missing: "before_data" | "recently_listed" | "missing_session" | "no_volume" | "not_known" | "outdated";
+        /**
          * ModuleProgress
          * @description Only counts what is published now.
          */
@@ -2314,6 +2465,223 @@ export interface components {
          * @enum {string}
          */
         Role: "learner" | "researcher" | "admin";
+        /** RowOut */
+        RowOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Symbol */
+            symbol: string;
+            /** Name */
+            name: string;
+            exchange: components["schemas"]["Exchange"];
+            instrument_type: components["schemas"]["InstrumentType"];
+            verdict: components["schemas"]["Verdict"];
+            /** Values */
+            values: {
+                [key: string]: string;
+            };
+            /** Missing */
+            missing: {
+                [key: string]: components["schemas"]["Missing"];
+            };
+            /** Flags */
+            flags: components["schemas"]["Flag"][];
+            /** Market Cap Period */
+            market_cap_period: string | null;
+        };
+        /** RunOut */
+        RunOut: {
+            dataset: components["schemas"]["DatasetRef"];
+            /** Universe Complete */
+            universe_complete: boolean;
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            /**
+             * Session
+             * Format: date
+             */
+            session: string;
+            /** Engine Version */
+            engine_version: string;
+            /** Result Sha256 */
+            result_sha256: string;
+            definition: components["schemas"]["ScreenerDefinition-Output"];
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+            /** Criteria */
+            criteria: components["schemas"]["CriterionReport"][];
+            /** Total */
+            total: number;
+            /** Rows */
+            rows: components["schemas"]["RowOut"][];
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Export Allowed */
+            export_allowed: boolean;
+        };
+        /** RunRequest */
+        RunRequest: {
+            /**
+             * Snapshot Id
+             * Format: uuid
+             */
+            snapshot_id: string;
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            definition: components["schemas"]["ScreenerDefinition-Input"];
+            /** Name */
+            name: string;
+        };
+        /** RunSummary */
+        RunSummary: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Name */
+            name: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            dataset: components["schemas"]["DatasetRef"];
+            definition: components["schemas"]["ScreenerDefinition-Output"];
+            /** Matched */
+            matched: number;
+            /** Result Sha256 */
+            result_sha256: string;
+        };
+        /**
+         * ScreenerDefinition
+         * @description Only these fields and this comparison exist: there is nothing to execute.
+         */
+        "ScreenerDefinition-Input": {
+            /** Instrument Types */
+            instrument_types: components["schemas"]["InstrumentType"][];
+            /** Exchanges */
+            exchanges: components["schemas"]["Exchange"][];
+            /**
+             * Match
+             * @default all
+             * @enum {string}
+             */
+            match: "all" | "any";
+            /** Criteria */
+            criteria: components["schemas"]["CriterionIn-Input"][];
+            /**
+             * Exclude Flags
+             * @default []
+             */
+            exclude_flags: components["schemas"]["Flag"][];
+            order_by?: components["schemas"]["Field"] | null;
+            /**
+             * Descending
+             * @default true
+             */
+            descending: boolean;
+        };
+        /**
+         * ScreenerDefinition
+         * @description Only these fields and this comparison exist: there is nothing to execute.
+         */
+        "ScreenerDefinition-Output": {
+            /** Instrument Types */
+            instrument_types: components["schemas"]["InstrumentType"][];
+            /** Exchanges */
+            exchanges: components["schemas"]["Exchange"][];
+            /**
+             * Match
+             * @default all
+             * @enum {string}
+             */
+            match: "all" | "any";
+            /** Criteria */
+            criteria: components["schemas"]["CriterionIn-Output"][];
+            /**
+             * Exclude Flags
+             * @default []
+             */
+            exclude_flags: components["schemas"]["Flag"][];
+            order_by?: components["schemas"]["Field"] | null;
+            /**
+             * Descending
+             * @default true
+             */
+            descending: boolean;
+        };
+        /** ScreenerRequest */
+        ScreenerRequest: {
+            /**
+             * Snapshot Id
+             * Format: uuid
+             */
+            snapshot_id: string;
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            definition: components["schemas"]["ScreenerDefinition-Input"];
+        };
+        /** ScreenerResult */
+        ScreenerResult: {
+            dataset: components["schemas"]["DatasetRef"];
+            /** Universe Complete */
+            universe_complete: boolean;
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            /**
+             * Session
+             * Format: date
+             */
+            session: string;
+            /** Engine Version */
+            engine_version: string;
+            /** Result Sha256 */
+            result_sha256: string;
+            definition: components["schemas"]["ScreenerDefinition-Output"];
+            /** Counts */
+            counts: {
+                [key: string]: number;
+            };
+            /** Criteria */
+            criteria: components["schemas"]["CriterionReport"][];
+            /** Total */
+            total: number;
+            /** Rows */
+            rows: components["schemas"]["RowOut"][];
+        };
         /** Segment */
         Segment: {
             /** Text */
@@ -2617,6 +2985,24 @@ export interface components {
             input?: unknown;
             /** Context */
             ctx?: Record<string, never>;
+        };
+        /**
+         * Verdict
+         * @description In the order in which they are decided: each instrument gets the first that applies.
+         * @enum {string}
+         */
+        Verdict: "delisted" | "suspended" | "instrument_type" | "exchange" | "flagged" | "missing_data" | "not_met" | "matched";
+        /**
+         * Verification
+         * @description The search, made again from scratch with the same data.
+         */
+        Verification: {
+            /** Identical */
+            identical: boolean;
+            /** Engine Version */
+            engine_version: string;
+            /** Result Sha256 */
+            result_sha256: string;
         };
         /** VersionInfo */
         VersionInfo: {
@@ -5069,6 +5455,465 @@ export interface operations {
             };
             /** @description Error */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    preview_screener: {
+        parameters: {
+            query?: {
+                show?: "matched" | "excluded";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ScreenerRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ScreenerResult"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_screener_runs: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunSummary"][];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_screener_run: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RunRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunSummary"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_screener_run: {
+        parameters: {
+            query?: {
+                show?: "matched" | "excluded";
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RunOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_screener_run: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    verify_screener_run: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Verification"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    export_screener_run: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                run_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": unknown;
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

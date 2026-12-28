@@ -98,18 +98,21 @@ class BarStore:
         self,
         checksum: str,
         bars_sha256: str,
-        instrument_id: uuid.UUID,
+        instrument_id: uuid.UUID | None,
         start: date,
         end: date,
         as_of: datetime,
     ) -> list[BarRow]:
-        """Bars of the sessions already closed at `as_of`. Nobody can ask for later ones."""
+        """Bars of the sessions already closed at `as_of`. Nobody can ask for later ones.
+
+        Without an instrument, those of all of them.
+        """
         path = self.verify(checksum, bars_sha256)
+        params: list[object]
         last = last_complete_session(as_of)
         if last is None:
             return []
-        return _query(
-            path,
-            "WHERE instrument_id = ? AND session_date BETWEEN ? AND ? ORDER BY session_date",
-            [instrument_id, start, min(end, last)],
-        )
+        where, params = "session_date BETWEEN ? AND ?", [start, min(end, last)]
+        if instrument_id is not None:
+            where, params = f"instrument_id = ? AND {where}", [instrument_id, *params]
+        return _query(path, f"WHERE {where} ORDER BY instrument_id, session_date", params)

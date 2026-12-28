@@ -62,7 +62,7 @@ def bar_store(settings: AppSettings) -> BarStore:
 Bars = Annotated[BarStore, Depends(bar_store)]
 
 
-def _ref(snapshot: DatasetSnapshot, source: DataSource) -> DatasetRef:
+def dataset_ref(snapshot: DatasetSnapshot, source: DataSource) -> DatasetRef:
     return DatasetRef(
         snapshot_id=snapshot.id,
         source=source.name,
@@ -77,7 +77,7 @@ def _summary(
     snapshot: DatasetSnapshot, source: DataSource, report: QualityReport
 ) -> DatasetSummary:
     return DatasetSummary.model_validate(
-        _ref(snapshot, source).model_dump()
+        dataset_ref(snapshot, source).model_dump()
         | {
             "source_id": source.id,
             "rights": source.rights,
@@ -176,7 +176,7 @@ def list_instruments(
     universe = service.universe(db, snapshot, as_of)
     found = service.matching(universe, query)
     return InstrumentPage(
-        dataset=_ref(snapshot, source),
+        dataset=dataset_ref(snapshot, source),
         as_of=as_of,
         universe={s: sum(k.status is s for k in universe) for s in ListingStatus},
         total=len(found),
@@ -191,11 +191,11 @@ def read_instrument(
     snapshot, source = service.usable_snapshot(db, snapshot_id)
     found = service.profile(db, snapshot, instrument_id, as_of)
     return InstrumentOut(
-        dataset=_ref(snapshot, source),
+        dataset=dataset_ref(snapshot, source),
         as_of=as_of,
         instrument=_instrument(found.known),
         symbols=[SymbolPeriod.model_validate(vars(s)) for s in found.known.symbols],
-        actions=[ActionOut.model_validate(vars(a)) for a in found.actions],
+        actions=[ActionOut.model_validate(vars(a)) for a in found.known.actions],
         facts=[FactOut.model_validate(vars(f)) for f in found.facts],
         float_shares=FloatOut.model_validate(vars(found.float_shares))
         if found.float_shares
@@ -221,7 +221,7 @@ def read_bars(
         db, store, snapshot, instrument_id, as_of, start, end, adjusted=adjusted
     )
     return BarsOut(
-        dataset=_ref(snapshot, source),
+        dataset=dataset_ref(snapshot, source),
         as_of=as_of,
         instrument_id=instrument_id,
         price_basis=price_basis,

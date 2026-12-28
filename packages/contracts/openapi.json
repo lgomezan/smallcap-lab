@@ -3130,6 +3130,619 @@
         }
       }
     },
+    "/api/v1/screeners/preview": {
+      "post": {
+        "tags": [
+          "screener"
+        ],
+        "summary": "Preview Screener",
+        "description": "Answers without storing anything.",
+        "operationId": "preview_screener",
+        "parameters": [
+          {
+            "name": "show",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "matched",
+                "excluded"
+              ],
+              "type": "string",
+              "default": "matched",
+              "title": "Show"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ScreenerRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScreenerResult"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/screeners/runs": {
+      "get": {
+        "tags": [
+          "screener"
+        ],
+        "summary": "List Screener Runs",
+        "operationId": "list_screener_runs",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/RunSummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Screener Runs"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "screener"
+        ],
+        "summary": "Create Screener Run",
+        "operationId": "create_screener_run",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RunRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunSummary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/screeners/runs/{run_id}": {
+      "get": {
+        "tags": [
+          "screener"
+        ],
+        "summary": "Read Screener Run",
+        "operationId": "read_screener_run",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          },
+          {
+            "name": "show",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "enum": [
+                "matched",
+                "excluded"
+              ],
+              "type": "string",
+              "default": "matched",
+              "title": "Show"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 50,
+              "title": "Limit"
+            }
+          },
+          {
+            "name": "offset",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 100000,
+              "minimum": 0,
+              "default": 0,
+              "title": "Offset"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RunOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "screener"
+        ],
+        "summary": "Delete Screener Run",
+        "operationId": "delete_screener_run",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/screeners/runs/{run_id}/verification": {
+      "post": {
+        "tags": [
+          "screener"
+        ],
+        "summary": "Verify Screener Run",
+        "operationId": "verify_screener_run",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Verification"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/screeners/runs/{run_id}/export.csv": {
+      "get": {
+        "tags": [
+          "screener"
+        ],
+        "summary": "Export Screener Run",
+        "operationId": "export_screener_run",
+        "parameters": [
+          {
+            "name": "run_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Run Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "text/csv": {}
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/sec/issuers/{cik}/filings": {
       "get": {
         "tags": [
@@ -3546,6 +4159,13 @@
             "type": "array",
             "title": "Mentor Exchanges"
           },
+          "screener_runs": {
+            "items": {
+              "$ref": "#/components/schemas/RunSummary"
+            },
+            "type": "array",
+            "title": "Screener Runs"
+          },
           "sessions": {
             "items": {
               "$ref": "#/components/schemas/SessionOut"
@@ -3563,6 +4183,7 @@
           "lessons",
           "quiz_attempts",
           "mentor_exchanges",
+          "screener_runs",
           "sessions"
         ],
         "title": "AccountExport"
@@ -3869,6 +4490,16 @@
           "created_at"
         ],
         "title": "AttemptSummary"
+      },
+      "Availability": {
+        "type": "string",
+        "enum": [
+          "available",
+          "partial",
+          "missing",
+          "not_valid"
+        ],
+        "title": "Availability"
       },
       "BarOut": {
         "properties": {
@@ -4227,6 +4858,126 @@
           "universe_complete"
         ],
         "title": "Coverage"
+      },
+      "CriterionIn-Input": {
+        "properties": {
+          "field": {
+            "$ref": "#/components/schemas/Field"
+          },
+          "minimum": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000000000.0,
+                "minimum": -1000000000000000.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum"
+          },
+          "maximum": {
+            "anyOf": [
+              {
+                "type": "number",
+                "maximum": 1000000000000000.0,
+                "minimum": -1000000000000000.0
+              },
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximum"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "field"
+        ],
+        "title": "CriterionIn",
+        "description": "Limits included. Changes and distances are ratios: 0.05 is 5 %."
+      },
+      "CriterionIn-Output": {
+        "properties": {
+          "field": {
+            "$ref": "#/components/schemas/Field"
+          },
+          "minimum": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Minimum"
+          },
+          "maximum": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Maximum"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "field"
+        ],
+        "title": "CriterionIn",
+        "description": "Limits included. Changes and distances are ratios: 0.05 is 5 %."
+      },
+      "CriterionReport": {
+        "properties": {
+          "field": {
+            "$ref": "#/components/schemas/Field"
+          },
+          "met": {
+            "type": "integer",
+            "title": "Met"
+          },
+          "not_met": {
+            "type": "integer",
+            "title": "Not Met"
+          },
+          "missing": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Missing"
+            },
+            "type": "object",
+            "title": "Missing"
+          },
+          "availability": {
+            "$ref": "#/components/schemas/Availability"
+          }
+        },
+        "type": "object",
+        "required": [
+          "field",
+          "met",
+          "not_met",
+          "missing",
+          "availability"
+        ],
+        "title": "CriterionReport",
+        "description": "What a limit did by itself, among the instruments that it was applied to."
       },
       "DatasetRef": {
         "properties": {
@@ -4617,6 +5368,23 @@
         "title": "Fallback",
         "description": "Why the reply shows passages instead of a written answer."
       },
+      "Field": {
+        "type": "string",
+        "enum": [
+          "price",
+          "change_1",
+          "change_5",
+          "change_20",
+          "from_high_20",
+          "from_high_50",
+          "relative_volume_20",
+          "average_volume_20",
+          "average_dollar_volume_20",
+          "market_cap"
+        ],
+        "title": "Field",
+        "description": "Averages, highs and relative volume look only at sessions before the current one."
+      },
       "FieldError": {
         "properties": {
           "field": {
@@ -4777,6 +5545,15 @@
           "items"
         ],
         "title": "FilingPage"
+      },
+      "Flag": {
+        "type": "string",
+        "enum": [
+          "recent_split",
+          "announced_event",
+          "missing_sessions"
+        ],
+        "title": "Flag"
       },
       "FloatOut": {
         "properties": {
@@ -5952,6 +6729,18 @@
         ],
         "title": "Metric"
       },
+      "Missing": {
+        "type": "string",
+        "enum": [
+          "before_data",
+          "recently_listed",
+          "missing_session",
+          "no_volume",
+          "not_known",
+          "outdated"
+        ],
+        "title": "Missing"
+      },
       "ModuleProgress": {
         "properties": {
           "code": {
@@ -6883,6 +7672,509 @@
         ],
         "title": "Role"
       },
+      "RowOut": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "symbol": {
+            "type": "string",
+            "title": "Symbol"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "exchange": {
+            "$ref": "#/components/schemas/Exchange"
+          },
+          "instrument_type": {
+            "$ref": "#/components/schemas/InstrumentType"
+          },
+          "verdict": {
+            "$ref": "#/components/schemas/Verdict"
+          },
+          "values": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Field"
+            },
+            "type": "object",
+            "title": "Values"
+          },
+          "missing": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Missing"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Field"
+            },
+            "type": "object",
+            "title": "Missing"
+          },
+          "flags": {
+            "items": {
+              "$ref": "#/components/schemas/Flag"
+            },
+            "type": "array",
+            "title": "Flags"
+          },
+          "market_cap_period": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Market Cap Period"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "symbol",
+          "name",
+          "exchange",
+          "instrument_type",
+          "verdict",
+          "values",
+          "missing",
+          "flags",
+          "market_cap_period"
+        ],
+        "title": "RowOut"
+      },
+      "RunOut": {
+        "properties": {
+          "dataset": {
+            "$ref": "#/components/schemas/DatasetRef"
+          },
+          "universe_complete": {
+            "type": "boolean",
+            "title": "Universe Complete"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "session": {
+            "type": "string",
+            "format": "date",
+            "title": "Session"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "result_sha256": {
+            "type": "string",
+            "title": "Result Sha256"
+          },
+          "definition": {
+            "$ref": "#/components/schemas/ScreenerDefinition-Output"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Verdict"
+            },
+            "type": "object",
+            "title": "Counts"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/CriterionReport"
+            },
+            "type": "array",
+            "title": "Criteria"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RowOut"
+            },
+            "type": "array",
+            "title": "Rows"
+          },
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "export_allowed": {
+            "type": "boolean",
+            "title": "Export Allowed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "universe_complete",
+          "as_of",
+          "session",
+          "engine_version",
+          "result_sha256",
+          "definition",
+          "counts",
+          "criteria",
+          "total",
+          "rows",
+          "id",
+          "name",
+          "created_at",
+          "export_allowed"
+        ],
+        "title": "RunOut"
+      },
+      "RunRequest": {
+        "properties": {
+          "snapshot_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Snapshot Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "definition": {
+            "$ref": "#/components/schemas/ScreenerDefinition-Input"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 1,
+            "title": "Name"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "snapshot_id",
+          "as_of",
+          "definition",
+          "name"
+        ],
+        "title": "RunRequest"
+      },
+      "RunSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "dataset": {
+            "$ref": "#/components/schemas/DatasetRef"
+          },
+          "definition": {
+            "$ref": "#/components/schemas/ScreenerDefinition-Output"
+          },
+          "matched": {
+            "type": "integer",
+            "title": "Matched"
+          },
+          "result_sha256": {
+            "type": "string",
+            "title": "Result Sha256"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "created_at",
+          "as_of",
+          "dataset",
+          "definition",
+          "matched",
+          "result_sha256"
+        ],
+        "title": "RunSummary"
+      },
+      "ScreenerDefinition-Input": {
+        "properties": {
+          "instrument_types": {
+            "items": {
+              "$ref": "#/components/schemas/InstrumentType"
+            },
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "title": "Instrument Types"
+          },
+          "exchanges": {
+            "items": {
+              "$ref": "#/components/schemas/Exchange"
+            },
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "title": "Exchanges"
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "all",
+              "any"
+            ],
+            "title": "Match",
+            "default": "all"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/CriterionIn-Input"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Criteria"
+          },
+          "exclude_flags": {
+            "items": {
+              "$ref": "#/components/schemas/Flag"
+            },
+            "type": "array",
+            "uniqueItems": true,
+            "title": "Exclude Flags",
+            "default": []
+          },
+          "order_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Field"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "descending": {
+            "type": "boolean",
+            "title": "Descending",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "instrument_types",
+          "exchanges",
+          "criteria"
+        ],
+        "title": "ScreenerDefinition",
+        "description": "Only these fields and this comparison exist: there is nothing to execute."
+      },
+      "ScreenerDefinition-Output": {
+        "properties": {
+          "instrument_types": {
+            "items": {
+              "$ref": "#/components/schemas/InstrumentType"
+            },
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "title": "Instrument Types"
+          },
+          "exchanges": {
+            "items": {
+              "$ref": "#/components/schemas/Exchange"
+            },
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "title": "Exchanges"
+          },
+          "match": {
+            "type": "string",
+            "enum": [
+              "all",
+              "any"
+            ],
+            "title": "Match",
+            "default": "all"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/CriterionIn-Output"
+            },
+            "type": "array",
+            "maxItems": 10,
+            "minItems": 1,
+            "title": "Criteria"
+          },
+          "exclude_flags": {
+            "items": {
+              "$ref": "#/components/schemas/Flag"
+            },
+            "type": "array",
+            "uniqueItems": true,
+            "title": "Exclude Flags",
+            "default": []
+          },
+          "order_by": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Field"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "descending": {
+            "type": "boolean",
+            "title": "Descending",
+            "default": true
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "instrument_types",
+          "exchanges",
+          "criteria"
+        ],
+        "title": "ScreenerDefinition",
+        "description": "Only these fields and this comparison exist: there is nothing to execute."
+      },
+      "ScreenerRequest": {
+        "properties": {
+          "snapshot_id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Snapshot Id"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "definition": {
+            "$ref": "#/components/schemas/ScreenerDefinition-Input"
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "snapshot_id",
+          "as_of",
+          "definition"
+        ],
+        "title": "ScreenerRequest"
+      },
+      "ScreenerResult": {
+        "properties": {
+          "dataset": {
+            "$ref": "#/components/schemas/DatasetRef"
+          },
+          "universe_complete": {
+            "type": "boolean",
+            "title": "Universe Complete"
+          },
+          "as_of": {
+            "type": "string",
+            "format": "date-time",
+            "title": "As Of"
+          },
+          "session": {
+            "type": "string",
+            "format": "date",
+            "title": "Session"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "result_sha256": {
+            "type": "string",
+            "title": "Result Sha256"
+          },
+          "definition": {
+            "$ref": "#/components/schemas/ScreenerDefinition-Output"
+          },
+          "counts": {
+            "additionalProperties": {
+              "type": "integer"
+            },
+            "propertyNames": {
+              "$ref": "#/components/schemas/Verdict"
+            },
+            "type": "object",
+            "title": "Counts"
+          },
+          "criteria": {
+            "items": {
+              "$ref": "#/components/schemas/CriterionReport"
+            },
+            "type": "array",
+            "title": "Criteria"
+          },
+          "total": {
+            "type": "integer",
+            "title": "Total"
+          },
+          "rows": {
+            "items": {
+              "$ref": "#/components/schemas/RowOut"
+            },
+            "type": "array",
+            "title": "Rows"
+          }
+        },
+        "type": "object",
+        "required": [
+          "dataset",
+          "universe_complete",
+          "as_of",
+          "session",
+          "engine_version",
+          "result_sha256",
+          "definition",
+          "counts",
+          "criteria",
+          "total",
+          "rows"
+        ],
+        "title": "ScreenerResult"
+      },
       "Segment": {
         "properties": {
           "text": {
@@ -7537,6 +8829,45 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "Verdict": {
+        "type": "string",
+        "enum": [
+          "delisted",
+          "suspended",
+          "instrument_type",
+          "exchange",
+          "flagged",
+          "missing_data",
+          "not_met",
+          "matched"
+        ],
+        "title": "Verdict",
+        "description": "In the order in which they are decided: each instrument gets the first that applies."
+      },
+      "Verification": {
+        "properties": {
+          "identical": {
+            "type": "boolean",
+            "title": "Identical"
+          },
+          "engine_version": {
+            "type": "string",
+            "title": "Engine Version"
+          },
+          "result_sha256": {
+            "type": "string",
+            "title": "Result Sha256"
+          }
+        },
+        "type": "object",
+        "required": [
+          "identical",
+          "engine_version",
+          "result_sha256"
+        ],
+        "title": "Verification",
+        "description": "The search, made again from scratch with the same data."
       },
       "VersionInfo": {
         "properties": {

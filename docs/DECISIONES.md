@@ -179,6 +179,28 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 ### ADR-040 · Menú de administración
 «Contenido» y «Cuentas» pasan a ser pestañas de «Gestión»: con «Mercado» ya no cabían en un móvil de 320 px.
 
+## ADRs de E2.4 (2026-12-28)
+
+### ADR-041 · Ventanas estrictas
+- Una medida de 20 sesiones necesita las 20. Si falta una, el resultado es «sin dato» con su motivo: ni se rellena ni se alarga la ventana hacia atrás.
+- Consecuencia: si a la fuente le falta una sesión, esas medidas quedan sin dato para todas las empresas durante la ventana. Se prefiere a dar una cifra que no es la que dice ser.
+
+### ADR-042 · Qué se compara
+- Precio y volumen monetario, sin ajustar. Cambios, máximos y volumen medio, ajustados por los splits en vigor en la sesión.
+- Medias, máximos y volumen relativo usan solo sesiones anteriores a la actual.
+- Una capitalización de un periodo de hace más de 200 días se considera demasiado antigua y no se usa. El margen es una elección propia: un trimestre y el plazo para publicar el siguiente.
+- Cada cifra se redondea a seis decimales antes de compararla, para que se juzgue lo mismo que se enseña.
+
+### ADR-043 · Lo desconocido
+- Nunca cuenta como cumplido. Con «todos los límites», basta uno incumplido para decidir; si no lo hay y falta un dato, la empresa queda fuera por falta de datos. Con «al menos uno», pasa si cumple otro.
+- Cada empresa tiene un solo motivo, en este orden: ya no cotizaba, suspendida, tipo, bolsa, aviso, faltan datos, no cumple.
+
+### ADR-044 · Búsquedas guardadas
+- Se guarda la respuesta entera, no solo la pregunta, y la base de datos rechaza cambiarla. La huella cubre datos, calendario, fecha, pregunta, versión del cálculo y resultado.
+- «Repetir y comparar» hace la búsqueda desde cero. Si el cálculo cambia en el futuro, avisa y conserva el original.
+- Una búsqueda es de una fecha. Un intervalo mezclaría universos distintos en una lista; tendrá sentido con el motor de backtests.
+- El CSV sale solo de búsquedas guardadas, con la etiqueta y el origen en cada fila. Si los derechos de los datos no lo permiten, no se descarga.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

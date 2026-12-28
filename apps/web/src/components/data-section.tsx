@@ -53,7 +53,8 @@ export function DataSection() {
     <>
       <p className="mt-2 mb-5 text-sm text-muted">
         Descarga lo que guardamos sobre ti: tus respuestas iniciales, tu progreso, tus tests, tus
-        preguntas al mentor y tus sesiones abiertas. Es un archivo de texto en formato JSON.
+        preguntas al mentor, tus búsquedas guardadas y tus sesiones abiertas. Es un archivo de texto
+        en formato JSON.
       </p>
       <Button variant="secondary" disabled={busy || !hydrated} onClick={exportData}>
         Descargar mis datos
@@ -66,8 +67,8 @@ export function DataSection() {
         <summary className="cursor-pointer py-3 font-medium">Borrar mi cuenta</summary>
         <form method="post" onSubmit={deleteAccount} className="mt-2 max-w-md space-y-5">
           <p className="text-sm text-muted">
-            Se borran para siempre tu cuenta, tu progreso, tus tests y tus preguntas. No se puede
-            deshacer. Si quieres conservar algo, descarga antes tus datos.
+            Se borran para siempre tu cuenta, tu progreso, tus tests, tus preguntas y tus búsquedas.
+            No se puede deshacer. Si quieres conservar algo, descarga antes tus datos.
           </p>
           <TextField
             id="deletion-password"

@@ -1,8 +1,8 @@
 # SmallCap Lab - estado del proyecto
 
 Fecha: 2026-12-28
-Entrega actual: **E2.3 Explorador de mercado histórico — COMPLETA con datos sintéticos, pendiente de validación del propietario**
-Siguiente entrega propuesta: **E2.4** Screener histórico (no iniciada; requiere autorización expresa)
+Entrega actual: **E2.4 Screener histórico — COMPLETA con datos sintéticos, pendiente de validación del propietario**
+Siguiente entrega propuesta: **E2.5** Replay, cuaderno y panel de calidad (no iniciada; requiere autorización expresa)
 
 ## Qué existe y funciona
 
@@ -28,6 +28,7 @@ Siguiente entrega propuesta: **E2.4** Screener histórico (no iniciada; requiere
 - [x] Ingesta con ritmo limitado, reanudable y repetible sin conexión, que conserva las respuestas originales. Probada con un proveedor simulado.
 - [x] Adaptador de documentos de la SEC, probado con respuestas inventadas. Necesita un contacto para funcionar.
 - [x] Mercado histórico: buscar una empresa en una fecha y ver su ficha, gráfico diario, precios con y sin ajuste por splits, eventos, tickers anteriores y datos conocidos entonces. **Solo con datos sintéticos.**
+- [x] Screener histórico: diez medidas con mínimo y máximo, avisos, motivo de cada exclusión, búsquedas guardadas que no cambian, comprobación de que se repiten igual y descarga en CSV. **Solo con datos sintéticos.**
 - [x] Comparación puntuada de proveedores (`docs/PROVEEDORES_DE_DATOS.md`).
 
 ## Qué NO existe todavía
@@ -36,9 +37,25 @@ Siguiente entrega propuesta: **E2.4** Screener histórico (no iniciada; requiere
 - [ ] Recuperar la contraseña por correo.
 - [ ] Precios reales: no hay ningún proveedor contratado ni su adaptador escrito.
 - [ ] Una descarga real de la SEC: falta el contacto del propietario.
-- [ ] Screener (E2.4), replay, cuaderno y panel de calidad (E2.5).
+- [ ] Replay, cuaderno y panel de calidad (E2.5).
 - [ ] Documentos de la SEC en la ficha: solo se consultan por API (E2.5).
 - [ ] Estrategias y backtests (E3).
+
+## Criterios de aceptación de E2.4
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | Filtros de tipo, bolsa, precio, volumen, cambios, máximos, volumen relativo y capitalización | PASS |
+| 2 | Solo se usa lo que se sabía en la fecha; medias y máximos, solo con sesiones anteriores | PASS |
+| 3 | Sin capitalización conocida, no se pasa el filtro y se cuenta (QA-03) | PASS |
+| 4 | Las empresas excluidas después participan en su fecha (QA-02) | PASS |
+| 5 | Misma pregunta y mismos datos, mismo resultado (QA-08) | PASS |
+| 6 | Tratamiento de precios coherente y explicado (QA-13) | PASS |
+| 7 | Exclusiones contadas y con motivo; orden estable | PASS |
+| 8 | Búsquedas guardadas, privadas e inalterables, y CSV etiquetado | PASS |
+| 9 | Precios reales | **NOT RUN**: no hay proveedor contratado |
+
+**Límite:** cada búsqueda es de una sola fecha. El «intervalo de fechas» del PRD 6.3 no se ha hecho (ADR-044).
 
 ## Criterios de aceptación de E2.3
 
@@ -82,7 +99,7 @@ Siguiente entrega propuesta: **E2.4** Screener histórico (no iniciada; requiere
 | 9 | Mismo resultado en Windows | PASS en CI (Windows con Python 3.15) |
 | 10 | Sin compras ni datos «reales» inventados | PASS |
 
-**Matriz del PRD:** QA-02, QA-03 y QA-14 se comprueban en la capa de datos; volverán a probarse en el screener (E2.4) y el motor (E3). El resto sigue fuera de alcance.
+**Matriz del PRD:** QA-02, QA-03 y QA-14 se comprueban en la capa de datos; QA-02, QA-03, QA-08 y QA-13, también en el screener (E2.4). Volverán a probarse en el motor (E3). El resto sigue fuera de alcance.
 
 ## Criterios de aceptación de E1 completa (PRD §10.1)
 
@@ -198,7 +215,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E2.3 y autorizar E2.4, que puede hacerse con datos sintéticos. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
+1. Validar E2.4 y autorizar E2.5, que puede hacerse con datos sintéticos. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
@@ -215,4 +232,5 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E1.5 Revisión final de E1 | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.1 |
 | 2026-12-28 | E2.1 Dominio histórico y datos sintéticos | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.2 |
 | 2026-12-28 | E2.2 Evaluación de proveedores e ingesta | COMPLETA sin datos reales, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.3 |
-| 2026-12-28 | E2.3 Explorador de mercado histórico | COMPLETA con datos sintéticos, por validar | `docs/TEST_EVIDENCE.md` | E2.4 con autorización |
+| 2026-12-28 | E2.3 Explorador de mercado histórico | COMPLETA con datos sintéticos, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.4 |
+| 2026-12-28 | E2.4 Screener histórico | COMPLETA con datos sintéticos, por validar | `docs/TEST_EVIDENCE.md` | E2.5 con autorización |

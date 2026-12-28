@@ -17,6 +17,7 @@ from app.modules.market.models import (
     SymbolHistory,
 )
 from app.modules.mentor.models import MentorCitation, MentorExchange, MentorUsage
+from app.modules.screener.models import ScreenerRun
 
 __all__ = [
     "AuthAttempt",
@@ -39,6 +40,7 @@ __all__ = [
     "QualityReport",
     "QuizAttempt",
     "RawCapture",
+    "ScreenerRun",
     "SecFiling",
     "SnapshotInstrument",
     "SymbolHistory",

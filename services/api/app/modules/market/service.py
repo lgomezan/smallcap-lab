@@ -206,6 +206,7 @@ class Known:
     instrument_type: str
     symbols: list[SymbolRow]
     status: pit.ListingStatus
+    actions: list[ActionRow]  # announced by then, some perhaps not in force yet
 
     @property
     def current(self) -> SymbolRow:
@@ -282,13 +283,13 @@ def _known(
         instrument_type,
         pit.known_symbols(symbols, actions, as_of),
         pit.listing_status(actions, as_of),
+        pit.known_actions(actions, as_of),
     )
 
 
 @dataclass(frozen=True)
 class Profile:
     known: Known
-    actions: list[ActionRow]
     facts: list[FactRow]
     float_shares: FloatRow | None
 
@@ -302,12 +303,47 @@ def profile(db: Session, snapshot: DatasetSnapshot, key: uuid.UUID, as_of: datet
         raise ApiError(404, "NOT_FOUND", "No había ningún instrumento así en esa fecha.")
     return Profile(
         _known(key, member.instrument_type, symbols, actions, as_of),
-        pit.known_actions(actions, as_of),
         pit.known_facts(_load(db, snapshot, "facts", FundamentalFact.instrument_id == key), as_of),
         pit.known_float(
             _load(db, snapshot, "floats", FloatObservation.instrument_id == key), as_of
         ),
     )
+
+
+def known_facts(
+    db: Session, snapshot: DatasetSnapshot, metric: Metric, as_of: datetime
+) -> dict[uuid.UUID, list[FactRow]]:
+    """What had been published by then about every instrument, oldest period first."""
+    rows = _load(
+        db,
+        snapshot,
+        "facts",
+        FundamentalFact.metric == metric.value,
+        FundamentalFact.available_at <= as_of,
+    )
+    by_instrument: dict[uuid.UUID, list[FactRow]] = {}
+    for row in rows:
+        by_instrument.setdefault(row.instrument_id, []).append(row)
+    return {key: pit.known_facts(facts, as_of) for key, facts in by_instrument.items()}
+
+
+def read_bars(
+    store: BarStore,
+    snapshot: DatasetSnapshot,
+    key: uuid.UUID | None,
+    start: date,
+    end: date,
+    as_of: datetime,
+) -> list[BarRow]:
+    expected = snapshot.manifest["tables"]["bars"]["sha256"]
+    try:
+        return store.read(snapshot.checksum, expected, key, start, end, as_of)
+    except DatasetCorrupted:
+        raise ApiError(
+            503,
+            "DATASET_CORRUPTED",
+            "Los precios guardados no coinciden con los registrados, así que no se muestran.",
+        ) from None
 
 
 @dataclass(frozen=True)
@@ -337,26 +373,18 @@ def history(
     last = last_complete_session(as_of)
     if last is None or last < snapshot.first_session:
         return History([], [], None, [])
-    tables = snapshot.manifest["tables"]
-    try:
-        bars = store.read(snapshot.checksum, tables["bars"]["sha256"], key, start, end, as_of)
-    except DatasetCorrupted:
-        raise ApiError(
-            503,
-            "DATASET_CORRUPTED",
-            "Los precios guardados no coinciden con los registrados, así que no se muestran.",
-        ) from None
+    bars = read_bars(store, snapshot, key, start, end, as_of)
     absences = pit.explain_absences(
         {b.session_date for b in bars},
         known.known.symbols,
-        known.actions,
+        known.known.actions,
         [date.fromisoformat(day) for day in snapshot.manifest["source_gaps"]],
         start,
         end,
         as_of,
     )
     visible_through = min(last, snapshot.last_session)
-    splits = pit.splits_in_force(known.actions, as_of, visible_through) if adjusted else []
+    splits = pit.splits_in_force(known.known.actions, as_of, visible_through) if adjusted else []
     return History(pit.adjust(bars, splits), absences, visible_through, splits)
 
 
