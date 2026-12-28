@@ -1,4 +1,15 @@
-import type { ExperienceLevel, Goal, Kind, LessonStatus, Level, Role } from "./api/types";
+import type {
+  Bars,
+  ExperienceLevel,
+  Goal,
+  InstrumentSummary,
+  Kind,
+  LessonStatus,
+  Level,
+  MarketAction,
+  Metric,
+  Role,
+} from "./api/types";
 
 export const ROLE_LABELS: Record<Role, string> = {
   learner: "Aprendiz",
@@ -99,3 +110,65 @@ export const STATUS_LABELS: Record<LessonStatus, string> = {
 /** [2, 5, 6] -> "2, 5 y 6" */
 export const formatList = (values: (string | number)[]) =>
   new Intl.ListFormat("es", { type: "conjunction" }).format(values.map(String));
+
+const newYork = new Intl.DateTimeFormat("es-ES", {
+  dateStyle: "medium",
+  timeStyle: "short",
+  timeZone: "America/New_York",
+});
+const shortDate = new Intl.DateTimeFormat("es-ES", { dateStyle: "medium", timeZone: "UTC" });
+
+/** Market times are read in the time of the exchange. */
+export const formatNewYork = (iso: string) => `${newYork.format(new Date(iso))} (Nueva York)`;
+export const formatShortDate = (iso: string) => shortDate.format(new Date(iso));
+
+/** Below one dollar, two decimals would hide the movements. */
+export const formatPrice = (value: number) => formatNumber(value, value < 1 ? 4 : 2);
+
+export const INSTRUMENT_TYPES: Record<InstrumentSummary["instrument_type"], string> = {
+  common_stock: "Acción ordinaria",
+  adr: "ADR",
+  etf: "ETF",
+};
+
+export const LISTING_LABELS: Record<InstrumentSummary["status"], string> = {
+  listed: "Cotiza",
+  suspended: "Suspendida",
+  delisted: "Excluida de bolsa",
+};
+
+export const METRIC_LABELS: Record<Metric, string> = {
+  market_cap: "Capitalización",
+  shares_outstanding: "Acciones en circulación",
+  revenue: "Ingresos",
+};
+
+export const ABSENCE_LABELS: Record<Bars["absences"][number]["reason"], string> = {
+  not_listed: "todavía no cotizaba",
+  suspended: "cotización suspendida",
+  delisted: "ya no cotizaba",
+  no_coverage: "la fuente no tiene datos",
+  unknown: "motivo desconocido",
+};
+
+export const CONFIDENCE_LABELS = { high: "alta", medium: "media", low: "baja" } as const;
+
+export function describeAction(action: MarketAction): string {
+  switch (action.action_type) {
+    case "split": {
+      const { shares_before: before, shares_after: after } = action;
+      if (!before || !after) return "Split";
+      return `${after < before ? "Reverse split" : "Split"}: ${before} → ${after}`;
+    }
+    case "cash_dividend":
+      return action.amount
+        ? `Dividendo: ${formatNumber(Number(action.amount), 4)} USD por acción`
+        : "Dividendo";
+    case "delisting":
+      return action.note ? `Exclusión de bolsa: ${action.note}` : "Exclusión de bolsa";
+    case "suspension":
+      return "Suspensión de la cotización";
+    case "resumption":
+      return "Vuelta a la cotización";
+  }
+}

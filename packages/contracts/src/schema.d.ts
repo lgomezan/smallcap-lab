@@ -684,6 +684,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/market/moments/{day}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Market Moment */
+        get: operations["market_moment"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/datasets": {
         parameters: {
             query?: never;
@@ -1069,10 +1086,11 @@ export interface components {
             instrument_id: string;
             /**
              * Price Basis
-             * @default raw
-             * @constant
+             * @enum {string}
              */
-            price_basis: "raw";
+            price_basis: "raw" | "split_adjusted";
+            /** Adjusted For */
+            adjusted_for: components["schemas"]["SplitOut"][];
             /** Visible Through */
             visible_through: string | null;
             /** Bars */
@@ -1235,6 +1253,8 @@ export interface components {
              * Format: date-time
              */
             ingested_at: string;
+            /** Universe Complete */
+            universe_complete: boolean;
             /**
              * Verdict
              * @enum {string}
@@ -1514,6 +1534,10 @@ export interface components {
              * Format: date-time
              */
             as_of: string;
+            /** Universe */
+            universe: {
+                [key: string]: number;
+            };
             /** Total */
             total: number;
             /** Items */
@@ -1533,6 +1557,8 @@ export interface components {
             name: string;
             exchange: components["schemas"]["Exchange"];
             status: components["schemas"]["ListingStatus"];
+            /** Former Symbols */
+            former_symbols: string[];
         };
         /**
          * InstrumentType
@@ -1877,6 +1903,30 @@ export interface components {
              * @description Every lesson completed and the quiz answered once.
              */
             completed: boolean;
+        };
+        /**
+         * MomentOut
+         * @description A day turned into the moment at which its prices were known: the close in New York.
+         */
+        MomentOut: {
+            /**
+             * Day
+             * Format: date
+             */
+            day: string;
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            /** Is Session */
+            is_session: boolean;
+            /** Last Session */
+            last_session: string | null;
+            /** Previous Session */
+            previous_session: string | null;
+            /** Next Session */
+            next_session: string | null;
         };
         /**
          * NextAction
@@ -2412,6 +2462,18 @@ export interface components {
             rights: string;
             /** Id */
             id: string;
+        };
+        /** SplitOut */
+        SplitOut: {
+            /**
+             * Effective On
+             * Format: date
+             */
+            effective_on: string;
+            /** Shares Before */
+            shares_before: number;
+            /** Shares After */
+            shares_after: number;
         };
         /** SymbolPeriod */
         SymbolPeriod: {
@@ -4693,6 +4755,46 @@ export interface operations {
             };
         };
     };
+    market_moment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                day: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MomentOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
     list_datasets: {
         parameters: {
             query?: never;
@@ -4910,6 +5012,7 @@ export interface operations {
                 as_of: string;
                 from?: string | null;
                 to?: string | null;
+                price_basis?: "raw" | "split_adjusted";
             };
             header?: never;
             path: {

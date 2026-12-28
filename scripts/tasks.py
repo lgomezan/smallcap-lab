@@ -398,6 +398,8 @@ def run_e2e(report: Report, env: Env) -> None:
     try:
         run([PY, "-m", "app.cli", "recreate-e2e-db"], cwd=API, env=env)
         prepare_data(env)
+        # A second dataset, which does not claim to be complete.
+        run([PY, "-m", "app.cli", "ingest", "--source", "synthetic-feed"], cwd=API, env=env)
         subprocess.run(
             [str(PY), "-m", "app.cli", "create-user", "--role", "admin", "--password-stdin",
              "--email", env["E2E_ADMIN_EMAIL"]],

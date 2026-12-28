@@ -92,6 +92,13 @@ def is_session(day: date) -> bool:
     return bool(sessions_between(day, day))
 
 
+def neighbours(day: date) -> tuple[date | None, date | None]:
+    """The sessions before and after a day, which need not be a session itself."""
+    days, _, _ = _all()
+    before, after = bisect_left(days, day), bisect_right(days, day)
+    return (days[before - 1] if before else None, days[after] if after < len(days) else None)
+
+
 def last_complete_session(as_of: datetime) -> date | None:
     """A daily bar exists only once its session has closed."""
     days, _, closes = _all()

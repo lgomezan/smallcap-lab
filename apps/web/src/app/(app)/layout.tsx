@@ -36,7 +36,7 @@ export default async function AppLayout({ children }: { children: ReactNode }) {
             <Brand />
           </Link>
           <span className="mr-auto hidden lg:block">
-            <Tag>Sin datos de mercado conectados</Tag>
+            <Tag>Sin datos de mercado reales</Tag>
           </span>
           <span className="hidden max-w-64 truncate text-sm md:block" title={user.email}>
             {user.email}

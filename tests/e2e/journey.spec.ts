@@ -89,10 +89,11 @@ test("la sección de cuentas es solo para administración", async ({ page, brows
   await register(page, newAccount("curiosa"));
   await page.goto("/admin/users");
   await expect(page.getByText("No tienes acceso a esta página")).toBeVisible();
-  await expect(page.getByRole("link", { name: "Cuentas" })).toHaveCount(0);
+  await expect(page.getByRole("link", { name: "Gestión" })).toHaveCount(0);
 
   const office = await (await browser.newContext()).newPage();
   await login(office, admin);
+  await office.getByRole("link", { name: "Gestión" }).click();
   await office.getByRole("link", { name: "Cuentas" }).click();
   await expect(office.getByRole("listitem").filter({ hasText: admin.email })).toBeVisible();
 });
@@ -103,7 +104,7 @@ test("si la API no responde se explica y no se finge normalidad", async ({ page 
 });
 
 test("una ruta inexistente muestra la página 404", async ({ page }) => {
-  const response = await page.goto("/market");
+  const response = await page.goto("/backtests");
   expect(response?.status()).toBe(404);
   await expect(page.getByText("Esta página no existe")).toBeVisible();
 });

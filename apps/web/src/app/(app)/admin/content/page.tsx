@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NoAccess } from "@/components/no-access";
+import { AdminTabs } from "@/components/tabs";
 import { buttonClass, PageHeader, Tag } from "@/components/ui";
 import type { ItemSummary } from "@/lib/api/types";
 import { serverApi, unwrap } from "@/lib/api/server";
@@ -17,6 +18,7 @@ export default async function ContentPage() {
 
   return (
     <>
+      <AdminTabs />
       <PageHeader title="Contenido">
         Lecciones, tests, términos del glosario y fichas de Academy. Lo que está en borrador solo lo
         ve la administración.

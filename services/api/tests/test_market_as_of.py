@@ -158,6 +158,46 @@ def test_suspension_and_return(market: Market) -> None:
     assert market.instrument(11, close_of(2022, 1, 25))["instrument"]["status"] == "listed"
 
 
+def test_the_universe_is_counted_as_of_the_moment(market: Market) -> None:
+    def ask(as_of: datetime, query: str = "") -> Any:
+        return market.get("", as_of, query=query).json()
+
+    first, last = ask(close_of(2021, 1, 4)), ask(close_of(2022, 12, 30))
+    assert first["universe"] == {"listed": 57, "suspended": 0, "delisted": 0}
+    assert first["total"] == 57
+    assert last["universe"] == {"listed": 53, "suspended": 0, "delisted": 7}
+    # A search does not change the size of the universe.
+    assert ask(close_of(2022, 12, 30), "DM01")["universe"] == last["universe"]
+
+
+def test_a_search_by_an_old_ticker_says_so_and_prefers_who_uses_it_now(market: Market) -> None:
+    now, before = market.search("dm01", close_of(2022, 10, 3))
+    assert (now["id"], now["symbol"], now["former_symbols"]) == (key(35), "DM01", ["DM35"])
+    assert (before["id"], before["symbol"], before["former_symbols"]) == (key(1), "DN01", ["DM01"])
+    [only] = market.search("DM01", close_of(2022, 2, 28))
+    assert (only["id"], only["former_symbols"]) == (key(1), [])
+
+
+def test_a_day_becomes_the_moment_of_its_close(market: Market) -> None:
+    def ask(day: str) -> Any:
+        return market.browser.get(f"/api/v1/market/moments/{day}").json()
+
+    summer, early, holiday = ask("2022-03-15"), ask("2021-11-26"), ask("2022-01-17")
+    assert summer == {
+        "day": "2022-03-15",
+        "as_of": "2022-03-15T20:00:00Z",
+        "is_session": True,
+        "last_session": "2022-03-15",
+        "previous_session": "2022-03-14",
+        "next_session": "2022-03-16",
+    }
+    assert early["as_of"] == "2021-11-26T18:00:00Z"
+    assert (holiday["is_session"], holiday["last_session"]) == (False, "2022-01-14")
+    assert (holiday["previous_session"], holiday["next_session"]) == ("2022-01-14", "2022-01-18")
+    for wrong in ("1900-01-01", "2022-02-30", "ayer"):
+        assert market.browser.get(f"/api/v1/market/moments/{wrong}").status_code == 422
+
+
 # --- Prices --------------------------------------------------------------------------------
 
 
@@ -202,6 +242,41 @@ def test_prices_are_raw_and_splits_are_told_apart(market: Market) -> None:
     [split] = market.instrument(8, close_of(2022, 4, 29))["actions"]
     assert (split["shares_before"], split["shares_after"]) == (10, 1)
     assert market.instrument(8, close_of(2022, 4, 19))["actions"] == []
+
+
+def test_adjusted_prices_only_use_splits_already_in_force(market: Market) -> None:
+    """QA-13: the same past day has other figures once a split applies, never before."""
+    day = ("2022-04-29", "2022-04-29")
+
+    def close(as_of: datetime, basis: str) -> tuple[float, int, list[Any]]:
+        params = {"from": day[0], "to": day[1], "price_basis": basis}
+        body = market.get(f"/{key(8)}/bars", as_of, **params).json()
+        assert body["price_basis"] == basis
+        [bar] = body["bars"]
+        return float(bar["close"]), bar["volume"], body["adjusted_for"]
+
+    raw, volume, none = close(LATER, "raw")
+    assert none == []
+    # Announced on 20 April, in force on 2 May: on the 29th nothing changes yet.
+    assert close(close_of(2022, 4, 29), "split_adjusted") == (raw, volume, [])
+    # On the morning of the split the last price is still the one of the day before.
+    assert close(new_york(date(2022, 5, 2), 10), "split_adjusted") == (raw, volume, [])
+    adjusted, fewer, [split] = close(close_of(2022, 5, 2), "split_adjusted")
+    assert adjusted == pytest.approx(raw * 10)
+    assert fewer == pytest.approx(volume / 10, abs=0.5)
+    assert split == {"effective_on": "2022-05-02", "shares_before": 10, "shares_after": 1}
+
+
+def test_two_splits_accumulate(market: Market) -> None:
+    def closes(basis: str) -> list[float]:
+        params = {"from": "2021-05-28", "to": "2022-09-01", "price_basis": basis}
+        body = market.get(f"/{key(9)}/bars", LATER, **params).json()
+        return [float(b["close"]) for b in body["bars"]]
+
+    raw, adjusted = closes("raw"), closes("split_adjusted")
+    assert adjusted[0] == pytest.approx(raw[0] * 100)
+    assert adjusted[1] == pytest.approx(raw[1] * 20)
+    assert adjusted[-1] == raw[-1]
 
 
 def test_each_missing_session_has_its_reason(market: Market) -> None:

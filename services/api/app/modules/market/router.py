@@ -16,9 +16,13 @@ from app.modules.market.calendar import (
     FIRST_DAY,
     LAST_DAY,
     NEW_YORK,
+    last_complete_session,
+    neighbours,
+    new_york,
     sessions_between,
 )
 from app.modules.market.models import DatasetSnapshot, DataSource, QualityReport
+from app.modules.market.pit import ListingStatus
 from app.modules.market.schemas import (
     DEMO_LABEL,
     AbsenceOut,
@@ -36,8 +40,11 @@ from app.modules.market.schemas import (
     InstrumentPage,
     InstrumentSummary,
     MarketSessionOut,
+    MomentOut,
+    PriceBasis,
     QualityCheck,
     QualityOut,
+    SplitOut,
     SymbolPeriod,
 )
 
@@ -79,6 +86,7 @@ def _summary(
             "first_session": snapshot.first_session,
             "last_session": snapshot.last_session,
             "ingested_at": snapshot.created_at,
+            "universe_complete": report.coverage["universe_complete"],
             "verdict": service.verdict(report),
         }
     )
@@ -92,6 +100,7 @@ def _instrument(known: service.Known) -> InstrumentSummary:
         name=known.current.name,
         exchange=known.current.exchange,
         status=known.status,
+        former_symbols=known.former_symbols,
     )
 
 
@@ -115,6 +124,23 @@ def market_calendar(
         calendar_version=CALENDAR_VERSION,
         timezone=NEW_YORK.key,
         sessions=[MarketSessionOut(**vars(s)) for s in sessions_between(start, end)],
+    )
+
+
+@router.get("/market/moments/{day}")
+def market_moment(day: date) -> MomentOut:
+    if not FIRST_DAY <= day <= LAST_DAY:
+        raise ApiError(422, "RANGE_NOT_COVERED", f"El calendario va de {FIRST_DAY} a {LAST_DAY}.")
+    session = next(iter(sessions_between(day, day)), None)
+    as_of = session.closes_at if session else new_york(day, 16)
+    previous, following = neighbours(day)
+    return MomentOut(
+        day=day,
+        as_of=as_of,
+        is_session=session is not None,
+        last_session=last_complete_session(as_of),
+        previous_session=previous,
+        next_session=following,
     )
 
 
@@ -147,10 +173,12 @@ def list_instruments(
     offset: Annotated[int, Query(ge=0, le=100_000)] = 0,
 ) -> InstrumentPage:
     snapshot, source = service.usable_snapshot(db, snapshot_id)
-    found = service.search(db, snapshot, as_of, query)
+    universe = service.universe(db, snapshot, as_of)
+    found = service.matching(universe, query)
     return InstrumentPage(
         dataset=_ref(snapshot, source),
         as_of=as_of,
+        universe={s: sum(k.status is s for k in universe) for s in ListingStatus},
         total=len(found),
         items=[_instrument(known) for known in found[offset : offset + limit]],
     )
@@ -184,14 +212,20 @@ def read_bars(
     store: Bars,
     start: Annotated[date | None, Query(alias="from")] = None,
     end: Annotated[date | None, Query(alias="to")] = None,
+    price_basis: PriceBasis = "raw",
 ) -> BarsOut:
     _ordered(start, end)
     snapshot, source = service.usable_snapshot(db, snapshot_id)
-    found = service.history(db, store, snapshot, instrument_id, as_of, start, end)
+    adjusted = price_basis == "split_adjusted"
+    found = service.history(
+        db, store, snapshot, instrument_id, as_of, start, end, adjusted=adjusted
+    )
     return BarsOut(
         dataset=_ref(snapshot, source),
         as_of=as_of,
         instrument_id=instrument_id,
+        price_basis=price_basis,
+        adjusted_for=[SplitOut.model_validate(vars(s)) for s in found.splits],
         visible_through=found.visible_through,
         bars=[BarOut.model_validate(vars(b)) for b in found.bars],
         absences=[AbsenceOut.model_validate(vars(a)) for a in found.absences],

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { AcademyTabs } from "@/components/academy/tabs";
+import { AcademyTabs } from "@/components/tabs";
 import { Notice, PageHeader, Tag } from "@/components/ui";
 import type { AcademyModule, ModuleProgress } from "@/lib/api/types";
 import { serverApi, unwrap } from "@/lib/api/server";

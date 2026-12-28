@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { NoAccess } from "@/components/no-access";
+import { AdminTabs } from "@/components/tabs";
 import { PageHeader, Tag } from "@/components/ui";
 import { serverApi, unwrap } from "@/lib/api/server";
 import { formatDate, ROLE_LABELS } from "@/lib/labels";
@@ -25,6 +26,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
 
   return (
     <>
+      <AdminTabs />
       <PageHeader title="Cuentas">
         {total === 1 ? "1 cuenta" : `${total} cuentas`}. Aquí no se muestran las respuestas ni la
         actividad de nadie. Las altas se hacen desde la consola del servidor.

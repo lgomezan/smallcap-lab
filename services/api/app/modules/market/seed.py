@@ -59,6 +59,6 @@ def report(db: Session, store: BarStore) -> Iterator[str]:
         value = f"{caps[-1]:,.0f} USD" if caps else "desconocida, así que no se usa ninguna"
         yield f"  {day}: capitalización del instrumento S020: {value}"
     for day in (date(2021, 8, 2), date(2022, 2, 2)):
-        found = service.search(db, snapshot, new_york(day, 16), "DM02")
+        found = service.matching(service.universe(db, snapshot, new_york(day, 16)), "DM02")
         names = ", ".join(f"{k.current.name} ({_STATUS[k.status]})" for k in found)
         yield f"  {day}: DM02 correspondía a {names}"

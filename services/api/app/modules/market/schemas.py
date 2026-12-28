@@ -9,6 +9,7 @@ from app.modules.market.dataset import ActionType, Confidence, Exchange, Instrum
 from app.modules.market.pit import AbsenceReason, ListingStatus
 from app.modules.market.quality import Severity
 
+PriceBasis = Literal["raw", "split_adjusted"]
 DEMO_LABEL = "SINTÉTICO/DEMO"
 
 
@@ -41,6 +42,8 @@ class DatasetSummary(DatasetRef):
     first_session: date
     last_session: date
     ingested_at: datetime
+    # Without it, results may leave out the companies that disappeared.
+    universe_complete: bool
     verdict: Literal["passed", "warnings", "blocked"]
 
 
@@ -85,6 +88,17 @@ class CalendarOut(BaseModel):
     sessions: list[MarketSessionOut]
 
 
+class MomentOut(BaseModel):
+    """A day turned into the moment at which its prices were known: the close in New York."""
+
+    day: date
+    as_of: datetime
+    is_session: bool
+    last_session: date | None  # the last one already closed
+    previous_session: date | None
+    next_session: date | None
+
+
 class SymbolPeriod(BaseModel):
     symbol: str
     name: str
@@ -100,11 +114,13 @@ class InstrumentSummary(BaseModel):
     name: str
     exchange: Exchange
     status: ListingStatus
+    former_symbols: list[str]
 
 
 class InstrumentPage(BaseModel):
     dataset: DatasetRef
     as_of: datetime
+    universe: dict[ListingStatus, int]  # everything listed by then, whatever the search
     total: int
     items: list[InstrumentSummary]
 
@@ -167,11 +183,18 @@ class AbsenceOut(BaseModel):
     reason: AbsenceReason
 
 
+class SplitOut(BaseModel):
+    effective_on: date
+    shares_before: int
+    shares_after: int
+
+
 class BarsOut(BaseModel):
     dataset: DatasetRef
     as_of: datetime
     instrument_id: uuid.UUID
-    price_basis: Literal["raw"] = "raw"
+    price_basis: PriceBasis
+    adjusted_for: list[SplitOut]
     visible_through: date | None
     bars: list[BarOut]
     absences: list[AbsenceOut]
