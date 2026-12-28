@@ -133,6 +133,31 @@ Once tipos de error crítico bloquean el conjunto entero; la API explica el moti
 ### ADR-030 · Calendario bursátil
 Lista explícita de cierres de 2015 a 2026, no reglas, porque los cierres extraordinarios no siguen ninguna. Fuera de ese rango se da error. Se cotejó con dos librerías públicas; la web de la bolsa no era accesible desde el entorno de desarrollo.
 
+## ADRs de E2.2 (2026-12-28)
+
+### ADR-031 · Proveedor de datos
+Propuesta: Sharadar para precios y fundamentales, SEC EDGAR para fechas de publicación. Puntuación, evidencia y límites en `PROVEEDORES_DE_DATOS.md`. **No se ha contratado nada** y su adaptador no se ha escrito: sin clave no se podría probar, y no se presenta como hecho algo que nadie ha visto funcionar.
+
+### ADR-032 · Un adaptador solo traduce
+- Recibe una función `fetch` y devuelve datos. No sabe si detrás hay red o archivo, y eso permite reanudar y repetir sin conexión con el mismo código.
+- Lo que una fuente no tiene se devuelve vacío. La versión de un conjunto sale de su contenido: los mismos datos nunca crean dos.
+- El proveedor simulado recorre el mismo camino que uno real, con respuestas en páginas, y sirve para probarlo todo sin coste.
+
+### ADR-033 · Respuestas originales
+- Cada respuesta se guarda en `data/raw/` con su huella, y en la base de datos su dirección, hora e ingesta. Las filas no se pueden modificar.
+- Una ingesta interrumpida continúa durante 24 horas; después empieza de nuevo para no mezclar días. Una respuesta con formato desconocido no se reutiliza ni guarda nada.
+- Una sola ingesta por fuente a la vez. Reintentos limitados, solo ante fallos pasajeros; un rechazo no se insiste.
+
+### ADR-034 · Cuándo se conoce un documento de la SEC
+La hora de aceptación se lee como universal y como de Nueva York, y vale la más tardía; nunca antes de las 6:00 de la fecha de presentación. Un documento puede aparecer unas horas tarde en una consulta histórica, pero no antes de tiempo. Se conserva el texto original, por si la SEC aclara el formato. Si la SEC cambia un dato, se guarda otra revisión.
+El nombre y el ticker que da EDGAR son los de hoy, así que no se guardan.
+
+### ADR-035 · Ingestas desde la consola
+Traer datos puede costar dinero o comprometer una licencia, así que solo se lanza desde la consola. La web de administración podrá consultarlas por API.
+
+### ADR-036 · Dependencias de Python ya compiladas
+El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 no tenía versión publicada y la instalación se quedaba compilando. Se pasó a DuckDB 2, que sirve de Python 3.12 en adelante.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

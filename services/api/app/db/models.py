@@ -3,6 +3,7 @@
 from app.db.base import Base
 from app.modules.content.models import ContentItem, ContentVersion, KnowledgeSource
 from app.modules.identity.models import AuthAttempt, User, UserSession
+from app.modules.ingest.models import IngestionRun, RawCapture, SecFiling
 from app.modules.learning.models import LearnerProfile, LessonProgress, QuizAttempt
 from app.modules.market.models import (
     CorporateAction,
@@ -27,6 +28,7 @@ __all__ = [
     "DatasetSnapshot",
     "FloatObservation",
     "FundamentalFact",
+    "IngestionRun",
     "Instrument",
     "KnowledgeSource",
     "LearnerProfile",
@@ -36,6 +38,8 @@ __all__ = [
     "MentorUsage",
     "QualityReport",
     "QuizAttempt",
+    "RawCapture",
+    "SecFiling",
     "SnapshotInstrument",
     "SymbolHistory",
     "User",

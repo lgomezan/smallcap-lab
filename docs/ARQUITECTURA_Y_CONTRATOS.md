@@ -228,7 +228,7 @@ Sections 1-7 remain the reference. This is what exists today and where it differ
 | `MentorMessage`, `conversation_id` | Threads | Independent question and answer: `mentor_exchanges`, `mentor_citations`; spend in `mentor_usage` |
 | Browser to API | Not specified | Same origin through the web proxy, no CORS; nonce-based script policy |
 | Account | Not specified | `PUT /me/password`, `GET /me/export`, `POST /me/deletion` |
-| Job runner, real market data | E2+ | Not started |
+| Job runner, real market prices | E2+ | Not started |
 | Password recovery by email | PRD E1-P01 | Not built: needs an email service. Console command instead |
 
 ## 9. As built in E2.1
@@ -244,3 +244,14 @@ Sections 1-7 remain the reference. This is what exists today and where it differ
 | `as_of` | Optional in the example | Mandatory, with time zone |
 | Blocked snapshot | Exploratory with disclaimer if safe | Not served at all (409); its quality report is |
 | Routes | §4 | `GET /market/calendar`, `/market/instruments`, `/market/instruments/{id}`, `/market/instruments/{id}/bars`, `/datasets`, `/datasets/{id}/quality` |
+
+## 10. As built in E2.2
+
+| Topic | Reference | As built |
+|---|---|---|
+| Module | `providers/` | `modules/ingest`: `fetching` (rate, retries, archive), `provider` (interface), `simulated`, `sec`, `service` (run, resume, replay), `catalogue`, `console` |
+| Provider interface | Search, OHLCV, listing dates, actions, metadata, fundamentals | `MarketDataProvider`: `instruments`, `bars`, `actions`, `facts`, `floats`, `source_gaps`. Search stays in our own database |
+| SEC | Separate connector | Filing list per CIK, older files included. No XBRL facts nor document texts |
+| Incremental updates | PRD 10.2 | SEC: only new or changed filings are saved. Prices: each update is a complete new snapshot; partial downloads depend on the vendor |
+| Tables | - | `ingestion_runs`, `raw_captures`, `sec_filings` (the last two reject updates) |
+| Routes | - | `GET /sec/issuers/{cik}/filings` (requires `as_of`), `/admin/data-sources`, `/admin/ingestions` |

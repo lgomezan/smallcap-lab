@@ -772,6 +772,57 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/sec/issuers/{cik}/filings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Filings */
+        get: operations["list_filings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/data-sources": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Data Sources */
+        get: operations["list_data_sources"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/admin/ingestions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Ingestions */
+        get: operations["list_ingestions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/me/export": {
         parameters: {
             query?: never;
@@ -1091,6 +1142,11 @@ export interface components {
             /** Lessons */
             lessons: components["schemas"]["LessonSummary"][];
         };
+        /**
+         * Cover
+         * @enum {string}
+         */
+        Cover: "yes" | "partial" | "no";
         /** Coverage */
         Coverage: {
             /** Instruments */
@@ -1292,6 +1348,58 @@ export interface components {
          * @enum {string}
          */
         Figure: "order_book" | "dilution" | "candles" | "split" | "drawdown" | "position_size";
+        /** FilingOut */
+        FilingOut: {
+            /** Accession */
+            accession: string;
+            /** Form */
+            form: string;
+            /**
+             * Filed On
+             * Format: date
+             */
+            filed_on: string;
+            /** Period End */
+            period_end: string | null;
+            /** Accepted Raw */
+            accepted_raw: string | null;
+            /**
+             * Available At
+             * Format: date-time
+             */
+            available_at: string;
+            /** Items */
+            items: string;
+            /** Index Url */
+            index_url: string;
+            /** Document Url */
+            document_url: string | null;
+        };
+        /** FilingPage */
+        FilingPage: {
+            /** Source */
+            source: string;
+            /** Rights */
+            rights: string;
+            /** Cik */
+            cik: string;
+            /**
+             * As Of
+             * Format: date-time
+             */
+            as_of: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Timing */
+            timing: string;
+            /** Total */
+            total: number;
+            /** Items */
+            items: components["schemas"]["FilingOut"][];
+        };
         /** FloatOut */
         FloatOut: {
             /**
@@ -1340,6 +1448,46 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /** IngestionOut */
+        IngestionOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Adapter */
+            adapter: string;
+            /** Adapter Version */
+            adapter_version: string;
+            /** Params */
+            params: {
+                [key: string]: string;
+            };
+            /**
+             * Status
+             * @enum {string}
+             */
+            status: "running" | "succeeded" | "failed";
+            /**
+             * Started At
+             * Format: date-time
+             */
+            started_at: string;
+            /** Finished At */
+            finished_at: string | null;
+            /** Error Code */
+            error_code: string | null;
+            /** Answers */
+            answers: number;
+            /** Result Sha256 */
+            result_sha256: string | null;
+            /** Snapshot Id */
+            snapshot_id: string | null;
+            /** Stats */
+            stats: {
+                [key: string]: number | boolean | string;
+            };
         };
         /** InstrumentOut */
         InstrumentOut: {
@@ -2158,6 +2306,39 @@ export interface components {
          * @enum {string}
          */
         Severity: "critical" | "warning" | "info";
+        /** SourceCard */
+        SourceCard: {
+            /** Id */
+            id: string;
+            /** Name */
+            name: string;
+            /** Synthetic */
+            synthetic: boolean;
+            state: components["schemas"]["app__modules__ingest__catalogue__State"];
+            /** Blockers */
+            blockers: string[];
+            /** Url */
+            url: string | null;
+            /**
+             * Checked On
+             * Format: date
+             */
+            checked_on: string;
+            /** Cost */
+            cost: string;
+            /** Rights */
+            rights: string;
+            /** Redistribution Allowed */
+            redistribution_allowed: boolean;
+            delisted: components["schemas"]["Cover"];
+            raw_prices: components["schemas"]["Cover"];
+            corporate_actions: components["schemas"]["Cover"];
+            publication_time: components["schemas"]["Cover"];
+            historical_market_cap: components["schemas"]["Cover"];
+            historical_float: components["schemas"]["Cover"];
+            /** Limits */
+            limits: string[];
+        };
         /** SourceIn */
         SourceIn: {
             /** Title */
@@ -2232,11 +2413,6 @@ export interface components {
             /** Id */
             id: string;
         };
-        /**
-         * State
-         * @enum {string}
-         */
-        State: "draft" | "published" | "retired";
         /** SymbolPeriod */
         SymbolPeriod: {
             /** Symbol */
@@ -2384,7 +2560,7 @@ export interface components {
         VersionInfo: {
             /** Number */
             number: number;
-            state: components["schemas"]["State"];
+            state: components["schemas"]["app__modules__content__schemas__State"];
             /**
              * Updated At
              * Format: date-time
@@ -2399,7 +2575,7 @@ export interface components {
         VersionOut: {
             /** Number */
             number: number;
-            state: components["schemas"]["State"];
+            state: components["schemas"]["app__modules__content__schemas__State"];
             /**
              * Updated At
              * Format: date-time
@@ -2422,6 +2598,16 @@ export interface components {
              */
             version: number;
         };
+        /**
+         * State
+         * @enum {string}
+         */
+        app__modules__content__schemas__State: "draft" | "published" | "retired";
+        /**
+         * State
+         * @enum {string}
+         */
+        app__modules__ingest__catalogue__State: "ready" | "needs_setup" | "not_connected";
     };
     responses: never;
     parameters: never;
@@ -4780,6 +4966,147 @@ export interface operations {
             };
             /** @description Error */
             503: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_filings: {
+        parameters: {
+            query: {
+                as_of: string;
+                form?: string | null;
+                limit?: number;
+                offset?: number;
+            };
+            header?: never;
+            path: {
+                cik: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["FilingPage"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_data_sources: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceCard"][];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_ingestions: {
+        parameters: {
+            query?: {
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IngestionOut"][];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
                 headers: {
                     [name: string]: unknown;
                 };

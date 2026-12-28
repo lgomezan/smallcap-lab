@@ -1,8 +1,8 @@
 # SmallCap Lab - estado del proyecto
 
 Fecha: 2026-12-28
-Entrega actual: **E2.1 Dominio histórico y datos sintéticos — COMPLETA, pendiente de validación del propietario**
-Siguiente entrega propuesta: **E2.2** Evaluación de proveedores e ingesta (no iniciada; requiere autorización expresa)
+Entrega actual: **E2.2 Evaluación de proveedores e ingesta — COMPLETA sin datos reales, pendiente de validación del propietario**
+Siguiente entrega propuesta: **E2.3** Explorador de instrumentos (no iniciada; requiere autorización expresa)
 
 ## Qué existe y funciona
 
@@ -25,14 +25,31 @@ Siguiente entrega propuesta: **E2.2** Evaluación de proveedores e ingesta (no i
 - [x] Datos históricos en el servidor, **solo sintéticos**: identidad permanente, historial de tickers, precios diarios, eventos, fundamentales y float con su fecha de disponibilidad.
 - [x] Conjuntos de datos congelados con huella y control de calidad que bloquea los defectuosos.
 - [x] API de consulta que solo responde con lo que se sabía en el momento indicado.
+- [x] Ingesta con ritmo limitado, reanudable y repetible sin conexión, que conserva las respuestas originales. Probada con un proveedor simulado.
+- [x] Adaptador de documentos de la SEC, probado con respuestas inventadas. Necesita un contacto para funcionar.
+- [x] Comparación puntuada de proveedores (`docs/PROVEEDORES_DE_DATOS.md`).
 
 ## Qué NO existe todavía
 
 - [ ] Probar el mentor con un servicio de IA real: requiere aprobar un gasto.
 - [ ] Recuperar la contraseña por correo.
-- [ ] Datos de mercado reales y conexión con proveedores o la SEC (E2.2).
+- [ ] Precios reales: no hay ningún proveedor contratado ni su adaptador escrito.
+- [ ] Una descarga real de la SEC: falta el contacto del propietario.
 - [ ] Pantallas para ver los datos históricos (E2.3 a E2.5). Hoy se ven por consola y API.
 - [ ] Estrategias y backtests (E3).
+
+## Criterios de aceptación de E2.2
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | Decisión de proveedor puntuada y con evidencia | PASS; Tiingo quedó casi sin comprobar |
+| 2 | Interfaz común de proveedor | PASS con el simulado; **NOT RUN** con uno real |
+| 3 | Ingesta con ritmo limitado e idempotente | PASS |
+| 4 | Adaptador de la SEC con horas de publicación prudentes | PASS con respuestas inventadas; **NOT RUN** contra la SEC |
+| 5 | Procedencia y registro de fuentes | PASS |
+| 6 | Modo sintético transparente y lista de lo que falta | PASS |
+| 7 | Tests de repetición y de datos de origen | PASS |
+| 8 | Sin compras, cuentas ni datos «reales» inventados | PASS |
 
 ## Criterios de aceptación de E2.1
 
@@ -46,7 +63,7 @@ Siguiente entrega propuesta: **E2.2** Evaluación de proveedores e ingesta (no i
 | 6 | Datos sintéticos deterministas y etiquetados, con 50 instrumentos o más | PASS (60) |
 | 7 | Cambios de ticker, exclusiones, huecos, splits, festivos y publicaciones tardías | PASS |
 | 8 | Tests de filtrado temporal, identidad, integridad y datos ausentes | PASS |
-| 9 | Mismo resultado en Windows | Se comprueba al abrir la Pull Request |
+| 9 | Mismo resultado en Windows | PASS en CI (Windows con Python 3.15) |
 | 10 | Sin compras ni datos «reales» inventados | PASS |
 
 **Matriz del PRD:** QA-02, QA-03 y QA-14 se comprueban en la capa de datos; volverán a probarse en el screener (E2.4) y el motor (E3). El resto sigue fuera de alcance.
@@ -147,6 +164,8 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 - **Límite de intentos por IP:** confía en la cabecera `X-Forwarded-For` que llega por la web. Al publicar, el proxy de entrada debe sobrescribirla. El límite por correo no depende de ella.
 - **Bloqueo temporal:** alguien que conozca un correo puede provocar esperas de hasta 15 minutos en ese acceso.
 - **Los datos sintéticos no validan nada del mercado:** prueban que el programa respeta las fechas. La cobertura de un proveedor real sigue sin evaluar.
+- **El adaptador de la SEC nunca ha hablado con la SEC.** Su formato se programó a partir de documentación; puede necesitar ajustes en la primera descarga real.
+- **Las licencias personales no permiten enseñar los datos a otros usuarios.** Si la web va a tener más personas, hay que pedir una licencia comercial antes de elegir.
 - **Umbrales de calidad propios:** pendientes de contrastar con datos reales.
 - **Calendario hasta 2026:** hay que ampliarlo cada año. Se cotejó con dos librerías públicas, no con la web de la bolsa.
 - **Copias de seguridad:** manuales (`docs/PRIVACIDAD_Y_OPERACION.md`).
@@ -163,7 +182,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E2.1 y autorizar E2.2, que empieza comparando proveedores de datos sin comprar nada. Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
+1. Validar E2.2. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Autorizar E2.3, que puede hacerse con datos sintéticos. Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
@@ -178,4 +197,5 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E1.3 Glosario, tests y progreso | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.4 |
 | 2026-12-28 | E1.4 Mentor con fuentes | COMPLETA sin IA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E1.5 |
 | 2026-12-28 | E1.5 Revisión final de E1 | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.1 |
-| 2026-12-28 | E2.1 Dominio histórico y datos sintéticos | COMPLETA, por validar | `docs/TEST_EVIDENCE.md` | E2.2 con autorización |
+| 2026-12-28 | E2.1 Dominio histórico y datos sintéticos | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.2 |
+| 2026-12-28 | E2.2 Evaluación de proveedores e ingesta | COMPLETA sin datos reales, por validar | `docs/TEST_EVIDENCE.md` | E2.3 con autorización |

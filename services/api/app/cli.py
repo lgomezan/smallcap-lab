@@ -5,6 +5,10 @@ python -m app.cli reset-password --email ana@example.com
 python -m app.cli seed-content
 python -m app.cli seed-market
 python -m app.cli market-report
+python -m app.cli ingest --source synthetic-feed
+python -m app.cli ingest --source sec-edgar --cik 320193
+python -m app.cli ingestions
+python -m app.cli replay --run IDENTIFICADOR
 python -m app.cli export-openapi --output ../../packages/contracts/openapi.json
 """
 
@@ -12,6 +16,7 @@ import argparse
 import getpass
 import json
 import sys
+import uuid
 from pathlib import Path
 
 from pydantic import ValidationError
@@ -26,6 +31,7 @@ from app.modules.content.seed import seed
 from app.modules.identity import service
 from app.modules.identity.models import Role
 from app.modules.identity.schemas import PASSWORD_MIN, RegisterRequest
+from app.modules.ingest import console as ingest
 from app.modules.market import seed as market
 from app.modules.market.bars import BarStore, DatasetCorrupted
 
@@ -67,6 +73,12 @@ def main(argv: list[str] | None = None) -> None:
     commands.add_parser("seed-content", help="Cargar o actualizar las lecciones y fichas incluidas")
     commands.add_parser("seed-market", help="Cargar y verificar los datos históricos sintéticos")
     commands.add_parser("market-report", help="Resumen y calidad de los datos históricos")
+    bring = commands.add_parser("ingest", help="Traer datos de una fuente configurada")
+    bring.add_argument("--source", choices=ingest.SOURCES, required=True)
+    bring.add_argument("--cik", help="Empresa en la SEC (solo sec-edgar)")
+    commands.add_parser("ingestions", help="Fuentes disponibles y últimas ingestas")
+    again = commands.add_parser("replay", help="Repetir una ingesta sin conexión y compararla")
+    again.add_argument("--run", type=uuid.UUID, required=True)
     commands.add_parser("recreate-e2e-db", help="Vaciar la base de datos *_e2e de las pruebas")
 
     args = parser.parse_args(argv)
@@ -107,6 +119,17 @@ def main(argv: list[str] | None = None) -> None:
             raise SystemExit(
                 f"ERROR: los datos históricos no coinciden con su huella ({exc})."
             ) from None
+        return
+
+    if args.command in ("ingest", "ingestions", "replay"):
+        with Session(get_engine()) as db:
+            if args.command == "ingest":
+                lines = ingest.ingest(db, get_settings(), args.source, args.cik)
+            elif args.command == "replay":
+                lines = ingest.replay(db, get_settings(), args.run)
+            else:
+                lines = ingest.overview(db, get_settings())
+        print("\n".join(lines))
         return
 
     email, password = _validated(args.email, _read_password(args.password_stdin))

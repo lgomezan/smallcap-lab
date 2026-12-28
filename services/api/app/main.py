@@ -10,6 +10,8 @@ from app.modules.account.router import router as account_router
 from app.modules.content.router import admin_router as content_admin_router
 from app.modules.content.router import router as content_router
 from app.modules.identity.router import router as identity_router
+from app.modules.ingest.router import admin_router as ingest_admin_router
+from app.modules.ingest.router import router as ingest_router
 from app.modules.learning.router import router as learning_router
 from app.modules.market.router import router as market_router
 from app.modules.mentor.router import router as mentor_router
@@ -44,6 +46,8 @@ def create_app() -> FastAPI:
         content_admin_router,
         mentor_router,
         market_router,
+        ingest_router,
+        ingest_admin_router,
         account_router,
     ):
         app.include_router(router, prefix="/api/v1")
