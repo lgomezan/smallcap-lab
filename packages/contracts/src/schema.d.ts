@@ -578,6 +578,58 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/mentor": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Mentor Overview */
+        get: operations["mentor_overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/mentor/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Ask Mentor */
+        post: operations["ask_mentor"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/me/mentor-exchanges": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Mentor Exchanges */
+        get: operations["list_mentor_exchanges"];
+        put?: never;
+        post?: never;
+        /** Delete Mentor Exchanges */
+        delete: operations["delete_mentor_exchanges"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
 }
 export type webhooks = Record<string, never>;
 export interface components {
@@ -693,6 +745,41 @@ export interface components {
              */
             created_at: string;
         };
+        /** ChatRequest */
+        ChatRequest: {
+            /** Question */
+            question: string;
+            /**
+             * About
+             * @description Lesson or term being read.
+             */
+            about?: string | null;
+            /** @default beginner */
+            level: components["schemas"]["Level"];
+        };
+        /** CitationOut */
+        CitationOut: {
+            /** Position */
+            position: number;
+            kind: components["schemas"]["Kind"];
+            /** Slug */
+            slug: string;
+            /** Module Code */
+            module_code: string | null;
+            /** Title */
+            title: string;
+            /** Section */
+            section: string;
+            /** Excerpt */
+            excerpt: string;
+            /** Version */
+            version: number;
+            /**
+             * Current
+             * @description Whether this exact version is still the published one.
+             */
+            current: boolean;
+        };
         /** CourseOut */
         CourseOut: {
             /** Code */
@@ -729,11 +816,48 @@ export interface components {
         ErrorResponse: {
             error: components["schemas"]["ErrorBody"];
         };
+        /** ExchangeOut */
+        ExchangeOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Question */
+            question: string;
+            outcome: components["schemas"]["Outcome"];
+            fallback: components["schemas"]["Fallback"] | null;
+            /** Segments */
+            segments: components["schemas"]["Segment"][];
+            /** Citations */
+            citations: components["schemas"]["CitationOut"][];
+            /**
+             * Sources
+             * @description Original sources behind the cited content.
+             */
+            sources: components["schemas"]["SourceOut"][];
+            /**
+             * Quiz Modules
+             * @description Published quizzes about the cited lessons.
+             */
+            quiz_modules: string[];
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+        };
         /**
          * ExperienceLevel
          * @enum {string}
          */
         ExperienceLevel: "none" | "basic" | "intermediate" | "advanced";
+        /**
+         * Fallback
+         * @description Why the reply shows passages instead of a written answer.
+         * @enum {string}
+         */
+        Fallback: "not_configured" | "budget" | "daily_limit" | "provider_error" | "unverified";
         /** FieldError */
         FieldError: {
             /** Field */
@@ -1020,6 +1144,22 @@ export interface components {
              */
             password: string;
         };
+        /** MentorContext */
+        MentorContext: {
+            /** Slug */
+            slug: string;
+            kind: components["schemas"]["Kind"];
+            /** Title */
+            title: string;
+        };
+        /** MentorOverview */
+        MentorOverview: {
+            /** Ai Enabled */
+            ai_enabled: boolean;
+            about: components["schemas"]["MentorContext"] | null;
+            /** Suggestions */
+            suggestions: string[];
+        };
         /** Meta */
         Meta: {
             /** Version */
@@ -1103,6 +1243,11 @@ export interface components {
              */
             risk_acknowledged: true;
         };
+        /**
+         * Outcome
+         * @enum {string}
+         */
+        Outcome: "answered" | "references" | "no_evidence";
         /** PersonContent */
         PersonContent: {
             /**
@@ -1401,6 +1546,16 @@ export interface components {
          * @enum {string}
          */
         Role: "learner" | "researcher" | "admin";
+        /** Segment */
+        Segment: {
+            /** Text */
+            text: string;
+            /**
+             * Citations
+             * @description Positions in the list of citations.
+             */
+            citations: number[];
+        };
         /** SessionOut */
         SessionOut: {
             /**
@@ -3402,6 +3557,189 @@ export interface operations {
             };
             /** @description Error */
             422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    mentor_overview: {
+        parameters: {
+            query?: {
+                about?: string | null;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MentorOverview"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    ask_mentor: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatRequest"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExchangeOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            429: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_mentor_exchanges: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ExchangeOut"][];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_mentor_exchanges: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
                 headers: {
                     [name: string]: unknown;
                 };

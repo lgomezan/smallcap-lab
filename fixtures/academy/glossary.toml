@@ -125,7 +125,7 @@ source_ids = ["sec-order-types", "finra-order-types"]
 
 [orden-stop]
 title = "Orden stop"
-aliases = ["stop-loss", "stop order"]
+aliases = ["stop loss", "stop-loss", "stop order"]
 summary = "Orden que se activa cuando el precio toca un nivel y entonces pasa a ser a mercado."
 advanced = "Un stop de venta se coloca por debajo del precio actual para intentar limitar una pérdida. El nivel solo decide cuándo se envía la orden, no a qué precio se vende."
 example = "Compras una acción ficticia a 5,00 y pones un stop en 4,50. Al día siguiente abre en 3,60: vendes cerca de 3,60."
@@ -384,7 +384,7 @@ source_ids = ["sec-stock-split"]
 
 [reverse-split]
 title = "Reverse split"
-aliases = ["contrasplit", "agrupación de acciones"]
+aliases = ["contrasplit", "split inverso", "agrupación de acciones"]
 summary = "Agrupación de varias acciones en una, con un aumento proporcional del precio."
 advanced = "No crea valor. Es habitual en empresas cuyo precio ha caído tanto que incumplen el mínimo que exige la bolsa."
 example = "Tienes 2.000 acciones ficticias a 0,50 dólares. Tras un reverse split de 1 por 10 tienes 200 a 5,00: los mismos 1.000 dólares."

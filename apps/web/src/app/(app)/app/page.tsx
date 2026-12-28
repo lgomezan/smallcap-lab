@@ -153,6 +153,10 @@ export default async function DashboardPage() {
             Leer las lecciones, hacer los tests, buscar un término en el{" "}
             <Link href="/glossary" className="underline underline-offset-4">
               glosario
+            </Link>
+            , preguntar al{" "}
+            <Link href="/mentor" className="underline underline-offset-4">
+              mentor
             </Link>{" "}
             y comparar herramientas y metodologías en{" "}
             <Link href="/academy/resources" className="underline underline-offset-4">
@@ -161,8 +165,8 @@ export default async function DashboardPage() {
             .
           </p>
           <p className="mt-3 text-sm text-muted">
-            Todavía no están construidos: mentor, datos históricos ni backtests. Aparecerán en el
-            menú cuando funcionen de verdad.
+            Todavía no están construidos: datos históricos ni backtests. Aparecerán en el menú
+            cuando funcionen de verdad.
           </p>
         </Card>
       </div>

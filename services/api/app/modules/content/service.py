@@ -83,6 +83,10 @@ def _sources(db: Session, ids: Iterable[str]) -> list[SourceOut]:
     return [found[i] for i in wanted if i in found]
 
 
+def sources_by_id(db: Session) -> dict[str, SourceOut]:
+    return {s.id: SourceOut.model_validate(s) for s in db.scalars(select(KnowledgeSource))}
+
+
 def get_lesson(db: Session, slug: str, module_titles: dict[str, str]) -> LessonOut:
     rows = published(db, ContentItem.kind == Kind.LESSON.value, ContentItem.slug == slug)
     if not rows:

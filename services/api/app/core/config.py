@@ -2,7 +2,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Literal, Self
 
-from pydantic import Field, model_validator
+from pydantic import Field, SecretStr, model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 REPO_ROOT = Path(__file__).resolve().parents[4]
@@ -27,6 +27,24 @@ class Settings(BaseSettings):
     auth_window_minutes: int = Field(default=15, ge=1)
     auth_max_attempts_per_email: int = Field(default=10, ge=1)
     auth_max_attempts_per_ip: int = Field(default=30, ge=1)
+
+    # AI mentor: off until the owner sets the key, the model, its prices and a monthly budget.
+    mentor_api_key: SecretStr = SecretStr("")
+    mentor_model: str = ""
+    mentor_input_usd_per_mtok: float = Field(default=0, ge=0)
+    mentor_output_usd_per_mtok: float = Field(default=0, ge=0)
+    mentor_monthly_budget_usd: float = Field(default=0, ge=0)
+    mentor_daily_ai_answers_per_user: int = Field(default=20, ge=0)
+
+    @property
+    def mentor_configured(self) -> bool:
+        return bool(
+            self.mentor_api_key.get_secret_value()
+            and self.mentor_model
+            and self.mentor_input_usd_per_mtok
+            and self.mentor_output_usd_per_mtok
+            and self.mentor_monthly_budget_usd
+        )
 
     @property
     def allowed_origins(self) -> frozenset[str]:

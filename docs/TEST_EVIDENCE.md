@@ -2,6 +2,22 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E1.4 — 2026-12-28
+
+Mismo entorno cloud. Ninguna prueba ha llamado a un servicio de IA real.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS | 12 de 12 comprobaciones |
+| · API con PostgreSQL real (pytest) | PASS | 101 tests. Nuevos: citas y versiones, 9 preguntas sin respaldo, respuestas de IA no comprobables descartadas, presupuesto con peticiones simultáneas, límites, fallos del proveedor, privacidad entre personas y datos tapados |
+| · Web (vitest) | PASS | 41 tests |
+| · E2E y accesibilidad (Playwright + axe) | PASS | 57 pasan y 1 se omite a propósito (teclado en móvil). Nuevos: del término al mentor, historial privado y borrado, fallo de red sin perder la pregunta |
+| Migración `0004` revertida y reaplicada con 10 preguntas guardadas | PASS | Volver a `0003` borra las preguntas y el registro de gasto; cuentas y contenido se conservan |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas |
+| Revisión visual de capturas | PASS | Escritorio y móvil, tema oscuro. Después se añadieron la etiqueta `SINTÉTICO/DEMO` y el salto a la respuesta, comprobados solo con tests |
+| Respuestas de una IA real: calidad, coste y resistencia a manipulación | NOT RUN | Requiere clave y presupuesto aprobado |
+| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+
 ## E1.3 — 2026-12-28
 
 Mismo entorno cloud.
@@ -15,7 +31,7 @@ Mismo entorno cloud.
 | Migración `0003` revertida y reaplicada con 8 intentos y 56 lecciones guardadas | PASS | Volver a `0002` borra glosario, tests y progreso, que allí no existen |
 | `npm audit` | PASS | 0 vulnerabilidades conocidas |
 | Revisión visual de capturas | PASS | Escritorio y móvil, tema oscuro. El tema claro solo se ha comprobado con axe |
-| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| CI (Linux, Windows, Codespaces) | PASS | Commit `423a108`, a la primera |
 | Revisión del contenido por una persona experta | NOT RUN | Decisión del propietario |
 
 ## E1.2 — 2026-12-28

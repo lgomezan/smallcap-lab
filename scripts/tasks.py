@@ -387,6 +387,7 @@ def run_e2e(report: Report, env: Env) -> None:
         "SCL_REGISTRATION_ENABLED": "true",
         "SCL_COOKIE_SECURE": "false",
         "SCL_AUTH_MAX_ATTEMPTS_PER_IP": "1000",
+        "SCL_MENTOR_API_KEY": "",  # the browser tests never reach a paid service
         "E2E_BASE_URL": "http://127.0.0.1:3100",
         "E2E_DOWN_URL": "http://127.0.0.1:3101",
         "E2E_ADMIN_EMAIL": "admin@example.com",

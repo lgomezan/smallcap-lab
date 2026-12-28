@@ -58,6 +58,14 @@ test("Academy accesible", async ({ page }) => {
     await audit(page, path);
 });
 
+test("mentor accesible", async ({ page }) => {
+  await register(page, newAccount("a11y"));
+  await audit(page, "/mentor?about=float");
+  await page.getByRole("button", { name: "¿Qué significa «Float»?" }).click();
+  await expect(page.getByRole("article")).toBeVisible();
+  await audit(page, "/mentor");
+});
+
 test("glosario y tests accesibles", async ({ page }) => {
   test.slow();
   await register(page, newAccount("a11y"));

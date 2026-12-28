@@ -4,10 +4,11 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1.3 (glosario, tests y progreso).** Se pueden leer los cuatro primeros módulos de Academy
+**Estado: E1.4 (mentor con fuentes).** Se pueden leer los cuatro primeros módulos de Academy
 (12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
-guardado. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
-administración. Todavía **no** hay mentor de IA, datos de mercado ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
+guardado. Un mentor busca en ese contenido y enseña los fragmentos que responden a tu pregunta; no usa
+IA mientras no la configures. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
+administración. Todavía **no** hay datos de mercado ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
 
 ## Probarla en el navegador, sin instalar nada (GitHub Codespaces)
 
@@ -130,6 +131,19 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
    ejercicio*, haz el test y falla una pregunta a propósito. En *Inicio* verás 3 de 12 lecciones y qué
    repasar. Entra desde otro navegador: tu avance sigue ahí.
 8. **Glosario:** busca `dilucion`, sin acento, y abre el término.
+
+9. **Mentor:** desde el término *Float*, pulsa *Preguntar al mentor* y escribe `¿En qué se diferencia de
+   capitalización?`. Después pregunta `¿A cuánto cotiza Tesla hoy?`: debe decir que no tiene evidencia.
+
+## Mentor con IA (opcional y de pago)
+
+Sin configurar nada, el mentor funciona **sin IA y sin coste**. Para que una IA redacte las respuestas
+hacen falta cinco datos en `.env` (están al final de `.env.example`): clave, modelo, sus dos precios y un
+presupuesto mensual. Si falta uno, sigue sin IA. La clave es secreta: no la pegues en un chat ni la subas a
+GitHub. Pon también un límite de gasto en la cuenta del proveedor.
+
+El presupuesto cuenta todas las cuentas y se comprueba **antes** de cada pregunta. Al agotarse, el mentor
+vuelve al modo sin IA hasta el mes siguiente. Esta conexión **no se ha probado con un servicio real**.
 
 ## Contenido de Academy
 
