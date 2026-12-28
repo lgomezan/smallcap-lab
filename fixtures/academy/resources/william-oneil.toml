@@ -1,0 +1,36 @@
+slug = "william-oneil"
+position = 6
+kind = "person"
+title = "William J. O'Neil"
+strategy_family = "Crecimiento y momentum (CAN SLIM)"
+summary = "Fundador de Investor's Business Daily y autor de How to Make Money in Stocks. Popularizó CAN SLIM, una lista de siete rasgos que combina resultados de la empresa y comportamiento del precio."
+official_url = "https://www.williamoneil.com/"
+level = "intermediate"
+checked_on = 2026-12-28
+teachings = [
+  "Estudiar muchas acciones ganadoras del pasado para buscar rasgos comunes.",
+  "Combinar los datos de la empresa con el gráfico, en lugar de usar solo uno.",
+  "Tener en cuenta la dirección general del mercado antes de comprar.",
+]
+observable_rules = [
+  "C y A: crecimiento del beneficio trimestral y anual.",
+  "N: algo nuevo, como un producto, un servicio o un equipo directivo.",
+  "S y L: oferta y demanda de acciones, y liderazgo frente a otras de su sector.",
+  "I y M: presencia de inversores institucionales y dirección del mercado.",
+]
+discretionary = [
+  "Qué se considera «nuevo» o «líder».",
+  "Los umbrales exactos: varían según la edición y el resumen consultado.",
+  "Cuándo se da por cambiada la dirección del mercado.",
+]
+limitations = [
+  "Estudiar solo a las ganadoras deja fuera a las empresas que tenían los mismos rasgos y fracasaron.",
+  "Requiere saber qué resultados se habían publicado en cada fecha; usar datos revisados después falsea la prueba.",
+  "El significado de las siglas procede aquí de un resumen de terceros, no de material oficial.",
+]
+unverified_claims = [
+  "La web de su empresa afirma que sus selecciones han ayudado a superar a otros gestores durante más de 60 años. Es una afirmación comercial que no hemos podido comprobar.",
+]
+small_caps = "La oferta de acciones (la S) conecta con el float. Muchas microcaps no tienen beneficios ni inversores institucionales, de modo que gran parte de la lista no se les puede aplicar."
+lesson_slugs = ["float-y-dilucion", "sesgos-y-disciplina", "tendencia-y-volumen"]
+source_ids = ["oneil-company", "tv-canslim"]

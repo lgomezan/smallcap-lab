@@ -15,6 +15,7 @@ const securityHeaders = [
 const config: NextConfig = {
   poweredByHeader: false,
   agentRules: false,
+  experimental: { agentUpgrade: false },
   devIndicators: false,
   // Without this, `next dev` refuses to serve its scripts to the Codespaces address.
   allowedDevOrigins: process.env.SCL_DEV_ORIGIN ? [process.env.SCL_DEV_ORIGIN] : [],

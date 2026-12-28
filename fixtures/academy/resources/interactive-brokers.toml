@@ -1,0 +1,25 @@
+slug = "interactive-brokers"
+position = 4
+kind = "platform"
+title = "Interactive Brokers"
+category = "Bróker con cuenta simulada"
+summary = "Bróker internacional que ofrece una cuenta de práctica con dinero ficticio y un portal educativo gratuito."
+official_url = "https://www.interactivebrokers.com/"
+level = "intermediate"
+checked_on = 2026-12-28
+audience = "Personas que ya entienden los tipos de orden y quieren practicar sin dinero real."
+uses = [
+  "Practicar órdenes en una cuenta simulada (paper trading).",
+  "Consultar cursos y glosario en IBKR Campus.",
+  "Conocer cómo es una plataforma profesional.",
+]
+pricing = "Comisiones y datos de mercado según país, plan y producto: por verificar."
+limitations = [
+  "Es un bróker real, así que tiene interés comercial en que operes.",
+  "En la cuenta simulada las órdenes no llegan a ninguna bolsa y los precios pueden no coincidir con los reales.",
+  "La simulación solo usa el mejor precio disponible, sin la profundidad del libro de órdenes.",
+  "No simula dividendos ni splits, y no admite algunos tipos de orden.",
+]
+small_caps = "La simulación puede ser demasiado optimista con acciones poco líquidas: no refleja cómo tu propia orden empeoraría el precio. SmallCap Lab no se conecta a este bróker ni a ningún otro."
+lesson_slugs = ["tipos-de-orden", "gaps-spreads-y-costes"]
+source_ids = ["ib-paper", "ib-paper-limits"]

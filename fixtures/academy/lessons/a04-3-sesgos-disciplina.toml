@@ -1,0 +1,75 @@
+slug = "sesgos-y-disciplina"
+module_code = "A04"
+position = 3
+kind = "lesson"
+title = "Sesgos y disciplina"
+summary = "Las trampas que hacen que una idea parezca mejor de lo que es, en los datos y en tu cabeza."
+minutes = 9
+objectives = [
+  "Explicar el sesgo de supervivencia con un ejemplo numérico.",
+  "Reconocer el uso de información del futuro.",
+  "Escribir un plan antes de ver el resultado.",
+]
+source_ids = ["qc-research-guide"]
+takeaways = [
+  "Si solo estudias las empresas que han sobrevivido, el resultado sale mejor de lo que fue.",
+  "En cada decisión simulada solo vale lo que se sabía en ese momento.",
+  "Un plan escrito de antemano es la mejor defensa contra las excusas de después.",
+]
+body = '''
+### Sesgos en los datos
+
+**Supervivencia.** Consiste en probar una idea solo con las empresas que siguen existiendo. Las que quebraron o fueron excluidas de la bolsa desaparecen de la muestra, y con ellas las peores pérdidas. En small caps es un problema serio, porque muchas no llegan al final. Una prueba honesta necesita también las acciones excluidas.
+
+**Anticipación** (*look-ahead*). Consiste en usar un dato antes de que existiera. Ejemplos frecuentes:
+
+- Utilizar los resultados de un trimestre desde el día en que termina el trimestre, cuando se publicaron semanas después.
+- Elegir small caps de 2019 por su tamaño de hoy.
+- Comprar al cierre con una señal que necesita ese mismo cierre.
+
+**Sobreajuste** (*overfitting*). Si pruebas cientos de combinaciones, alguna parecerá excelente por casualidad. Se ha adaptado al ruido del pasado y suele fallar con datos nuevos. Por eso se reserva una parte de los datos para el final y se anota cuántas variantes se probaron.
+
+### Sesgos en la cabeza
+
+- **Confirmación:** buscar solo la información que te da la razón.
+- **Retrospectiva:** creer, una vez visto el resultado, que era evidente.
+- **Aversión a la pérdida:** mantener una posición perdedora para no reconocer el error.
+- **Miedo a quedarse fuera:** comprar porque sube y otros presumen de ello.
+- **Exceso de confianza:** confundir una buena racha, o un mercado que sube entero, con habilidad.
+
+### La disciplina se escribe
+
+La memoria corrige la historia a nuestro favor. Un registro no. Antes de comprobar cualquier idea, anota:
+
+1. **Qué espero** que ocurra y por qué.
+2. **Cómo lo mediré**, con reglas que otra persona pueda repetir.
+3. **Qué resultado me haría abandonarla.**
+4. **Cuánto puedo perder** en el peor escenario razonable.
+
+Si no eres capaz de escribir el punto 3, todavía no tienes una hipótesis: tienes un deseo.
+
+### Desconfía de los resultados ajenos
+
+Quien publica ganancias rara vez publica todas sus pérdidas, y a los miles que fracasaron nadie los entrevista. También eso es supervivencia. En [Recursos y referentes](/academy/resources) distinguimos lo que cada persona enseña de lo que afirma haber ganado.
+'''
+example = '''
+Estudias 10 empresas ficticias. Seis siguen cotizando y subieron de media un 20 %. Cuatro fueron excluidas tras caer de media un 80 %.
+
+- Solo con las supervivientes: **+20 %**.
+- Con todas: (6 × 20 − 4 × 80) ÷ 10 = **−20 %**.
+
+La misma estrategia pasa de parecer buena a perder dinero. Los datos no estaban mal: faltaban.
+'''
+mistake = '''
+Cambiar una regla después de cada resultado malo y quedarse con la última versión como si hubiera sido la primera. Cada cambio es un intento más, y hay que contarlo.
+'''
+exercise = '''
+Alguien afirma: «He probado mi estrategia con las 500 small caps que cotizan hoy, desde 2015. Tras ajustar los parámetros 80 veces, gana un 45 % anual».
+
+1. Señala al menos tres problemas.
+2. Escribe dos preguntas que le harías.
+'''
+solution = '''
+1. **Supervivencia**, porque solo usa las que cotizan hoy. **Anticipación**, porque elige por tamaño actual. **Sobreajuste**, porque hizo 80 ajustes sobre los mismos datos. Tampoco menciona costes ni drawdown.
+2. Por ejemplo: «¿Qué resultado da con las empresas excluidas?» y «¿Cómo se comporta con datos que no usaste para ajustarla?».
+'''

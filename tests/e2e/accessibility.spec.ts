@@ -39,10 +39,35 @@ test("páginas privadas accesibles", async ({ page }) => {
   for (const path of ["/app", "/academy", "/settings/profile"]) await audit(page, path);
 });
 
-test("página de administración accesible", async ({ page }) => {
+test("Academy accesible", async ({ page }) => {
+  test.setTimeout(90_000);
+  await register(page, newAccount("a11y"));
+  for (const path of [
+    "/academy/course/A01",
+    // One lesson per interactive figure.
+    "/academy/lesson/tipos-de-orden",
+    "/academy/lesson/float-y-dilucion",
+    "/academy/lesson/ohlc-y-velas",
+    "/academy/lesson/splits-y-precios-ajustados",
+    "/academy/lesson/drawdown-y-perdidas",
+    "/academy/lesson/gaps-spreads-y-costes",
+    "/academy/resources",
+    "/academy/resources/tradingview",
+    "/academy/resources/nicolas-darvas",
+  ])
+    await audit(page, path);
+});
+
+test("administración accesible", async ({ page }) => {
+  test.slow();
   await login(page, admin);
   await expect(page).toHaveURL(/\/app$/);
-  await audit(page, "/admin/users");
+  for (const path of ["/admin/users", "/admin/content", "/admin/content/new"])
+    await audit(page, path);
+  await audit(page, "/admin/content/sources");
+  await page.goto("/admin/content");
+  const lesson = page.getByRole("link", { name: "Float y dilución" });
+  await audit(page, (await lesson.getAttribute("href"))!);
 });
 
 test("se puede iniciar sesión y navegar solo con teclado", async ({ page, isMobile }) => {

@@ -58,7 +58,9 @@ def engine() -> Iterator[Engine]:
 @pytest.fixture
 def db(engine: Engine) -> Iterator[Session]:
     with engine.begin() as connection:
-        connection.execute(text("TRUNCATE users, auth_attempts CASCADE"))
+        connection.execute(
+            text("TRUNCATE users, auth_attempts, content_items, knowledge_sources CASCADE")
+        )
     with Session(engine, expire_on_commit=False) as session:
         yield session
 

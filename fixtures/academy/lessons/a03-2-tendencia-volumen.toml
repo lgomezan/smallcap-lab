@@ -1,0 +1,77 @@
+slug = "tendencia-y-volumen"
+module_code = "A03"
+position = 2
+kind = "lesson"
+title = "Tendencia y volumen"
+summary = "Cómo describir hacia dónde va un precio con una regla clara y qué añade el volumen a la lectura."
+minutes = 8
+objectives = [
+  "Describir una tendencia mediante máximos y mínimos.",
+  "Calcular el volumen relativo.",
+  "Escribir una observación que otra persona pueda comprobar.",
+]
+source_ids = ["sc-ta101-9", "sc-trend-lines", "sc-rvol"]
+figure = "candles"
+takeaways = [
+  "Tendencia alcista: máximos y mínimos cada vez más altos. Bajista: cada vez más bajos.",
+  "El volumen relativo compara la actividad de hoy con la habitual.",
+  "Una tendencia describe lo ocurrido; no promete que vaya a continuar.",
+]
+body = '''
+### Una definición comprobable
+
+Decir «va para arriba» depende de quién mire. Una definición más útil se apoya en los picos y los valles del gráfico:
+
+- **Tendencia alcista:** los máximos y los mínimos son cada vez más altos.
+- **Tendencia bajista:** los máximos y los mínimos son cada vez más bajos.
+- **Lateral:** los picos y los valles se mantienen a una altura parecida.
+
+La tendencia depende del periodo elegido. Una acción puede llevar dos semanas subiendo dentro de una caída de un año. Indica siempre el plazo.
+
+### Líneas de tendencia
+
+Una línea alcista une mínimos crecientes, y una bajista, máximos decrecientes. Con dos puntos siempre se puede trazar una recta, así que es habitual exigir **al menos tres** antes de considerarla válida. Aun así hay roturas falsas: el precio cruza la línea y después vuelve.
+
+### Volumen
+
+El **volumen** es el número de acciones negociadas en el periodo. Un movimiento con mucha negociación refleja la participación de más dinero que otro con cuatro operaciones sueltas.
+
+Como cada acción tiene su nivel normal, se compara con su propia media:
+
+**Volumen relativo (RVOL) = volumen de hoy ÷ volumen medio de las sesiones anteriores**
+
+Un valor de 1 es un día normal y un valor de 3, el triple de lo habitual. Para calcular la media conviene usar solo sesiones **anteriores**. Si incluyes el propio día, el dato se mezcla consigo mismo.
+
+El volumen alto confirma que hubo actividad. No dice si detrás hay una buena noticia, una venta masiva de acciones nuevas o una manipulación.
+
+### Del «parece» al «se puede comprobar»
+
+Compara estas dos frases:
+
+- «Parece fuerte y con buen volumen».
+- «Ha cerrado por encima del máximo de las 20 sesiones anteriores, con un volumen relativo de 2 o más».
+
+Solo la segunda se puede buscar en miles de casos históricos y contar cuántas veces funcionó y cuántas no. Ese es el tipo de regla que aprenderás a formular.
+'''
+example = '''
+Una acción ficticia negoció de media 200.000 acciones en las 20 sesiones anteriores. Hoy ha negociado 700.000.
+
+RVOL = 700.000 ÷ 200.000 = **3,5**.
+
+Si el precio ha subido un 12 %, sabes que la subida vino con una actividad muy superior a la normal. Todavía no sabes **por qué**: el siguiente paso es buscar el motivo en una fuente oficial.
+'''
+mistake = '''
+Dibujar la línea después de ver el final del gráfico. Con el resultado delante es fácil encontrar la recta perfecta. Prueba a tapar la parte derecha y decidir solo con lo que se veía entonces.
+'''
+exercise = '''
+Mira la figura de velas y su tabla.
+
+1. Describe la tendencia entre las sesiones 1 y 10 usando máximos y mínimos.
+2. ¿En qué sesión hay más volumen? ¿Qué hizo el precio ese día?
+3. Convierte «rompió con fuerza» en una frase comprobable.
+'''
+solution = '''
+1. **Lateral**: los máximos y los mínimos se mueven en una franja parecida, entre unos 4,70 y 5,25 dólares.
+2. En la **sesión 13**, con 940.000 acciones. Abrió en 5,30 y cerró en 5,95.
+3. Por ejemplo: «cerró por encima del máximo de las 10 sesiones anteriores, con un volumen al menos 3 veces superior a su media». Lo importante es que cualquiera obtenga la misma respuesta.
+'''

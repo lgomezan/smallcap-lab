@@ -1,0 +1,70 @@
+slug = "splits-y-precios-ajustados"
+module_code = "A03"
+position = 3
+kind = "lesson"
+title = "Splits y precios ajustados"
+summary = "Por qué un gráfico puede mostrar una caída del 50 % o una subida del 900 % que nunca existió."
+minutes = 8
+objectives = [
+  "Calcular el efecto de un split y de un reverse split.",
+  "Distinguir precio original y precio ajustado.",
+  "Saber cuál usar según la pregunta.",
+]
+source_ids = ["sec-stock-split", "sec-reverse-split", "sc-ta101-3", "sc-ta101-9", "qc-research-guide"]
+figure = "split"
+takeaways = [
+  "Un split cambia el número de acciones y el precio, pero no el valor de tu posición.",
+  "Sin ajuste, un split parece un desplome y un reverse split parece una subida enorme.",
+  "El precio ajustado sirve para comparar; el original es el que se pagó de verdad aquel día.",
+]
+body = '''
+### Split: más trozos, misma tarta
+
+En un **split** de 2 por 1, cada acción se convierte en dos y el precio se divide entre dos. Quien tenía 100 acciones a 100 dólares pasa a tener 200 a 50. El valor total es el mismo.
+
+### Reverse split: menos trozos
+
+En un **reverse split** de 1 por 10, cada diez acciones se convierten en una y el precio se multiplica por diez. Es habitual en empresas cuyo precio ha caído tanto que incumplen el mínimo que exige la bolsa.
+
+El reverse split en sí no crea ni destruye valor, pero a menudo aparece en compañías con problemas. Tómalo como un motivo para investigar más. En algunos casos, quien tenía muy pocas acciones recibe dinero y deja de ser accionista.
+
+### El gráfico se rompe
+
+Si nadie corrige los datos, el gráfico muestra un escalón: un −50 % el día del split de 2 por 1 o un +900 % el del reverse split de 1 por 10. Son cambios **artificiales**. Un programa que busque «acciones que suben más de un 100 %» los tomaría por oportunidades.
+
+Para evitarlo se calcula el **precio ajustado**: se modifican los precios *anteriores* para que la serie sea continua. El volumen se ajusta al revés. También se puede ajustar por dividendos, porque el precio suele descontar el importe el día en que la acción empieza a cotizar sin derecho a cobrarlo.
+
+### ¿Cuál uso?
+
+| Pregunta | Precio |
+|---|---|
+| ¿Cuánto subió en dos años? | Ajustado |
+| ¿Costaba menos de 5 dólares aquel día? | **Original** |
+| ¿Cuántas acciones podía comprar con 1.000 dólares? | **Original** |
+
+El precio ajustado de una fecha antigua incorpora splits que ocurrieron después. Si lo usas para decidir qué acciones eran «baratas» entonces, utilizas información del futuro. Es un error real y documentado en investigaciones con datos históricos.
+'''
+example = '''
+La empresa ficticia **Estela** cotiza a 0,50 dólares y hace un reverse split de 1 por 10. Tenías 2.000 acciones, que valían 1.000 dólares.
+
+- Después tienes 200 acciones a 5,00: siguen siendo 1.000 dólares.
+- En el gráfico sin ajustar, el precio pasa de 0,50 a 5,00 y parece una subida del 900 %.
+- En el gráfico ajustado, los precios anteriores se multiplican por diez y el escalón desaparece.
+
+Cambia de una vista a otra en la figura.
+'''
+mistake = '''
+Pensar que «ahora que cuesta 5 dólares ya no es una acción barata y peligrosa». La empresa es la misma, con los mismos ingresos y las mismas deudas. Solo han cambiado los trozos.
+'''
+exercise = '''
+Tienes 1.500 acciones ficticias a 0,80 dólares y la empresa hace un reverse split de 1 por 20.
+
+1. ¿Cuántas acciones tienes después y a qué precio teórico?
+2. ¿Cuánto vale tu posición antes y después?
+3. Una web muestra que la acción «costaba 16 dólares» el mes anterior al reverse split. ¿Es cierto?
+'''
+solution = '''
+1. 1.500 ÷ 20 = **75 acciones** a 0,80 × 20 = **16 dólares**.
+2. **1.200 dólares** en ambos casos, antes de cualquier movimiento posterior del mercado.
+3. No: aquel mes costaba 0,80. La web enseña el **precio ajustado**.
+'''

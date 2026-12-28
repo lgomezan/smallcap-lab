@@ -1,0 +1,73 @@
+slug = "tipos-de-orden"
+module_code = "A01"
+position = 3
+kind = "lesson"
+title = "Órdenes: cómo se compra y se vende"
+summary = "Orden a mercado, limitada y stop: qué te asegura cada una, qué no, y qué pasa cuando hay pocas acciones a la venta."
+minutes = 9
+objectives = [
+  "Elegir entre una orden a mercado, limitada o stop según lo que quieras asegurar.",
+  "Entender por qué una orden grande empeora su propio precio.",
+  "Explicar por qué un stop no garantiza el precio de salida.",
+]
+source_ids = ["sec-order-types", "finra-order-types", "sec-stop-orders"]
+figure = "order_book"
+takeaways = [
+  "A mercado aseguras la ejecución, no el precio.",
+  "Con una orden limitada aseguras el peor precio aceptable, no la ejecución.",
+  "Un stop es un disparador: al activarse se convierte en una orden a mercado.",
+]
+body = '''
+Una **orden** es la instrucción que das al bróker. Cada tipo asegura una cosa y renuncia a otra.
+
+| Orden | Qué asegura | A qué renuncias |
+|---|---|---|
+| **A mercado** | Que se ejecute, normalmente enseguida | A conocer el precio exacto |
+| **Limitada** | Un precio igual o mejor que tu límite | A la certeza de que se ejecute |
+| **Stop** | Que se envíe una orden cuando el precio toque un nivel | A conocer el precio de salida |
+| **Stop limitada** | Un precio mínimo de venta tras activarse | A la certeza de salir |
+
+### A mercado
+
+Se ejecuta contra lo que haya disponible. En una acción con mucha actividad, el precio suele parecerse al que veías. En una con poca, tu orden puede agotar las acciones ofrecidas al mejor precio y seguir comprando a precios cada vez peores. A esa diferencia se la llama **deslizamiento** (*slippage*).
+
+### Limitada
+
+Fijas el máximo que pagas al comprar, o el mínimo que aceptas al vender. Si el mercado no llega a tu precio, la orden no se ejecuta. También puede ejecutarse solo una parte.
+
+### Stop
+
+Un **stop de venta** se coloca por debajo del precio actual para intentar limitar una pérdida. Cuando el precio lo toca, se convierte en una orden a mercado. El precio que obtienes puede ser bastante peor que el nivel que fijaste, y una bajada momentánea puede activarlo aunque después el precio se recupere.
+
+La **stop limitada** evita vender por debajo de tu límite, pero si el precio cae de golpe puede dejarte dentro, sin haber vendido nada.
+
+### El libro de órdenes
+
+Las órdenes limitadas que esperan forman el **libro de órdenes**. En la figura puedes comprar a mercado una cantidad creciente y ver cómo sube el precio medio que pagas.
+'''
+example = '''
+Con el libro ficticio de la figura, el mejor precio de venta es 4,05 dólares, pero solo hay 300 acciones a ese precio.
+
+Compras 1.000 a mercado:
+
+- 300 a 4,05 = 1.215,00
+- 400 a 4,10 = 1.640,00
+- 300 a 4,20 = 1.260,00
+
+Total: 4.115 dólares, un precio medio de **4,115**. Es un 1,6 % peor que el 4,05 que aparecía en pantalla.
+'''
+mistake = '''
+Creer que un stop en 4,50 significa «como mucho pierdo hasta 4,50». Si la acción cierra en 4,80 y al día siguiente abre en 3,60, el stop se activa y se vende cerca de 3,60. Verás cómo afecta al tamaño de la posición en [Tamaño de posición, gaps y costes](/academy/lesson/gaps-spreads-y-costes).
+'''
+exercise = '''
+Usa la figura.
+
+1. ¿Cuál es el precio medio si compras 300 acciones? ¿Y si compras 700?
+2. Pones una orden **limitada** de compra de 1.000 acciones a 4,10. ¿Cuántas podrías comprar en ese momento?
+3. ¿Qué arriesgas al usar la limitada en vez de la orden a mercado?
+'''
+solution = '''
+1. 300 acciones: **4,05**. 700 acciones: (1.215 + 1.640) ÷ 700 = **4,079** aproximadamente.
+2. **700**: las 300 de 4,05 y las 400 de 4,10. Las otras 300 quedan esperando.
+3. Que el precio suba y te quedes con menos acciones de las que querías, o con ninguna.
+'''

@@ -4,6 +4,8 @@ from typing import Annotated, Literal
 
 from pydantic import AfterValidator, BaseModel, Field
 
+from app.modules.content.schemas import LessonSummary
+
 
 class ExperienceLevel(StrEnum):
     NONE = "none"
@@ -55,6 +57,7 @@ class AcademyModule(BaseModel):
     title: str
     summary: str
     planned_release: Release
+    lessons: int
     published: bool
 
 
@@ -65,6 +68,7 @@ class AcademyMap(BaseModel):
 
 class NextAction(StrEnum):
     COMPLETE_ONBOARDING = "complete_onboarding"
+    START_LEARNING = "start_learning"
     WAIT_FOR_CONTENT = "wait_for_content"
 
 
@@ -73,6 +77,7 @@ class LearningDashboard(BaseModel):
     total_modules: int
     published_modules: int
     progress_percent: int | None = Field(
-        description="Null while no lesson is published: there is nothing to measure yet."
+        description="Null until lesson progress is recorded (E1.3): it is not measured yet."
     )
     next_action: NextAction
+    next_lesson: LessonSummary | None

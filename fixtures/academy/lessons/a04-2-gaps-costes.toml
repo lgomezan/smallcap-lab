@@ -1,0 +1,81 @@
+slug = "gaps-spreads-y-costes"
+module_code = "A04"
+position = 2
+kind = "lesson"
+title = "Tamaño de posición, gaps y costes"
+summary = "Cómo decidir cuántas acciones comprar según lo que aceptas perder, y por qué un hueco en el precio puede romper el plan."
+minutes = 10
+objectives = [
+  "Calcular el tamaño de una posición a partir del riesgo aceptado.",
+  "Calcular la pérdida real cuando hay un gap.",
+  "Incluir spread, deslizamiento y comisiones en el resultado.",
+]
+source_ids = ["sc-gaps", "sec-stop-orders", "finra-stop-orders", "sec-bid-ask"]
+figure = "position_size"
+takeaways = [
+  "Primero se decide la pérdida aceptable y después el número de acciones.",
+  "Un gap puede saltarse tu stop: la pérdida real puede ser varias veces la prevista.",
+  "Los costes se pagan siempre, también en las operaciones que salen bien.",
+]
+body = '''
+### Primero la pérdida, después las acciones
+
+La pregunta habitual es «¿cuántas acciones compro?». Es mejor empezar por «¿cuánto acepto perder si me equivoco?»:
+
+**Acciones = dinero que aceptas perder ÷ (precio de entrada − precio de salida)**
+
+Con 10.000 dólares y un riesgo del 1 %, aceptas perder 100. Si compras a 5,00 y saldrías en 4,50, arriesgas 0,50 por acción: 100 ÷ 0,50 = **200 acciones**, es decir, 1.000 dólares invertidos.
+
+Un porcentaje pequeño y constante evita que una sola idea decida tu resultado. Ningún porcentaje convierte una mala estrategia en buena.
+
+### Gaps: el precio salta
+
+Un **gap** es un hueco en el gráfico: el precio pasa de un nivel a otro sin negociarse en medio. Suele aparecer entre el cierre de un día y la apertura del siguiente, cuando se publica una noticia con el mercado cerrado.
+
+Si tenías el stop en 4,50 y la acción abre en 3,60, no hubo nadie comprando a 4,50. El stop se activa y vende cerca de 3,60. La cuenta que habías hecho deja de valer.
+
+Los huecos casi diarios son típicos de acciones con poca negociación. Ahí el tamaño calculado con un stop da una **falsa sensación de precisión**.
+
+### Los costes invisibles
+
+| Coste | De dónde sale |
+|---|---|
+| Spread | Compras al ask y vendes al bid |
+| Deslizamiento | Tu orden agota las acciones al mejor precio |
+| Comisiones | Las del bróker, si las cobra |
+| Cambio de divisa | Si tu cuenta está en euros |
+
+Suponer un coste cero es la forma más sencilla de que una estrategia parezca buena. Un coste del 2 % por operación completa, repetido 50 veces al año, consume una cantidad enorme.
+
+### Qué puedes hacer
+
+- Reducir el tamaño si la acción suele abrir con huecos.
+- Limitar cuánto dinero total tienes en acciones parecidas.
+- Calcular también el escenario malo: ¿qué pierdo si mañana abre un 40 % más abajo?
+- Aceptar que, a veces, la decisión correcta es no participar.
+'''
+example = '''
+Seguimos con las 200 acciones ficticias compradas a 5,00 y el stop en 4,50.
+
+| Escenario | Venta | Pérdida | Sobre la cuenta |
+|---|---|---|---|
+| Según el plan | 4,50 | 100 dólares | 1 % |
+| Con gap | 3,60 | 280 dólares | 2,8 % |
+
+La pérdida es casi el **triple** de la prevista, sin haber hecho nada mal. Pruébalo con otros números en la figura.
+'''
+mistake = '''
+Acercar mucho el stop para poder comprar más acciones. Con el stop en 4,90, la fórmula permite 1.000 acciones por los mismos 100 dólares de riesgo teórico. Si abre en 3,60, la pérdida es de 1.400 dólares: el 14 % de la cuenta.
+'''
+exercise = '''
+Tienes 6.000 dólares ficticios y aceptas arriesgar el 1 % en una acción a 3,00, con salida en 2,70.
+
+1. ¿Cuántas acciones comprarías?
+2. ¿Cuánto pierdes si abre con un gap en 2,10?
+3. ¿Qué porcentaje de la cuenta supone?
+'''
+solution = '''
+1. Aceptas perder 60 dólares y arriesgas 0,30 por acción: **200 acciones** (600 dólares invertidos).
+2. 200 × (3,00 − 2,10) = **180 dólares**.
+3. El **3 %**, el triple de lo previsto, sin contar costes.
+'''

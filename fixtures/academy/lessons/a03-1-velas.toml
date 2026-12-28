@@ -1,0 +1,74 @@
+slug = "ohlc-y-velas"
+module_code = "A03"
+position = 1
+kind = "lesson"
+title = "OHLC y velas japonesas"
+summary = "Los cuatro precios que resumen una sesión, cómo se dibujan y qué información se pierde por el camino."
+minutes = 8
+objectives = [
+  "Leer apertura, máximo, mínimo y cierre en una vela.",
+  "Distinguir cuerpo y mechas.",
+  "Señalar qué no se puede saber a partir de una vela diaria.",
+]
+source_ids = ["sc-candlesticks", "sc-ta101-3"]
+figure = "candles"
+takeaways = [
+  "OHLC son apertura, máximo, mínimo y cierre.",
+  "El cuerpo va de la apertura al cierre; las mechas llegan al máximo y al mínimo.",
+  "Una vela diaria no dice en qué orden ocurrieron el máximo y el mínimo.",
+]
+body = '''
+Durante una sesión puede haber miles de operaciones. Para verlas de un vistazo se resumen en cuatro precios, las siglas **OHLC**:
+
+| Sigla | Precio |
+|---|---|
+| **O** (*open*) | Apertura: el primero de la sesión |
+| **H** (*high*) | Máximo |
+| **L** (*low*) | Mínimo |
+| **C** (*close*) | Cierre: el último de la sesión |
+
+Si se añade el volumen se habla de **OHLCV**.
+
+### La vela
+
+- El **cuerpo** es el rectángulo entre la apertura y el cierre.
+- Las **mechas** son las líneas finas que llegan hasta el máximo y el mínimo.
+- Si el cierre está por encima de la apertura, la sesión fue alcista. Si está por debajo, bajista.
+
+Muchas plataformas usan verde y rojo. En nuestras figuras empleamos cuerpo **hueco** para las alcistas y **relleno** para las bajistas, una convención clásica que también se entiende sin distinguir colores.
+
+Cada vela resume un periodo: un minuto, un día, una semana. Compara siempre velas del mismo periodo.
+
+### Leer sin adivinar
+
+Un cuerpo largo indica que apertura y cierre quedaron lejos. Una mecha superior larga indica que el precio llegó más arriba y no se mantuvo. Eso es una **descripción** de lo que pasó.
+
+Existen decenas de patrones con nombre a los que se atribuye capacidad de predicción. Trátalos como hipótesis que habría que comprobar con muchos casos, incluidos los que fallaron. Un dibujo bonito elegido a posteriori no demuestra nada.
+
+### Lo que una vela diaria esconde
+
+La vela no dice **si el máximo llegó antes que el mínimo**. Si imaginas una compra con objetivo en 5,50 y stop en 4,50, y la vela del día tocó los dos precios, no hay forma de saber cuál se alcanzó primero. Una simulación con datos diarios que suponga el orden favorable está inventando resultados.
+'''
+example = '''
+Sesión ficticia: apertura 5,00, máximo 5,60, mínimo 4,90, cierre 5,45.
+
+- Es alcista: cerró por encima de la apertura.
+- El cuerpo va de 5,00 a 5,45.
+- Mecha superior de 0,15 y mecha inferior de 0,10.
+- El rango total es de 0,70 dólares, el 14 % de la apertura.
+'''
+mistake = '''
+Mirar solo el color. Una vela alcista puede haber cerrado **por debajo** del cierre del día anterior si abrió con una caída fuerte: el color compara cierre y apertura de la misma sesión, no con la víspera.
+'''
+exercise = '''
+Una acción ficticia cerró ayer en 6,00. Hoy: apertura 5,20, máximo 5,80, mínimo 5,00, cierre 5,70.
+
+1. ¿La vela de hoy es alcista o bajista?
+2. ¿Ha subido o bajado la acción respecto a ayer?
+3. ¿Puedes saber si primero tocó 5,80 o 5,00?
+'''
+solution = '''
+1. **Alcista**: 5,70 es mayor que 5,20.
+2. **Ha bajado** un 5 %: de 6,00 a 5,70.
+3. **No.** Con datos diarios es imposible saberlo.
+'''

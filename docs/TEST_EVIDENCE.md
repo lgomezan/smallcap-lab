@@ -2,6 +2,24 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E1.2 — 2026-12-28
+
+Mismo entorno cloud que E1.1.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS | 12 de 12 comprobaciones |
+| · API con PostgreSQL real (pytest) | PASS | 50 tests. Nuevos: visibilidad de borradores, versiones, publicación incompleta, ediciones simultáneas, permisos de los 11 accesos de administración, carga inicial repetible que respeta lo editado |
+| · Web (vitest) | PASS | 36 tests. Nuevos: los números de las lecciones coinciden con sus figuras; el Markdown no ejecuta HTML ni enlaces `javascript:` |
+| · E2E y accesibilidad (Playwright + axe) | PASS | 35 pasan y 1 se omite a propósito (teclado en móvil). Nuevos: lectura con figura y solución, las 12 lecciones se abren, comparar recursos, editar → publicar → volver atrás → retirar |
+| Migración `0002` aplicada, revertida y vuelta a aplicar | PASS | |
+| Contenido cargado dos veces | PASS | 19 nuevos; después, 19 sin cambios |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas |
+| Fuentes citadas abiertas y leídas | PASS | 44 páginas, el 28-12-2026 |
+| Revisión visual de capturas | PASS | Escritorio y móvil, oscuro y claro. Corregidos: una figura que desbordaba en móvil y una etiqueta cortada |
+| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+| Revisión del contenido por una persona experta | NOT RUN | Decisión del propietario |
+
 ## E1.1 — 2026-12-27
 
 Entorno cloud: Linux, Python 3.13, Node 22, Docker 29, PostgreSQL 17, Chromium de Playwright 1.63.

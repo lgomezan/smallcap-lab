@@ -1,0 +1,25 @@
+slug = "quantconnect"
+position = 2
+kind = "platform"
+title = "QuantConnect y LEAN"
+category = "Investigación y backtesting con código"
+summary = "Plataforma para programar estrategias y probarlas con datos históricos. Su motor, LEAN, es de código abierto."
+official_url = "https://www.quantconnect.com/"
+level = "advanced"
+checked_on = 2026-12-28
+audience = "Personas que programan en Python o C# y quieren probar reglas con datos históricos."
+uses = [
+  "Escribir y ejecutar backtests en la nube o en un ordenador propio.",
+  "Consultar su guía de investigación, que explica sesgos y sobreajuste.",
+  "Estudiar cómo un motor real trata splits, dividendos, exclusiones y cambios de ticker.",
+]
+pricing = "El motor LEAN tiene licencia Apache 2.0. Los datos y servicios tienen sus propios precios y licencias: por verificar."
+limitations = [
+  "Hace falta saber programar.",
+  "Los datos de precios de acciones para uso local se adquieren aparte, con licencia de otro proveedor.",
+  "La calidad y la cobertura de los datos son afirmaciones del proveedor que no hemos comprobado.",
+  "También permite operar con dinero real; SmallCap Lab no usa ni conecta esa función.",
+]
+small_caps = "Su documentación indica que registra acciones excluidas de cotización desde 1998, un requisito clave para estudiar small caps. Habría que verificar la cobertura antes de basar conclusiones en ella."
+lesson_slugs = ["sesgos-y-disciplina", "splits-y-precios-ajustados"]
+source_ids = ["qc-home", "lean-github", "qc-research-guide", "qc-security-master"]

@@ -1,0 +1,25 @@
+slug = "tradingview"
+position = 1
+kind = "platform"
+title = "TradingView"
+category = "Gráficos y comunidad"
+summary = "Plataforma web para ver gráficos de muchos mercados, con una red social donde los usuarios publican ideas e indicadores."
+official_url = "https://www.tradingview.com/"
+level = "beginner"
+checked_on = 2026-12-28
+audience = "Personas que quieren aprender a leer gráficos o practicar con precios pasados."
+uses = [
+  "Ver gráficos y aplicar indicadores.",
+  "Recorrer el pasado vela a vela con la función Bar Replay, sin dinero real.",
+  "Leer y publicar ideas e indicadores de otros usuarios.",
+]
+pricing = "Su web anuncia un plan gratuito, además de planes de pago. Condiciones y licencia de los datos: por verificar antes de contratar."
+limitations = [
+  "Las ideas publicadas son opiniones de usuarios; la propia web avisa de que no son asesoramiento.",
+  "Su aviso legal no recomienda usar el análisis técnico como único criterio.",
+  "Los datos en tiempo real de algunas bolsas se contratan aparte.",
+  "No hemos verificado si conserva todas las acciones excluidas de cotización, algo imprescindible para estudiar el pasado sin sesgo de supervivencia.",
+]
+small_caps = "Útil para mirar una small cap concreta. En las que tienen poca negociación, muchas herramientas de análisis pierden sentido, y las ideas de desconocidos pueden formar parte de una promoción interesada."
+lesson_slugs = ["ohlc-y-velas", "tendencia-y-volumen", "liquidez-y-fraude"]
+source_ids = ["tv-home", "tv-disclaimer", "tv-bar-replay"]

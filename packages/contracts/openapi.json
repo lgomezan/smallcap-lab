@@ -607,6 +607,959 @@
           }
         }
       }
+    },
+    "/api/v1/courses/{module_code}": {
+      "get": {
+        "tags": [
+          "academy"
+        ],
+        "summary": "Get Course",
+        "operationId": "get_course",
+        "parameters": [
+          {
+            "name": "module_code",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "pattern": "^A(0[1-9]|1[0-2])$",
+              "title": "Module Code"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CourseOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/lessons/{slug}": {
+      "get": {
+        "tags": [
+          "academy"
+        ],
+        "summary": "Get Lesson",
+        "operationId": "get_lesson",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/academy/resources": {
+      "get": {
+        "tags": [
+          "academy"
+        ],
+        "summary": "List Resources",
+        "operationId": "list_resources",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceLibrary"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/academy/resources/{slug}": {
+      "get": {
+        "tags": [
+          "academy"
+        ],
+        "summary": "Get Resource",
+        "operationId": "get_resource",
+        "parameters": [
+          {
+            "name": "slug",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "title": "Slug"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ResourceOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/content": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "List Content",
+        "operationId": "list_content",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/ItemSummary"
+                  },
+                  "type": "array",
+                  "title": "Response List Content"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Create Content",
+        "operationId": "create_content",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ItemCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/content/{item_id}": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get Content",
+        "operationId": "get_content",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/content/{item_id}/versions/{number}": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Get Content Version",
+        "operationId": "get_content_version",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Item Id"
+            }
+          },
+          {
+            "name": "number",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "title": "Number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/VersionOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/content/{item_id}/draft": {
+      "put": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Save Draft",
+        "operationId": "save_draft",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DraftUpdate"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Discard Draft",
+        "operationId": "discard_draft",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "Successful Response"
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/content/{item_id}/publish": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Publish Content",
+        "operationId": "publish_content",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionRef"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/content/{item_id}/unpublish": {
+      "post": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Unpublish Content",
+        "operationId": "unpublish_content",
+        "parameters": [
+          {
+            "name": "item_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid",
+              "title": "Item Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/VersionRef"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ItemDetail"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/sources": {
+      "get": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "List All Sources",
+        "operationId": "list_all_sources",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/SourceOut"
+                  },
+                  "type": "array",
+                  "title": "Response List All Sources"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/admin/sources/{source_id}": {
+      "put": {
+        "tags": [
+          "admin"
+        ],
+        "summary": "Save Source",
+        "operationId": "save_source",
+        "parameters": [
+          {
+            "name": "source_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+              "title": "Source Id"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SourceIn"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SourceOut"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -649,6 +1602,10 @@
           "planned_release": {
             "$ref": "#/components/schemas/Release"
           },
+          "lessons": {
+            "type": "integer",
+            "title": "Lessons"
+          },
           "published": {
             "type": "boolean",
             "title": "Published"
@@ -660,6 +1617,7 @@
           "title",
           "summary",
           "planned_release",
+          "lessons",
           "published"
         ],
         "title": "AcademyModule"
@@ -727,6 +1685,80 @@
           "offset"
         ],
         "title": "AdminUserPage"
+      },
+      "CourseOut": {
+        "properties": {
+          "code": {
+            "type": "string",
+            "title": "Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "suggested_before": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Suggested Before"
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/LessonSummary"
+            },
+            "type": "array",
+            "title": "Lessons"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "title",
+          "summary",
+          "suggested_before",
+          "lessons"
+        ],
+        "title": "CourseOut"
+      },
+      "DraftUpdate": {
+        "properties": {
+          "content": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LessonContent"
+              },
+              {
+                "$ref": "#/components/schemas/PlatformContent"
+              },
+              {
+                "$ref": "#/components/schemas/PersonContent"
+              }
+            ],
+            "title": "Content",
+            "discriminator": {
+              "propertyName": "kind",
+              "mapping": {
+                "lesson": "#/components/schemas/LessonContent",
+                "person": "#/components/schemas/PersonContent",
+                "platform": "#/components/schemas/PlatformContent"
+              }
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "content"
+        ],
+        "title": "DraftUpdate"
       },
       "ErrorBody": {
         "properties": {
@@ -799,6 +1831,19 @@
         ],
         "title": "FieldError"
       },
+      "Figure": {
+        "type": "string",
+        "enum": [
+          "order_book",
+          "dilution",
+          "candles",
+          "split",
+          "drawdown",
+          "position_size"
+        ],
+        "title": "Figure",
+        "description": "Interactive figures built into the web; content can only pick one of these."
+      },
       "Goal": {
         "type": "string",
         "enum": [
@@ -835,6 +1880,205 @@
         "type": "object",
         "title": "Health"
       },
+      "ItemCreate": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "maxLength": 80,
+            "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+            "title": "Slug"
+          },
+          "module_code": {
+            "anyOf": [
+              {
+                "type": "string",
+                "pattern": "^A(0[1-9]|1[0-2])$"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Module Code"
+          },
+          "content": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LessonContent"
+              },
+              {
+                "$ref": "#/components/schemas/PlatformContent"
+              },
+              {
+                "$ref": "#/components/schemas/PersonContent"
+              }
+            ],
+            "title": "Content",
+            "discriminator": {
+              "propertyName": "kind",
+              "mapping": {
+                "lesson": "#/components/schemas/LessonContent",
+                "person": "#/components/schemas/PersonContent",
+                "platform": "#/components/schemas/PlatformContent"
+              }
+            }
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "content"
+        ],
+        "title": "ItemCreate"
+      },
+      "ItemDetail": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/Kind"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "module_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Module Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "published_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published Version"
+          },
+          "draft_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Draft Version"
+          },
+          "latest": {
+            "$ref": "#/components/schemas/VersionOut"
+          },
+          "versions": {
+            "items": {
+              "$ref": "#/components/schemas/VersionInfo"
+            },
+            "type": "array",
+            "title": "Versions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "slug",
+          "module_code",
+          "title",
+          "published_version",
+          "draft_version",
+          "latest",
+          "versions"
+        ],
+        "title": "ItemDetail"
+      },
+      "ItemSummary": {
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "title": "Id"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/Kind"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "module_code": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Module Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "published_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published Version"
+          },
+          "draft_version": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Draft Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "id",
+          "kind",
+          "slug",
+          "module_code",
+          "title",
+          "published_version",
+          "draft_version"
+        ],
+        "title": "ItemSummary"
+      },
+      "Kind": {
+        "type": "string",
+        "enum": [
+          "lesson",
+          "platform",
+          "person"
+        ],
+        "title": "Kind"
+      },
       "LearningDashboard": {
         "properties": {
           "onboarding": {
@@ -858,10 +2102,20 @@
               }
             ],
             "title": "Progress Percent",
-            "description": "Null while no lesson is published: there is nothing to measure yet."
+            "description": "Null until lesson progress is recorded (E1.3): it is not measured yet."
           },
           "next_action": {
             "$ref": "#/components/schemas/NextAction"
+          },
+          "next_lesson": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LessonSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
           }
         },
         "type": "object",
@@ -870,9 +2124,238 @@
           "total_modules",
           "published_modules",
           "progress_percent",
-          "next_action"
+          "next_action",
+          "next_lesson"
         ],
         "title": "LearningDashboard"
+      },
+      "LessonContent": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Title",
+            "default": ""
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Summary",
+            "default": ""
+          },
+          "source_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Source Ids",
+            "default": []
+          },
+          "kind": {
+            "type": "string",
+            "const": "lesson",
+            "title": "Kind",
+            "default": "lesson"
+          },
+          "minutes": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 1.0,
+            "title": "Minutes",
+            "default": 8
+          },
+          "objectives": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Objectives",
+            "default": []
+          },
+          "body": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Body",
+            "default": ""
+          },
+          "figure": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/Figure"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "example": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Example",
+            "default": ""
+          },
+          "mistake": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Mistake",
+            "default": ""
+          },
+          "exercise": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Exercise",
+            "default": ""
+          },
+          "solution": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Solution",
+            "default": ""
+          },
+          "takeaways": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Takeaways",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "LessonContent",
+        "description": "Prose fields are Markdown without HTML."
+      },
+      "LessonOut": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "module_code": {
+            "type": "string",
+            "title": "Module Code"
+          },
+          "module_title": {
+            "type": "string",
+            "title": "Module Title"
+          },
+          "content": {
+            "$ref": "#/components/schemas/LessonContent"
+          },
+          "position": {
+            "type": "integer",
+            "title": "Position",
+            "description": "1-based position among the module's published lessons."
+          },
+          "module_lessons": {
+            "items": {
+              "$ref": "#/components/schemas/LessonSummary"
+            },
+            "type": "array",
+            "title": "Module Lessons"
+          },
+          "previous": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LessonSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "next": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/LessonSummary"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "published_at",
+          "sources",
+          "slug",
+          "module_code",
+          "module_title",
+          "content",
+          "position",
+          "module_lessons",
+          "previous",
+          "next"
+        ],
+        "title": "LessonOut"
+      },
+      "LessonSummary": {
+        "properties": {
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "module_code": {
+            "type": "string",
+            "title": "Module Code"
+          },
+          "title": {
+            "type": "string",
+            "title": "Title"
+          },
+          "summary": {
+            "type": "string",
+            "title": "Summary"
+          },
+          "minutes": {
+            "type": "integer",
+            "title": "Minutes"
+          }
+        },
+        "type": "object",
+        "required": [
+          "slug",
+          "module_code",
+          "title",
+          "summary",
+          "minutes"
+        ],
+        "title": "LessonSummary"
+      },
+      "Level": {
+        "type": "string",
+        "enum": [
+          "beginner",
+          "intermediate",
+          "advanced"
+        ],
+        "title": "Level"
       },
       "LoginRequest": {
         "properties": {
@@ -925,6 +2408,7 @@
         "type": "string",
         "enum": [
           "complete_onboarding",
+          "start_learning",
           "wait_for_content"
         ],
         "title": "NextAction"
@@ -1042,6 +2526,250 @@
         "title": "OnboardingUpdate",
         "description": "The diagnostic is optional (nulls / empty list); the risk notice is not."
       },
+      "PersonContent": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Title",
+            "default": ""
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Summary",
+            "default": ""
+          },
+          "source_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Source Ids",
+            "default": []
+          },
+          "official_url": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Official Url",
+            "default": ""
+          },
+          "level": {
+            "$ref": "#/components/schemas/Level",
+            "default": "beginner"
+          },
+          "checked_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked On"
+          },
+          "small_caps": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Small Caps",
+            "default": ""
+          },
+          "limitations": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Limitations",
+            "default": []
+          },
+          "lesson_slugs": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Lesson Slugs",
+            "default": []
+          },
+          "kind": {
+            "type": "string",
+            "const": "person",
+            "title": "Kind",
+            "default": "person"
+          },
+          "strategy_family": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Strategy Family",
+            "default": ""
+          },
+          "teachings": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Teachings",
+            "default": []
+          },
+          "observable_rules": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Observable Rules",
+            "default": []
+          },
+          "discretionary": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Discretionary",
+            "default": []
+          },
+          "unverified_claims": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Unverified Claims",
+            "default": []
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PersonContent"
+      },
+      "PlatformContent": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Title",
+            "default": ""
+          },
+          "summary": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Summary",
+            "default": ""
+          },
+          "source_ids": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Source Ids",
+            "default": []
+          },
+          "official_url": {
+            "type": "string",
+            "maxLength": 500,
+            "title": "Official Url",
+            "default": ""
+          },
+          "level": {
+            "$ref": "#/components/schemas/Level",
+            "default": "beginner"
+          },
+          "checked_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Checked On"
+          },
+          "small_caps": {
+            "type": "string",
+            "maxLength": 20000,
+            "title": "Small Caps",
+            "default": ""
+          },
+          "limitations": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Limitations",
+            "default": []
+          },
+          "lesson_slugs": {
+            "items": {
+              "type": "string",
+              "maxLength": 80,
+              "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Lesson Slugs",
+            "default": []
+          },
+          "kind": {
+            "type": "string",
+            "const": "platform",
+            "title": "Kind",
+            "default": "platform"
+          },
+          "category": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Category",
+            "default": ""
+          },
+          "audience": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Audience",
+            "default": ""
+          },
+          "uses": {
+            "items": {
+              "type": "string",
+              "maxLength": 400
+            },
+            "type": "array",
+            "maxItems": 20,
+            "title": "Uses",
+            "default": []
+          },
+          "pricing": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Pricing",
+            "default": ""
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "title": "PlatformContent"
+      },
       "RegisterRequest": {
         "properties": {
           "email": {
@@ -1073,6 +2801,90 @@
           "E3"
         ],
         "title": "Release"
+      },
+      "ResourceLibrary": {
+        "properties": {
+          "resources": {
+            "items": {
+              "$ref": "#/components/schemas/ResourceOut"
+            },
+            "type": "array",
+            "title": "Resources"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "type": "array",
+            "title": "Sources"
+          }
+        },
+        "type": "object",
+        "required": [
+          "resources",
+          "sources"
+        ],
+        "title": "ResourceLibrary"
+      },
+      "ResourceOut": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version"
+          },
+          "published_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Published At"
+          },
+          "sources": {
+            "items": {
+              "$ref": "#/components/schemas/SourceOut"
+            },
+            "type": "array",
+            "title": "Sources"
+          },
+          "slug": {
+            "type": "string",
+            "title": "Slug"
+          },
+          "content": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/PlatformContent"
+              },
+              {
+                "$ref": "#/components/schemas/PersonContent"
+              }
+            ],
+            "title": "Content",
+            "discriminator": {
+              "propertyName": "kind",
+              "mapping": {
+                "person": "#/components/schemas/PersonContent",
+                "platform": "#/components/schemas/PlatformContent"
+              }
+            }
+          },
+          "lessons": {
+            "items": {
+              "$ref": "#/components/schemas/LessonSummary"
+            },
+            "type": "array",
+            "title": "Lessons",
+            "description": "Related lessons that are published now."
+          }
+        },
+        "type": "object",
+        "required": [
+          "version",
+          "published_at",
+          "sources",
+          "slug",
+          "content",
+          "lessons"
+        ],
+        "title": "ResourceOut"
       },
       "Role": {
         "type": "string",
@@ -1124,6 +2936,178 @@
           "current"
         ],
         "title": "SessionOut"
+      },
+      "SourceIn": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Title"
+          },
+          "publisher": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Publisher"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 12,
+            "title": "Url"
+          },
+          "published_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published On"
+          },
+          "checked_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Checked On"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en"
+            ],
+            "title": "Language",
+            "default": "en"
+          },
+          "level": {
+            "$ref": "#/components/schemas/Level",
+            "default": "beginner"
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Topic"
+          },
+          "small_cap_note": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Small Cap Note",
+            "default": ""
+          },
+          "rights": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Rights",
+            "default": ""
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "publisher",
+          "url",
+          "checked_on",
+          "topic"
+        ],
+        "title": "SourceIn"
+      },
+      "SourceOut": {
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 300,
+            "minLength": 3,
+            "title": "Title"
+          },
+          "publisher": {
+            "type": "string",
+            "maxLength": 120,
+            "minLength": 2,
+            "title": "Publisher"
+          },
+          "url": {
+            "type": "string",
+            "maxLength": 500,
+            "minLength": 12,
+            "title": "Url"
+          },
+          "published_on": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published On"
+          },
+          "checked_on": {
+            "type": "string",
+            "format": "date",
+            "title": "Checked On"
+          },
+          "language": {
+            "type": "string",
+            "enum": [
+              "es",
+              "en"
+            ],
+            "title": "Language",
+            "default": "en"
+          },
+          "level": {
+            "$ref": "#/components/schemas/Level",
+            "default": "beginner"
+          },
+          "topic": {
+            "type": "string",
+            "maxLength": 80,
+            "minLength": 2,
+            "title": "Topic"
+          },
+          "small_cap_note": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Small Cap Note",
+            "default": ""
+          },
+          "rights": {
+            "type": "string",
+            "maxLength": 400,
+            "title": "Rights",
+            "default": ""
+          },
+          "id": {
+            "type": "string",
+            "title": "Id"
+          }
+        },
+        "type": "object",
+        "required": [
+          "title",
+          "publisher",
+          "url",
+          "checked_on",
+          "topic",
+          "id"
+        ],
+        "title": "SourceOut"
+      },
+      "State": {
+        "type": "string",
+        "enum": [
+          "draft",
+          "published",
+          "retired"
+        ],
+        "title": "State"
       },
       "UserOut": {
         "properties": {
@@ -1201,6 +3185,133 @@
           "type"
         ],
         "title": "ValidationError"
+      },
+      "VersionInfo": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "state": {
+            "$ref": "#/components/schemas/State"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "from_seed": {
+            "type": "boolean",
+            "title": "From Seed"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "state",
+          "updated_at",
+          "published_at",
+          "from_seed"
+        ],
+        "title": "VersionInfo"
+      },
+      "VersionOut": {
+        "properties": {
+          "number": {
+            "type": "integer",
+            "title": "Number"
+          },
+          "state": {
+            "$ref": "#/components/schemas/State"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Updated At"
+          },
+          "published_at": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date-time"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Published At"
+          },
+          "from_seed": {
+            "type": "boolean",
+            "title": "From Seed"
+          },
+          "content": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/LessonContent"
+              },
+              {
+                "$ref": "#/components/schemas/PlatformContent"
+              },
+              {
+                "$ref": "#/components/schemas/PersonContent"
+              }
+            ],
+            "title": "Content",
+            "discriminator": {
+              "propertyName": "kind",
+              "mapping": {
+                "lesson": "#/components/schemas/LessonContent",
+                "person": "#/components/schemas/PersonContent",
+                "platform": "#/components/schemas/PlatformContent"
+              }
+            }
+          },
+          "missing": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Missing"
+          }
+        },
+        "type": "object",
+        "required": [
+          "number",
+          "state",
+          "updated_at",
+          "published_at",
+          "from_seed",
+          "content",
+          "missing"
+        ],
+        "title": "VersionOut"
+      },
+      "VersionRef": {
+        "properties": {
+          "version": {
+            "type": "integer",
+            "title": "Version",
+            "description": "The version the editor is looking at."
+          }
+        },
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "title": "VersionRef"
       }
     }
   }

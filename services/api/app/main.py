@@ -6,6 +6,8 @@ from app.core.config import get_settings
 from app.core.errors import install_error_handlers
 from app.core.logging import configure_logging
 from app.core.middleware import RequestContextMiddleware
+from app.modules.content.router import admin_router as content_admin_router
+from app.modules.content.router import router as content_router
 from app.modules.identity.router import router as identity_router
 from app.modules.learning.router import router as learning_router
 from app.modules.system.router import health_router
@@ -31,7 +33,13 @@ def create_app() -> FastAPI:
     install_error_handlers(app)
     app.add_middleware(RequestContextMiddleware, allowed_origins=settings.allowed_origins)
     app.include_router(health_router)
-    for router in (system_router, identity_router, learning_router):
+    for router in (
+        system_router,
+        identity_router,
+        learning_router,
+        content_router,
+        content_admin_router,
+    ):
         app.include_router(router, prefix="/api/v1")
     return app
 

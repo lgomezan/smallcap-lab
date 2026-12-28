@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { NoAccess } from "@/components/no-access";
 import { PageHeader, Tag } from "@/components/ui";
 import { serverApi, unwrap } from "@/lib/api/server";
 import { formatDate, ROLE_LABELS } from "@/lib/labels";
@@ -17,11 +18,7 @@ export default async function AdminUsersPage({ searchParams }: PageProps<"/admin
     params: { query: { limit: PAGE_SIZE, offset: (page - 1) * PAGE_SIZE } },
   });
   if (result.response.status === 403) {
-    return (
-      <PageHeader title="No tienes acceso a esta página">
-        Solo la administración puede consultar las cuentas.
-      </PageHeader>
-    );
+    return <NoAccess />;
   }
   const { items, total } = unwrap(result);
   const link = "inline-flex min-h-11 items-center font-medium underline underline-offset-4";

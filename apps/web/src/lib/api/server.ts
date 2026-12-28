@@ -3,7 +3,7 @@ import "server-only";
 import type { paths } from "@scl/contracts";
 import createClient from "openapi-fetch";
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { apiInternalUrl } from "./config";
 import type { User } from "./types";
@@ -18,9 +18,10 @@ export async function serverApi() {
   });
 }
 
-/** Returns the data, sends expired sessions to the login page, and throws on anything else. */
+/** Returns the data. Expired sessions go to the login page and wrong addresses to the 404 page. */
 export function unwrap<T>(result: { data?: T; response: Response }): T {
   if (result.response.status === 401) redirect("/login?motivo=sesion");
+  if ([404, 422].includes(result.response.status)) notFound();
   if (result.data === undefined) throw new Error(`API respondió ${result.response.status}`);
   return result.data;
 }
