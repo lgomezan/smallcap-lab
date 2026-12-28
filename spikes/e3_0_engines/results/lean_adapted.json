@@ -1,0 +1,167 @@
+{
+  "label": "SINTETICO/DEMO",
+  "orders": {
+    "3": {
+      "symbol": "DELX",
+      "decided_on": "2022-01-10",
+      "status": "filled",
+      "on": "2022-01-11",
+      "quantity": 200.0,
+      "price": "2.02"
+    },
+    "1": {
+      "symbol": "GAPX",
+      "decided_on": "2022-01-10",
+      "status": "filled",
+      "on": "2022-01-11",
+      "quantity": 100.0,
+      "price": "12.12"
+    },
+    "2": {
+      "symbol": "REVX",
+      "decided_on": "2022-01-10",
+      "status": "filled",
+      "on": "2022-01-11",
+      "quantity": 105.0,
+      "price": "1.01"
+    },
+    "4": {
+      "symbol": "MISS",
+      "decided_on": "2022-01-11",
+      "status": "not_filled",
+      "reason": "Canceled:  NO_BAR"
+    },
+    "6": {
+      "symbol": "DIVX",
+      "decided_on": "2022-01-12",
+      "status": "filled",
+      "on": "2022-01-13",
+      "quantity": 100.0,
+      "price": "20.2"
+    },
+    "5": {
+      "symbol": "FWDX",
+      "decided_on": "2022-01-12",
+      "status": "filled",
+      "on": "2022-01-13",
+      "quantity": 200.0,
+      "price": "5.05"
+    },
+    "7": {
+      "symbol": "THIN",
+      "decided_on": "2022-01-13",
+      "status": "filled",
+      "on": "2022-01-14",
+      "quantity": 500.0,
+      "price": "1.01"
+    },
+    "10": {
+      "symbol": "GAPX",
+      "decided_on": "2022-01-14",
+      "status": "filled",
+      "on": "2022-01-18",
+      "quantity": -100.0,
+      "price": "10.89"
+    },
+    "9": {
+      "symbol": "AAAX",
+      "decided_on": "2022-01-14",
+      "status": "filled",
+      "on": "2022-01-18",
+      "quantity": 300.0,
+      "price": "10.1"
+    },
+    "8": {
+      "symbol": "BBBX",
+      "decided_on": "2022-01-14",
+      "status": "not_filled",
+      "reason": "Invalid: Order Error: ids: [10], Insufficient buying power to complete orders (Value:[3000]), Reason: Id: 10, Initial Margin: 3001, Free Margin: 2798.95. 8"
+    },
+    "11": {
+      "symbol": "REVX",
+      "decided_on": "2022-01-18",
+      "status": "filled",
+      "on": "2022-01-19",
+      "quantity": -10.0,
+      "price": "10.89"
+    },
+    "12": {
+      "symbol": "DELX",
+      "decided_on": "2022-01-19",
+      "status": "not_filled",
+      "reason": "Canceled:  12"
+    },
+    "13": {
+      "symbol": "DIVX",
+      "decided_on": "2022-01-21",
+      "status": "open"
+    }
+  },
+  "cash": {
+    "2022-01-10": "10000",
+    "2022-01-11": "8274.95",
+    "2022-01-12": "8274.95",
+    "2022-01-13": "5247.950000",
+    "2022-01-14": "4741.950000",
+    "2022-01-18": "2798.950000",
+    "2022-01-19": "2956.850000",
+    "2022-01-20": "3456.850000",
+    "2022-01-21": "3456.850000"
+  },
+  "equity": {
+    "2022-01-10": "10000.0",
+    "2022-01-11": "9879.9500",
+    "2022-01-12": "9879.9500",
+    "2022-01-13": "9912.950000",
+    "2022-01-14": "9786.950000",
+    "2022-01-18": "9928.950000",
+    "2022-01-19": "9656.850000",
+    "2022-01-20": "9956.850000",
+    "2022-01-21": "10006.850000"
+  },
+  "positions": {
+    "AAAX": 300.0,
+    "DIVX": 100.0,
+    "FWDX": 200.0,
+    "THIN": 500.0
+  },
+  "log": [
+    "2022-01-10 DELX order '3' Submitted 0 @ 0 ",
+    "2022-01-10 GAPX order '1' Submitted 0 @ 0 ",
+    "2022-01-10 REVX order '2' Submitted 0 @ 0 ",
+    "2022-01-10 asked for the next 30 days and got 0 bars, last ",
+    "2022-01-11 DELX order '3' Filled 200 @ 2.02 ",
+    "2022-01-11 GAPX order '1' Filled 100 @ 12.12 ",
+    "2022-01-11 REVX order '2' Filled 105 @ 1.01 ",
+    "2022-01-11 MISS order '4' Submitted 0 @ 0 ",
+    "2022-01-12 split FWDX Warning 0.5",
+    "2022-01-12 split REVX Warning 10.0",
+    "2022-01-12 MISS order 'NO_BAR' CancelPending 0 @ 0 ",
+    "2022-01-12 MISS order 'NO_BAR' Canceled 0 @ 0 ",
+    "2022-01-12 DIVX order '6' Submitted 0 @ 0 ",
+    "2022-01-12 FWDX order '5' Submitted 0 @ 0 ",
+    "2022-01-13 split FWDX SplitOccurred 0.5",
+    "2022-01-13 split REVX SplitOccurred 10.0",
+    "2022-01-13 FWDX order '5' UpdateSubmitted 0 @ 0 ",
+    "2022-01-13 DIVX order '6' Filled 100 @ 20.2 ",
+    "2022-01-13 FWDX order '5' Filled 200 @ 5.05 ",
+    "2022-01-13 THIN order '7' Submitted 0 @ 0 ",
+    "2022-01-14 THIN order '7' Filled 500 @ 1.01 ",
+    "2022-01-14 GAPX order '10' Submitted 0 @ 0 ",
+    "2022-01-14 AAAX order '9' Submitted 0 @ 0 ",
+    "2022-01-14 BBBX order '8' Submitted 0 @ 0 ",
+    "2022-01-18 GAPX order '10' Filled -100 @ 10.89 ",
+    "2022-01-18 AAAX order '9' Filled 300 @ 10.1 ",
+    "2022-01-18 BBBX order '8' Invalid 0 @ 0 Order Error: ids: [10], Insufficient buying power to complete orders (Value:[3000]), Reason: Id: 10, Initial Margin: 3001, Free Margin: 2798.95.",
+    "2022-01-18 REVX order '11' Submitted 0 @ 0 ",
+    "2022-01-19 dividend DIVX 0.50",
+    "2022-01-19 delisting DELX Warning 1.6000",
+    "2022-01-19 REVX order '11' Filled -10 @ 10.89 ",
+    "2022-01-19 DELX order '12' Submitted 0 @ 0 ",
+    "2022-01-20 DELX order 'Liquidate from delisting' Filled -200 @ 1.5 Liquidate from delisting",
+    "2022-01-20 DELX order '12' CancelPending 0 @ 0 ",
+    "2022-01-20 delisting DELX Delisted 1.5000",
+    "2022-01-20 DELX order '12' Canceled 0 @ 0 ",
+    "2022-01-21 DIVX order '13' Submitted 0 @ 0 "
+  ]
+}

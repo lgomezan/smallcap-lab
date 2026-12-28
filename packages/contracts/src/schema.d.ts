@@ -974,6 +974,150 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/strategies/templates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * List Templates
+         * @description Educational examples. They have no dates or data: those are chosen by each person.
+         */
+        get: operations["list_templates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/strategies/ideas": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Read Idea
+         * @description Fixed patterns, no AI. The text is neither saved nor sent anywhere.
+         */
+        post: operations["read_idea"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/strategies/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Review Strategy */
+        post: operations["review_strategy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/strategies": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** List Strategies */
+        get: operations["list_strategies"];
+        put?: never;
+        /** Create Strategy */
+        post: operations["create_strategy"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/strategies/{strategy_id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Strategy */
+        get: operations["read_strategy"];
+        put?: never;
+        post?: never;
+        /** Delete Strategy */
+        delete: operations["delete_strategy"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/strategies/{strategy_id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add Version */
+        post: operations["add_version"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/strategies/{strategy_id}/versions/{number}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Read Version */
+        get: operations["read_version"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/strategies/{strategy_id}/changes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Compare Versions */
+        get: operations["compare_versions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/sec/issuers/{cik}/filings": {
         parameters: {
             query?: never;
@@ -1138,6 +1282,8 @@ export interface components {
             screener_runs: components["schemas"]["RunSummary"][];
             /** Research Cases */
             research_cases: components["schemas"]["CaseRecord"][];
+            /** Strategies */
+            strategies: components["schemas"]["StrategyRecord"][];
             /** Sessions */
             sessions: components["schemas"]["SessionOut"][];
         };
@@ -1280,6 +1426,11 @@ export interface components {
          * @enum {string}
          */
         Availability: "available" | "partial" | "missing" | "not_valid";
+        /**
+         * BarField
+         * @enum {string}
+         */
+        BarField: "open" | "high" | "low" | "close" | "volume";
         /** BarOut */
         BarOut: {
             /**
@@ -1297,6 +1448,20 @@ export interface components {
             close: string;
             /** Volume */
             volume: number;
+        };
+        /**
+         * BarValue
+         * @description One bar. 0 sessions ago is the one that has just closed: there is no way to ask ahead.
+         */
+        BarValue: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "bar";
+            field: components["schemas"]["BarField"];
+            /** Sessions Ago */
+            sessions_ago: number;
         };
         /** BarsOut */
         BarsOut: {
@@ -1324,6 +1489,16 @@ export interface components {
             bars: components["schemas"]["BarOut"][];
             /** Absences */
             absences: components["schemas"]["AbsenceOut"][];
+        };
+        /** Base */
+        Base: {
+            /**
+             * Strategy Id
+             * Format: uuid
+             */
+            strategy_id: string;
+            /** Version */
+            version: number;
         };
         /** BlockIn */
         BlockIn: {
@@ -1467,6 +1642,19 @@ export interface components {
             /** Revisions */
             revisions: number;
         };
+        /**
+         * Change
+         * @description Change of the close against the one some sessions ago, as a ratio: 0.05 is 5 %.
+         */
+        Change: {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "change";
+            /** Sessions */
+            sessions: number;
+        };
         /** ChatRequest */
         ChatRequest: {
             /** Question */
@@ -1478,6 +1666,19 @@ export interface components {
             about?: string | null;
             /** @default beginner */
             level: components["schemas"]["Level"];
+        };
+        /**
+         * Check
+         * @description `blocks`: it can be saved, but not simulated with these data.
+         */
+        Check: {
+            /**
+             * Level
+             * @enum {string}
+             */
+            level: "blocks" | "warning";
+            /** Message */
+            message: string;
         };
         /** CitationOut */
         CitationOut: {
@@ -1502,11 +1703,55 @@ export interface components {
              */
             current: boolean;
         };
+        /** Condition */
+        "Condition-Input": {
+            /** Left */
+            left: components["schemas"]["BarValue"] | components["schemas"]["Rolling-Input"] | components["schemas"]["Change"];
+            op: components["schemas"]["Op"];
+            /** Right */
+            right: components["schemas"]["BarValue"] | components["schemas"]["Rolling-Input"] | components["schemas"]["Change"] | components["schemas"]["Number-Input"];
+        };
+        /** Condition */
+        "Condition-Output": {
+            /** Left */
+            left: components["schemas"]["BarValue"] | components["schemas"]["Rolling-Output"] | components["schemas"]["Change"];
+            op: components["schemas"]["Op"];
+            /** Right */
+            right: components["schemas"]["BarValue"] | components["schemas"]["Rolling-Output"] | components["schemas"]["Change"] | components["schemas"]["Number-Output"];
+        };
         /**
          * Confidence
          * @enum {string}
          */
         Confidence: "high" | "medium" | "low";
+        /**
+         * Costs
+         * @description Basis points against us in every fill. Assumptions, not a measure of the market.
+         */
+        "Costs-Input": {
+            /** Commission Per Order */
+            commission_per_order: number | string;
+            /** Slippage Bps Optimistic */
+            slippage_bps_optimistic: number | string;
+            /** Slippage Bps Base */
+            slippage_bps_base: number | string;
+            /** Slippage Bps Stress */
+            slippage_bps_stress: number | string;
+        };
+        /**
+         * Costs
+         * @description Basis points against us in every fill. Assumptions, not a measure of the market.
+         */
+        "Costs-Output": {
+            /** Commission Per Order */
+            commission_per_order: string;
+            /** Slippage Bps Optimistic */
+            slippage_bps_optimistic: string;
+            /** Slippage Bps Base */
+            slippage_bps_base: string;
+            /** Slippage Bps Stress */
+            slippage_bps_stress: string;
+        };
         /** CourseOut */
         CourseOut: {
             /** Code */
@@ -1661,10 +1906,55 @@ export interface components {
             /** Block Reason */
             block_reason: string | null;
         };
+        /** Doubt */
+        Doubt: {
+            /** Quote */
+            quote: string;
+            /** Question */
+            question: string;
+            /** Options */
+            options: components["schemas"]["Proposal"][];
+        };
         /** DraftUpdate */
         DraftUpdate: {
             /** Content */
             content: components["schemas"]["LessonContent"] | components["schemas"]["PlatformContent"] | components["schemas"]["PersonContent"] | components["schemas"]["TermContent"] | components["schemas"]["QuizContent"];
+        };
+        /**
+         * Entry
+         * @description All the conditions, with the session closed. The order goes to the next open.
+         */
+        "Entry-Input": {
+            /** All */
+            all: components["schemas"]["Condition-Input"][];
+            /**
+             * Fill
+             * @constant
+             */
+            fill: "next_open";
+            /**
+             * Without Price
+             * @constant
+             */
+            without_price: "cancel";
+        };
+        /**
+         * Entry
+         * @description All the conditions, with the session closed. The order goes to the next open.
+         */
+        "Entry-Output": {
+            /** All */
+            all: components["schemas"]["Condition-Output"][];
+            /**
+             * Fill
+             * @constant
+             */
+            fill: "next_open";
+            /**
+             * Without Price
+             * @constant
+             */
+            without_price: "cancel";
         };
         /** ErrorBody */
         ErrorBody: {
@@ -1719,6 +2009,56 @@ export interface components {
              * Format: date-time
              */
             created_at: string;
+        };
+        /**
+         * Exit
+         * @description Any of the conditions, or the time limit. Stops inside a day need more than daily bars.
+         */
+        "Exit-Input": {
+            /** Any */
+            any: components["schemas"]["Condition-Input"][];
+            /** Max Sessions */
+            max_sessions: number;
+            /**
+             * Fill
+             * @constant
+             */
+            fill: "next_open";
+            /**
+             * Without Price
+             * @constant
+             */
+            without_price: "retry_next_session";
+            /**
+             * Delisting
+             * @constant
+             */
+            delisting: "announced_amount_or_stop";
+        };
+        /**
+         * Exit
+         * @description Any of the conditions, or the time limit. Stops inside a day need more than daily bars.
+         */
+        "Exit-Output": {
+            /** Any */
+            any: components["schemas"]["Condition-Output"][];
+            /** Max Sessions */
+            max_sessions: number;
+            /**
+             * Fill
+             * @constant
+             */
+            fill: "next_open";
+            /**
+             * Without Price
+             * @constant
+             */
+            without_price: "retry_next_session";
+            /**
+             * Delisting
+             * @constant
+             */
+            delisting: "announced_amount_or_stop";
         };
         /**
          * ExperienceLevel
@@ -1879,6 +2219,20 @@ export interface components {
              * @constant
              */
             status: "ok";
+        };
+        /** IdeaIn */
+        IdeaIn: {
+            /** Text */
+            text: string;
+        };
+        /** IdeaOut */
+        IdeaOut: {
+            /** Understood */
+            understood: components["schemas"]["Understood"][];
+            /** Doubts */
+            doubts: components["schemas"]["Doubt"][];
+            /** Refused */
+            refused: components["schemas"]["Refused"][];
         };
         /** IngestionOut */
         IngestionOut: {
@@ -2224,6 +2578,26 @@ export interface components {
          * @enum {string}
          */
         Level: "beginner" | "intermediate" | "advanced";
+        /** Line */
+        Line: {
+            /** Section */
+            section: string;
+            /** Label */
+            label: string;
+            /** Text */
+            text: string;
+        };
+        /** LineChange */
+        LineChange: {
+            /** Section */
+            section: string;
+            /** Label */
+            label: string;
+            /** Before */
+            before: string | null;
+            /** After */
+            after: string | null;
+        };
         /** LinkedRun */
         LinkedRun: {
             /**
@@ -2233,6 +2607,26 @@ export interface components {
             id: string;
             /** Name */
             name: string;
+        };
+        /**
+         * Liquidity
+         * @description Mean of close times volume in the sessions before the signal.
+         */
+        "Liquidity-Input": {
+            /** Minimum Dollar Volume */
+            minimum_dollar_volume: number | string;
+            /** Sessions */
+            sessions: number;
+        };
+        /**
+         * Liquidity
+         * @description Mean of close times volume in the sessions before the signal.
+         */
+        "Liquidity-Output": {
+            /** Minimum Dollar Volume */
+            minimum_dollar_volume: string;
+            /** Sessions */
+            sessions: number;
         };
         /**
          * ListingStatus
@@ -2251,6 +2645,26 @@ export interface components {
              * Format: password
              */
             password: string;
+        };
+        /**
+         * MarketCap
+         * @description Only with what had been published by then. Unknown is never inside the range.
+         */
+        "MarketCap-Input": {
+            /** Minimum */
+            minimum: (number | string) | null;
+            /** Maximum */
+            maximum: (number | string) | null;
+        };
+        /**
+         * MarketCap
+         * @description Only with what had been published by then. Unknown is never inside the range.
+         */
+        "MarketCap-Output": {
+            /** Minimum */
+            minimum: string | null;
+            /** Maximum */
+            maximum: string | null;
         };
         /** MarketSessionOut */
         MarketSessionOut: {
@@ -2299,6 +2713,15 @@ export interface components {
              * @constant
              */
             market_data: "not_connected";
+        };
+        /** Metadata */
+        Metadata: {
+            /** Title */
+            title: string;
+            /** Hypothesis */
+            hypothesis: string;
+            /** Refuted If */
+            refuted_if: string;
         };
         /**
          * Metric
@@ -2397,6 +2820,26 @@ export interface components {
             /** Observations */
             observations: string;
         };
+        /** Number */
+        "Number-Input": {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "number";
+            /** Value */
+            value: number | string;
+        };
+        /** Number */
+        "Number-Output": {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "number";
+            /** Value */
+            value: string;
+        };
         /** OnboardingOut */
         OnboardingOut: {
             /** Completed */
@@ -2442,6 +2885,40 @@ export interface components {
              * @constant
              */
             risk_acknowledged: true;
+        };
+        /**
+         * Op
+         * @enum {string}
+         */
+        Op: "gt" | "gte" | "lt" | "lte";
+        /** Origin */
+        Origin: {
+            /**
+             * Kind
+             * @enum {string}
+             */
+            kind: "blank" | "template" | "idea" | "case" | "copy";
+            /** Template Id */
+            template_id?: string | null;
+            /** Case Id */
+            case_id?: string | null;
+            /** Copied From */
+            copied_from?: string | null;
+            /** Copied Version */
+            copied_version?: number | null;
+        };
+        /** OriginOut */
+        OriginOut: {
+            /** Kind */
+            kind: string;
+            /** Template Id */
+            template_id: string | null;
+            /** Case Id */
+            case_id: string | null;
+            /** Copied From */
+            copied_from: string | null;
+            /** Copied Version */
+            copied_version: number | null;
         };
         /**
          * Outcome
@@ -2600,6 +3077,76 @@ export interface components {
              */
             pricing: string;
         };
+        /** Portfolio */
+        "Portfolio-Input": {
+            /** Max Positions */
+            max_positions: number;
+            /** Volume Fraction */
+            volume_fraction: number | string;
+            /** Volume Sessions */
+            volume_sessions: number;
+            priority: components["schemas"]["Priority"];
+            /**
+             * Short Selling
+             * @constant
+             */
+            short_selling: false;
+            /**
+             * Margin
+             * @constant
+             */
+            margin: false;
+        };
+        /** Portfolio */
+        "Portfolio-Output": {
+            /** Max Positions */
+            max_positions: number;
+            /** Volume Fraction */
+            volume_fraction: string;
+            /** Volume Sessions */
+            volume_sessions: number;
+            priority: components["schemas"]["Priority"];
+            /**
+             * Short Selling
+             * @constant
+             */
+            short_selling: false;
+            /**
+             * Margin
+             * @constant
+             */
+            margin: false;
+        };
+        /**
+         * Priority
+         * @enum {string}
+         */
+        Priority: "dollar_volume" | "instrument_id";
+        /** Problem */
+        Problem: {
+            /** Path */
+            path: string;
+            /** Message */
+            message: string;
+        };
+        /**
+         * Proposal
+         * @description A condition, a time limit or a minimum price: one of the three.
+         */
+        Proposal: {
+            /** Text */
+            text: string;
+            /**
+             * Target
+             * @enum {string}
+             */
+            target: "entry" | "exit";
+            condition?: components["schemas"]["Condition-Output"] | null;
+            /** Max Sessions */
+            max_sessions?: number | null;
+            /** Minimum Close */
+            minimum_close?: string | null;
+        };
         /** QualityCheck */
         QualityCheck: {
             /** Code */
@@ -2727,6 +3274,31 @@ export interface components {
             /** Answers */
             answers: number[];
         };
+        /** RecordedVersion */
+        RecordedVersion: {
+            /** Number */
+            number: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Reason */
+            reason: string;
+            /** Sha256 */
+            sha256: string;
+            /** Definition */
+            definition: {
+                [key: string]: unknown;
+            };
+        };
+        /** Refused */
+        Refused: {
+            /** Quote */
+            quote: string;
+            /** Reason */
+            reason: string;
+        };
         /** RegisterRequest */
         RegisterRequest: {
             /**
@@ -2773,11 +3345,97 @@ export interface components {
              */
             lessons: components["schemas"]["LessonSummary"][];
         };
+        /** Review */
+        Review: {
+            /** Problems */
+            problems: components["schemas"]["Problem"][];
+            /** Lines */
+            lines: components["schemas"]["Line"][];
+            /** Checks */
+            checks: components["schemas"]["Check"][];
+            /** Changes */
+            changes: components["schemas"]["LineChange"][] | null;
+            /** Sha256 */
+            sha256: string | null;
+        };
+        /**
+         * ReviewIn
+         * @description Whatever the form has so far: what is wrong comes back explained instead of rejected.
+         */
+        ReviewIn: {
+            /** Definition */
+            definition: {
+                [key: string]: unknown;
+            };
+            against?: components["schemas"]["Base"] | null;
+        };
+        /**
+         * Risk
+         * @description Smaller positions in what moves more. It is a guide for the size, not a limit to losses.
+         */
+        "Risk-Input": {
+            /** Fraction */
+            fraction: number | string;
+            /** Atr Sessions */
+            atr_sessions: number;
+            /** Atr Times */
+            atr_times: number | string;
+        };
+        /**
+         * Risk
+         * @description Smaller positions in what moves more. It is a guide for the size, not a limit to losses.
+         */
+        "Risk-Output": {
+            /** Fraction */
+            fraction: string;
+            /** Atr Sessions */
+            atr_sessions: number;
+            /** Atr Times */
+            atr_times: string;
+        };
         /**
          * Role
          * @enum {string}
          */
         Role: "learner" | "researcher" | "admin";
+        /**
+         * Rolling
+         * @description A summary of several sessions. Whether today's is one of them has to be said.
+         */
+        "Rolling-Input": {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "rolling";
+            summary: components["schemas"]["Summary"];
+            field: components["schemas"]["BarField"];
+            /** Sessions */
+            sessions: number;
+            /** Includes Today */
+            includes_today: boolean;
+            /** Times */
+            times: number | string;
+        };
+        /**
+         * Rolling
+         * @description A summary of several sessions. Whether today's is one of them has to be said.
+         */
+        "Rolling-Output": {
+            /**
+             * @description discriminator enum property added by openapi-typescript
+             * @enum {string}
+             */
+            kind: "rolling";
+            summary: components["schemas"]["Summary"];
+            field: components["schemas"]["BarField"];
+            /** Sessions */
+            sessions: number;
+            /** Includes Today */
+            includes_today: boolean;
+            /** Times */
+            times: string;
+        };
         /** RowOut */
         RowOut: {
             /**
@@ -3037,6 +3695,22 @@ export interface components {
          * @enum {string}
          */
         Severity: "critical" | "warning" | "info";
+        /** Sizing */
+        "Sizing-Input": {
+            /** Initial Cash */
+            initial_cash: number | string;
+            /** Position Fraction */
+            position_fraction: number | string;
+            risk: components["schemas"]["Risk-Input"] | null;
+        };
+        /** Sizing */
+        "Sizing-Output": {
+            /** Initial Cash */
+            initial_cash: string;
+            /** Position Fraction */
+            position_fraction: string;
+            risk: components["schemas"]["Risk-Output"] | null;
+        };
         /** SourceCard */
         SourceCard: {
             /** Id */
@@ -3156,6 +3830,191 @@ export interface components {
             /** Shares After */
             shares_after: number;
         };
+        /** StrategyDefinition */
+        "StrategyDefinition-Input": {
+            /**
+             * Schema Version
+             * @constant
+             */
+            schema_version: "1.0";
+            /**
+             * Bar
+             * @constant
+             */
+            bar: "1d";
+            /**
+             * Decided
+             * @constant
+             */
+            decided: "after_close";
+            metadata: components["schemas"]["Metadata"];
+            universe: components["schemas"]["Universe-Input"];
+            entry: components["schemas"]["Entry-Input"];
+            exit: components["schemas"]["Exit-Input"];
+            sizing: components["schemas"]["Sizing-Input"];
+            portfolio: components["schemas"]["Portfolio-Input"];
+            costs: components["schemas"]["Costs-Input"];
+            validation: components["schemas"]["Validation"];
+        };
+        /** StrategyDefinition */
+        "StrategyDefinition-Output": {
+            /**
+             * Schema Version
+             * @constant
+             */
+            schema_version: "1.0";
+            /**
+             * Bar
+             * @constant
+             */
+            bar: "1d";
+            /**
+             * Decided
+             * @constant
+             */
+            decided: "after_close";
+            metadata: components["schemas"]["Metadata"];
+            universe: components["schemas"]["Universe-Output"];
+            entry: components["schemas"]["Entry-Output"];
+            exit: components["schemas"]["Exit-Output"];
+            sizing: components["schemas"]["Sizing-Output"];
+            portfolio: components["schemas"]["Portfolio-Output"];
+            costs: components["schemas"]["Costs-Output"];
+            validation: components["schemas"]["Validation"];
+        };
+        /** StrategyIn */
+        StrategyIn: {
+            definition: components["schemas"]["StrategyDefinition-Input"];
+            /**
+             * Reviewed
+             * @constant
+             */
+            reviewed: true;
+            origin: components["schemas"]["Origin"];
+        };
+        /** StrategyOut */
+        StrategyOut: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+            /** Hypothesis */
+            hypothesis: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Versions */
+            versions: number;
+            origin: components["schemas"]["OriginOut"];
+            /** History */
+            history: components["schemas"]["VersionRef-Output"][];
+            version: components["schemas"]["StrategyVersionOut"];
+        };
+        /**
+         * StrategyRecord
+         * @description For the person's own copy of their data.
+         */
+        StrategyRecord: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            origin: components["schemas"]["OriginOut"];
+            /** Versions */
+            versions: components["schemas"]["RecordedVersion"][];
+        };
+        /**
+         * StrategyRules
+         * @description All but the dates and the data. It is what a template can offer.
+         */
+        StrategyRules: {
+            /**
+             * Schema Version
+             * @constant
+             */
+            schema_version: "1.0";
+            /**
+             * Bar
+             * @constant
+             */
+            bar: "1d";
+            /**
+             * Decided
+             * @constant
+             */
+            decided: "after_close";
+            metadata: components["schemas"]["Metadata"];
+            universe: components["schemas"]["Universe-Output"];
+            entry: components["schemas"]["Entry-Output"];
+            exit: components["schemas"]["Exit-Output"];
+            sizing: components["schemas"]["Sizing-Output"];
+            portfolio: components["schemas"]["Portfolio-Output"];
+            costs: components["schemas"]["Costs-Output"];
+        };
+        /** StrategySummary */
+        StrategySummary: {
+            /**
+             * Id
+             * Format: uuid
+             */
+            id: string;
+            /** Title */
+            title: string;
+            /** Hypothesis */
+            hypothesis: string;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /**
+             * Updated At
+             * Format: date-time
+             */
+            updated_at: string;
+            /** Versions */
+            versions: number;
+        };
+        /** StrategyVersionOut */
+        StrategyVersionOut: {
+            /** Number */
+            number: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Reason */
+            reason: string;
+            /** Sha256 */
+            sha256: string;
+            definition: components["schemas"]["StrategyDefinition-Output"];
+            /** Lines */
+            lines: components["schemas"]["Line"][];
+            /** Checks */
+            checks: components["schemas"]["Check"][];
+        };
+        /**
+         * Summary
+         * @enum {string}
+         */
+        Summary: "max" | "min" | "mean";
         /** SymbolPeriod */
         SymbolPeriod: {
             /** Symbol */
@@ -3170,6 +4029,14 @@ export interface components {
             valid_from: string;
             /** Valid To */
             valid_to: string | null;
+        };
+        /** Template */
+        Template: {
+            /** Id */
+            id: string;
+            /** Limitations */
+            limitations: string[];
+            rules: components["schemas"]["StrategyRules"];
         };
         /**
          * TermContent
@@ -3310,6 +4177,34 @@ export interface components {
             /** Items */
             items: components["schemas"]["TimelineEntry"][];
         };
+        /** Understood */
+        Understood: {
+            /** Quote */
+            quote: string;
+            proposal: components["schemas"]["Proposal"];
+        };
+        /** Universe */
+        "Universe-Input": {
+            /** Exchanges */
+            exchanges: components["schemas"]["Exchange"][];
+            /** Instrument Types */
+            instrument_types: components["schemas"]["InstrumentType"][];
+            /** Minimum Close */
+            minimum_close: (number | string) | null;
+            market_cap: components["schemas"]["MarketCap-Input"] | null;
+            liquidity: components["schemas"]["Liquidity-Input"] | null;
+        };
+        /** Universe */
+        "Universe-Output": {
+            /** Exchanges */
+            exchanges: components["schemas"]["Exchange"][];
+            /** Instrument Types */
+            instrument_types: components["schemas"]["InstrumentType"][];
+            /** Minimum Close */
+            minimum_close: string | null;
+            market_cap: components["schemas"]["MarketCap-Output"] | null;
+            liquidity: components["schemas"]["Liquidity-Output"] | null;
+        };
         /** UserOut */
         UserOut: {
             /**
@@ -3331,6 +4226,37 @@ export interface components {
          * @enum {string}
          */
         UserStatus: "active" | "disabled";
+        /**
+         * Validation
+         * @description The last part is kept apart: it is only for checking, once the rules are decided.
+         */
+        Validation: {
+            /**
+             * Snapshot Id
+             * Format: uuid
+             */
+            snapshot_id: string;
+            /**
+             * Start
+             * Format: date
+             */
+            start: string;
+            /**
+             * In Sample End
+             * Format: date
+             */
+            in_sample_end: string;
+            /**
+             * Out Of Sample Start
+             * Format: date
+             */
+            out_of_sample_start: string;
+            /**
+             * End
+             * Format: date
+             */
+            end: string;
+        };
         /** ValidationError */
         ValidationError: {
             /** Location */
@@ -3361,6 +4287,19 @@ export interface components {
             engine_version: string;
             /** Result Sha256 */
             result_sha256: string;
+        };
+        /** VersionIn */
+        VersionIn: {
+            /** Base Version */
+            base_version: number;
+            definition: components["schemas"]["StrategyDefinition-Input"];
+            /**
+             * Reviewed
+             * @constant
+             */
+            reviewed: true;
+            /** Reason */
+            reason: string;
         };
         /** VersionInfo */
         VersionInfo: {
@@ -3397,12 +4336,26 @@ export interface components {
             missing: string[];
         };
         /** VersionRef */
-        VersionRef: {
+        "VersionRef-Input": {
             /**
              * Version
              * @description The version the editor is looking at.
              */
             version: number;
+        };
+        /** VersionRef */
+        "VersionRef-Output": {
+            /** Number */
+            number: number;
+            /**
+             * Created At
+             * Format: date-time
+             */
+            created_at: string;
+            /** Reason */
+            reason: string;
+            /** Sha256 */
+            sha256: string;
         };
         /**
          * State
@@ -5053,7 +6006,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["VersionRef"];
+                "application/json": components["schemas"]["VersionRef-Input"];
             };
         };
         responses: {
@@ -5124,7 +6077,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": components["schemas"]["VersionRef"];
+                "application/json": components["schemas"]["VersionRef-Input"];
             };
         };
         responses: {
@@ -6791,6 +7744,540 @@ export interface operations {
             };
             /** @description Error */
             409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_templates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Template"][];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_idea: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["IdeaIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["IdeaOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    review_strategy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ReviewIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["Review"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    list_strategies: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StrategySummary"][];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    create_strategy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StrategyIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StrategyOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_strategy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                strategy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StrategyOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    delete_strategy: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                strategy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    add_version: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                strategy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["VersionIn"];
+            };
+        };
+        responses: {
+            /** @description Successful Response */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StrategyOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            403: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            409: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    read_version: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                strategy_id: string;
+                number: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StrategyVersionOut"];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            422: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+        };
+    };
+    compare_versions: {
+        parameters: {
+            query: {
+                before: number;
+                after: number;
+            };
+            header?: never;
+            path: {
+                strategy_id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Successful Response */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LineChange"][];
+                };
+            };
+            /** @description Error */
+            401: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ErrorResponse"];
+                };
+            };
+            /** @description Error */
+            404: {
                 headers: {
                     [name: string]: unknown;
                 };

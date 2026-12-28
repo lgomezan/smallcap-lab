@@ -9,7 +9,7 @@ import { PriceChart } from "@/components/market/price-chart";
 import { Timeline } from "@/components/market/timeline";
 import { Notebook } from "@/components/research/notebook";
 import { Advance, DeleteCase } from "@/components/research/replay";
-import { Card, FormError, Notice, Tag } from "@/components/ui";
+import { buttonClass, Card, FormError, Notice, Tag } from "@/components/ui";
 import { errorMessage } from "@/lib/api/errors";
 import { serverApi, unwrap } from "@/lib/api/server";
 import type { PriceBasis, ResearchCase, ResearchNote } from "@/lib/api/types";
@@ -86,6 +86,15 @@ export default async function CasePage({ params, searchParams }: PageProps<"/mar
           </p>
           <Notebook id={id} note={one.note ?? null} />
           <History notes={notes} />
+        </Card>
+        <Card>
+          <h2 className="text-lg">Convertirlo en reglas</h2>
+          <p className="mt-2 mb-4 max-w-prose text-sm text-muted">
+            Una estrategia parte de tu hipótesis y define exactamente cuándo comprar y vender.
+          </p>
+          <Link href={`/strategies/new?caso=${id}`} className={buttonClass("secondary")}>
+            Crear estrategia
+          </Link>
         </Card>
         <DeleteCase id={id} />
       </div>

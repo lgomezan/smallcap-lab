@@ -289,3 +289,17 @@ Sections 1-7 remain the reference. This is what exists today and where it differ
 | Blocking | `QualityReport.blocker_flag` | Also `PUT` and `DELETE /admin/datasets/{id}/block` |
 | Pages | `/market/replay/:caseId`, `/research/*`, `/datasets*` | `/market/cases`, `/market/cases/:id`, `/market/quality`, `/market/quality/:id` |
 | Provider settings (E2-P09) | Activation, credentials, quotas | Read-only state for administrators. Credentials are only environment variables |
+
+## 14. As built in E3.1
+
+| Topic | Reference (§5) | As built |
+|---|---|---|
+| Module | - | `modules/strategy`: `dsl` (contract), `describe` (words, differences, problems), `ideas` (fixed patterns), `templates`, `service`, `router` |
+| Conditions | `lhs`, `rhs` with an indicator name | `left`, `op`, `right`. Operands: `bar`, `rolling`, `change`, `number`. `includes_today` is mandatory |
+| `max_positions` | In `universe` and `sizing` | Once, in `portfolio` |
+| Costs | One slippage | Commission and three slippages: optimistic, base and stress |
+| Validation | Two dates | `snapshot_id` and four ordered dates |
+| Routes | `POST /strategies`, versions | Also `GET /strategies/templates`, `POST /strategies/ideas`, `POST /strategies/review`, `GET .../changes`, `DELETE`. A version is identified by its number |
+| Tables | - | `strategies`, `strategy_versions` (rejects updates). Migration `0009` |
+| Pages | Library, idea, wizard, review | `/strategies`, `/strategies/new`, `/strategies/:id`, `/strategies/:id/edit`. The idea and the review are steps of the wizard |
+| Execution | `/backtests/*` | Nothing yet: E3.2 |

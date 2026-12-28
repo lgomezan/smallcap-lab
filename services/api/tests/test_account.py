@@ -170,7 +170,7 @@ def _sample(schema: Any, components: Any, value: Any) -> Any:
     if options := schema.get("anyOf") or schema.get("oneOf"):
         return _sample(options[0], components, value)
     if "const" in schema or "enum" in schema:
-        return schema.get("const") or schema["enum"][0]
+        return schema["const"] if "const" in schema else schema["enum"][0]
     match schema.get("type"):
         case "object":
             fields = schema.get("properties", {})
@@ -208,6 +208,7 @@ def test_no_endpoint_breaks_with_hostile_input(
         "day": "2022-03-15",
         "run_id": str(uuid.uuid4()),
         "case_id": str(uuid.uuid4()),
+        "strategy_id": str(uuid.uuid4()),
     }
     spec = app.openapi()
     checked = 0

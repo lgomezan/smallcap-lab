@@ -4,12 +4,12 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1 completa y E2 programada hasta E2.5, solo con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
+**Estado: E1 y E2 completas y E3 programada hasta E3.1, solo con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
 (12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
 guardado. Un mentor busca en ese contenido y enseña los fragmentos que responden a tu pregunta; no usa
 IA mientras no la configures. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
 administración. En *Mercado* puedes volver a un día del pasado y ver una
-empresa como se conocía entonces, o buscar cuáles cumplían unos límites, pero **solo con datos inventados** (`SINTÉTICO/DEMO`). Todavía **no** hay datos de mercado reales ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
+empresa como se conocía entonces, o buscar cuáles cumplían unos límites, pero **solo con datos inventados** (`SINTÉTICO/DEMO`). En *Estrategias* puedes convertir una idea en reglas exactas y guardar sus versiones. Todavía **no** hay datos de mercado reales ni backtests. Detalle en [docs/ESTADO_PROYECTO.md](docs/ESTADO_PROYECTO.md).
 
 ## Probarla en el navegador, sin instalar nada (GitHub Codespaces)
 
@@ -150,6 +150,10 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
     *Versiones guardadas*: cada una dice hasta qué sesión habías visto.
 15. **Calidad:** en *Mercado → Calidad* hay un conjunto bloqueado a propósito, con sus fallos. Con la cuenta de
     administración también ves las fuentes y las ingestas, y puedes bloquear un conjunto apto.
+16. **Estrategias:** en *Estrategias*, pulsa *Empezar de cero* y escribe esta hipótesis: `Las rupturas con volumen
+    anormal suben. Vendo a las 10 sesiones.` Pulsa *Buscar reglas*: pregunta por lo que no es exacto. Después usa
+    el ejemplo *Ruptura diaria con volumen*, elige datos y fechas en *Periodo* y guárdalo en *Revisión*. Crea una
+    versión nueva con otro *Tiempo máximo* y mira qué ha cambiado. Todavía no se puede simular.
 
 Para enseñársela a otra persona, sigue [docs/DEMO_E1.md](docs/DEMO_E1.md). Copias de seguridad, privacidad y
 qué falta para publicarla: [docs/PRIVACIDAD_Y_OPERACION.md](docs/PRIVACIDAD_Y_OPERACION.md).
@@ -240,6 +244,7 @@ packages/contracts/   OpenAPI y tipos TypeScript generados (no editar a mano)
 infra/compose.yaml    PostgreSQL local
 scripts/              dev, check y user (.ps1 y .sh) sobre tasks.py
 tests/e2e/            Playwright
+spikes/               Pruebas para decidir; la aplicación no las usa
 docs/                 Producto, arquitectura, decisiones, estado y evidencias
 ```
 

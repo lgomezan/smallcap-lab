@@ -20,6 +20,7 @@ from app.modules.market.models import (
 from app.modules.mentor.models import MentorCitation, MentorExchange, MentorUsage
 from app.modules.research.models import ResearchCase, ResearchNote
 from app.modules.screener.models import ScreenerRun
+from app.modules.strategy.models import Strategy, StrategyVersion
 
 __all__ = [
     "AuthAttempt",
@@ -48,6 +49,8 @@ __all__ = [
     "ScreenerRun",
     "SecFiling",
     "SnapshotInstrument",
+    "Strategy",
+    "StrategyVersion",
     "SymbolHistory",
     "User",
     "UserSession",

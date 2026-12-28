@@ -1,8 +1,8 @@
 # SmallCap Lab - estado del proyecto
 
 Fecha: 2026-12-28
-Entrega actual: **E2.5 Casos, cuaderno, cronología y calidad — COMPLETA con datos sintéticos, pendiente de validación del propietario**
-Siguiente entrega propuesta: **E3.0** Evaluación del motor de backtest (no iniciada; requiere autorización expresa)
+Entrega actual: **E3.1 Contrato de estrategias y asistente — COMPLETA, pendiente de validación del propietario**
+Siguiente entrega propuesta: **E3.2** Motor de backtest (no iniciada; requiere autorización expresa)
 
 ## Qué existe y funciona
 
@@ -29,7 +29,10 @@ Siguiente entrega propuesta: **E3.0** Evaluación del motor de backtest (no inic
 - [x] Adaptador de documentos de la SEC, probado con respuestas inventadas. Necesita un contacto para funcionar.
 - [x] Mercado histórico: buscar una empresa en una fecha y ver su ficha, gráfico diario, precios con y sin ajuste por splits, eventos, tickers anteriores y datos conocidos entonces. **Solo con datos sintéticos.**
 - [x] Screener histórico: diez medidas con mínimo y máximo, avisos, motivo de cada exclusión, búsquedas guardadas que no cambian, comprobación de que se repiten igual y descarga en CSV. **Solo con datos sintéticos.**
+- [x] Casos con avance sesión a sesión, cuaderno con versiones, cronología y panel de calidad con bloqueo por la administración (E2.5). **Solo con datos sintéticos.**
 - [x] Comparación puntuada de proveedores (`docs/PROVEEDORES_DE_DATOS.md`).
+- [x] Comparación de motores de backtest con un caso calculado a mano (`spikes/e3_0_engines/README.md`). Es una prueba para decidir; no hay nada nuevo en la aplicación.
+- [x] Estrategias: dos ejemplos, asistente por pasos, lectura de ideas sin IA, revisión en palabras, versiones que no cambian y sus diferencias (E3.1). **Todavía no se pueden simular.**
 
 ## Qué NO existe todavía
 
@@ -37,9 +40,32 @@ Siguiente entrega propuesta: **E3.0** Evaluación del motor de backtest (no inic
 - [ ] Recuperar la contraseña por correo.
 - [ ] Precios reales: no hay ningún proveedor contratado ni su adaptador escrito.
 - [ ] Una descarga real de la SEC: falta el contacto del propietario.
-- [x] Casos con avance sesión a sesión, cuaderno con versiones, cronología y panel de calidad con bloqueo por la administración (E2.5). **Solo con datos sintéticos.**
 - [ ] Documentos de la SEC en la ficha: programado y probado con registros de prueba, pero ninguna fuente actual da el número de la empresa en la SEC.
-- [ ] Estrategias y backtests (E3).
+- [ ] Backtests: elegido el motor, falta construirlo (E3.2 a E3.4).
+
+## Criterios de aceptación de E3.1
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | Contrato con tipos cerrados y versión; rechaza código, cortos, margen, intradía y opciones | PASS |
+| 2 | Lo ambiguo se devuelve como pregunta y lo que falta impide guardar | PASS |
+| 3 | Al menos dos ejemplos educativos, con sus límites | PASS |
+| 4 | Asistente completo: universo, entrada, salida, tamaño, costes y periodo | PASS |
+| 5 | Revisión humana obligatoria antes de guardar | PASS |
+| 6 | Versiones que no cambian, con diferencias en palabras y procedencia | PASS |
+| 7 | De un caso de investigación a una estrategia | PASS |
+| 8 | Avisa de lo que los datos no pueden responder | PASS |
+| 9 | Borrador escrito por una IA | **NOT RUN**: sin gasto aprobado; se usan patrones fijos |
+
+## Criterios de aceptación de E3.0
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | Los dos candidatos ejecutan el mismo caso | PASS |
+| 2 | Resultados calculados a mano antes de ejecutar | PASS |
+| 3 | Puntuación por criterios, con motivos | PASS |
+| 4 | Un solo motor elegido y registrado (ADR-049) | PASS |
+| 5 | Velocidad con muchas empresas y cambios de ticker | **NOT RUN**: corresponde a E3.2 |
 
 ## Criterios de aceptación de E2.5
 
@@ -224,6 +250,8 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 - **Las licencias personales no permiten enseñar los datos a otros usuarios.** Si la web va a tener más personas, hay que pedir una licencia comercial antes de elegir.
 - **Umbrales de calidad propios:** pendientes de contrastar con datos reales.
 - **Calendario hasta 2026:** hay que ampliarlo cada año. Se cotejó con dos librerías públicas, no con la web de la bolsa.
+- **Las reglas guardadas aún no se han ejecutado.** Al construir el motor (E3.2) puede hacer falta otra versión del contrato; las estrategias antiguas conservarían la suya.
+- **La lectura de ideas reconoce pocas frases** y solo en español.
 - **Copias de seguridad:** manuales (`docs/PRIVACIDAD_Y_OPERACION.md`).
 - **Dependencias de desarrollo:** ESLint 9 está sin soporte (el plugin de Next aún no admite 10 completo) y el cliente de pruebas avisa de que `httpx` quedará obsoleto.
 - **Sin publicar en Internet.** El repositorio de GitHub es público: el código y estos documentos son visibles para cualquiera.
@@ -238,7 +266,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E2.5 y autorizar E3.0, que puede hacerse con datos sintéticos. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
+1. Validar E3.0 y E3.1 y autorizar E3.2, que puede hacerse con datos sintéticos. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
@@ -256,5 +284,7 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E2.1 Dominio histórico y datos sintéticos | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.2 |
 | 2026-12-28 | E2.2 Evaluación de proveedores e ingesta | COMPLETA sin datos reales, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.3 |
 | 2026-12-28 | E2.3 Explorador de mercado histórico | COMPLETA con datos sintéticos, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.4 |
-| 2026-12-28 | E2.4 Screener histórico | COMPLETA con datos sintéticos, por validar | `docs/TEST_EVIDENCE.md` | E2.5 |
-| 2026-12-28 | E2.5 Casos, cuaderno, cronología y calidad | COMPLETA con datos sintéticos, por validar | `docs/TEST_EVIDENCE.md` | E3.0 con autorización |
+| 2026-12-28 | E2.4 Screener histórico | COMPLETA con datos sintéticos, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.5 |
+| 2026-12-28 | E2.5 Casos, cuaderno, cronología y calidad | COMPLETA con datos sintéticos, integrada en `main` | `docs/TEST_EVIDENCE.md` | E3.0 |
+| 2026-12-28 | E3.0 Comparación de motores | COMPLETA, por validar | `spikes/e3_0_engines/README.md` | E3.1 |
+| 2026-12-28 | E3.1 Contrato de estrategias y asistente | COMPLETA, por validar | `docs/TEST_EVIDENCE.md` | E3.2 con autorización |
