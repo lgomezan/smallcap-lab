@@ -302,4 +302,19 @@ Sections 1-7 remain the reference. This is what exists today and where it differ
 | Routes | `POST /strategies`, versions | Also `GET /strategies/templates`, `POST /strategies/ideas`, `POST /strategies/review`, `GET .../changes`, `DELETE`. A version is identified by its number |
 | Tables | - | `strategies`, `strategy_versions` (rejects updates). Migration `0009` |
 | Pages | Library, idea, wizard, review | `/strategies`, `/strategies/new`, `/strategies/:id`, `/strategies/:id/edit`. The idea and the review are steps of the wizard |
-| Execution | `/backtests/*` | Nothing yet: E3.2 |
+| Execution | `/backtests/*` | See §15 |
+
+## 15. As built in E3.2
+
+| Topic | Reference (§5) | As built |
+|---|---|---|
+| Module | - | `modules/backtest`: `tape` (history with a clock), `engine` (cash, orders, positions), `rules` (reads the DSL), `service` (snapshot, checks, manifest), `console` |
+| Boundary | - | `engine` and `rules` are pure. They only see a `Tape`, which raises `LookAhead` for anything after its clock |
+| Arithmetic | - | Prices are whole ten-thousandths of a dollar, comparisons use exact fractions, cash is decimal with 40 digits. No floats |
+| Output | - | `orders` (also the rejected ones), `ledger`, `trades`, `sessions`, `open`. Plain JSON with a SHA-256 |
+| Manifest | List of fields | All of them, plus the label, `exploratory_only`, the part of the period and the cost scenario |
+| Period | - | In-sample only until E3.4 |
+| Routes and tables | `/backtests/*` | None yet: E3.3. Entry point: `python -m app.cli backtest` |
+| Dataset | - | A `delisting` may carry the amount paid. Migration `0010` |
+
+Rules and a worked example: `docs/MOTOR_DE_BACKTEST.md`.

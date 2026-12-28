@@ -2,6 +2,28 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E3.2 — 2026-12-28
+
+Mismo entorno cloud. **Todos los datos son sintéticos: ningún resultado dice nada del mercado.**
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS por partes | Mismas comprobaciones, lanzadas por separado para ir más rápido |
+| · API con PostgreSQL real (pytest) | PASS | 336 tests, 29 más que en E3.1 |
+| · Web (vitest) y navegador (Playwright) | PASS | Sin cambios en la web |
+| Estrategia calculada a mano | PASS | 6 órdenes, 8 sesiones y 3 operaciones, exactas (`docs/MOTOR_DE_BACKTEST.md`) |
+| Caso de E3.0, reproducido antes por LEAN | PASS | 13 decisiones, dinero de cada sesión, posiciones y patrimonio |
+| Cambiar precios, eventos y cifras futuras | PASS | Órdenes, movimientos y patrimonio anteriores, idénticos |
+| Las cuentas cuadran | PASS | Cada movimiento, y dinero más cartera igual a patrimonio, en 7 meses del mercado sintético |
+| Repetir la misma ejecución | PASS | Misma huella; con otros costes, otra |
+| Las dos estrategias de ejemplo | PASS | Hasta mayo de 2022. Las dos pierden dinero inventado |
+| Fallos introducidos a propósito, en una copia | PASS | 11 de 12 detectados; 4 solo tras añadir pruebas que faltaban. El otro no cambia ningún resultado |
+| Migración `0010` aplicada, revertida y reaplicada | PASS | En una base de datos vacía |
+| Velocidad | Medida | 200 empresas y 5 años: unos 6 s y 330 MB, contando los datos de la prueba |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
+| Estrategia completa en LEAN; datos reales | NOT RUN | Solo se contrastó el caso de E3.0; no hay proveedor |
+| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta al abrir la Pull Request |
+
 ## E3.1 — 2026-12-28
 
 Mismo entorno cloud. **Todos los datos son sintéticos. No se ejecuta ningún backtest.**
@@ -19,7 +41,7 @@ Mismo entorno cloud. **Todos los datos son sintéticos. No se ejecuta ningún ba
 | Migración `0009` aplicada, revertida y reaplicada | PASS | En una base de datos vacía. Revertirla borra las estrategias |
 | Revisión visual | PASS | Biblioteca, entrada y revisión, con tema oscuro. El claro solo se comprobó con las pruebas de contraste |
 | `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
-| CI (Linux, Windows, Codespaces) | Pendiente | Se ejecuta al subir la rama |
+| CI (Linux, Windows, Codespaces) | PASS | Revisión `be5a191` |
 
 ## E3.0 — 2026-12-28
 

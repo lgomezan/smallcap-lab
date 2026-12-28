@@ -9,6 +9,7 @@ python -m app.cli ingest --source synthetic-feed
 python -m app.cli ingest --source sec-edgar --cik 320193
 python -m app.cli ingestions
 python -m app.cli replay --run IDENTIFICADOR
+python -m app.cli backtest --strategy IDENTIFICADOR --costs base
 python -m app.cli export-openapi --output ../../packages/contracts/openapi.json
 """
 
@@ -27,6 +28,7 @@ from app.core.errors import ApiError
 from app.core.logging import configure_logging
 from app.db.session import get_engine
 from app.db.throwaway import recreate
+from app.modules.backtest import console as backtest
 from app.modules.content.seed import seed
 from app.modules.identity import service
 from app.modules.identity.models import Role
@@ -79,6 +81,11 @@ def main(argv: list[str] | None = None) -> None:
     commands.add_parser("ingestions", help="Fuentes disponibles y últimas ingestas")
     again = commands.add_parser("replay", help="Repetir una ingesta sin conexión y compararla")
     again.add_argument("--run", type=uuid.UUID, required=True)
+    simulate = commands.add_parser("backtest", help="Simular la parte de ajuste de una estrategia")
+    simulate.add_argument("--strategy", type=uuid.UUID, required=True)
+    simulate.add_argument("--version", type=int, help="Por defecto, la última")
+    simulate.add_argument("--costs", choices=backtest.SCENARIOS, default="base")
+    simulate.add_argument("--output", type=Path, help="Guardar el detalle completo en JSON")
     commands.add_parser("recreate-e2e-db", help="Vaciar la base de datos *_e2e de las pruebas")
 
     args = parser.parse_args(argv)
@@ -129,6 +136,21 @@ def main(argv: list[str] | None = None) -> None:
                 lines = ingest.replay(db, get_settings(), args.run)
             else:
                 lines = ingest.overview(db, get_settings())
+        print("\n".join(lines))
+        return
+
+    if args.command == "backtest":
+        with Session(get_engine()) as db:
+            store = BarStore(get_settings().data_dir)
+            try:
+                lines, detail = backtest.simulate(
+                    db, store, args.strategy, args.version, args.costs
+                )
+            except ApiError as exc:
+                raise SystemExit(f"ERROR: {exc.message}") from None
+        if args.output:
+            text = json.dumps(detail, indent=2, ensure_ascii=False) + "\n"
+            args.output.write_text(text, encoding="utf-8", newline="\n")
         print("\n".join(lines))
         return
 

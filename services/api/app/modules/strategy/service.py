@@ -41,6 +41,11 @@ MAX_STRATEGIES = 100
 MAX_VERSIONS = 200
 
 
+def blockers(db: Session, definition: StrategyDefinition) -> list[str]:
+    """Why these rules cannot be simulated with their data."""
+    return [c.message for c in _data_checks(db, definition) if c.level == "blocks"]
+
+
 def _data_checks(db: Session, definition: StrategyDefinition) -> list[Check]:
     """Whether the data can answer these rules. Saving does not depend on it: the data change."""
     v = definition.validation
@@ -114,6 +119,11 @@ def _rule_checks(definition: StrategyDefinition) -> list[Check]:
         found.append(
             "Las posiciones a la vez suman más del 100 % del patrimonio. Cuando falte dinero, "
             "habrá compras que no se harán."
+        )
+    elif d.sizing.position_fraction * d.portfolio.max_positions > Decimal("0.95"):
+        found.append(
+            "Casi todo el dinero puede estar invertido. Si el precio sube al abrir y no alcanza, "
+            "la compra se rechaza."
         )
     if d.sizing.position_fraction > Decimal("0.25"):
         found.append("Una sola empresa puede pesar más de la cuarta parte del patrimonio.")
