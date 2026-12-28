@@ -4,7 +4,7 @@ Plataforma en español para aprender sobre Small Caps estadounidenses, investiga
 poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se conecta a brókeres y no
 promete rentabilidad.
 
-**Estado: E1 completa; de E2, el explorador histórico y el screener (E2.4) con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
+**Estado: E1 completa y E2 programada hasta E2.5, solo con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
 (12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
 guardado. Un mentor busca en ese contenido y enseña los fragmentos que responden a tu pregunta; no usa
 IA mientras no la configures. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
@@ -145,6 +145,11 @@ Los tests usan bases de datos desechables (`smallcaplab_test` y `smallcaplab_e2e
 13. **Screener:** en *Mercado → Screener*, elige el 16 de mayo de 2022, escribe `0` en el mínimo de
     capitalización y pulsa *Buscar*. En *Se quedan fuera* está Demo Compañía 20, porque su capitalización no se
     conocía. En la sesión siguiente ya cumple. Guarda la búsqueda y pulsa *Repetir y comparar*.
+14. **Casos:** busca `DM04` el 9 de marzo de 2022, escribe un título y pulsa *Abrir caso*. Escribe una hipótesis,
+    guárdala y pulsa *Revelar la sesión siguiente*: aparece un anuncio que antes no estaba. Vuelve a guardar y mira
+    *Versiones guardadas*: cada una dice hasta qué sesión habías visto.
+15. **Calidad:** en *Mercado → Calidad* hay un conjunto bloqueado a propósito, con sus fallos. Con la cuenta de
+    administración también ves las fuentes y las ingestas, y puedes bloquear un conjunto apto.
 
 Para enseñársela a otra persona, sigue [docs/DEMO_E1.md](docs/DEMO_E1.md). Copias de seguridad, privacidad y
 qué falta para publicarla: [docs/PRIVACIDAD_Y_OPERACION.md](docs/PRIVACIDAD_Y_OPERACION.md).

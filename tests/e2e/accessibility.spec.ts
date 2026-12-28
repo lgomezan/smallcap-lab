@@ -87,6 +87,24 @@ test("screener accesible", async ({ page }) => {
   await audit(page, new URL(page.url()).pathname);
 });
 
+test("casos y calidad accesibles", async ({ page }) => {
+  test.slow();
+  await register(page, newAccount("a11y"));
+  await audit(page, "/market/cases");
+  await page.goto("/market/symbol/d9a6576b-9f07-5378-8fdb-357869e711ad?fecha=2022-05-02");
+  await page.getByLabel("Título del caso").fill("Accesible");
+  await page.getByRole("button", { name: "Abrir caso" }).click();
+  await expect(page).toHaveURL(/\/market\/cases\//);
+  await page.getByLabel("Hipótesis").fill("Se lee bien");
+  await page.getByRole("button", { name: "Guardar notas" }).click();
+  await expect(page.getByText("Guardado como versión 1.")).toBeVisible();
+  await audit(page, new URL(page.url()).pathname);
+  await audit(page, "/market/quality");
+  await page.getByRole("link", { name: /Bloqueado/ }).click();
+  await expect(page.getByText(/fallos críticos/)).toBeVisible();
+  await audit(page, new URL(page.url()).pathname);
+});
+
 test("mentor accesible", async ({ page }) => {
   await register(page, newAccount("a11y"));
   await audit(page, "/mentor?about=float");

@@ -1,5 +1,6 @@
 /** Addresses, dates and geometry of the historical market. Pure functions. */
-import type { Bars, PriceBasis } from "./api/types";
+import type { Bars, MarketAction, PriceBasis } from "./api/types";
+import { describeAction } from "./labels";
 
 export const PERIODS = { "3m": 3, "6m": 6, "1a": 12, "2a": 24 } as const;
 export type Period = keyof typeof PERIODS;
@@ -120,3 +121,9 @@ export function dayChange(slots: Slot[], index: number, splitDays: string[]): nu
 /** The day in New York of a moment. */
 export const marketDay = (iso: string): string =>
   new Intl.DateTimeFormat("sv-SE", { timeZone: "America/New_York" }).format(new Date(iso));
+
+/** Splits to point out: only those with prices before them on the chart. */
+export const splitMarks = (actions: MarketAction[], bars: Bars["bars"]) =>
+  actions
+    .filter((a) => a.action_type === "split" && bars.some((b) => b.session_date < a.effective_on))
+    .map((a) => ({ day: a.effective_on, label: describeAction(a) }));

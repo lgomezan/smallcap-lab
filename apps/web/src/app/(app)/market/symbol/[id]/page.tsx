@@ -2,17 +2,22 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Breadcrumbs } from "@/components/academy/breadcrumbs";
 import { AsOfControl, DatasetWarning, NoDatasets, SourceCard } from "@/components/market/as-of";
-import { KnownEvents, KnownFacts, SymbolHistory } from "@/components/market/known";
+import { Choices } from "@/components/choices";
+import { KnownFacts, SymbolHistory } from "@/components/market/known";
 import { PriceChart } from "@/components/market/price-chart";
+import { Timeline } from "@/components/market/timeline";
+import { OpenCase } from "@/components/research/open-case";
 import { Card, FormError, Notice, PageHeader, Tag } from "@/components/ui";
 import { marketContext } from "@/lib/api/market";
 import { serverApi, unwrap } from "@/lib/api/server";
 import { errorMessage } from "@/lib/api/errors";
 import type { Instrument, PriceBasis } from "@/lib/api/types";
-import { describeAction, formatDate, INSTRUMENT_TYPES, LISTING_LABELS } from "@/lib/labels";
+import { formatDate, INSTRUMENT_TYPES, LISTING_LABELS, PRICE_BASIS } from "@/lib/labels";
 import {
   marketHref,
   monthsBefore,
+  splitMarks,
+  textParam,
   PERIOD_LABELS,
   PERIODS,
   readBasis,
@@ -22,19 +27,6 @@ import {
 
 // Neither the ticker nor the name: the tab keeps its title when the date changes.
 export const metadata: Metadata = { title: "Ficha histórica" };
-
-const BASIS: Record<PriceBasis, { label: string; param: string | undefined; text: string }> = {
-  raw: {
-    label: "Sin ajustar",
-    param: undefined,
-    text: "Precios sin ajustar: los que se pagaron ese día. Un split se ve como un salto.",
-  },
-  split_adjusted: {
-    label: "Ajustado por splits",
-    param: "ajustado",
-    text: "Precios y volumen ajustados por los splits en vigor en la fecha elegida, para poder compararlos. Los dividendos no se descuentan.",
-  },
-};
 
 /** The last day worth drawing: after a delisting there is nothing more to see. */
 function chartEnd({ instrument, actions }: Instrument, day: string): string {
@@ -54,9 +46,10 @@ export default async function InstrumentPage({
   const { dataset, moment, query } = context;
   const period = readPeriod(search);
   const basis = readBasis(search);
+  const run = textParam(search, "busqueda"); // the saved search this company was found in
   const path = `/market/symbol/${id}`;
   const place = { datos: dataset.source_id, fecha: moment.day };
-  const view = { periodo: period === "6m" ? undefined : period, precio: BASIS[basis].param };
+  const view = { periodo: period === "6m" ? undefined : period, precio: PRICE_BASIS[basis].param };
   const api = await serverApi();
   const found = await api.GET("/api/v1/market/instruments/{instrument_id}", {
     params: { path: { instrument_id: id }, query },
@@ -81,25 +74,25 @@ export default async function InstrumentPage({
   const profile = unwrap(found);
   const { instrument } = profile;
   const end = chartEnd(profile, moment.day);
-  const prices = await api.GET("/api/v1/market/instruments/{instrument_id}/bars", {
-    params: {
-      path: { instrument_id: id },
-      query: {
-        ...query,
-        from: monthsBefore(end, PERIODS[period]),
-        to: end,
-        price_basis: basis,
+  const [prices, timeline] = await Promise.all([
+    api.GET("/api/v1/market/instruments/{instrument_id}/bars", {
+      params: {
+        path: { instrument_id: id },
+        query: {
+          ...query,
+          from: monthsBefore(end, PERIODS[period]),
+          to: end,
+          price_basis: basis,
+        },
       },
-    },
-  });
+    }),
+    api.GET("/api/v1/market/instruments/{instrument_id}/timeline", {
+      params: { path: { instrument_id: id }, query: { ...query, limit: 100 } },
+    }),
+  ]);
   const damaged = prices.response.status === 503;
   const bars = damaged ? null : unwrap(prices);
-  const marks = profile.actions
-    .filter(
-      (a) => a.action_type === "split" && bars?.bars.some((b) => b.session_date < a.effective_on),
-    )
-    .map((a) => ({ day: a.effective_on, label: describeAction(a) }));
-
+  const marks = splitMarks(profile.actions, bars?.bars ?? []);
   return (
     <>
       {crumbs}
@@ -129,20 +122,25 @@ export default async function InstrumentPage({
               options={(Object.keys(PERIODS) as Period[]).map((key) => ({
                 label: PERIOD_LABELS[key],
                 active: key === period,
-                href: marketHref(path, { ...place, ...view, periodo: key }),
+                href: marketHref(path, { ...place, ...view, busqueda: run, periodo: key }),
               }))}
             />
             <Choices
               label="Precio"
-              options={(Object.keys(BASIS) as PriceBasis[]).map((key) => ({
-                label: BASIS[key].label,
+              options={(Object.keys(PRICE_BASIS) as PriceBasis[]).map((key) => ({
+                label: PRICE_BASIS[key].label,
                 active: key === basis,
-                href: marketHref(path, { ...place, ...view, precio: BASIS[key].param }),
+                href: marketHref(path, {
+                  ...place,
+                  ...view,
+                  busqueda: run,
+                  precio: PRICE_BASIS[key].param,
+                }),
               }))}
             />
           </div>
           <p className="mt-3 mb-4 max-w-prose text-sm text-muted">
-            {BASIS[basis].text}{" "}
+            {PRICE_BASIS[basis].text}{" "}
             <Link href="/glossary/precio-ajustado" className="underline underline-offset-4">
               Qué es un precio ajustado
             </Link>
@@ -152,7 +150,7 @@ export default async function InstrumentPage({
             (bars.bars.length > 0 ? (
               <PriceChart
                 key={`${moment.day} ${period} ${basis}`}
-                title={`${instrument.symbol} · ${PERIOD_LABELS[period]} · ${BASIS[basis].label.toLowerCase()}`}
+                title={`${instrument.symbol} · ${PERIOD_LABELS[period]} · ${PRICE_BASIS[basis].label.toLowerCase()}`}
                 label={dataset.label}
                 data={{
                   bars: bars.bars,
@@ -172,7 +170,7 @@ export default async function InstrumentPage({
           </Card>
           <div className="space-y-5">
             <Card>
-              <KnownEvents actions={profile.actions} day={moment.day} />
+              <Timeline timeline={unwrap(timeline)} day={moment.day} />
             </Card>
             <Card>
               <SymbolHistory id={instrument.id} symbols={profile.symbols} />
@@ -180,39 +178,22 @@ export default async function InstrumentPage({
           </div>
         </div>
         <Card>
+          <h2 className="text-lg">Seguir esta empresa sesión a sesión</h2>
+          <p className="mt-2 mb-4 max-w-prose text-sm text-muted">
+            Un caso empieza en esta fecha y revela la sesión siguiente solo cuando tú lo pides.
+            Mientras tanto escribes tu hipótesis, y queda apuntado qué habías visto al escribirla.
+            {run && " Quedará enlazado con la búsqueda de la que vienes."}
+          </p>
+          <OpenCase
+            key={moment.day}
+            request={{ ...query, instrument_id: id, run_id: run || null }}
+          />
+        </Card>
+        <Card>
           <h2 className="mb-4 text-lg">De dónde salen los datos</h2>
-          <SourceCard dataset={dataset} basis={BASIS[basis].text} />
+          <SourceCard dataset={dataset} basis={PRICE_BASIS[basis].text} />
         </Card>
       </div>
     </>
-  );
-}
-
-function Choices({
-  label,
-  options,
-}: {
-  label: string;
-  options: { label: string; active: boolean; href: string }[];
-}) {
-  return (
-    <nav aria-label={label}>
-      <ul className="flex flex-wrap gap-1 rounded-lg border border-line p-1">
-        {options.map((option) => (
-          <li key={option.label}>
-            <Link
-              href={option.href}
-              scroll={false}
-              aria-current={option.active ? "true" : undefined}
-              className={`flex min-h-9 items-center rounded-md px-3 text-sm font-medium ${
-                option.active ? "bg-raised text-ink" : "text-muted hover:text-ink"
-              }`}
-            >
-              {option.label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
   );
 }

@@ -13,8 +13,7 @@ from app.modules.market import service as market
 from app.modules.market.bars import BarStore
 from app.modules.market.calendar import last_complete_session, sessions_between
 from app.modules.market.dataset import BarRow, Exchange, InstrumentType, Metric, checksum
-from app.modules.market.models import DatasetSnapshot, DataSource, QualityReport
-from app.modules.market.quality import RULES_VERSION
+from app.modules.market.models import DatasetSnapshot, DataSource
 from app.modules.market.router import dataset_ref
 from app.modules.screener import engine
 from app.modules.screener.models import ScreenerRun
@@ -122,11 +121,6 @@ def _hash(
     )
 
 
-def _universe_complete(db: Session, snapshot: DatasetSnapshot) -> bool:
-    report = db.get(QualityReport, (snapshot.id, RULES_VERSION))
-    return bool(report and report.coverage["universe_complete"])
-
-
 def _result(
     db: Session,
     snapshot: DatasetSnapshot,
@@ -143,7 +137,7 @@ def _result(
     ]
     return {
         "dataset": dataset_ref(snapshot, source),
-        "universe_complete": _universe_complete(db, snapshot),
+        "universe_complete": market.universe_complete(db, snapshot),
         "as_of": run.as_of,
         "session": outcome["session"],
         "engine_version": run.engine_version,
@@ -332,7 +326,7 @@ def export(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> tuple[date, str]:
         )
     text = io.StringIO()
     writer = csv.writer(text, lineterminator="\r\n")
-    writer.writerows(_table(run, snapshot, source, complete=_universe_complete(db, snapshot)))
+    writer.writerows(_table(run, snapshot, source, complete=market.universe_complete(db, snapshot)))
     return date.fromisoformat(run.outcome["session"]), text.getvalue()
 
 

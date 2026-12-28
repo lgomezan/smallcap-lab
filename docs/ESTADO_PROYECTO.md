@@ -1,8 +1,8 @@
 # SmallCap Lab - estado del proyecto
 
 Fecha: 2026-12-28
-Entrega actual: **E2.4 Screener histórico — COMPLETA con datos sintéticos, pendiente de validación del propietario**
-Siguiente entrega propuesta: **E2.5** Replay, cuaderno y panel de calidad (no iniciada; requiere autorización expresa)
+Entrega actual: **E2.5 Casos, cuaderno, cronología y calidad — COMPLETA con datos sintéticos, pendiente de validación del propietario**
+Siguiente entrega propuesta: **E3.0** Evaluación del motor de backtest (no iniciada; requiere autorización expresa)
 
 ## Qué existe y funciona
 
@@ -37,9 +37,32 @@ Siguiente entrega propuesta: **E2.5** Replay, cuaderno y panel de calidad (no in
 - [ ] Recuperar la contraseña por correo.
 - [ ] Precios reales: no hay ningún proveedor contratado ni su adaptador escrito.
 - [ ] Una descarga real de la SEC: falta el contacto del propietario.
-- [ ] Replay, cuaderno y panel de calidad (E2.5).
-- [ ] Documentos de la SEC en la ficha: solo se consultan por API (E2.5).
+- [x] Casos con avance sesión a sesión, cuaderno con versiones, cronología y panel de calidad con bloqueo por la administración (E2.5). **Solo con datos sintéticos.**
+- [ ] Documentos de la SEC en la ficha: programado y probado con registros de prueba, pero ninguna fuente actual da el número de la empresa en la SEC.
 - [ ] Estrategias y backtests (E3).
+
+## Criterios de aceptación de E2.5
+
+| # | Criterio | Estado |
+|---|---|---|
+| 1 | El caso avanza sesión a sesión sin enviar al navegador nada posterior: ni escalas, ni etiquetas, ni datos ocultos | PASS |
+| 2 | Cuaderno con versiones que no se pueden cambiar y la sesión vista al escribir cada una | PASS |
+| 3 | Casos y notas, solo de su dueño; no llegan al mentor (QA-09) | PASS |
+| 4 | Cronología de eventos y cifras con fecha de publicación | PASS |
+| 5 | Panel de calidad con cobertura, reglas y bloqueos; la administración puede bloquear | PASS |
+| 6 | Batería completa de E2 sobre los datos sintéticos, con búsquedas reproducibles | PASS |
+| 7 | La misma batería con datos reales | **NOT RUN**: no hay proveedor contratado |
+| 8 | Documentos de la SEC enlazados a una empresa real | **NOT RUN**: falta el contacto para la SEC y una fuente con ese identificador |
+
+### Lo que sigue sin comprobarse sobre datos de mercado
+
+Todo lo anterior demuestra que el programa trata bien unos datos inventados. **No** demuestra:
+
+- que algún proveedor tenga completas las empresas excluidas de bolsa;
+- que las fechas de publicación de un proveedor sean fiables;
+- que existan capitalización o float históricos para las empresas pequeñas;
+- que la velocidad sea aceptable con miles de empresas;
+- que ninguna estrategia gane dinero: todavía no se ha probado ninguna.
 
 ## Criterios de aceptación de E2.4
 
@@ -99,7 +122,7 @@ Siguiente entrega propuesta: **E2.5** Replay, cuaderno y panel de calidad (no in
 | 9 | Mismo resultado en Windows | PASS en CI (Windows con Python 3.15) |
 | 10 | Sin compras ni datos «reales» inventados | PASS |
 
-**Matriz del PRD:** QA-02, QA-03 y QA-14 se comprueban en la capa de datos; QA-02, QA-03, QA-08 y QA-13, también en el screener (E2.4). Volverán a probarse en el motor (E3). El resto sigue fuera de alcance.
+**Matriz del PRD:** QA-02, QA-03 y QA-14 se comprueban en la capa de datos; QA-02, QA-03, QA-08 y QA-13, también en el screener (E2.4); QA-09, en búsquedas, casos y notas (E2.5). Volverán a probarse en el motor (E3). El resto sigue fuera de alcance.
 
 ## Criterios de aceptación de E1 completa (PRD §10.1)
 
@@ -215,7 +238,7 @@ No hay ninguna dirección pública. Opciones:
 
 ## Decisiones que necesita el propietario
 
-1. Validar E2.4 y autorizar E2.5, que puede hacerse con datos sintéticos. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
+1. Validar E2.5 y autorizar E3.0, que puede hacerse con datos sintéticos. Poner un contacto para la SEC y decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
 3. Dónde y cuándo publicar un entorno de pruebas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
@@ -233,4 +256,5 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | E2.1 Dominio histórico y datos sintéticos | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.2 |
 | 2026-12-28 | E2.2 Evaluación de proveedores e ingesta | COMPLETA sin datos reales, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.3 |
 | 2026-12-28 | E2.3 Explorador de mercado histórico | COMPLETA con datos sintéticos, integrada en `main` | `docs/TEST_EVIDENCE.md` | E2.4 |
-| 2026-12-28 | E2.4 Screener histórico | COMPLETA con datos sintéticos, por validar | `docs/TEST_EVIDENCE.md` | E2.5 con autorización |
+| 2026-12-28 | E2.4 Screener histórico | COMPLETA con datos sintéticos, por validar | `docs/TEST_EVIDENCE.md` | E2.5 |
+| 2026-12-28 | E2.5 Casos, cuaderno, cronología y calidad | COMPLETA con datos sintéticos, por validar | `docs/TEST_EVIDENCE.md` | E3.0 con autorización |

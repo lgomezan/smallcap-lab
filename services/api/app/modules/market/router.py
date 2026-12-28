@@ -8,7 +8,8 @@ from fastapi import APIRouter, Depends, Query
 
 from app.core.errors import ApiError, error_responses
 from app.db.session import Db
-from app.modules.identity.deps import AppSettings, current_identity
+from app.modules.identity.deps import AppSettings, CurrentIdentity, current_identity, require_role
+from app.modules.identity.models import Role
 from app.modules.market import service
 from app.modules.market.bars import BarStore
 from app.modules.market.calendar import (
@@ -30,6 +31,7 @@ from app.modules.market.schemas import (
     AsOf,
     BarOut,
     BarsOut,
+    BlockIn,
     CalendarOut,
     Coverage,
     DatasetRef,
@@ -54,6 +56,13 @@ router = APIRouter(
     responses=error_responses(401, 422),
 )
 
+admin_router = APIRouter(
+    prefix="/admin",
+    tags=["admin"],
+    dependencies=[Depends(require_role(Role.ADMIN))],
+    responses=error_responses(401, 403),
+)
+
 
 def bar_store(settings: AppSettings) -> BarStore:
     return BarStore(settings.data_dir)
@@ -74,8 +83,9 @@ def dataset_ref(snapshot: DatasetSnapshot, source: DataSource) -> DatasetRef:
 
 
 def _summary(
-    snapshot: DatasetSnapshot, source: DataSource, report: QualityReport
+    db: Db, snapshot: DatasetSnapshot, source: DataSource, report: QualityReport
 ) -> DatasetSummary:
+    manual = service.active_block(db, snapshot.id)
     return DatasetSummary.model_validate(
         dataset_ref(snapshot, source).model_dump()
         | {
@@ -87,7 +97,8 @@ def _summary(
             "last_session": snapshot.last_session,
             "ingested_at": snapshot.created_at,
             "universe_complete": report.coverage["universe_complete"],
-            "verdict": service.verdict(report),
+            "verdict": service.verdict(report, manual),
+            "block_reason": manual.reason if manual else None,
         }
     )
 
@@ -146,7 +157,7 @@ def market_moment(day: date) -> MomentOut:
 
 @router.get("/datasets")
 def list_datasets(db: Db) -> list[DatasetSummary]:
-    return [_summary(*row) for row in service.snapshots(db)]
+    return [_summary(db, *row) for row in service.snapshots(db)]
 
 
 @router.get("/datasets/{snapshot_id}/quality", responses=error_responses(404))
@@ -156,7 +167,7 @@ def dataset_quality(snapshot_id: uuid.UUID, db: Db) -> QualityOut:
     if row is None:
         raise ApiError(404, "NOT_FOUND", "No existe ese conjunto de datos.")
     return QualityOut(
-        dataset=_summary(*row),
+        dataset=_summary(db, *row),
         rules_version=row[2].rules_version,
         checks=[QualityCheck.model_validate(check) for check in row[2].checks],
         coverage=Coverage.model_validate(row[2].coverage),
@@ -230,3 +241,18 @@ def read_bars(
         bars=[BarOut.model_validate(vars(b)) for b in found.bars],
         absences=[AbsenceOut.model_validate(vars(a)) for a in found.absences],
     )
+
+
+@admin_router.put(
+    "/datasets/{snapshot_id}/block", status_code=204, responses=error_responses(404, 409, 422)
+)
+def block_dataset(snapshot_id: uuid.UUID, body: BlockIn, identity: CurrentIdentity, db: Db) -> None:
+    """From now on nobody can query it, not even through what they had saved."""
+    service.block(db, snapshot_id, body.reason, identity.user.id)
+
+
+@admin_router.delete(
+    "/datasets/{snapshot_id}/block", status_code=204, responses=error_responses(404, 422)
+)
+def unblock_dataset(snapshot_id: uuid.UUID, identity: CurrentIdentity, db: Db) -> None:
+    service.lift_block(db, snapshot_id, identity.user.id)

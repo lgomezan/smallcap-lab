@@ -201,6 +201,26 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - Una búsqueda es de una fecha. Un intervalo mezclaría universos distintos en una lista; tendrá sentido con el motor de backtests.
 - El CSV sale solo de búsquedas guardadas, con la etiqueta y el origen en cada fila. Si los derechos de los datos no lo permiten, no se descarga.
 
+## ADRs de E2.5 (2026-12-28)
+
+### ADR-045 · Un caso es la repetición y su cuaderno
+- El PRD separa `/market/replay/:caseId`, `/research/cases/:caseId` y `/research/notebook`. Se juntan en `/market/cases/:id`: la hipótesis se escribe mirando el gráfico, y separarlas obligaría a ir y volver.
+- El servidor guarda hasta qué sesión se ha visto y solo entrega esa. El avance no se deshace; para repetir se abre otro caso.
+- Pulsar dos veces, o en dos pestañas, no revela dos sesiones: cada avance dice desde dónde parte.
+
+### ADR-046 · Notas con versiones
+- Guardar crea una versión con la sesión vista en ese momento, y la base de datos rechaza cambiarla. Así no se puede reescribir una hipótesis después del desenlace.
+- Límite conocido: la ficha normal deja consultar fechas posteriores y eso no se apunta. La pantalla lo dice.
+
+### ADR-047 · Cronología por disponibilidad
+- Eventos, cifras y documentos se ordenan por el momento en que se podían leer, no por el periodo al que se refieren. Las correcciones aparecen como noticia aparte.
+- Los documentos de la SEC solo se unen a una empresa por su número de registro, nunca por parecido del nombre.
+
+### ADR-048 · Bloqueo a mano
+- La administración puede bloquear un conjunto que las reglas aprueban, con un motivo público. Lo que bloquean las reglas no se puede abrir a mano.
+- El bloqueo cierra también lo guardado con esos datos; las notas siguen siendo legibles porque son de su autor.
+- Quitar un bloqueo conserva quién lo puso, quién lo quitó y cuándo.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

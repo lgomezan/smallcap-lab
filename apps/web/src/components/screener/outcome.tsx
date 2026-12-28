@@ -46,7 +46,7 @@ export function Outcome({
   /** Address of another part of this same answer. */
   href: (view: View) => string;
   /** Date and data for the links to each company. */
-  place: { datos: string; fecha: string };
+  place: { datos: string; fecha: string; busqueda?: string };
 }) {
   const { counts, criteria, definition, total, rows } = result;
   const matched = counts.matched ?? 0;
@@ -202,7 +202,7 @@ function Rows({
 }: {
   result: ScreenerResult;
   excluded: boolean;
-  place: { datos: string; fecha: string };
+  place: { datos: string; fecha: string; busqueda?: string };
 }) {
   // About those left out, only what decided it was recorded.
   const fields = excluded ? definition.criteria.map((c) => c.field) : columns(definition);

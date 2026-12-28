@@ -8,6 +8,7 @@ import type {
   Level,
   MarketAction,
   Metric,
+  PriceBasis,
   Role,
 } from "./api/types";
 
@@ -172,3 +173,48 @@ export function describeAction(action: MarketAction): string {
       return "Vuelta a la cotización";
   }
 }
+
+export const PRICE_BASIS: Record<
+  PriceBasis,
+  { label: string; param: string | undefined; text: string }
+> = {
+  raw: {
+    label: "Sin ajustar",
+    param: undefined,
+    text: "Precios sin ajustar: los que se pagaron ese día. Un split se ve como un salto.",
+  },
+  split_adjusted: {
+    label: "Ajustado por splits",
+    param: "ajustado",
+    text: "Precios y volumen ajustados por los splits en vigor en la fecha elegida, para poder compararlos. Los dividendos no se descuentan.",
+  },
+};
+
+export const VERDICTS = {
+  passed: "Apto, sin avisos",
+  warnings: "Apto, con avisos",
+  blocked: "Bloqueado",
+} as const;
+
+export const SEVERITIES = { critical: "Crítico", warning: "Aviso", info: "Información" } as const;
+
+/** What each quality rule looks for. */
+export const RULES: Record<string, string> = {
+  ohlc_inconsistent: "Máximo o mínimo incoherentes con la apertura y el cierre",
+  price_not_positive: "Precio nulo o negativo",
+  volume_negative: "Volumen negativo",
+  duplicate_bar: "Precio repetido para la misma sesión",
+  unknown_source: "Registro de una fuente desconocida",
+  unknown_instrument: "Precio de un instrumento desconocido",
+  bar_without_session: "Precio en un día sin sesión",
+  bar_outside_listing: "Precio de una empresa que no cotizaba",
+  symbol_overlap: "Un ticker con dos empresas a la vez",
+  available_before_published: "Disponible antes de publicarse",
+  split_not_in_prices: "Split que no se refleja en los precios",
+  extreme_move: "Salto extremo sin split que lo explique",
+  unexplained_absence: "Sesiones sin precio y sin explicación",
+  publication_time_unknown: "Sin fecha de publicación",
+  universe_incomplete: "Pueden faltar empresas que dejaron de cotizar",
+  source_gap: "Sesiones que la fuente no tiene",
+  zero_volume: "Sesiones sin negociación",
+};

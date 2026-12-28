@@ -25,6 +25,8 @@ test("solo se ejecutan los scripts de la propia web", async ({ page }) => {
     "/mentor",
     "/market",
     "/market/screener",
+    "/market/cases",
+    "/market/quality",
   ]) {
     await page.goto(path);
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
@@ -101,6 +103,8 @@ test("todo cabe en una pantalla de 320 px", async ({ page, isMobile }) => {
     "/mentor?about=float",
     "/market?fecha=2022-03-15",
     "/market/screener?fecha=2022-03-15&cap_min=50&rvol_min=1&ver=excluidas",
+    "/market/cases",
+    "/market/quality",
     "/market/symbol/d9a6576b-9f07-5378-8fdb-357869e711ad?fecha=2022-05-02",
     "/settings/profile",
     "/admin/users",

@@ -43,6 +43,7 @@ export default async function RunPage({
   const newest = datasets.findLast(
     (d) => d.source_id === source?.source_id && d.verdict !== "blocked",
   );
+  const current = !newest || newest.snapshot_id === dataset.snapshot_id;
   const place = { datos: source?.source_id ?? "", fecha: marketDay(run.as_of) };
   const href = ({ excluded, page }: View) =>
     marketHref(`/market/screener/runs/${id}`, {
@@ -81,7 +82,7 @@ export default async function RunPage({
         <DatasetWarning
           dataset={{ synthetic: dataset.synthetic, universe_complete: run.universe_complete }}
         />
-        {newest && newest.snapshot_id !== dataset.snapshot_id && (
+        {newest && !current && (
           <Notice>
             Hay una versión más nueva de estos datos. Esta lista sigue como la guardaste, pero las
             fichas y una búsqueda nueva usarán la versión {newest.version}.
@@ -109,7 +110,12 @@ export default async function RunPage({
           </div>
         </Card>
       </div>
-      <Outcome result={run} view={view} href={href} place={place} />
+      <Outcome
+        result={run}
+        view={view}
+        href={href}
+        place={current ? { ...place, busqueda: id } : place}
+      />
     </>
   );
 }

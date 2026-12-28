@@ -2,6 +2,26 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## E2.5 — 2026-12-28
+
+Mismo entorno cloud. **Todos los datos son sintéticos.**
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| `./scripts/check.sh` | PASS | 12 de 12. En la primera pasada falló un test antiguo que esperaba una lista de eventos vacía; la lista incluye ahora las cifras publicadas y se actualizó |
+| · API con PostgreSQL real (pytest) | PASS | 253 tests, 19 más que en E2.4 |
+| · Web (vitest) | PASS | 60 tests |
+| · Navegador (Playwright), escritorio y móvil | PASS | 116 casos definidos; los que solo aplican a un tamaño se omiten en el otro |
+| Nada futuro llega al navegador | PASS | Se revisa todo lo recibido por la página del caso, no solo lo visible |
+| Fallos introducidos a propósito, en una copia | PASS | 5 de 5 detectados: casos ajenos, cifras futuras, doble avance, una sesión de más y datos bloqueados |
+| Regresión de E2 (QA-02, 03, 08, 09, 10, 13 y 14) | PASS | Incluida en la batería anterior |
+| Migración `0008` revertida y reaplicada con datos | PASS | En una copia: cuentas, contenido, conjuntos y búsquedas se conservan. Revertirla borra casos, notas y bloqueos |
+| Revisión visual | PASS | Caso en escritorio y calidad en móvil, con tema oscuro. El tema claro solo se comprobó con las pruebas de contraste |
+| Bloquear desde la pantalla | PASS parcial | La API, con base de datos real; el formulario, con respuestas simuladas |
+| `npm audit` | PASS | 0 vulnerabilidades conocidas. No revisa las dependencias de Python |
+| Datos de mercado reales y documentos reales de la SEC | NOT RUN | Ni proveedor ni contacto para la SEC |
+| CI (Linux, Windows, Codespaces) | NOT RUN | Se ejecuta al abrir la Pull Request |
+
 ## E2.4 — 2026-12-28
 
 Mismo entorno cloud. **Todos los datos son sintéticos.**

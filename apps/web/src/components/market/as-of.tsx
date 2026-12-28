@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import { buttonClass, Notice, Tag } from "@/components/ui";
 import type { MarketContext } from "@/lib/api/market";
 import type { Dataset } from "@/lib/api/types";
-import { formatDate, formatNewYork } from "@/lib/labels";
+import { formatDate, formatNewYork, VERDICTS } from "@/lib/labels";
 import { marketHref, type Query } from "@/lib/market";
 
 /** What the data are and what they leave out. Above any figure, never folded. */
@@ -204,10 +204,7 @@ export function SourceCard({ dataset, basis }: Pick<MarketContext, "dataset"> & 
     ["Tratamiento", basis],
     ["Derechos", dataset.rights],
     ["Incorporado", formatDate(dataset.ingested_at)],
-    [
-      "Calidad",
-      dataset.verdict === "passed" ? "Apto, sin avisos" : "Apto, con avisos en algunos registros",
-    ],
+    ["Calidad", VERDICTS[dataset.verdict]],
     [
       "Huella",
       <span key="hash" className="font-mono break-all">
