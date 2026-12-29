@@ -15,6 +15,7 @@ from app.modules.backtest.router import router as backtest_router
 from app.modules.backtest.worker import Worker
 from app.modules.content.router import admin_router as content_admin_router
 from app.modules.content.router import router as content_router
+from app.modules.identity.cleaner import Cleaner
 from app.modules.identity.router import router as identity_router
 from app.modules.ingest.router import admin_router as ingest_admin_router
 from app.modules.ingest.router import router as ingest_router
@@ -35,15 +36,16 @@ def _operation_id(route: APIRoute) -> str:
 
 
 @asynccontextmanager
-async def _with_worker(_: FastAPI) -> AsyncIterator[None]:
+async def _in_the_background(_: FastAPI) -> AsyncIterator[None]:
     settings = get_settings()
-    if not settings.backtest_worker:
-        yield
-        return
-    worker = Worker(get_engine(), BarStore(settings.data_dir))
-    worker.start()
+    tasks: list[Worker | Cleaner] = [Cleaner(get_engine(), settings)]
+    if settings.backtest_worker:
+        tasks.append(Worker(get_engine(), BarStore(settings.data_dir)))
+    for task in tasks:
+        task.start()
     yield
-    worker.stop()
+    for task in tasks:
+        task.stop()
 
 
 def create_app() -> FastAPI:
@@ -57,7 +59,7 @@ def create_app() -> FastAPI:
         docs_url="/docs" if public_docs else None,
         redoc_url=None,
         generate_unique_id_function=_operation_id,
-        lifespan=_with_worker,
+        lifespan=_in_the_background,
     )
     install_error_handlers(app)
     app.add_middleware(

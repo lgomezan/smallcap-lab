@@ -7,9 +7,11 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
+from app.core import security
 from app.core.config import Settings
 from app.core.security import sha256_hex
-from app.modules.identity.models import User, UserSession, UserStatus
+from app.modules.identity import service
+from app.modules.identity.models import AuthAttempt, User, UserSession, UserStatus
 from tests.conftest import PASSWORD
 
 LOGIN = "/api/v1/auth/login"
@@ -154,6 +156,44 @@ def test_parallel_attempts_cannot_exceed_the_limit(
         statuses = list(pool.map(attempt, range(8)))
     assert statuses.count(401) <= 3
     assert set(statuses) <= {401, 429}
+
+
+def test_many_sign_ins_at_once_wait_for_their_turn(
+    client: TestClient, make_user: MakeUser, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Each one needs 64 MB: thirty together stopped a server of 512 MB."""
+    make_user("ana@example.com")
+    body = {"email": "ana@example.com", "password": PASSWORD}
+    monkeypatch.setattr(security, "MAX_WAIT_SECONDS", 0.01)
+    with security._turn(), security._turn():
+        busy = client.post(LOGIN, json=body)
+        assert (busy.status_code, code(busy)) == (503, "BUSY")
+        assert busy.headers["retry-after"]
+    assert client.post(LOGIN, json=body).status_code == 200
+
+
+def test_what_has_expired_is_deleted_without_waiting_for_anybody(
+    make_user: MakeUser, login_as: LoginAs, db: Session, override_settings: Override
+) -> None:
+    settings = override_settings()
+    now = datetime.now(UTC)
+    make_user("ana@example.com")
+    ana = login_as("ana@example.com")
+    for field in ("expires_at", "last_seen_at"):
+        old = login_as("ana@example.com")
+        db.execute(
+            update(UserSession)
+            .where(UserSession.token_hash == sha256_hex(old.cookies["scl_session"]))
+            .values({field: now - timedelta(days=4)})
+        )
+    db.query(AuthAttempt).delete()
+    db.add(AuthAttempt(key_hash="a" * 64, created_at=now - timedelta(minutes=16)))
+    db.add(AuthAttempt(key_hash="b" * 64, created_at=now))
+    db.commit()
+    service.forget_expired(db, settings)
+    assert db.scalars(select(AuthAttempt.key_hash)).all() == ["b" * 64]
+    assert len(db.scalars(select(UserSession)).all()) == 1
+    assert ana.get("/api/v1/me").status_code == 200
 
 
 def test_registration_is_off_by_default(client: TestClient, db: Session) -> None:

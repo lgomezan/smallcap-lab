@@ -7,8 +7,8 @@
 | Correo, rol y contraseña cifrada de forma irreversible (Argon2id) | Entrar | Hasta borrar la cuenta |
 | Respuestas iniciales, lecciones y tests | Tu progreso | Hasta borrar la cuenta |
 | Preguntas al mentor y fragmentos citados | Tu historial | Hasta que las borres tú o la cuenta |
-| Sesiones: navegador y última actividad | Ver y cerrar dispositivos | Dejan de valer a los 14 días, o tras 72 horas sin uso. Se eliminan al volver a entrar |
-| Intentos de acceso, sin correo ni dirección legibles | Frenar ataques | 15 minutos; se eliminan con el siguiente intento |
+| Sesiones: navegador y última actividad | Ver y cerrar dispositivos | Dejan de valer a los 14 días, o tras 72 horas sin uso. Se eliminan en la hora siguiente, si el programa está en marcha |
+| Intentos de acceso, sin correo ni dirección legibles | Frenar ataques | 15 minutos; se eliminan en la hora siguiente, si el programa está en marcha |
 | Búsquedas guardadas; casos y todas las versiones de sus notas | Tu investigación | Hasta que los borres tú o la cuenta |
 | Estrategias y todas sus versiones | Tu investigación | Hasta que las borres tú o la cuenta |
 | Backtests y sus resultados | Tu investigación | Hasta que los borres tú, su estrategia o la cuenta |
@@ -17,11 +17,13 @@
 | De qué cuenta es cada licencia de datos | Que solo su titular vea esos datos | Hasta que se retire al titular o se borre la cuenta |
 | Quién bloqueó o desbloqueó un conjunto de datos | Trazabilidad | Se conserva; al borrar la cuenta deja de estar unido a la persona |
 | Uso del mentor: fecha, coste y modelo, sin la pregunta | Límite de gasto | Se conserva; al borrar la cuenta deja de estar unido a la persona |
-| Registro técnico: ruta, resultado, duración e identificador interno | Diagnóstico y rastro de cambios de administración | Donde se ejecute la aplicación; no hay borrado automático |
+| Registro técnico: ruta, resultado, duración e identificador interno | Diagnóstico y rastro de cambios de administración | En local solo sale por pantalla, no se guarda en ningún archivo. Publicada, lo borra cada servicio (abajo) |
 
-El registro técnico no contiene correos, contraseñas, cookies ni preguntas. Tras borrar una cuenta puede conservar su identificador interno, que ya no lleva a ninguna persona.
+Con los planes gratuitos, el registro técnico se borra solo: [Render](https://render.com/docs/logging), a los 7 días; [Vercel](https://vercel.com/docs/logs/runtime), a la hora; y [Supabase](https://supabase.com/pricing), al día. Consultado el 2026-12-29 con un buscador. Esos servicios pueden anotar por su cuenta la dirección de quien visita la web.
 
-Cada persona puede **descargar sus datos, cambiar su contraseña y borrar su cuenta** desde *Ajustes*. La única cuenta de administración no se puede borrar hasta que exista otra. Lo que alguien publicó como editor se conserva sin su nombre.
+El registro técnico del programa no contiene correos, contraseñas, cookies ni preguntas. Tras borrar una cuenta puede conservar su identificador interno, que ya no lleva a ninguna persona.
+
+Desde *Casos*, cada persona descarga sus notas en un archivo de texto. Además, puede **descargar todos sus datos, cambiar su contraseña y borrar su cuenta** desde *Ajustes*. La única cuenta de administración no se puede borrar hasta que exista otra. Lo que alguien publicó como editor se conserva sin su nombre.
 
 Las notas, las búsquedas, las estrategias y el diario no llegan nunca al mentor, y la administración no tiene ninguna pantalla para leerlas.
 
@@ -70,7 +72,7 @@ Con la guía [PUBLICAR.md](PUBLICAR.md), lo marcado ya lo exige o lo hace el pro
 - [ ] PostgreSQL no es accesible desde fuera. En Supabase sí lo es, con contraseña y cifrado: aceptado para el piloto.
 - [ ] Contraseñas y claves nuevas en el gestor de secretos del proveedor.
 - [ ] Copias automáticas con caducidad. Hay una copia manual, con la restauración ensayada.
-- [ ] Caducidad para el registro técnico.
+- [x] Caducidad para el registro técnico: la de cada servicio.
 - [ ] Servicio de correo para recuperar contraseñas.
 - [ ] Revisión legal del aviso de privacidad y revisión humana del contenido.
-- [ ] Revisión de seguridad por una persona ajena al desarrollo.
+- [ ] Revisión de seguridad por una persona ajena al desarrollo. Hay un repaso propio: [REVISION_SEGURIDAD.md](REVISION_SEGURIDAD.md).

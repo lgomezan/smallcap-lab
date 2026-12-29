@@ -198,8 +198,12 @@ def delete(db: Session, user_id: uuid.UUID, key: uuid.UUID) -> None:
     db.commit()
 
 
-def export(db: Session, user_id: uuid.UUID) -> list[CaseRecord]:
+def export(db: Session, user_id: uuid.UUID, key: uuid.UUID | None = None) -> list[CaseRecord]:
+    """All the cases, or one."""
+    if key is not None:
+        _mine(db, user_id, key)
     return [
         CaseRecord(**case.model_dump(), notes=[_note(row) for row in _notes(db, case.id)])
         for case in my_cases(db, user_id)
+        if key in (None, case.id)
     ]

@@ -8,6 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel
 from sqlalchemy.exc import DataError, OperationalError
+from sqlalchemy.exc import TimeoutError as NoFreeConnection
 from starlette.exceptions import HTTPException as StarletteHTTPException
 
 logger = logging.getLogger("scl.error")
@@ -115,8 +116,9 @@ def install_error_handlers(app: FastAPI) -> None:
         # Valid JSON that PostgreSQL cannot store, such as a null character or a huge number.
         return error_response(_rid(request), 422, "VALIDATION_ERROR", "Revisa los datos enviados.")
 
+    @app.exception_handler(NoFreeConnection)
     @app.exception_handler(OperationalError)
-    async def _db_unavailable(request: Request, exc: OperationalError) -> JSONResponse:
+    async def _db_unavailable(request: Request, exc: Exception) -> JSONResponse:
         logger.error("database_unavailable", extra={"request_id": _rid(request)})
         return error_response(
             _rid(request),
