@@ -3,7 +3,7 @@ import uuid
 from collections.abc import Sequence
 from datetime import UTC, datetime, timedelta
 
-from sqlalchemy import ColumnElement, delete, func, select
+from sqlalchemy import ColumnElement, and_, delete, func, not_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -211,6 +211,15 @@ def resolve_session(db: Session, settings: Settings, token: str) -> tuple[User, 
         session.last_seen_at = now
         db.commit()
     return user, session
+
+
+def forget_expired(db: Session, settings: Settings) -> None:
+    """What was kept only for a while goes on time, even if nobody signs in again."""
+    now = utcnow()
+    window = timedelta(minutes=settings.auth_window_minutes)
+    db.execute(delete(AuthAttempt).where(AuthAttempt.created_at <= now - window))
+    db.execute(delete(UserSession).where(not_(and_(*_live(settings, now)))))
+    db.commit()
 
 
 def close_session_by_token(db: Session, token: str) -> None:

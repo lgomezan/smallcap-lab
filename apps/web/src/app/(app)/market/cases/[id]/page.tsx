@@ -86,6 +86,15 @@ export default async function CasePage({ params, searchParams }: PageProps<"/mar
           </p>
           <Notebook id={id} note={one.note ?? null} />
           <History notes={notes} />
+          {notes.length > 0 && (
+            <a
+              href={`/api/v1/research/cases/${id}/notes.md`}
+              download
+              className={`${buttonClass("secondary")} mt-6`}
+            >
+              Descargar estas notas
+            </a>
+          )}
         </Card>
         <Card>
           <h2 className="text-lg">Convertirlo en reglas</h2>

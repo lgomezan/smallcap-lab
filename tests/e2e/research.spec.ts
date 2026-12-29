@@ -1,3 +1,4 @@
+import { readFile } from "node:fs/promises";
 import { expect, test, type Page } from "@playwright/test";
 import { newAccount, register } from "./helpers";
 
@@ -47,11 +48,19 @@ test("de la búsqueda a la hipótesis, y de ahí al desenlace sesión a sesión"
   await expect(page.getByText(/Versión 2, viendo hasta el 10 de marzo de 2022/)).toBeVisible();
   await first.click();
   await expect(page.getByText("Que caiga el volumen").last()).toBeVisible();
+  const downloading = page.waitForEvent("download");
+  await page.getByRole("link", { name: "Descargar estas notas" }).click();
+  const download = await downloading;
+  expect(download.suggestedFilename()).toMatch(/^notas-SINTETICO-DEMO-.*\.md$/);
+  const written = await readFile(await download.path(), "utf8");
+  expect(written).toContain("Compañía 04 en marzo");
+  expect(written).toContain("> Que caiga el volumen");
 
   await page.reload();
   await expect(asOf, "no se vuelve atrás").toContainText("10 mar 2022");
   await page.getByRole("link", { name: "Casos" }).first().click();
   await expect(page.getByText(/2 versiones de las notas/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Descargar todas las notas" })).toBeVisible();
   await page.getByRole("link", { name: /Compañía 04 en marzo/ }).click();
   await page.getByRole("button", { name: "Borrar caso" }).click();
   await page.getByRole("button", { name: "Borrar el caso y sus notas" }).click();

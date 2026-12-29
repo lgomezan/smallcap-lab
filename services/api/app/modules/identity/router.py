@@ -50,7 +50,7 @@ def _client_ip(request: Request) -> str:
     "/auth/register",
     status_code=201,
     tags=["auth"],
-    responses=error_responses(403, 409, 422, 429),
+    responses=error_responses(403, 409, 422, 429, 503),
 )
 def register(
     body: RegisterRequest, request: Request, response: Response, db: Db, settings: AppSettings
@@ -64,7 +64,7 @@ def register(
     return _start_session(request, response, db, settings, user)
 
 
-@router.post("/auth/login", tags=["auth"], responses=error_responses(401, 403, 422, 429))
+@router.post("/auth/login", tags=["auth"], responses=error_responses(401, 403, 422, 429, 503))
 def login(
     body: LoginRequest, request: Request, response: Response, db: Db, settings: AppSettings
 ) -> UserOut:
@@ -96,7 +96,7 @@ def me(identity: CurrentIdentity) -> UserOut:
     return UserOut.model_validate(identity.user)
 
 
-@router.put("/me/password", tags=["me"], responses=error_responses(401, 403, 422, 429))
+@router.put("/me/password", tags=["me"], responses=error_responses(401, 403, 422, 429, 503))
 def change_password(
     body: PasswordChange,
     identity: CurrentIdentity,
@@ -118,7 +118,10 @@ def change_password(
 
 
 @router.post(
-    "/me/deletion", status_code=204, tags=["me"], responses=error_responses(401, 403, 409, 422, 429)
+    "/me/deletion",
+    status_code=204,
+    tags=["me"],
+    responses=error_responses(401, 403, 409, 422, 429, 503),
 )
 def delete_my_account(
     body: AccountDeletion,

@@ -223,6 +223,28 @@ def test_a_case_is_only_for_its_owner(ana: Researcher, berta: Researcher) -> Non
     assert ana.browser.get(path).json()["note"]["hypothesis"] == "Zanahoria confidencial"
 
 
+def test_the_notes_can_be_downloaded_as_text(ana: Researcher, berta: Researcher) -> None:
+    case = ana.case(4, "2022-03-08", title="Idea\nde Ana")
+    empty = ana.browser.get(f"{CASES}/{case['id']}/notes.md")
+    assert "Sin notas." in empty.text
+    ana.write(case, 0, "Sube\n# No soy un título", against=["Que no", "Que baje"])
+    ana.write(case, 1, "Segunda")
+    ana.case(5, "2022-03-08", title="Otra")
+    one = ana.browser.get(f"{CASES}/{case['id']}/notes.md")
+    assert one.headers["content-type"] == "text/markdown; charset=utf-8"
+    assert "attachment" in one.headers["content-disposition"]
+    assert "SINTETICO-DEMO" in one.headers["content-disposition"]
+    assert "## SINTÉTICO/DEMO · DM04 · Idea de Ana\n" in one.text
+    assert "> Sube\n> # No soy un título\n\n**Escenario contrario 1**\n\n> Que no" in one.text
+    assert one.text.index("Versión 1, viendo") < one.text.index("Versión 2, viendo")
+    assert "Otra" not in one.text
+    every = ana.browser.get("/api/v1/research/notes.md").text
+    assert "Idea de Ana" in every
+    assert "· Otra" in every
+    assert berta.browser.get(f"{CASES}/{case['id']}/notes.md").status_code == 404
+    assert "Idea de Ana" not in berta.browser.get("/api/v1/research/notes.md").text
+
+
 def test_a_person_takes_or_deletes_what_they_wrote(ana: Researcher, db: Session) -> None:
     kept = ana.case(4, "2022-03-08")
     ana.write(kept, 0)

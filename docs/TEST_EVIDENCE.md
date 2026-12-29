@@ -2,6 +2,17 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## Repaso de seguridad, limpieza y notas (ADR-071) — 2026-12-29
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| 60 entradas a la vez con 512 MB, versión anterior | **FAIL** | El servidor se cayó en 1 s, sin memoria |
+| Lo mismo, versión corregida | PASS | 60 respuestas en 23 s, 188 MB y en pie. Ensayo con medio procesador; el plan gratuito tiene 0,1 y tardará más |
+| Paquetes con fallos conocidos (`npm audit`, `pip-audit`) | PASS | Ninguno |
+| Claves en el historial de Git | PASS | Ninguna |
+| `./scripts/check.sh` | PASS | 12 de 12; 393 tests de API, con las descargas y la limpieza |
+| CI (Linux, Windows, Codespaces, imagen) | Pendiente | Se ejecuta en la Pull Request |
+
 ## Preparación para publicar — 2026-12-28
 
 Ensayo en el entorno de trabajo: imagen real de la API con 0,1 de procesador y 512 MB, como el plan gratuito de Render; PostgreSQL 17 con cifrado y los roles de Supabase; web compilada y HTTPS.
@@ -18,7 +29,7 @@ Ensayo en el entorno de trabajo: imagen real de la API con 0,1 de procesador y 5
 | Copia y restauración | PASS | Mismas filas y mismo resultado del backtest; se niega a escribir sobre datos |
 | `./scripts/check.sh` | PASS | 12 de 12; 390 tests de API, 82 de web y las pruebas de navegador, que ahora pasan por la clave compartida |
 | Vercel, Supabase y Render reales | **NOT RUN** | No hay cuentas creadas para este proyecto |
-| CI (Linux, Windows, Codespaces, imagen) | Pendiente | Se ejecuta en la Pull Request |
+| CI (Linux, Windows, Codespaces, imagen) | PASS | Pull Request 16 |
 
 ## Primera descarga real de la SEC — 2026-12-28
 

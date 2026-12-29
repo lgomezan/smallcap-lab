@@ -355,6 +355,12 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - No se intenta mantener despierta la API con visitas artificiales: la web espera y lo explica.
 - Las cuentas y las copias se hacen desde un Codespace o un ordenador (`user publicada …`). Restaurar solo funciona en una base de datos vacía.
 
+### ADR-071 · Contraseñas por turnos, limpieza cada hora y notas en texto
+- Comprobar una contraseña usa 64 MB a propósito. Como mucho se hacen dos a la vez; quien espera más de 5 segundos recibe `503 BUSY`. No se reduce la dureza de Argon2id para ganar memoria.
+- Un hilo de la API borra al arrancar y cada hora las sesiones y los intentos caducados.
+- El registro técnico no se guarda en ningún archivo propio, así que su caducidad es la del servicio donde se publique.
+- Las notas se descargan en Markdown, de un caso o de todos, con todas sus versiones y la etiqueta SINTÉTICO/DEMO. No llevan precios. Lo que escribió la persona va como cita, para que no se confunda con los títulos del archivo.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |
