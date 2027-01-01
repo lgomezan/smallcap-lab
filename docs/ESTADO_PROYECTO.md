@@ -355,4 +355,4 @@ Opciones:
 | 2026-12-29 | Repaso de seguridad, borrado de lo caducado y descarga de notas (ADR-071) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Crear las cuentas |
 | 2026-12-30 | Publicación gratuita para el piloto | PUBLICADA; cuenta del propietario creada | `docs/TEST_EVIDENCE.md` | Probarla; primera copia; cuentas de amigos |
 | 2027-01-01 | Doce términos más y reinicio del aprendizaje (ADR-072) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Revisión experta de los textos |
-| 2027-01-01 | Lecciones contrastadas con las páginas que citan (ADR-073) | COMPLETA en la rama, sin publicar | `docs/TEST_EVIDENCE.md` | Visto bueno del propietario; revisión experta |
+| 2027-01-01 | Lecciones contrastadas con las páginas que citan (ADR-073) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Revisión experta |
