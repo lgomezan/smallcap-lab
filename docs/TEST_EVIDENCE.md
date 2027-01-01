@@ -2,6 +2,20 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## Web publicada — 2026-12-30
+
+Contra los servicios reales, desde fuera. Salvo las dos últimas filas, comprobado desde el entorno de trabajo.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| La web habla con la API y la base de datos | PASS | 0,5 s con la API despierta |
+| Sin sesión no se ve nada | PASS | 401 |
+| Registro cerrado | PASS | 403 |
+| Petición desde otro origen | PASS | Rechazada |
+| Entrar con una cuenta que no existe | PASS | 401 en 1,8 s |
+| Crear la cuenta de administración y entrar | PASS | Lo confirma el propietario |
+| Backtest, despertar y copia en los servicios reales | **NOT RUN** | Solo ensayado en el entorno de trabajo |
+
 ## Repaso de seguridad, limpieza y notas (ADR-071) — 2026-12-29
 
 | Comprobación | Resultado | Detalle |
@@ -11,7 +25,7 @@ PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado;
 | Paquetes con fallos conocidos (`npm audit`, `pip-audit`) | PASS | Ninguno |
 | Claves en el historial de Git | PASS | Ninguna |
 | `./scripts/check.sh` | PASS | 12 de 12; 393 tests de API, con las descargas y la limpieza |
-| CI (Linux, Windows, Codespaces, imagen) | Pendiente | Se ejecuta en la Pull Request |
+| CI (Linux, Windows, Codespaces, imagen) | PASS | Pull Request 17 |
 
 ## Preparación para publicar — 2026-12-28
 
@@ -28,7 +42,7 @@ Ensayo en el entorno de trabajo: imagen real de la API con 0,1 de procesador y 5
 | Roles públicos de Supabase | PASS | 0 de 36 tablas visibles |
 | Copia y restauración | PASS | Mismas filas y mismo resultado del backtest; se niega a escribir sobre datos |
 | `./scripts/check.sh` | PASS | 12 de 12; 390 tests de API, 82 de web y las pruebas de navegador, que ahora pasan por la clave compartida |
-| Vercel, Supabase y Render reales | **NOT RUN** | No hay cuentas creadas para este proyecto |
+| Vercel, Supabase y Render reales | Después | Ver «Web publicada» |
 | CI (Linux, Windows, Codespaces, imagen) | PASS | Pull Request 16 |
 
 ## Primera descarga real de la SEC — 2026-12-28
