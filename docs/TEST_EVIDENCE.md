@@ -16,7 +16,7 @@ Las mismas comprobaciones que `tasks.py check`, repartidas en grupos para tardar
 | El mentor encuentra «8-K», «10K», VWAP y short squeeze | PASS | Antes «8-K» no daba resultado |
 | El mentor no responde a si un precio subirá o bajará | PASS | Con las fichas nuevas había empezado a hacerlo |
 | Fuentes de los términos nuevos | PASS | 11 páginas leídas el 2027-01-01 |
-| CI (Linux, Windows, Codespaces, imagen) | Pendiente | Se ejecuta en la Pull Request |
+| CI (Linux, Windows, Codespaces, imagen) | PASS | Pull Request 18 |
 
 ## Web publicada — 2026-12-30
 

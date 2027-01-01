@@ -353,4 +353,4 @@ Opciones:
 | 2026-12-28 | Preparación para publicar gratis (ADR-070) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Crear las cuentas |
 | 2026-12-29 | Repaso de seguridad, borrado de lo caducado y descarga de notas (ADR-071) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Crear las cuentas |
 | 2026-12-30 | Publicación gratuita para el piloto | PUBLICADA; cuenta del propietario creada | `docs/TEST_EVIDENCE.md` | Probarla; primera copia; cuentas de amigos |
-| 2027-01-01 | Doce términos más y reinicio del aprendizaje (ADR-072) | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Pull Request |
+| 2027-01-01 | Doce términos más y reinicio del aprendizaje (ADR-072) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Revisión experta de los textos |
