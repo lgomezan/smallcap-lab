@@ -14,7 +14,7 @@ Siguiente entrega: **ninguna autorizada**. E4 (operativa simulada) necesita una 
 - [x] Academy A01–A04: 12 lecciones con objetivos, explicación, ejemplo, error frecuente, ejercicio con solución, resumen y fuentes. A05–A12 aparecen como previstos, sin enlace.
 - [x] Seis figuras interactivas: libro de órdenes, dilución, velas, splits, pérdidas y tamaño de posición. Todas con datos inventados y etiqueta `SINTÉTICO/DEMO`.
 - [x] Recursos y referentes: 4 herramientas y 3 personas comparables, con límites, afirmaciones sin verificar, fecha de revisión y lecciones relacionadas; 44 fuentes con enlace.
-- [x] Glosario con 46 términos: definición, detalle, ejemplo, riesgo, fuentes, lecciones y términos relacionados. Busca sin acentos y por el nombre inglés.
+- [x] Glosario con 58 términos: definición, detalle, ejemplo, riesgo, fuentes, lecciones y términos relacionados. Busca sin acentos y por el nombre inglés.
 - [x] Cuatro tests de seis preguntas, corregidos en el servidor, con explicación, repetición e historial.
 - [x] Progreso por persona: estado de cada lección, porcentaje, siguiente paso y qué repasar.
 - [x] Edición para administración (también de términos y tests): borradores, vista previa, publicación, retirada, historial y registro de fuentes.
@@ -314,17 +314,17 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 
 ## Cómo ver la aplicación en un navegador
 
-No hay ninguna dirección pública. Opciones:
+Opciones:
 
 1. **GitHub Codespaces (preparado):** pasos en `README.md`. Dirección privada, con cuota gratuita limitada. Falta que el propietario lo abra por primera vez.
-2. **Publicada gratis en tres servicios (preparado, sin publicar):** pasos en `docs/PUBLICAR.md`. Falta que el propietario cree las cuentas.
+2. **Publicada desde el 2026-12-30** en Vercel, Supabase y Render, con planes gratuitos y registro cerrado. Pasos y copias en `docs/PUBLICAR.md`.
 3. **En un ordenador propio**, con el README.
 
 ## Decisiones que necesita el propietario
 
 1. Validar E3 con `docs/DEMO_E3.md` y decidir qué sigue: datos reales antes que E4 es lo recomendado, porque nada de lo hecho dice todavía algo del mercado. Decidir si se contrata un proveedor de precios y para quién (`docs/PROVEEDORES_DE_DATOS.md`). Decidir si se aprueba un presupuesto para probar el mentor con una IA real.
 2. Quién revisará el contenido educativo antes de enseñarlo a otras personas.
-3. Dónde y cuándo publicar un entorno de pruebas.
+3. Cuándo dar acceso a las tres personas invitadas.
 4. Servicio de correo para recuperar contraseñas (puede esperar a que haya más usuarios).
 
 ## Historial
@@ -351,4 +351,6 @@ No hay ninguna dirección pública. Opciones:
 | 2026-12-28 | Datos con licencia personal (ADR-068) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Respuesta de Sharadar |
 | 2026-12-28 | Primera descarga real de la SEC y página de documentos (ADR-069) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decisión del propietario |
 | 2026-12-28 | Preparación para publicar gratis (ADR-070) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Crear las cuentas |
-| 2026-12-29 | Repaso de seguridad, borrado de lo caducado y descarga de notas (ADR-071) | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Crear las cuentas |
+| 2026-12-29 | Repaso de seguridad, borrado de lo caducado y descarga de notas (ADR-071) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Crear las cuentas |
+| 2026-12-30 | Publicación gratuita para el piloto | PUBLICADA; cuenta del propietario creada | `docs/TEST_EVIDENCE.md` | Probarla; primera copia; cuentas de amigos |
+| 2027-01-01 | Doce términos más y reinicio del aprendizaje (ADR-072) | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Pull Request |

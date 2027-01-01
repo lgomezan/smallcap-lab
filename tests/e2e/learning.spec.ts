@@ -113,10 +113,32 @@ test("una lección abierta queda en curso y la marca se puede quitar", async ({ 
   await expect(page.getByRole("button", { name: "Marcar como completada" })).toBeVisible();
 });
 
+test("reiniciar el aprendizaje pide confirmación y lo deja a cero", async ({ page }) => {
+  await start(page, "ana");
+  await page.goto("/academy/lesson/capitalizacion");
+  await completeLesson(page);
+  await page.goto("/academy/checkpoint/A02");
+  await answerQuiz(page, 0);
+
+  await page.goto("/settings/profile");
+  await page.getByRole("button", { name: "Reiniciar mi aprendizaje" }).click();
+  await page.getByRole("button", { name: "No borrar" }).click();
+  await page.goto("/app");
+  await expect(progress(page)).toHaveText("1 de 12 lecciones completadas");
+
+  await page.goto("/settings/profile");
+  await page.getByRole("button", { name: "Reiniciar mi aprendizaje" }).click();
+  await page.getByRole("button", { name: "Borrar mi avance y empezar de cero" }).click();
+  await expect(page).toHaveURL(/\/app$/);
+  await expect(progress(page)).toHaveText("0 de 12 lecciones completadas");
+  await expect(page.getByText("Últimos tests")).toHaveCount(0);
+  await expect(page.getByText("Tu punto de partida")).toBeVisible();
+});
+
 test("glosario: buscar sin acentos, ver el término y volver a la lección", async ({ page }) => {
   await start(page, "ana");
   await page.getByRole("link", { name: "Glosario", exact: true }).first().click();
-  await expect(page.getByText(/^4\d términos/)).toBeVisible();
+  await expect(page.getByText(/^5\d términos/)).toBeVisible();
   await page.getByRole("searchbox", { name: "Buscar un término" }).fill("dilucion");
   await page.getByRole("button", { name: "Buscar" }).click();
   await expect(page).toHaveURL(/q=dilucion/);

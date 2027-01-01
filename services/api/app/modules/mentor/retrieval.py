@@ -46,6 +46,11 @@ _STOPWORDS = frozenset(
     sirven sucede termino tipo tipos ven ver vs""".split()  # noqa: SIM905 - a list of 200 quoted words is harder to read
 )
 
+# Nothing published can say what a price will do, even if it shares words with the question.
+_FORECAST = re.compile(
+    r"\b(?:(?:va|van|vaya|vayan) a (?:subir|bajar|caer|dispararse)|(?:subira|bajara|caera)n?)\b"
+)
+
 
 @dataclass(frozen=True)
 class Passage:
@@ -69,7 +74,9 @@ def _stem(word: str) -> str:
 
 
 def words(text: str) -> list[str]:
-    found = re.findall(r"[a-z0-9]{2,}", fold(text))
+    # The SEC's forms keep their letter: "8-K" and "8K" are the same word.
+    joined = re.sub(r"\b(\d{1,2})-([kq])\b", r"\1\2", fold(text))
+    found = re.findall(r"[a-z0-9]{2,}", joined)
     return [_stem(word) for word in found if word not in _STOPWORDS]
 
 
@@ -146,6 +153,8 @@ def search(passages: list[Passage], question: str, about: str | None = None) -> 
     `about` is what the learner is reading: it adds words to the search, but it never counts
     as evidence for words of the question that the content does not contain.
     """
+    if _FORECAST.search(fold(question)):
+        return []
     context = next((p for p in passages if p.slug == about), None)
     asked = set(words(question))
     if not asked and context:

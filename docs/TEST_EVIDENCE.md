@@ -2,6 +2,37 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## Glosario y reinicio del aprendizaje (ADR-072) — 2027-01-01
+
+Las mismas comprobaciones que `tasks.py check`, repartidas en grupos para tardar menos.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| API (pytest) | PASS | 394 |
+| Web (vitest) | PASS | 82 |
+| Tipos, lint y formato de API, web y E2E; build; contrato | PASS | |
+| E2E en navegador (Playwright) | PASS | Incluye reiniciar con confirmación |
+| Cada persona borra solo lo suyo | PASS | Conserva mentor y punto de partida |
+| El mentor encuentra «8-K», «10K», VWAP y short squeeze | PASS | Antes «8-K» no daba resultado |
+| El mentor no responde a si un precio subirá o bajará | PASS | Con las fichas nuevas había empezado a hacerlo |
+| Fuentes de los términos nuevos | PASS | 11 páginas leídas el 2027-01-01 |
+| CI (Linux, Windows, Codespaces, imagen) | Pendiente | Se ejecuta en la Pull Request |
+
+## Web publicada — 2026-12-30
+
+Contra los servicios reales, desde fuera. Comprobado desde el entorno de trabajo, salvo lo que confirma el propietario.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| La web habla con la API y la base de datos | PASS | 0,5 s con la API despierta |
+| Sin sesión no se ve nada | PASS | 401 |
+| Registro cerrado | PASS | 403 |
+| Petición desde otro origen | PASS | Rechazada |
+| Entrar con una cuenta que no existe | PASS | 401 en 1,8 s |
+| Crear la cuenta de administración y entrar | PASS | Lo confirma el propietario |
+| Hacer un backtest con datos sintéticos | PASS | Lo confirma el propietario |
+| Despertar y copia en los servicios reales | **NOT RUN** | Solo ensayado en el entorno de trabajo |
+
 ## Repaso de seguridad, limpieza y notas (ADR-071) — 2026-12-29
 
 | Comprobación | Resultado | Detalle |
@@ -11,7 +42,7 @@ PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado;
 | Paquetes con fallos conocidos (`npm audit`, `pip-audit`) | PASS | Ninguno |
 | Claves en el historial de Git | PASS | Ninguna |
 | `./scripts/check.sh` | PASS | 12 de 12; 393 tests de API, con las descargas y la limpieza |
-| CI (Linux, Windows, Codespaces, imagen) | Pendiente | Se ejecuta en la Pull Request |
+| CI (Linux, Windows, Codespaces, imagen) | PASS | Pull Request 17 |
 
 ## Preparación para publicar — 2026-12-28
 
@@ -28,7 +59,7 @@ Ensayo en el entorno de trabajo: imagen real de la API con 0,1 de procesador y 5
 | Roles públicos de Supabase | PASS | 0 de 36 tablas visibles |
 | Copia y restauración | PASS | Mismas filas y mismo resultado del backtest; se niega a escribir sobre datos |
 | `./scripts/check.sh` | PASS | 12 de 12; 390 tests de API, 82 de web y las pruebas de navegador, que ahora pasan por la clave compartida |
-| Vercel, Supabase y Render reales | **NOT RUN** | No hay cuentas creadas para este proyecto |
+| Vercel, Supabase y Render reales | Después | Ver «Web publicada» |
 | CI (Linux, Windows, Codespaces, imagen) | PASS | Pull Request 16 |
 
 ## Primera descarga real de la SEC — 2026-12-28

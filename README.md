@@ -5,7 +5,7 @@ poner a prueba estrategias **sin arriesgar dinero**. No envía órdenes, no se c
 promete rentabilidad.
 
 **Estado: E1, E2 y E3 completas, solo con datos sintéticos.** Se pueden leer los cuatro primeros módulos de Academy
-(12 lecciones con figuras interactivas), hacer un test por módulo, consultar 46 términos y ver tu avance
+(12 lecciones con figuras interactivas), hacer un test por módulo, consultar 58 términos y ver tu avance
 guardado. Un mentor busca en ese contenido y enseña los fragmentos que responden a tu pregunta; no usa
 IA mientras no la configures. También puedes comparar herramientas y metodologías, y editar el contenido con una cuenta de
 administración. En *Mercado* puedes volver a un día del pasado y ver una

@@ -515,3 +515,139 @@ risk_note = "Si no puedes decir qué te haría abandonarla, es un deseo y no una
 related_slugs = ["sobreajuste", "backtest"]
 lesson_slugs = ["sesgos-y-disciplina", "tendencia-y-volumen"]
 source_ids = ["qc-research-guide"]
+
+[vwap]
+title = "VWAP"
+aliases = ["precio medio ponderado por volumen", "volume-weighted average price"]
+summary = "Precio medio al que se ha negociado una acción durante el día, dando más peso a donde hubo más volumen."
+formula = "VWAP = suma de (precio × volumen) ÷ volumen total del día"
+advanced = "Empieza de cero en cada sesión y se calcula con datos de dentro del día. Lo crearon grandes inversores para repartir órdenes sin mover el precio. No está definido para gráficos diarios, así que esta aplicación, que solo usa precios diarios, no lo calcula ni lo permite en un backtest."
+example = "Se negocian 1.000 acciones ficticias a 2,00 dólares y 3.000 a 2,40: el VWAP es 2,30, no 2,20, porque pesa más el precio con más volumen."
+risk_note = "Resume lo que ya ha pasado ese día. Si el precio está por encima o por debajo, no dice qué hará después."
+related_slugs = ["volumen", "volumen-monetario", "media-movil", "deslizamiento"]
+lesson_slugs = ["tendencia-y-volumen"]
+source_ids = ["sc-vwap"]
+
+[media-movil]
+title = "Media móvil"
+aliases = ["moving average", "SMA", "EMA"]
+summary = "Media de los últimos precios, que se recalcula en cada sesión."
+formula = "Media simple = suma de los últimos N cierres ÷ N"
+advanced = "Suaviza el ruido para ver mejor la dirección. La simple (SMA) da el mismo peso a todas las sesiones; la exponencial (EMA), más a las recientes. Cuantas más sesiones incluye, más tarda en reaccionar."
+example = "Una acción ficticia cierra en 4,00, 4,20 y 4,40: su media de 3 sesiones es 4,20. Si al día siguiente cierra en 4,60, pasa a 4,40."
+risk_note = "Va con retraso porque solo usa precios pasados. Probar muchas duraciones hasta que una funcione es sobreajuste."
+related_slugs = ["tendencia", "linea-de-tendencia", "sobreajuste"]
+lesson_slugs = ["tendencia-y-volumen"]
+source_ids = ["sc-moving-averages"]
+
+[atr]
+title = "ATR"
+aliases = ["rango verdadero medio", "average true range"]
+summary = "Cuánto se mueve de media una acción en una sesión, contando los huecos."
+formula = "Rango verdadero = el mayor de: máximo − mínimo; |máximo − cierre anterior|; |mínimo − cierre anterior|. ATR = media de varios rangos"
+advanced = "Mide el tamaño del movimiento, no su dirección. Su autor suaviza la media con el valor anterior. Esta aplicación usa la media simple en Estrategias, al elegir el tamaño de la posición, así que su cifra puede no coincidir con la de otros programas."
+example = "Una acción ficticia cerró en 5,00 y hoy se mueve entre 5,40 y 5,70. El máximo menos el mínimo es 0,30, pero el rango verdadero es 0,70 por el hueco desde el cierre."
+risk_note = "Sale de sesiones pasadas: una noticia puede mover el precio varias veces más que el ATR."
+related_slugs = ["volatilidad", "gap", "tamano-de-posicion"]
+lesson_slugs = ["drawdown-y-perdidas", "gaps-spreads-y-costes"]
+source_ids = ["sc-atr"]
+
+[rsi]
+title = "RSI"
+aliases = ["índice de fuerza relativa", "relative strength index"]
+summary = "Indicador de 0 a 100 que compara las subidas y las bajadas recientes de un precio."
+formula = "RSI = 100 − 100 ÷ (1 + subida media ÷ bajada media)"
+advanced = "Suele calcularse con 14 periodos. Por encima de 70 se habla de sobrecompra y por debajo de 30, de sobreventa. Son nombres por costumbre, no órdenes de vender o comprar. Esta aplicación no lo incluye."
+example = "En una acción ficticia la subida media es 0,30 y la bajada media 0,10: el RSI es 75."
+risk_note = "En una tendencia fuerte puede seguir mucho tiempo por encima de 70 mientras el precio sube."
+related_slugs = ["tendencia", "volatilidad", "sobreajuste"]
+lesson_slugs = ["tendencia-y-volumen"]
+source_ids = ["sc-rsi"]
+
+[soporte-y-resistencia]
+title = "Soporte y resistencia"
+aliases = ["soporte", "resistencia", "support", "resistance"]
+summary = "Zonas donde se cree que una caída puede frenarse (soporte) o una subida puede detenerse (resistencia)."
+advanced = "La idea es que en el soporte aparecen más compradores y en la resistencia, más vendedores. No son precios exactos, por eso conviene hablar de zonas. Si se rompen, hay que buscar otras."
+example = "Una acción ficticia se frena tres veces entre 3,95 y 4,05: esa zona es su soporte. Después cierra en 3,70 y deja de serlo."
+risk_note = "Se ven con claridad después, no antes. Dos personas pueden dibujarlos en sitios distintos del mismo gráfico."
+related_slugs = ["tendencia", "linea-de-tendencia", "sesgo-de-anticipacion"]
+lesson_slugs = ["tendencia-y-volumen"]
+source_ids = ["sc-support-resistance"]
+
+[suspension-de-cotizacion]
+title = "Suspensión de cotización"
+aliases = ["parada de cotización", "halt", "trading halt"]
+summary = "Parada temporal durante la que no se puede negociar una acción."
+advanced = "La bolsa puede parar una acción (halt) porque hay una noticia importante o un gran desequilibrio entre compras y ventas. Suele durar menos de una hora, aunque puede alargarse. La SEC puede, además, suspenderla hasta 10 días hábiles si cree que los inversores están en riesgo."
+example = "Una acción ficticia se para en 6,00 a la espera de una noticia. Cuando vuelve a negociarse, el primer precio es 3,80: nadie pudo vender entre medias."
+risk_note = "Durante la parada no puedes salir, y al volver el precio puede estar muy lejos. Los precios diarios no muestran que hubo una parada."
+related_slugs = ["gap", "orden-stop", "catalizador", "liquidez"]
+lesson_slugs = ["gaps-spreads-y-costes", "liquidez-y-fraude"]
+source_ids = ["finra-halts"]
+
+[venta-en-corto]
+title = "Venta en corto"
+aliases = ["posición corta", "short sale", "short selling"]
+summary = "Vender acciones prestadas para recomprarlas después, con la idea de que bajen."
+advanced = "Se gana si el precio baja y se pierde si sube. Quien vende en corto paga intereses por el préstamo y debe abonar los dividendos a quien le prestó las acciones. Esta aplicación no simula ventas en corto."
+example = "Alguien vende en corto una acción ficticia a 6 dólares. Si la recompra a 4, gana 2 antes de costes; si sube a 15, pierde 9."
+risk_note = "Quien compra puede perder lo que pagó. Quien vende en corto puede perder mucho más, porque el precio no tiene techo."
+related_slugs = ["short-squeeze", "riesgo", "dividendo"]
+lesson_slugs = ["liquidez-y-fraude", "drawdown-y-perdidas"]
+source_ids = ["sec-short-sales"]
+
+[short-squeeze]
+title = "Short squeeze"
+aliases = ["estrangulamiento de cortos"]
+summary = "Subida brusca que empuja a quienes vendieron en corto a recomprar, lo que puede hacer subir más el precio."
+advanced = "También puede empezar porque cuesta encontrar acciones para pedir prestadas. Puede ocurrir de forma natural, pero provocarlo manipulando el precio o las acciones disponibles es ilegal."
+example = "Una acción ficticia sube de 3 a 6 dólares. Quienes la vendieron en corto compran para limitar su pérdida y el precio llega a 9. Cuando terminan de comprar, cae a 4."
+risk_note = "La subida no dice nada del valor de la empresa y puede deshacerse muy deprisa. No se puede prever con los datos de esta aplicación."
+related_slugs = ["venta-en-corto", "float", "volatilidad", "pump-and-dump"]
+lesson_slugs = ["liquidez-y-fraude"]
+source_ids = ["sec-reg-sho"]
+
+[catalizador]
+title = "Catalizador"
+aliases = ["catalyst"]
+summary = "Noticia o hecho que puede mover con fuerza el precio de una acción."
+advanced = "Puede ser un resultado, una fusión, una decisión de un regulador o un cambio de directivos. Para estudiar el pasado importa la hora en que se publicó: antes de ese momento nadie podía usarla."
+example = "Una empresa ficticia publica sus resultados tras el cierre y abre al día siguiente un 25 % más arriba. Comprar al cierre anterior «por la noticia» sería hacer trampas: aún no se conocía."
+risk_note = "Es fácil encontrar una noticia que explique una subida cuando ya ha pasado. Una buena noticia también puede acabar en caída."
+related_slugs = ["gap", "volumen-relativo", "sesgo-de-anticipacion", "formulario-8-k"]
+lesson_slugs = ["tendencia-y-volumen", "sesgos-y-disciplina"]
+source_ids = ["finra-halts", "qull-setups"]
+
+[formulario-10-k]
+title = "10-K"
+aliases = ["10K", "formulario 10-K", "form 10-K", "informe anual"]
+summary = "Informe anual que una empresa estadounidense presenta a la SEC."
+advanced = "Describe el negocio y la situación financiera, e incluye cuentas auditadas. No es lo mismo que el informe anual que la empresa envía a sus accionistas antes de la junta."
+example = "El año de una empresa ficticia termina el 31 de diciembre y su 10-K se publica el 20 de marzo. Un backtest no puede usar esas cuentas antes del 20 de marzo."
+risk_note = "Que las cuentas estén auditadas no significa que la empresa vaya bien. Lee también los riesgos que ella misma declara."
+related_slugs = ["formulario-10-q", "formulario-8-k", "acciones-en-circulacion", "sesgo-de-anticipacion"]
+lesson_slugs = ["capitalizacion", "float-y-dilucion"]
+source_ids = ["sec-form-10k"]
+
+[formulario-10-q]
+title = "10-Q"
+aliases = ["10Q", "formulario 10-Q", "form 10-Q", "informe trimestral"]
+summary = "Informe trimestral que una empresa estadounidense presenta a la SEC."
+advanced = "Se presenta tras cada uno de los tres primeros trimestres del año de la empresa; el cuarto queda recogido en el 10-K. Sus cuentas no están auditadas."
+example = "Una empresa ficticia tenía 10 millones de acciones en su 10-K y 14 millones en el 10-Q siguiente: ha emitido un 40 % más en pocos meses."
+risk_note = "Al no estar auditadas, las cifras pueden corregirse después."
+related_slugs = ["formulario-10-k", "formulario-8-k", "dilucion"]
+lesson_slugs = ["float-y-dilucion"]
+source_ids = ["sec-form-10q"]
+
+[formulario-8-k]
+title = "8-K"
+aliases = ["8K", "formulario 8-K", "form 8-K", "current report"]
+summary = "Aviso a la SEC de un hecho importante, sin esperar al informe trimestral."
+advanced = "En general, la empresa tiene cuatro días hábiles para presentarlo. Por eso la fecha del hecho y la de publicación pueden ser distintas, y para estudiar el pasado cuenta la segunda."
+example = "Una empresa ficticia cambia de director financiero un lunes y presenta el 8-K el jueves. Con ese documento, nadie lo sabía el martes."
+risk_note = "Lo escribe la propia empresa. Compara lo que dice con sus cuentas y no solo con el titular."
+related_slugs = ["formulario-10-k", "formulario-10-q", "catalizador"]
+lesson_slugs = ["float-y-dilucion", "sesgos-y-disciplina"]
+source_ids = ["sec-form-8k"]

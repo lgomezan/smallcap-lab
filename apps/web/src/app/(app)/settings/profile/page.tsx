@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ResetLearning } from "@/components/academy/reset-learning";
 import { OnboardingForm } from "@/components/onboarding-form";
 import { DataSection } from "@/components/data-section";
 import { PasswordForm } from "@/components/password-form";
@@ -36,6 +37,17 @@ export default async function SettingsPage() {
               </Link>
             </Card>
           )}
+        </section>
+        <section aria-labelledby="learning" className="max-w-2xl">
+          <h2 id="learning" className="text-xl">
+            Tu aprendizaje
+          </h2>
+          <p className="mt-2 mb-5 text-sm text-muted">
+            Puedes empezar de cero. Se borran las lecciones completadas y los resultados de todos
+            tus tests, y no se puede deshacer. Se conservan tu punto de partida, tus preguntas al
+            mentor, tus casos, tus estrategias y tus backtests.
+          </p>
+          <ResetLearning />
         </section>
         <section aria-labelledby="sessions" className="max-w-2xl">
           <h2 id="sessions" className="text-xl">

@@ -66,7 +66,7 @@ Son dos tipos más de `content_items` (`term` y `quiz`), con el mismo ciclo de b
 
 ### ADR-019 · Progreso e intentos
 - `lesson_progress` guarda una fila por persona y lección abierta. Abrir una lección la deja *en curso*; solo quien estudia la marca como completada, y puede quitar la marca. El sistema no puede verificar que se haya hecho el ejercicio: es una declaración propia.
-- `quiz_attempts` no se modifica nunca y apunta a la versión exacta del test, así que un resultado antiguo se lee igual aunque el test cambie después.
+- `quiz_attempts` no se modifica nunca (solo se borra con el reinicio completo de ADR-072) y apunta a la versión exacta del test, así que un resultado antiguo se lee igual aunque el test cambie después.
 - El servidor corrige. Las respuestas correctas no se envían antes de responder y la API ignora cualquier puntuación que mande el navegador. Máximo 30 intentos por hora y persona, también con peticiones simultáneas. Tras un intento sí se ven las soluciones: es una herramienta de estudio, no un examen.
 - Un módulo está completado con todas sus lecciones hechas y el test respondido una vez. No hay nota de corte porque el PRD no la define. El porcentaje cuenta solo lecciones publicadas; publicar más lo reduce.
 - «Qué repasar» sale de los fallos del último intento de cada test. La competencia que mide cada pregunta es su lección.
@@ -360,6 +360,12 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - Un hilo de la API borra al arrancar y cada hora las sesiones y los intentos caducados.
 - El registro técnico no se guarda en ningún archivo propio, así que su caducidad es la del servicio donde se publique.
 - Las notas se descargan en Markdown, de un caso o de todos, con todas sus versiones y la etiqueta SINTÉTICO/DEMO. No llevan precios. Lo que escribió la persona va como cita, para que no se confunda con los títulos del archivo.
+
+### ADR-072 · Doce términos más y reinicio del aprendizaje
+- Se añaden VWAP, media móvil, ATR, RSI, soporte y resistencia, suspensión de cotización, venta en corto, short squeeze, catalizador, 10-K, 10-Q y 8-K. **Autorizado por el propietario.** Cada ficha dice qué hace o no hace la aplicación con ese concepto: no calcula VWAP ni RSI y no simula ventas en corto.
+- `DELETE /api/v1/me/progress` borra las lecciones y los tests de quien lo pide. Conserva el punto de partida, el mentor, los casos, las estrategias y los backtests. La web pide confirmación.
+- El mentor reconoce «8-K» y «8K» como una palabra, y no responde a si un precio va a subir o bajar: ningún contenido publicado puede saberlo.
+- Al borrar los intentos se pone también a cero el límite de 30 tests por hora. Se acepta: el límite evita que se acumulen filas, y el reinicio las elimina.
 
 ## Contradicciones detectadas y resolución aplicada
 
