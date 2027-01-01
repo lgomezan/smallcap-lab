@@ -4,7 +4,7 @@ PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado;
 
 ## Web publicada — 2026-12-30
 
-Contra los servicios reales, desde fuera. Salvo las dos últimas filas, comprobado desde el entorno de trabajo.
+Contra los servicios reales, desde fuera. Comprobado desde el entorno de trabajo, salvo lo que confirma el propietario.
 
 | Comprobación | Resultado | Detalle |
 |---|---|---|
@@ -14,7 +14,8 @@ Contra los servicios reales, desde fuera. Salvo las dos últimas filas, comproba
 | Petición desde otro origen | PASS | Rechazada |
 | Entrar con una cuenta que no existe | PASS | 401 en 1,8 s |
 | Crear la cuenta de administración y entrar | PASS | Lo confirma el propietario |
-| Backtest, despertar y copia en los servicios reales | **NOT RUN** | Solo ensayado en el entorno de trabajo |
+| Hacer un backtest con datos sintéticos | PASS | Lo confirma el propietario |
+| Despertar y copia en los servicios reales | **NOT RUN** | Solo ensayado en el entorno de trabajo |
 
 ## Repaso de seguridad, limpieza y notas (ADR-071) — 2026-12-29
 
