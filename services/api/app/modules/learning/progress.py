@@ -79,6 +79,15 @@ def reset_lesson(db: Session, user_id: uuid.UUID, slug: str) -> None:
     db.commit()
 
 
+def reset_all(db: Session, user_id: uuid.UUID) -> None:
+    """Lessons and quiz results start again. Everything else the person has is kept."""
+    # The same lock as when sending a quiz, so one being saved is not left behind.
+    db.execute(select(User.id).where(User.id == user_id).with_for_update(key_share=True))
+    db.execute(delete(LessonProgress).where(LessonProgress.user_id == user_id))
+    db.execute(delete(QuizAttempt).where(QuizAttempt.user_id == user_id))
+    db.commit()
+
+
 # --- Quizzes ---------------------------------------------------------------------------------
 
 

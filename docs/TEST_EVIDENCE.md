@@ -2,6 +2,22 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## Glosario y reinicio del aprendizaje (ADR-072) — 2027-01-01
+
+Las mismas comprobaciones que `tasks.py check`, repartidas en grupos para tardar menos.
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| API (pytest) | PASS | 394 |
+| Web (vitest) | PASS | 82 |
+| Tipos, lint y formato de API, web y E2E; build; contrato | PASS | |
+| E2E en navegador (Playwright) | PASS | Incluye reiniciar con confirmación |
+| Cada persona borra solo lo suyo | PASS | Conserva mentor y punto de partida |
+| El mentor encuentra «8-K», «10K», VWAP y short squeeze | PASS | Antes «8-K» no daba resultado |
+| El mentor no responde a si un precio subirá o bajará | PASS | Con las fichas nuevas había empezado a hacerlo |
+| Fuentes de los términos nuevos | PASS | 11 páginas leídas el 2027-01-01 |
+| CI (Linux, Windows, Codespaces, imagen) | Pendiente | Se ejecuta en la Pull Request |
+
 ## Web publicada — 2026-12-30
 
 Contra los servicios reales, desde fuera. Comprobado desde el entorno de trabajo, salvo lo que confirma el propietario.

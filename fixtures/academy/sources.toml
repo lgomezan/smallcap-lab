@@ -461,3 +461,113 @@ level = "intermediate"
 topic = "Investigación y sesgos"
 small_cap_note = "Define drawdown, sesgo de anticipación y otras medidas de una prueba histórica."
 rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sc-vwap]
+title = "Volume-Weighted Average Price (VWAP)"
+publisher = "StockCharts ChartSchool"
+url = "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/volume-weighted-average-price-vwap"
+checked_on = 2027-01-01
+level = "intermediate"
+topic = "Gráficos y datos"
+small_cap_note = "Explica que se calcula con datos de dentro del día y que no está definido para gráficos diarios."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sc-moving-averages]
+title = "Moving Averages - Simple and Exponential"
+publisher = "StockCharts ChartSchool"
+url = "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-overlays/moving-averages-simple-and-exponential"
+checked_on = 2027-01-01
+level = "beginner"
+topic = "Gráficos y datos"
+small_cap_note = "Recuerda que no predice: va con retraso porque usa precios pasados."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sc-atr]
+title = "Average True Range (ATR)"
+publisher = "StockCharts ChartSchool"
+url = "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/average-true-range-atr"
+checked_on = 2027-01-01
+level = "intermediate"
+topic = "Gráficos y datos"
+small_cap_note = "Tiene en cuenta los gaps, frecuentes en acciones con poca negociación."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sc-rsi]
+title = "Relative Strength Index (RSI)"
+publisher = "StockCharts ChartSchool"
+url = "https://chartschool.stockcharts.com/table-of-contents/technical-indicators-and-overlays/technical-indicators/relative-strength-index-rsi"
+checked_on = 2027-01-01
+level = "intermediate"
+topic = "Gráficos y datos"
+small_cap_note = "Muestra casos en los que el precio siguió subiendo con el indicador por encima de 70."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sc-support-resistance]
+title = "Support and Resistance"
+publisher = "StockCharts ChartSchool"
+url = "https://chartschool.stockcharts.com/table-of-contents/chart-analysis/support-and-resistance"
+checked_on = 2027-01-01
+level = "beginner"
+topic = "Gráficos y datos"
+small_cap_note = "Propone zonas en lugar de precios exactos, porque no es una ciencia exacta."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[finra-halts]
+title = "Trading Halts, Delays and Suspensions"
+publisher = "FINRA"
+url = "https://www.finra.org/investors/investing/investment-products/stocks/trading-halts-delays-suspensions"
+checked_on = 2027-01-01
+level = "beginner"
+topic = "Riesgo"
+small_cap_note = "Distingue la parada de una bolsa, normalmente corta, de la suspensión que ordena la SEC."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-short-sales]
+title = "Investor Bulletin: An Introduction to Short Sales"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/general-resources/news-alerts/alerts-bulletins/investor-bulletins-51"
+checked_on = 2027-01-01
+level = "intermediate"
+topic = "Riesgo"
+small_cap_note = "Advierte de que la pérdida al vender en corto no tiene límite."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-reg-sho]
+title = "Key Points About Regulation SHO"
+publisher = "SEC"
+url = "https://www.sec.gov/investor/pubs/regsho.htm"
+checked_on = 2027-01-01
+level = "advanced"
+topic = "Riesgo"
+small_cap_note = "Describe el short squeeze y recuerda que provocarlo manipulando el precio es ilegal."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-form-10k]
+title = "Form 10-K"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-10-k"
+checked_on = 2027-01-01
+level = "beginner"
+topic = "Documentos de la SEC"
+small_cap_note = "Dónde están las cuentas auditadas de la empresa."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-form-10q]
+title = "Form 10-Q"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-10-q"
+checked_on = 2027-01-01
+level = "beginner"
+topic = "Documentos de la SEC"
+small_cap_note = "Sus cuentas no están auditadas."
+rights = "Enlace y resumen propio; no se reproduce el contenido."
+
+[sec-form-8k]
+title = "Form 8-K"
+publisher = "Investor.gov (SEC)"
+url = "https://www.investor.gov/introduction-investing/investing-basics/glossary/form-8-k"
+checked_on = 2027-01-01
+level = "beginner"
+topic = "Documentos de la SEC"
+small_cap_note = "Plazo general para comunicar un hecho importante."
+rights = "Enlace y resumen propio; no se reproduce el contenido."

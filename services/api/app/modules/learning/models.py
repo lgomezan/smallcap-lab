@@ -55,7 +55,7 @@ class LessonProgress(Base):
 
 
 class QuizAttempt(Base):
-    """Never modified. It points to the exact quiz version that was answered."""
+    """Never modified, only deleted with a full reset. It points to the version answered."""
 
     __tablename__ = "quiz_attempts"
     __table_args__ = (

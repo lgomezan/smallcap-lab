@@ -5,7 +5,8 @@
 | Dato | Para qué | Hasta cuándo |
 |---|---|---|
 | Correo, rol y contraseña cifrada de forma irreversible (Argon2id) | Entrar | Hasta borrar la cuenta |
-| Respuestas iniciales, lecciones y tests | Tu progreso | Hasta borrar la cuenta |
+| Respuestas iniciales | Tu punto de partida | Hasta borrar la cuenta |
+| Lecciones y tests | Tu progreso | Hasta que reinicies tu aprendizaje en *Ajustes* o borres la cuenta |
 | Preguntas al mentor y fragmentos citados | Tu historial | Hasta que las borres tú o la cuenta |
 | Sesiones: navegador y última actividad | Ver y cerrar dispositivos | Dejan de valer a los 14 días, o tras 72 horas sin uso. Se eliminan en la hora siguiente, si el programa está en marcha |
 | Intentos de acceso, sin correo ni dirección legibles | Frenar ataques | 15 minutos; se eliminan en la hora siguiente, si el programa está en marcha |

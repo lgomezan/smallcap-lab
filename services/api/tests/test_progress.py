@@ -169,6 +169,27 @@ def test_two_people_have_separate_progress(ana: TestClient, bruno: TestClient) -
     assert get(ana, "/api/v1/me/progress")["completed_lessons"] == 1
 
 
+def test_starting_again_only_clears_ones_own_learning(ana: TestClient, bruno: TestClient) -> None:
+    slug = lessons_of(ana, "A01")[0]
+    for person in (ana, bruno):
+        mark(person, slug, "completed")
+        assert answer(person, KEYS["A01"]).status_code == 201
+    asked = ana.post("/api/v1/mentor/chat", json={"question": "¿Qué es el float?"})
+    assert asked.is_success, asked.text
+
+    assert ana.delete("/api/v1/me/progress").status_code == 204
+    mine = get(ana, DASHBOARD)
+    assert (mine["next_action"], mine["progress"]["completed_lessons"]) == ("start_learning", 0)
+    assert mine["onboarding"]["completed"] is True
+    assert mine["recent_attempts"] == ana.get(ATTEMPTS).json() == []
+    export = get(ana, "/api/v1/me/export")
+    assert "¿Qué es el float?" in str(export)
+    assert ana.delete("/api/v1/me/progress").status_code == 204  # nothing left: still fine
+
+    assert get(bruno, "/api/v1/me/progress")["completed_lessons"] == 1
+    assert len(bruno.get(ATTEMPTS).json()) == 1
+
+
 def test_attempts_are_limited_even_in_parallel(
     ana: TestClient, bruno: TestClient, monkeypatch: pytest.MonkeyPatch
 ) -> None:

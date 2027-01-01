@@ -14,7 +14,7 @@ Siguiente entrega: **ninguna autorizada**. E4 (operativa simulada) necesita una 
 - [x] Academy A01–A04: 12 lecciones con objetivos, explicación, ejemplo, error frecuente, ejercicio con solución, resumen y fuentes. A05–A12 aparecen como previstos, sin enlace.
 - [x] Seis figuras interactivas: libro de órdenes, dilución, velas, splits, pérdidas y tamaño de posición. Todas con datos inventados y etiqueta `SINTÉTICO/DEMO`.
 - [x] Recursos y referentes: 4 herramientas y 3 personas comparables, con límites, afirmaciones sin verificar, fecha de revisión y lecciones relacionadas; 44 fuentes con enlace.
-- [x] Glosario con 46 términos: definición, detalle, ejemplo, riesgo, fuentes, lecciones y términos relacionados. Busca sin acentos y por el nombre inglés.
+- [x] Glosario con 58 términos: definición, detalle, ejemplo, riesgo, fuentes, lecciones y términos relacionados. Busca sin acentos y por el nombre inglés.
 - [x] Cuatro tests de seis preguntas, corregidos en el servidor, con explicación, repetición e historial.
 - [x] Progreso por persona: estado de cada lección, porcentaje, siguiente paso y qué repasar.
 - [x] Edición para administración (también de términos y tests): borradores, vista previa, publicación, retirada, historial y registro de fuentes.
@@ -353,3 +353,4 @@ Opciones:
 | 2026-12-28 | Preparación para publicar gratis (ADR-070) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Crear las cuentas |
 | 2026-12-29 | Repaso de seguridad, borrado de lo caducado y descarga de notas (ADR-071) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Crear las cuentas |
 | 2026-12-30 | Publicación gratuita para el piloto | PUBLICADA; cuenta del propietario creada | `docs/TEST_EVIDENCE.md` | Probarla; primera copia; cuentas de amigos |
+| 2027-01-01 | Doce términos más y reinicio del aprendizaje (ADR-072) | COMPLETA, por integrar | `docs/TEST_EVIDENCE.md` | Pull Request |

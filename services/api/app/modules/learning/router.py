@@ -101,6 +101,11 @@ def get_progress(identity: CurrentIdentity, db: Db) -> LearningProgress:
     return progress.learning_progress(db, identity.user.id)
 
 
+@router.delete("/me/progress", tags=["me"], status_code=204, responses=error_responses(401, 403))
+def reset_progress(identity: CurrentIdentity, db: Db) -> None:
+    progress.reset_all(db, identity.user.id)
+
+
 @router.put(
     "/me/lessons/{slug}/progress", tags=["me"], responses=error_responses(401, 403, 404, 422)
 )
