@@ -42,11 +42,13 @@ También se puede negociar fuera de ese horario:
 | 16:00 – 20:00 | After-hours |
 | 20:00 – 4:00 | Sesión nocturna |
 
-Desde diciembre de 2026, varias bolsas estadounidenses abren 23 horas al día, cinco días por semana. Poder negociar a cualquier hora no significa que convenga: fuera de la sesión regular suele haber menos participantes, spreads más amplios y movimientos más bruscos, y cada bróker aplica sus propias reglas.
+Desde diciembre de 2026, varias bolsas estadounidenses abren 23 horas al día, cinco días por semana, con una pausa de 20:00 a 21:00. NYSE Arca, por ejemplo, empieza su sesión nocturna a las 21:00. Durante esa hora todavía se puede negociar en plataformas que no son bolsas.
+
+Poder negociar a cualquier hora no significa que convenga: fuera de la sesión regular suele haber menos participantes, spreads más amplios y movimientos más bruscos, y cada bróker aplica sus propias reglas. Además, no todas las acciones se pueden negociar a esas horas.
 
 ### Por qué importa en este laboratorio
 
-SmallCap Lab trabajará con datos de **cierre diario** de la sesión regular. Un precio de cierre solo se conoce cuando la sesión ha terminado, así que una decisión basada en él se puede ejecutar, como pronto, en la sesión siguiente.
+SmallCap Lab trabajará con datos de **cierre diario** de la sesión regular. El cierre oficial se fija al acabar esa sesión y no cambia por lo que se negocie después. Un precio de cierre solo se conoce cuando la sesión ha terminado, así que una decisión basada en él se puede ejecutar, como pronto, en la sesión siguiente.
 '''
 example = '''
 Una acción ficticia muestra: último precio **4,00**, bid **3,95** y ask **4,05**.

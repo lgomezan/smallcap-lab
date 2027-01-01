@@ -10,7 +10,7 @@ objectives = [
   "Situar small caps y microcaps en su tramo orientativo.",
   "Explicar por qué no vale usar la capitalización de hoy para estudiar el pasado.",
 ]
-source_ids = ["sec-market-cap", "finra-market-cap", "sec-microcap"]
+source_ids = ["sec-market-cap", "finra-market-cap", "sec-microcap", "finra-low-priced"]
 takeaways = [
   "Capitalización = precio × acciones en circulación.",
   "Los tramos de tamaño son convenciones: cada fuente pone la frontera en un sitio.",
@@ -56,7 +56,7 @@ Dos empresas ficticias:
 La acción de Brisa cuesta 25 veces más, pero la empresa vale menos de la quinta parte. Con los tramos de FINRA, Alba es una small cap y Brisa una microcap.
 '''
 mistake = '''
-Llamar *small cap* a cualquier acción de precio bajo. Una *penny stock* se define por su precio, normalmente menos de 5 dólares, y una microcap por su capitalización. A menudo coinciden, pero no siempre.
+Llamar *small cap* a cualquier acción de precio bajo. Una *penny stock* se define por su precio, normalmente menos de 5 dólares, y una microcap por su capitalización. A menudo coinciden, pero no siempre. Verás los dos nombres usados como sinónimos, también en páginas oficiales.
 '''
 exercise = '''
 Una empresa ficticia tiene 60 millones de acciones a 3,50 dólares.

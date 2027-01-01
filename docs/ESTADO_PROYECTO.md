@@ -286,13 +286,14 @@ QA-01 a QA-15: fuera de alcance salvo la parte de QA-09 aplicable hoy (aislamien
 
 ## Limitaciones y riesgos abiertos
 
-- **Contenido sin revisión humana:** las lecciones, los tests, el glosario y las fichas se han redactado con ayuda de IA a partir de las fuentes citadas. Los cálculos se comprueban con tests; los textos necesitan la lectura de una persona experta. Cada lección lo avisa.
+- **Contenido sin revisión humana:** las lecciones, los tests, el glosario y las fichas se han redactado con ayuda de IA a partir de las fuentes citadas. Los cálculos se comprueban con tests; los textos necesitan la lectura de una persona experta. Cada lección lo avisa. Las 12 lecciones se contrastaron además con sus fuentes el 01-01-2027 (ADR-073).
 - **Datos por verificar en las fichas:** precios y licencias de TradingView, QuantConnect e Interactive Brokers; desenlace del caso Darvas en los tribunales; ganancias declaradas por Darvas, la empresa de O'Neil y Kullamägi. Las reglas de Darvas y CAN SLIM proceden de resúmenes de terceros, no de los libros.
 - **Búsqueda del mentor:** compara palabras, no significados. Una pregunta válida con palabras que la Academy no usa puede quedarse sin respuesta, y alguna puede traer un fragmento poco relacionado.
 - **Tapar datos personales en las preguntas** es una ayuda, no una garantía: solo reconoce formatos habituales.
 - **Completar una lección es una declaración propia:** no se puede comprobar que se haya hecho el ejercicio.
 - **Términos sin incluir:** *warrant* y *libro de órdenes* se explican en las lecciones, pero no están en el glosario porque ninguna fuente consultada los definía bien.
-- **Las fuentes caducan:** los enlaces se revisaron el 28-12-2026 y no hay aviso automático si cambian. Casi todas están en inglés.
+- **Corte ocasional entre la web y la API:** visto una vez en las pruebas del 01-01-2027 (`ECONNRESET` al abrir un caso). Causa probable, sin confirmar: la API cierra una conexión en reposo justo cuando la web la reutiliza.
+- **Las fuentes caducan:** los enlaces se revisaron entre el 28-12-2026 y el 01-01-2027 y no hay aviso automático si cambian. Casi todas están en inglés.
 - **Recuperación de contraseña por correo:** no existe; necesita elegir un servicio de correo. Mientras tanto, `reset-password` por consola.
 - **Límite de intentos por IP:** confía en la cabecera `X-Forwarded-For` que llega por la web. Al publicar, el proxy de entrada debe sobrescribirla. El límite por correo no depende de ella.
 - **Bloqueo temporal:** alguien que conozca un correo puede provocar esperas de hasta 15 minutos en ese acceso.
@@ -354,3 +355,4 @@ Opciones:
 | 2026-12-29 | Repaso de seguridad, borrado de lo caducado y descarga de notas (ADR-071) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Crear las cuentas |
 | 2026-12-30 | Publicación gratuita para el piloto | PUBLICADA; cuenta del propietario creada | `docs/TEST_EVIDENCE.md` | Probarla; primera copia; cuentas de amigos |
 | 2027-01-01 | Doce términos más y reinicio del aprendizaje (ADR-072) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Revisión experta de los textos |
+| 2027-01-01 | Lecciones contrastadas con las páginas que citan (ADR-073) | COMPLETA en la rama, sin publicar | `docs/TEST_EVIDENCE.md` | Visto bueno del propietario; revisión experta |

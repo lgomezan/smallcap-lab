@@ -10,7 +10,7 @@ objectives = [
   "Calcular la ganancia necesaria para recuperar una pérdida.",
   "Relacionar el riesgo por operación con las malas rachas.",
 ]
-source_ids = ["sec-risk", "finra-volatility"]
+source_ids = ["sec-risk", "finra-volatility", "qc-glossary"]
 figure = "drawdown"
 takeaways = [
   "El drawdown mide la caída desde el máximo anterior.",
@@ -26,7 +26,7 @@ El **drawdown** es la caída desde el máximo que había alcanzado tu dinero has
 
 **Drawdown = (máximo − mínimo posterior) ÷ máximo**
 
-El *drawdown máximo* es la peor de esas caídas. Dice más sobre lo difícil que es soportar una estrategia que su ganancia final. Una que termina en +40 % tras haber caído un 60 % habría hecho abandonar a casi cualquiera.
+El *drawdown máximo* es la peor de esas caídas. Dice más sobre lo difícil que es soportar una estrategia que su ganancia final. Una que termina en +40 % tras haber caído un 60 % habría hecho abandonar a mucha gente.
 
 ### Las pérdidas pesan más
 
@@ -69,7 +69,7 @@ Una cuenta ficticia pasa por 10.000 → 12.000 → 9.000 → 13.000 dólares.
 Quien mira únicamente el resultado final no ve la parte difícil.
 '''
 mistake = '''
-Aumentar el tamaño después de perder para «recuperar antes». Es la forma más rápida de convertir una mala racha normal en una pérdida de la que no se vuelve.
+Aumentar el tamaño después de perder para «recuperar antes». Es una forma muy rápida de convertir una mala racha normal en una pérdida de la que no se vuelve.
 '''
 exercise = '''
 Una cuenta ficticia pasa por 5.000 → 6.000 → 4.200 → 4.800 → 3.900 → 6.300 dólares.

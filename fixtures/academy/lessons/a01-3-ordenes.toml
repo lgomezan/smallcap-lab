@@ -39,6 +39,8 @@ Fijas el máximo que pagas al comprar, o el mínimo que aceptas al vender. Si el
 
 Un **stop de venta** se coloca por debajo del precio actual para intentar limitar una pérdida. Cuando el precio lo toca, se convierte en una orden a mercado. El precio que obtienes puede ser bastante peor que el nivel que fijaste, y una bajada momentánea puede activarlo aunque después el precio se recupere.
 
+No todos los brókeres ofrecen órdenes stop ni las activan igual: unos miran el último precio negociado y otros, el bid o el ask. Pregúntalo antes de usarlas.
+
 La **stop limitada** evita vender por debajo de tu límite, pero si el precio cae de golpe puede dejarte dentro, sin haber vendido nada.
 
 ### El libro de órdenes

@@ -10,7 +10,7 @@ objectives = [
   "Distinguir empresa, acción y ticker.",
   "Diferenciar invertir de hacer trading.",
 ]
-source_ids = ["sec-stocks", "sec-risk"]
+source_ids = ["sec-stocks", "sec-risk", "sec-investor-behavior", "qc-security-master"]
 takeaways = [
   "Una acción es una parte de la propiedad de una empresa, no un número en una pantalla.",
   "Se puede ganar por subida de precio o por dividendos; ninguna de las dos cosas está garantizada.",
@@ -46,7 +46,7 @@ El ticker **puede cambiar**, y un código que hoy usa una empresa puede haber pe
 
 ### Invertir y hacer trading
 
-*Invertir* suele significar comprar una parte de un negocio y mantenerla años. *Hacer trading* significa buscar movimientos de precio en plazos más cortos: días, horas o minutos. El trading exige más operaciones, y cada operación tiene costes y nuevas ocasiones de equivocarse. Un plazo corto no hace que el riesgo sea menor.
+*Invertir* suele significar comprar una parte de un negocio y mantenerla años. *Hacer trading* significa buscar movimientos de precio en plazos más cortos: días, horas o minutos. El trading exige más operaciones, y cada operación tiene costes y nuevas ocasiones de equivocarse. Un plazo corto no hace que el riesgo sea menor: un informe encargado por la SEC concluye que comprar y vender sin parar suele empeorar el resultado de quien invierte.
 '''
 example = '''
 La empresa ficticia **Faro Norte** tiene 1.000.000 de acciones. Compras 500 a 4 dólares: pagas 2.000 dólares y te corresponde el 0,05 % de la empresa.
