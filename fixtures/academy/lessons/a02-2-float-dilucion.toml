@@ -10,7 +10,7 @@ objectives = [
   "Calcular cómo cambia tu porcentaje tras una emisión.",
   "Reconocer las financiaciones convertibles más peligrosas para el accionista.",
 ]
-source_ids = ["finra-pump-dump", "sec-convertibles", "sec-stock-split"]
+source_ids = ["finra-pump-dump", "finra-market-cap", "sec-convertibles", "sec-spac-warrants", "sec-stock-split"]
 figure = "dilution"
 takeaways = [
   "El float es la parte de las acciones disponible para el público.",
@@ -38,7 +38,7 @@ A cambio entra dinero en la caja, y ese dinero puede crear valor o gastarse en p
 - ***Warrants* y opciones**, que dan derecho a comprar acciones a un precio fijado.
 - **Deuda o acciones convertibles**, que se pueden transformar en acciones ordinarias.
 
-Dentro de las convertibles hay un tipo especialmente dañino: las que calculan la conversión según el precio de mercado del momento. Cuanto más baja la acción, más acciones hay que entregar. Eso diluye más, puede hacer que el precio siga cayendo y obliga a entregar todavía más en la siguiente conversión. La SEC recoge el apodo que reciben: financiación *death spiral*, espiral de la muerte.
+Dentro de las convertibles hay un tipo especialmente dañino: las que calculan la conversión según el precio de mercado del momento, normalmente con un descuento. Cuanto más baja la acción, más acciones hay que entregar. Eso diluye más, puede hacer que el precio siga cayendo y, si cae, obliga a entregar todavía más en la siguiente conversión. La SEC recoge el apodo que reciben: financiación *death spiral*, espiral de la muerte.
 
 ### Un split no es dilución
 

@@ -367,6 +367,12 @@ El instalador rechaza compilar paquetes. En Windows con Python 3.15, DuckDB 1.5 
 - El mentor reconoce «8-K» y «8K» como una palabra, y no responde a si un precio va a subir o bajar: ningún contenido publicado puede saberlo.
 - Al borrar los intentos se pone también a cero el límite de 30 tests por hora. Se acepta: el límite evita que se acumulen filas, y el reinicio las elimina.
 
+### ADR-073 · Lecciones contrastadas con las páginas que citan
+- Las 12 lecciones se han comparado con sus fuentes. **Autorizado por el propietario.** No sustituye la revisión de una persona experta.
+- Corregido: pausa de 20:00 a 21:00 y sesión nocturna; cómo captaban antes a las víctimas de un pump and dump; motivos de un reverse split; «aversión a la pérdida» pasa a «efecto disposición», que es lo que se describía; no toda empresa excluida de la bolsa acabó mal.
+- Lo que no tenía fuente la recibe (warrants, drawdown, cambio de ticker, penny stock, sesgos del inversor) o se suaviza. El sesgo de confirmación sigue sin página oficial enlazada y la lección lo dice.
+- Tres fuentes nuevas, todas de la SEC. `checked_on` solo cambia en las páginas releídas enteras.
+
 ## Contradicciones detectadas y resolución aplicada
 
 | Tema | Conflicto | Resolución |

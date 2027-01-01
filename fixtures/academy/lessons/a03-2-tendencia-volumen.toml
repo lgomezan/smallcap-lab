@@ -40,7 +40,7 @@ Como cada acción tiene su nivel normal, se compara con su propia media:
 
 **Volumen relativo (RVOL) = volumen de hoy ÷ volumen medio de las sesiones anteriores**
 
-Un valor de 1 es un día normal y un valor de 3, el triple de lo habitual. Para calcular la media conviene usar solo sesiones **anteriores**. Si incluyes el propio día, el dato se mezcla consigo mismo.
+Un valor de 1 es un día normal y un valor de 3, el triple de lo habitual. Para calcular la media conviene usar solo sesiones **anteriores**. Si incluyes el propio día, el dato se mezcla consigo mismo. Tampoco hay un número de sesiones oficial: aquí usamos 20 en los ejemplos y StockCharts usa 50 si no lo cambias. Di siempre cuál has usado.
 
 El volumen alto confirma que hubo actividad. No dice si detrás hay una buena noticia, una venta masiva de acciones nuevas o una manipulación.
 

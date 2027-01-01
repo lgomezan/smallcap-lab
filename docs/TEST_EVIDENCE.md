@@ -2,6 +2,21 @@
 
 PASS = ejecutado con éxito; FAIL = ejecutado y fallido; NOT RUN = no ejecutado; BLOCKED = impedido por el entorno.
 
+## Lecciones contrastadas con sus fuentes (ADR-073) — 2027-01-01
+
+| Comprobación | Resultado | Detalle |
+|---|---|---|
+| Comparar las 12 lecciones con las 26 páginas citadas | PASS | 10 lecciones corregidas; `ohlc-y-velas` y `gaps-spreads-y-costes` sin cambios |
+| Páginas releídas enteras | PASS | 21; de las otras cinco se leyó la parte citada y conservan su fecha |
+| Cuentas de ejemplos y soluciones | PASS | Repasadas a mano |
+| API (pytest) | PASS | 394 |
+| Web (vitest), tipos, lint, formato y build | PASS | 82 |
+| E2E en navegador (Playwright), tanda completa | FAIL | 134 bien y 1 mal: al abrir un caso se cortó la conexión entre la web y la API (`ECONNRESET`), sin error en la API |
+| Repetir 24 veces el recorrido que falló | PASS | No se ha vuelto a pasar la tanda completa |
+| Contrato | PASS | |
+| CI (Linux, Windows, Codespaces, imagen) | NOT RUN | Sin Pull Request |
+| Revisión por una persona experta | NOT RUN | |
+
 ## Glosario y reinicio del aprendizaje (ADR-072) — 2027-01-01
 
 Las mismas comprobaciones que `tasks.py check`, repartidas en grupos para tardar menos.
@@ -16,7 +31,7 @@ Las mismas comprobaciones que `tasks.py check`, repartidas en grupos para tardar
 | El mentor encuentra «8-K», «10K», VWAP y short squeeze | PASS | Antes «8-K» no daba resultado |
 | El mentor no responde a si un precio subirá o bajará | PASS | Con las fichas nuevas había empezado a hacerlo |
 | Fuentes de los términos nuevos | PASS | 11 páginas leídas el 2027-01-01 |
-| CI (Linux, Windows, Codespaces, imagen) | Pendiente | Se ejecuta en la Pull Request |
+| CI (Linux, Windows, Codespaces, imagen) | PASS | Pull Request 18 |
 
 ## Web publicada — 2026-12-30
 

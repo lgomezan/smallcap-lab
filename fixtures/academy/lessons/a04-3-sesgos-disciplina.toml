@@ -10,16 +10,16 @@ objectives = [
   "Reconocer el uso de información del futuro.",
   "Escribir un plan antes de ver el resultado.",
 ]
-source_ids = ["qc-research-guide"]
+source_ids = ["qc-research-guide", "sec-investor-behavior", "sec-behavior-report", "finra-pump-dump"]
 takeaways = [
   "Si solo estudias las empresas que han sobrevivido, el resultado sale mejor de lo que fue.",
   "En cada decisión simulada solo vale lo que se sabía en ese momento.",
-  "Un plan escrito de antemano es la mejor defensa contra las excusas de después.",
+  "Un plan escrito de antemano es una buena defensa contra las excusas de después.",
 ]
 body = '''
 ### Sesgos en los datos
 
-**Supervivencia.** Consiste en probar una idea solo con las empresas que siguen existiendo. Las que quebraron o fueron excluidas de la bolsa desaparecen de la muestra, y con ellas las peores pérdidas. En small caps es un problema serio, porque muchas no llegan al final. Una prueba honesta necesita también las acciones excluidas.
+**Supervivencia.** Consiste en probar una idea solo con las empresas que siguen existiendo. Las que quebraron o fueron excluidas de la bolsa desaparecen de la muestra, y con ellas muchas de las peores pérdidas. No todas acabaron mal: algunas dejan de cotizar porque otra empresa las compra. En small caps importa especialmente, porque suelen tener menos reservas para superar un mal año. Una prueba honesta necesita también las acciones excluidas.
 
 **Anticipación** (*look-ahead*). Consiste en usar un dato antes de que existiera. Ejemplos frecuentes:
 
@@ -33,9 +33,11 @@ body = '''
 
 - **Confirmación:** buscar solo la información que te da la razón.
 - **Retrospectiva:** creer, una vez visto el resultado, que era evidente.
-- **Aversión a la pérdida:** mantener una posición perdedora para no reconocer el error.
+- **Efecto disposición:** aguantar demasiado las posiciones que pierden y vender demasiado pronto las que ganan.
 - **Miedo a quedarse fuera:** comprar porque sube y otros presumen de ello.
 - **Exceso de confianza:** confundir una buena racha, o un mercado que sube entero, con habilidad.
+
+Los cuatro últimos aparecen en las fuentes de esta lección. El de confirmación es un concepto muy conocido, pero todavía no tenemos una página oficial que enlazar.
 
 ### La disciplina se escribe
 
