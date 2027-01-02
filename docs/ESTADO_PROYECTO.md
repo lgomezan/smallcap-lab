@@ -353,6 +353,6 @@ Opciones:
 | 2026-12-28 | Primera descarga real de la SEC y página de documentos (ADR-069) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Decisión del propietario |
 | 2026-12-28 | Preparación para publicar gratis (ADR-070) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Crear las cuentas |
 | 2026-12-29 | Repaso de seguridad, borrado de lo caducado y descarga de notas (ADR-071) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Crear las cuentas |
-| 2026-12-30 | Publicación gratuita para el piloto | PUBLICADA; cuenta del propietario creada | `docs/TEST_EVIDENCE.md` | Probarla; primera copia; cuentas de amigos |
+| 2026-12-30 | Publicación gratuita para el piloto | PUBLICADA; cuenta del propietario creada | `docs/TEST_EVIDENCE.md` | Copia mensual (última: 2027-01-02); cuentas de amigos |
 | 2027-01-01 | Doce términos más y reinicio del aprendizaje (ADR-072) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Revisión experta de los textos |
 | 2027-01-01 | Lecciones contrastadas con las páginas que citan (ADR-073) | COMPLETA, integrada en `main` | `docs/TEST_EVIDENCE.md` | Revisión experta |

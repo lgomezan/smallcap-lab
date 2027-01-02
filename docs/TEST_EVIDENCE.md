@@ -46,7 +46,8 @@ Contra los servicios reales, desde fuera. Comprobado desde el entorno de trabajo
 | Entrar con una cuenta que no existe | PASS | 401 en 1,8 s |
 | Crear la cuenta de administración y entrar | PASS | Lo confirma el propietario |
 | Hacer un backtest con datos sintéticos | PASS | Lo confirma el propietario |
-| Despertar y copia en los servicios reales | **NOT RUN** | Solo ensayado en el entorno de trabajo |
+| Copia de la base de datos publicada | PASS | 2027-01-02. Hecha y descargada por el propietario |
+| Despertar, y restaurar esa copia | **NOT RUN** | Solo ensayado en el entorno de trabajo |
 
 ## Repaso de seguridad, limpieza y notas (ADR-071) — 2026-12-29
 
